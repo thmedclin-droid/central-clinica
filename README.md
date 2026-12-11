@@ -61,6 +61,7 @@ As três ferramentas vieram do pacote `Central_Clinica_GitHub.zip` e foram manti
 - Calculadora nutrológica: módulos ES (`.mjs`) convertidos em scripts clássicos para abrir também como arquivo local; nenhuma fórmula, limite ou texto foi alterado, e os 10 testes originais passam (`node --test testes/nutrologia.teste.js`).
 - Pediatria e menopausa: acrescentada política de segurança que bloqueia conexões de saída.
 - Logo: arquivo original intacto em `assets/logo/logo.png`; o CSS apenas enquadra a área desenhada.
+- Ícones (`assets/icone-*.png`): símbolo recortado da logo original, sem redesenho nem alteração de cor, sobre fundo off-white.
 
 ## Testes
 
@@ -72,5 +73,4 @@ node testes/ferramentas.teste.js
 
 ## Pendências
 
-- Ícone de favoritos "CC" é provisório.
-- Publicação no GitHub Pages: aguardando autorização.
+- Nenhuma. Portal publicado em https://thmedclin-droid.github.io/central-clinica/
