@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F3EC">
+<title>Central Clínica | Dr. Túlio Castro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+<header class="topo">
+  <div class="largura topo-linha">
+    <!-- LOGO OFICIAL: quando o arquivo estiver em assets/logo/, substituir o
+         <span class="marca-texto"> por <img class="marca-logo" src="assets/logo/ARQUIVO" alt="Dr. Túlio Castro"> -->
+    <span class="marca-texto">Dr. Túlio Castro</span>
+    <span class="estado-rede" id="estado-rede" hidden>Offline</span>
+  </div>
+</header>
+
+<main class="largura">
+  <section class="abertura">
+    <p class="sobretitulo">Ferramentas de decisão clínica</p>
+    <h1>Central Clínica</h1>
+    <p class="apoio">Calculadoras e fluxogramas reunidos em um único endereço. Os cálculos são feitos neste aparelho; nenhum dado de paciente é armazenado ou transmitido.</p>
+    <label class="busca">
+      <span class="so-leitor">Buscar ferramenta</span>
+      <input type="search" id="busca" placeholder="Buscar ferramenta ou especialidade" autocomplete="off">
+    </label>
+  </section>
+
+  <div id="lista" aria-live="polite"></div>
+  <p class="vazio" id="vazio" hidden>Nenhuma ferramenta encontrada.</p>
+</main>
+
+<footer class="rodape">
+  <div class="largura">
+    <p>Uso profissional. Ferramentas de apoio: não substituem o julgamento clínico nem a consulta às fontes originais.</p>
+  </div>
+</footer>
+
+<script src="ferramentas.js"></script>
+<script src="js/portal.js"></script>
+</body>
+</html>
