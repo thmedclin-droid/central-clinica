@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculadora nutrológica de uso profissional. Estimativas de peso, gasto energético, macronutrientes e hidratação.">
+  <meta name="theme-color" content="#fbf9f6">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Calculadora Nutrológica | Dr. Túlio Castro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand"><div class="monogram" aria-hidden="true">TC</div><div><div class="brand-name">Dr. Túlio Castro</div><div class="brand-caption">NUTROLOGIA · FERRAMENTAS CLÍNICAS</div></div></div>
+      <span class="privacy-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> Cálculo local e privado</span>
+    </div>
+  </header>
+  <main class="shell"><div style="padding:12px 0"><a href="../../index.html" style="color:inherit;font-size:0.9rem;font-weight:600">‹ Voltar à Central Clínica</a></div>
+    <section class="intro">
+      <div><div class="eyebrow">CONSULTÓRIO · AVALIAÇÃO METABÓLICA</div><h1>Calculadora <em>nutrológica</em></h1><p>Da antropometria à estratégia nutricional, com parâmetros personalizáveis e estimativas em tempo real. <span class="intro-caution">Uso profissional: individualize os resultados para cada paciente.</span></p></div>
+      <div class="intro-actions">
+        <label class="sr-only" for="example">Carregar exemplo fictício</label>
+        <select id="example" class="example-select"><option value="">Carregar exemplo fictício</option><option value="0">Caso A · feminino, 35 anos</option><option value="1">Caso B · masculino, 40 anos</option><option value="2">Caso C · manutenção</option></select>
+        <button type="button" id="reset" class="button subtle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.7 6.4M3 5v7h7"/></svg> Nova avaliação</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <form class="controls" id="calculator" autocomplete="off" novalidate>
+        <section class="card form-card">
+          <div class="section-head"><span class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span><div><h2>Dados antropométricos</h2><p>Adultos, sem identificação do paciente.</p></div></div>
+          <div class="fields">
+            <div class="field"><label for="age">Idade</label><div class="input-wrap"><input id="age" inputmode="numeric" placeholder="Ex.: 35" aria-describedby="err-age"><span>anos</span></div><small id="err-age" class="error"></small></div>
+            <div class="field"><label for="sex">Sexo (equação)</label><select id="sex" aria-describedby="err-sex"><option value="">Selecione</option><option value="female">Feminino</option><option value="male">Masculino</option></select><small id="err-sex" class="error"></small></div>
+            <div class="field"><label for="height">Altura</label><div class="input-wrap"><input id="height" inputmode="decimal" placeholder="Ex.: 1,65" aria-describedby="err-height"><span>m</span></div><small id="err-height" class="error"></small></div>
+            <div class="field"><label for="weight">Peso atual</label><div class="input-wrap"><input id="weight" inputmode="decimal" placeholder="Ex.: 85,0" aria-describedby="err-weight"><span>kg</span></div><small id="err-weight" class="error"></small></div>
+          </div>
+          <div class="divider"></div>
+          <div class="section-head small-head"><span class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-8l1-8Z"/></svg></span><div><h2>Energia e atividade</h2><p>Ajuste de acordo com a rotina real.</p></div></div>
+          <div class="field"><label for="activityPreset">Nível de atividade física</label><select id="activityPreset"><option value="1.2">Sedentário · 1,20</option><option value="1.375">Levemente ativo · 1,375</option><option value="1.55">Moderadamente ativo · 1,55</option><option value="1.725">Muito ativo · 1,725</option><option value="1.9">Extremamente ativo · 1,90</option><option value="custom">Fator personalizado</option></select></div>
+          <div class="fields energy-fields">
+            <div class="field"><label for="activity">Fator de atividade</label><div class="input-wrap"><input id="activity" inputmode="decimal" aria-describedby="err-activity"><span>×</span></div><small id="err-activity" class="error"></small></div>
+            <div class="field"><label for="deficit">Déficit energético</label><div class="input-wrap"><input id="deficit" inputmode="decimal" aria-describedby="err-deficit"><span>%</span></div><small id="err-deficit" class="error"></small></div>
+          </div>
+          <div class="quick" aria-label="Déficits predefinidos"><button type="button" data-deficit="0">Manutenção</button><button type="button" data-deficit="15">15%</button><button type="button" data-deficit="20">20%</button></div>
+        </section>
+        <section class="card form-card">
+          <div class="section-head"><span class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="2" fill="currentColor" stroke="none"/></svg></span><div><h2>Parâmetros nutricionais</h2><p>Defina as referências individualmente.</p></div></div>
+          <div class="field"><label for="proteinRef">Peso de referência · proteína</label><select id="proteinRef" aria-describedby="err-proteinRef"><option value="actual">Peso atual</option><option value="ideal">Peso de referência (ideal)</option><option value="adjusted">Peso ajustado</option></select><small id="err-proteinRef" class="error"></small></div>
+          <div class="fields">
+            <div class="field"><label for="protein">Proteína</label><div class="input-wrap"><input id="protein" inputmode="decimal" aria-describedby="err-protein"><span>g/kg</span></div><small class="field-note">Faixa: 1,4–1,8</small><small id="err-protein" class="error"></small></div>
+            <div class="field"><label for="lipid">Lipídios</label><div class="input-wrap"><input id="lipid" inputmode="decimal" aria-describedby="err-lipid"><span>% VET</span></div><small class="field-note">Faixa: 20–25%</small><small id="err-lipid" class="error"></small></div>
+          </div>
+          <div class="field"><label for="waterRef">Peso de referência · hidratação</label><select id="waterRef" aria-describedby="err-waterRef"><option value="actual">Peso atual</option><option value="ideal">Peso de referência (ideal)</option><option value="adjusted">Peso ajustado</option></select><small id="err-waterRef" class="error"></small></div>
+          <div class="field"><label for="water">Hidratação de referência</label><div class="input-wrap"><input id="water" inputmode="decimal" aria-describedby="err-water"><span>mL/kg/dia</span></div><small id="err-water" class="error"></small></div>
+          <details class="advanced">
+            <summary>Configurações de peso e TMB</summary>
+            <div class="fields">
+              <div class="field"><label for="targetBMI">IMC de referência</label><div class="input-wrap"><input id="targetBMI" inputmode="decimal" aria-describedby="err-targetBMI"><span>kg/m²</span></div><small id="err-targetBMI" class="error"></small></div>
+              <div class="field"><label for="adjustedFactor">Fator de ajuste</label><div class="input-wrap"><input id="adjustedFactor" inputmode="decimal" aria-describedby="err-adjustedFactor"><span>×</span></div><small id="err-adjustedFactor" class="error"></small></div>
+            </div>
+            <div class="field"><label for="tmbRef">Peso de referência · TMB</label><select id="tmbRef" aria-describedby="err-tmbRef"><option value="actual">Peso atual (recomendado)</option><option value="ideal">Peso de referência (simulação)</option><option value="adjusted">Peso ajustado (simulação)</option></select><small id="err-tmbRef" class="error"></small><small class="field-note">A equação original utiliza o peso atual.</small></div>
+          </details>
+        </section>
+      </form>
+      <section class="results" aria-label="Resultados da avaliação">
+        <div class="results-heading"><div><div class="eyebrow">ESTIMATIVAS CLÍNICAS</div><h2>Resultado da avaliação</h2></div><span id="resultStatus" class="status">Aguardando dados</span></div>
+        <div id="notice" class="notice" role="status">Preencha os quatro dados antropométricos para visualizar as estimativas.</div>
+        <section class="card anthropometry">
+          <div class="card-top"><h3>Antropometria de referência</h3><span class="tag">Antropometria</span></div>
+          <div class="stats-grid">
+            <div><span class="metric-label">IMC atual</span><div class="metric"><span id="bmi">—</span><small>kg/m²</small></div><span class="metric-note" id="bmiClass">Classificação</span></div>
+            <div><span class="metric-label">Peso ideal de referência</span><div class="metric"><span id="ideal">—</span><small>kg</small></div><span class="metric-note" id="idealNote">IMC 25</span></div>
+            <div><span class="metric-label">Peso ajustado</span><div class="metric"><span id="adjusted">—</span><small>kg</small></div><span class="metric-note" id="adjustedNote">Fator 0,25</span></div>
+          </div>
+        </section>
+        <section class="energy-card" aria-label="Estimativas de gasto energético">
+          <div class="energy-top"><span class="hero-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-8l1-8Z"/></svg> META ENERGÉTICA ESTIMADA</span><span class="hero-tag" id="deficitTag">Déficit 15%</span></div>
+          <div class="hero-value"><span id="vet">—</span><span class="hero-unit">kcal/dia</span></div>
+          <p class="hero-caption" id="vetNote">VET · valor energético total</p>
+          <div class="energy-meter" aria-hidden="true"><div id="energyMeter"></div></div>
+          <div class="energy-sub">
+            <div><span>TMB · repouso</span><strong id="tmb">—</strong><small>kcal/dia</small></div>
+            <div><span>GET · gasto total</span><strong id="get">—</strong><small>kcal/dia</small></div>
+            <div><span>Déficit do GET</span><strong id="deficitKcal">—</strong><small>kcal/dia</small></div>
+          </div>
+          <div id="tmbNote" class="energy-ref">Mifflin–St Jeor · peso atual</div>
+        </section>
+        <section class="card macro-card">
+          <div class="card-top"><div><h3>Distribuição de macronutrientes</h3><p>Valores diários estimados</p></div><span class="tag">4 · 9 · 4 kcal/g</span></div>
+          <div class="macro-bar" aria-label="Distribuição energética de macronutrientes" role="img" id="macroBar"><div class="protein-seg" id="proteinBar"></div><div class="lipid-seg" id="lipidBar"></div><div class="carb-seg" id="carbBar"></div></div>
+          <table class="macro-table"><thead><tr><th>Nutriente</th><th>g/dia</th><th>kcal/dia</th><th>% VET</th></tr></thead>
+            <tbody>
+              <tr><td><span class="macro-name"><i class="dot protein-seg"></i>Proteínas</span><small id="proteinNote">1,6 g/kg · peso ajustado</small></td><td id="proteinValue">—</td><td id="proteinKcal">—</td><td id="proteinPct">—</td></tr>
+              <tr><td><span class="macro-name"><i class="dot lipid-seg"></i>Lipídios</span><small id="lipidNote">25% do VET</small></td><td id="lipidValue">—</td><td id="lipidKcal">—</td><td id="lipidPct">—</td></tr>
+              <tr><td><span class="macro-name"><i class="dot carb-seg"></i>Carboidratos</span><small>Energia restante por diferença</small></td><td id="carbValue">—</td><td id="carbKcal">—</td><td id="carbPct">—</td></tr>
+            </tbody>
+          </table>
+          <div class="range-note"><span>Faixas habituais</span><span id="proteinRange">Proteína: 1,4–1,8 g/kg</span><span id="lipidRange">Lipídios: 20–25% do VET</span></div>
+        </section>
+        <section class="card water-card"><div class="water-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 7 4.5 11.5 4.5 15.5a7.5 7.5 0 0 0 15 0C19.5 11.5 15 7 12 2Z"/><path d="M8 16a4 4 0 0 0 3 4"/></svg></div><div class="water-info"><h3>Hidratação de referência</h3><p id="waterNote">35 mL/kg/dia · peso atual</p></div><div class="water-value"><strong id="waterLiters">—</strong><span>L/dia</span><small id="waterMl">— mL/dia</small></div></section>
+        <section class="card copy-card">
+          <div class="card-top"><div><h3>Resumo para o prontuário</h3><p>Texto formatado, sem dados identificáveis.</p></div><button type="button" id="copy" class="button primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg><span id="copyLabel">Copiar resumo</span></button></div>
+          <textarea id="summary" readonly rows="5" placeholder="O resumo será preenchido automaticamente após uma avaliação válida." aria-label="Resumo para copiar para o prontuário"></textarea><div id="copyFeedback" class="copy-feedback" aria-live="polite"></div>
+        </section>
+      </section>
+    </div>
+    <section class="clinical card">
+      <div class="section-head"><span class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h6a4 4 0 0 1 4 4v14a4 4 0 0 0-4-4H6a2 2 0 0 0-2 2V5Zm12 2a4 4 0 0 1 4-4v14a4 4 0 0 0-4 4"/><path d="M7 7h5M7 11h5"/></svg></span><div><h2>Metodologia e segurança clínica</h2><p>Transparência dos cálculos, premissas e limites.</p></div></div>
+      <div class="clinical-alert"><strong>Uso exclusivamente como apoio ao raciocínio clínico.</strong> As estimativas não substituem calorimetria indireta, avaliação da composição corporal, história clínica, exame físico ou avaliação nutricional individualizada. Não se aplicam automaticamente a crianças, adolescentes, gestantes, lactantes, pessoas com transtornos alimentares, REDs, desnutrição, doença aguda, sarcopenia ou necessidades especiais.</div>
+      <details open class="method"><summary>Fórmulas utilizadas</summary><div class="formula-grid">
+        <div class="formula"><strong>IMC e peso ideal de referência</strong><code>IMC = peso atual / altura²</code><code>PI = IMC de referência × altura²</code><p>Altura em metros. IMC de referência habitual: 25 kg/m². É um parâmetro matemático, não uma meta corporal obrigatória.</p></div>
+        <div class="formula"><strong>Peso ajustado</strong><code>PA = PI + f × (peso atual − PI)</code><p>Fator de correção habitual f = 0,25, editável. É uma convenção clínica, não uma fórmula universalmente validada; reavaliar em baixo peso.</p></div>
+        <div class="formula"><strong>TMB estimada · Mifflin–St Jeor</strong><code>10 × peso + 6,25 × altura − 5 × idade + s</code><p>Peso em kg, altura em cm, idade em anos. s = +5 (masculino) ou −161 (feminino). Estima o gasto de repouso; usa os coeficientes binários do estudo original. Referências de peso alternativas são simulações.</p></div>
+        <div class="formula"><strong>Gasto e meta energética</strong><code>GET = TMB × fator de atividade</code><code>VET = GET × (1 − déficit/100)</code><p>Os multiplicadores de atividade são aproximações. O déficit incide no GET, não na TMB. Manutenção = 0%.</p></div>
+        <div class="formula"><strong>Proteína e lipídios</strong><code>Proteína (g) = peso ref. × g/kg</code><code>Lipídios (g) = VET × %/100 ÷ 9</code><p>Protocolo habitual: 1,4–1,8 g/kg e 20–25% do VET. Ajustar às condições de saúde e à função renal, entre outros fatores.</p></div>
+        <div class="formula"><strong>Carboidratos e hidratação</strong><code>CHO (g) = [VET − (proteína × 4 + lipídios × 9)] ÷ 4</code><code>Hidratação (mL) = peso ref. × mL/kg</code><p>Referência habitual: 35 mL/kg/dia de líquidos totais. Ajustar perdas, clima, exercício, função renal/cardíaca, edema e restrições prescritas.</p></div>
+      </div></details>
+      <details class="method"><summary>Limitações, validações e referências</summary><div class="method-body"><ul><li>IMC não distingue massa adiposa de massa muscular, nem considera distribuição de gordura. A composição corporal e os objetivos devem orientar a interpretação.</li><li>A equação de Mifflin–St Jeor foi derivada de adultos de 19–78 anos. Calorimetria indireta é preferível quando disponível; atividade física, adaptação metabólica, medicamentos e doenças podem alterar as necessidades.</li><li>Limites conservadores desta ferramenta: não gera VET ou divisão de macros para metas abaixo de 1.200 kcal/dia no coeficiente feminino ou 1.500 kcal/dia no masculino, déficits acima de 750 kcal/dia (também avaliados sobre GET estimado com peso atual), restrição em baixo peso ou carboidratos sem energia remanescente. Esses limites são proteções, não garantia de adequação individual.</li><li>As faixas de macronutrientes são parâmetros de rotina do consultório, não recomendações universais. Os cálculos usam precisão integral e arredondam apenas na apresentação.</li><li>Não há identificação, cadastro, armazenamento local, banco de dados ou transmissão dos valores inseridos pelo aplicativo. A cópia para o prontuário é feita por ação do profissional. Limpe a avaliação ao terminar.</li></ul><div class="references"><strong>Referências</strong><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin et al. Am J Clin Nutr. 1990;51:241–247. DOI: 10.1093/ajcn/51.2.241.</a><a href="https://www2.niddk.nih.gov/-/media/Files/Health-Information/Health-Professionals/Diabetes/health-care-professionals/Guiding-Principles.pdf" target="_blank" rel="noopener noreferrer">NIDDK · Guiding Principles for the Care of People With or at Risk for Diabetes.</a><a href="https://www.nice.org.uk/guidance/cg32/chapter/Recommendations" target="_blank" rel="noopener noreferrer">NICE CG32 · Nutrition support for adults (referência de necessidades hídricas).</a></div></div></details>
+    </section>
+    <footer><span>DR. TÚLIO CASTRO <span class="footer-separator">·</span> FERRAMENTA DE APOIO À CONSULTA</span><span>Sem armazenamento de dados inseridos · v1.0</span></footer>
+  </main>
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

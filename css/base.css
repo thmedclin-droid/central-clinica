@@ -34,9 +34,15 @@ a { color: var(--terracota-escuro); }
 
 /* Topo */
 .topo { border-bottom: 1px solid var(--linha); }
-.topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-top: 14px; padding-bottom: 14px; }
 .marca-texto { font: 500 13px/1 var(--sem-serifa); letter-spacing: .22em; text-transform: uppercase; }
-.marca-logo { height: 34px; width: auto; display: block; }
+/* Logo oficial: arquivo original intacto (4050x3240); o CSS apenas enquadra a área desenhada (x 833-3221, y 1098-1997). */
+.marca-logo {
+  --e: 0.089; /* escala: 80px de altura para os 899px desenhados */
+  display: block; flex: none;
+  width: calc(2388px * var(--e)); height: calc(899px * var(--e));
+  background: url("../assets/logo/logo.png") no-repeat calc(-833px * var(--e)) calc(-1098px * var(--e)) / calc(4050px * var(--e)) auto;
+}
 .voltar { font-size: 14px; text-decoration: none; white-space: nowrap; }
 .voltar:hover { text-decoration: underline; }
 .estado-rede {

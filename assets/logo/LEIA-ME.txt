@@ -1,2 +1,0 @@
-Coloque aqui o arquivo original da logo oficial (SVG ou PNG com fundo transparente),
-sem qualquer alteração. Até lá, o portal exibe apenas o nome em texto.

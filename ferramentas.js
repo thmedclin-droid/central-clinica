@@ -5,6 +5,7 @@
  * e acrescente um bloco abaixo. O portal, a busca e a versão offline passam a
  * incluí-la automaticamente. O endereço do portal não muda.
  *
+ * arquivos: arquivos da pasta da ferramenta, guardados para uso sem conexão.
  * status: "disponivel"  -> cartão clicável
  *         "em-preparacao" -> cartão visível, sem link
  */
@@ -12,25 +13,28 @@ self.FERRAMENTAS = [
   {
     id: "calculadora-nutrologica",
     titulo: "Calculadora nutrológica",
-    descricao: "Cálculos nutrológicos de apoio à consulta.",
+    descricao: "IMC, peso de referência, gasto energético, macronutrientes e hidratação.",
     especialidade: "Nutrologia",
     finalidade: "Calculadora",
-    status: "em-preparacao"
+    status: "disponivel",
+    arquivos: ["index.html", "style.css", "calculator.js", "app.js"]
   },
   {
     id: "antiparasitarios-pediatricos",
     titulo: "Antiparasitários pediátricos",
-    descricao: "Cálculo de doses de antiparasitários em pediatria.",
+    descricao: "Apoio à avaliação de parasitoses, opções terapêuticas e doses por peso.",
     especialidade: "Pediatria",
     finalidade: "Calculadora",
-    status: "em-preparacao"
+    status: "disponivel",
+    arquivos: ["index.html", "app.js"]
   },
   {
     id: "terapia-hormonal-menopausa",
-    titulo: "Terapia hormonal na menopausa",
-    descricao: "Fluxograma de decisão para terapia hormonal no climatério.",
+    titulo: "Menopausa e terapia hormonal",
+    descricao: "Fluxograma de avaliação, elegibilidade, opções de tratamento e acompanhamento.",
     especialidade: "Saúde da Mulher",
     finalidade: "Fluxograma",
-    status: "em-preparacao"
+    status: "disponivel",
+    arquivos: ["index.html"]
   }
 ];

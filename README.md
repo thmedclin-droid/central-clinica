@@ -30,7 +30,8 @@ HTML, CSS e JavaScript puros: sem servidor, sem login, sem dependências externa
 2. Inserir o conteúdo em `index.html` e a lógica em `ferramenta.js`,
    preservando fórmulas, referências e regras clínicas do original.
 3. Acrescentar o bloco correspondente em `ferramentas.js` com `status: "disponivel"`.
-4. Rodar `node testes/portal.teste.js`.
+4. Listar os arquivos da pasta em `arquivos` (uso sem conexão).
+5. Rodar os testes.
 
 O endereço do portal não muda; quem já o tem nos favoritos recebe a atualização
 na visita seguinte.
@@ -52,7 +53,24 @@ com Pages requer plano pago. As páginas trazem `noindex` para não aparecer em 
 - **Por arquivo:** `./scripts/gerar-offline.sh` gera `central-clinica-offline.zip`;
   descompactar e abrir `index.html`.
 
+## Origem das ferramentas
+
+As três ferramentas vieram do pacote `Central_Clinica_GitHub.zip` e foram mantidas como recebidas. Alterações feitas na integração:
+
+- Link de retorno apontando para o portal (`../../index.html`).
+- Calculadora nutrológica: módulos ES (`.mjs`) convertidos em scripts clássicos para abrir também como arquivo local; nenhuma fórmula, limite ou texto foi alterado, e os 10 testes originais passam (`node --test testes/nutrologia.teste.js`).
+- Pediatria e menopausa: acrescentada política de segurança que bloqueia conexões de saída.
+- Logo: arquivo original intacto em `assets/logo/logo.png`; o CSS apenas enquadra a área desenhada.
+
+## Testes
+
+```
+node --test testes/nutrologia.teste.js
+node testes/portal.teste.js
+node testes/ferramentas.teste.js
+```
+
 ## Pendências
 
-- Logo oficial: aguardando o arquivo original. O ícone "CC" é provisório.
-- Três ferramentas iniciais: aguardando os arquivos originais.
+- Ícone de favoritos "CC" é provisório.
+- Publicação no GitHub Pages: aguardando autorização.
