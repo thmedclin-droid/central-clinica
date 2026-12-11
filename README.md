@@ -20,7 +20,6 @@ HTML, CSS e JavaScript puros: sem servidor, sem login, sem dependências externa
 | `ferramentas/_modelo/` | Modelo para novas ferramentas |
 | `css/base.css` | Identidade visual compartilhada |
 | `sw.js`, `manifest.webmanifest` | Uso sem conexão e instalação como aplicativo |
-| `assets/logo/` | Logo oficial (arquivo original, sem alterações) |
 | `scripts/gerar-offline.sh` | Gera o pacote offline (.zip) |
 | `testes/` | Testes automatizados |
 
@@ -60,8 +59,7 @@ As três ferramentas vieram do pacote `Central_Clinica_GitHub.zip` e foram manti
 - Link de retorno apontando para o portal (`../../index.html`).
 - Calculadora nutrológica: módulos ES (`.mjs`) convertidos em scripts clássicos para abrir também como arquivo local; nenhuma fórmula, limite ou texto foi alterado, e os 10 testes originais passam (`node --test testes/nutrologia.teste.js`).
 - Pediatria e menopausa: acrescentada política de segurança que bloqueia conexões de saída.
-- Logo: arquivo original intacto em `assets/logo/logo.png`; o CSS apenas enquadra a área desenhada.
-- Ícones (`assets/icone-*.png`): símbolo recortado da logo original, sem redesenho nem alteração de cor, sobre fundo off-white.
+- Identidade do portal: monograma "TC" em laranja (cor da equipe) e nome "Dr. Túlio Castro" no cabeçalho. A logo do consultório não é usada no portal.
 
 ## Testes
 

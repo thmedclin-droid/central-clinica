@@ -26,7 +26,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
     // Portal -> cada ferramenta pelo cartão, e volta
     await p.goto(base + 'index.html');
     ok(await p.locator('a.cartao').count() === 3, `${modo}: 3 ferramentas disponíveis no portal`);
-    ok(await p.locator('.marca-logo').evaluate(e => getComputedStyle(e).backgroundImage.includes('logo.png') && e.offsetWidth > 100), `${modo}: logo oficial no cabeçalho`);
+    ok(await p.locator('.marca img').evaluate(e => e.complete && e.naturalWidth === 180) && (await p.textContent('.marca')).includes('Dr. Túlio Castro'), `${modo}: ícone TC e nome no cabeçalho`);
 
     // Nutrologia: caso fictício A (valores dos testes originais)
     await p.click('a.cartao:has-text("Calculadora nutrológica")');
