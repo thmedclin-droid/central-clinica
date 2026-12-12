@@ -26,7 +26,15 @@ Seções sem preenchimento não aparecem no texto.
 
 ## Pré-natal
 
-O modelo de pré-natal segue a evolução fornecida pelo médico, cujos itens são conferidos pela comissão de prontuários: 1ª USG, IG, DUM, DPP, risco obstétrico, vacinas, acompanhamento PNAR, antecedentes gineco-obstétricos (G P C A), antecedentes patológicos pessoais, medicações de uso contínuo, consulta odontologia, consulta nutricionista, parceiro e exame físico. A tela lista os itens ainda sem registro; a lista não entra no texto.
+O modelo de pré-natal segue a evolução fornecida pelo médico, cujos itens são conferidos pela comissão de prontuários: 1ª USG, IG, DUM, DPP, risco obstétrico, vacinas, sífilis (nega tratamento ou em tratamento, com as datas das doses e a situação do parceiro), acompanhamento PNAR, antecedentes gineco-obstétricos (G P C A), antecedentes patológicos pessoais, medicações de uso contínuo, consulta odontologia, consulta nutricionista, parceiro e exame físico. A tela lista os itens ainda sem registro; a lista não entra no texto.
+
+### Conduta automática e lembretes
+
+- **Retorno:** pela IG informada, segue a periodicidade do protocolo da SMS/SP (mensal até a 28ª semana, quinzenal até a 36ª, semanal até a 41ª), traduzida em 30, 15 e 7 dias, sempre "EM CONSULTA DE ENFERMAGEM" (consultas intercaladas com o médico). Com 41 semanas ou mais não há retorno: a tela lembra o encaminhamento à maternidade.
+- **Odontologia:** sem consulta registrada (campo vazio ou "Pendente"), entra "ENCAMINHO PARA ODONTOLOGIA."
+- **Nutricionista:** com obesidade (botão, comorbidade ou IMC pré-gestacional ≥ 30 vindo da calculadora) ou "Perda de peso excessiva" marcada, entra "ENCAMINHO PARA NUTRICIONISTA." A perda de peso não tem ponto de corte definido: se a calculadora indicar perda, a tela avisa e a marcação é do médico.
+- **Vacinas:** com "Pendentes", entra "ENCAMINHO PARA ATUALIZAÇÃO DO CALENDÁRIO VACINAL."; a tela mostra os lembretes do protocolo para a IG (janela da dTpa, hepatite B, influenza, covid-19).
+- As linhas automáticas entram no texto sem clique e podem ser desmarcadas. Os lembretes aparecem só na tela.
 
 ## Calculadoras dentro da evolução
 
@@ -38,6 +46,7 @@ Os botões de risco cardiovascular, puericultura, pré-natal e função renal ab
 - Os atalhos de sono, intestino, etilismo, drogas e atividade apenas preenchem o campo, que continua editável.
 - O modelo de saúde mental traz achados alterados (autocuidado prejudicado, humor deprimido), como no texto fornecido; a tela avisa para ajustar ao caso.
 - A lista da REMUME é usada só como lista de nomes e apresentações, sem informação de disponibilidade.
+- A anamnese do pré-natal tem 16 frases clicáveis: as do modelo do médico, com a frase de sinais de alerta sem o termo genérico "perdas vaginais" (cada perda é citada pelo nome), e as frases complementares aprovadas por ele. As duas frases de movimentação fetal são alternativas.
 - No modelo de pré-natal ficaram só as frases gerais da história; achados do caso entram no campo de queixa. "REFERE PERCEPÇÃO DE MOVIMENTAÇÃO FETAL PRESENTE" recebeu ponto final.
 - "EM ALEITAMENTO MATERNO" recebeu ponto final, para uniformizar com as demais frases.
 
