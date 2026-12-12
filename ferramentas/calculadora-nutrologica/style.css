@@ -12,3 +12,6 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .intro-caution{display:block;font-size:.875rem;color:var(--terra-dark);margin-top:5px}.field label{font-size:.875rem}.section-head p,.card-top p{font-size:.875rem}.metric-label{font-size:.875rem}.clinical-alert,.method-body{font-size:.94rem}.formula p{font-size:.875rem}.formula strong{font-size:.94rem}
 @media(max-width:740px){.metric-label{font-size:.8rem}.intro-caution{font-size:.8rem}}
+
+/* Espaço entre atalhos e o campo seguinte (acrescentado na integração) */
+.quick+.field{margin-top:14px}
