@@ -2,7 +2,7 @@
 const {DEFAULTS,REFS,ACTIVITY,EXAMPLES,calculate,numberOf,fmt,summary}=self.NutroCalc;
 const $=id=>document.getElementById(id);
 const form=$('calculator'), fields=Object.keys(DEFAULTS);
-const numericFields=['age','height','weight','activity','deficit','targetBMI','adjustedFactor','protein','lipid','water'];
+const numericFields=['age','height','weight','activity','deficit','targetBMI','adjustedFactor','protein','lipid','water','tmbMeasured'];
 let touched=new Set(), current=null;
 const asLocal=value=>String(value).replace('.',',');
 const setText=(id,value)=>{$(id).textContent=value;};
@@ -56,7 +56,7 @@ function render(){
   }
   const r=current,{v,data}=r;
   setText('bmi',fmt(r.bmi,1));setText('bmiClass',r.bmiClass);setText('ideal',fmt(r.ideal,1));setText('idealNote','IMC de referência '+fmt(v.targetBMI,1));setText('adjusted',fmt(r.adjusted,1));setText('adjustedNote','Fator '+fmt(v.adjustedFactor,2));
-  setText('tmb',fmt(r.tmb));setText('get',fmt(r.get));setText('tmbNote','Mifflin–St Jeor · '+REFS[data.tmbRef]+' ('+fmt(r.tmbWeight,1)+' kg)');
+  setText('tmb',fmt(r.tmb));setText('get',fmt(r.get));setText('tmbNote',r.tmbMeasured?'TMB da bioimpedância (informada) · Mifflin–St Jeor estimaria '+fmt(r.tmbMifflin)+' kcal/dia':'Mifflin–St Jeor · '+REFS[data.tmbRef]+' ('+fmt(r.tmbWeight,1)+' kg)');
   setText('waterLiters',fmt(r.hydration/1000,2));setText('waterMl',fmt(r.hydration)+' mL/dia');setText('waterNote',fmt(v.water)+' mL/kg/dia · '+REFS[data.waterRef]+' ('+fmt(r.waterWeight,1)+' kg)');
   if(!r.energyOk){
     setText('resultStatus','Revisão clínica necessária');$('resultStatus').className='status caution';

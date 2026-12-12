@@ -49,3 +49,25 @@ test('Combinações que inviabilizam energia dos carboidratos são bloqueadas',(
   const r=calculate({...EXAMPLES[1],age:100,height:1.2,weight:240,activity:1,tmbRef:'ideal',proteinRef:'actual',protein:1.8,deficit:0});
   assert.equal(r.energyOk,false);assert.ok(r.blocks.some(s=>s.includes('carboidratos')));
 });
+
+// --- TMB informada pela bioimpedância (acrescentado em 12/12/2026) ---
+test('TMB da bioimpedância substitui Mifflin no GET e no VET',()=>{
+  const r=calculate({...EXAMPLES[0],tmbMeasured:'1600'});assert.equal(r.energyOk,true);assert.equal(r.tmbMeasured,true);
+  close(r.tmb,1600);close(r.tmbMifflin,1545.25);close(r.get,2480);close(r.vet,2108);close(r.energyDeficit,372);
+  close(r.protein,115.675);close(r.proteinKcal+r.lipidKcal+r.carbKcal,r.vet);
+  assert.match(summary(r),/TMB \(BIOIMPEDÂNCIA – VALOR INFORMADO\): 1\.600 KCAL\/DIA \| ESTIMATIVA MIFFLIN–ST JEOR: 1\.545 KCAL\/DIA/);
+});
+test('TMB da bioimpedância em branco mantém o cálculo original',()=>{
+  const a=calculate(EXAMPLES[0]),b=calculate({...EXAMPLES[0],tmbMeasured:'  '});
+  assert.equal(b.tmbMeasured,false);close(a.vet,b.vet);close(a.tmb,b.tmb);assert.equal(summary(a),summary(b));
+});
+test('TMB da bioimpedância: aceita vírgula, recusa valores fora de 600–4.000',()=>{
+  close(calculate({...EXAMPLES[0],tmbMeasured:'1450,5'}).tmb,1450.5);
+  assert.equal(calculate({...EXAMPLES[0],tmbMeasured:'300'}).ok,false);
+  assert.equal(calculate({...EXAMPLES[0],tmbMeasured:'5000'}).ok,false);
+  assert.equal(calculate({...EXAMPLES[0],tmbMeasured:'abc'}).ok,false);
+});
+test('TMB da bioimpedância: proteções de piso e de déficit continuam valendo',()=>{
+  const piso=calculate({...EXAMPLES[0],tmbMeasured:'900',activity:'1.2',deficit:'15'});assert.equal(piso.energyOk,false);assert.equal(piso.vet,undefined);
+  const def=calculate({...EXAMPLES[1],tmbMeasured:'2600',activity:'1.9',deficit:'20'});assert.equal(def.energyOk,false);
+});

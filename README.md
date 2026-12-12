@@ -59,6 +59,7 @@ As três ferramentas vieram do pacote `Central_Clinica_GitHub.zip` e foram manti
 - Link de retorno apontando para o portal (`../../index.html`).
 - Calculadora nutrológica: módulos ES (`.mjs`) convertidos em scripts clássicos para abrir também como arquivo local; nenhuma fórmula, limite ou texto foi alterado, e os 10 testes originais passam (`node --test testes/nutrologia.teste.js`).
 - Calculadora nutrológica: o campo de IMC de referência saiu das configurações avançadas e passou a aparecer como "IMC alvo", com atalhos (21, 22, 23, 25). Fórmulas e faixa permitida (18,5–30) inalteradas.
+- Calculadora nutrológica: novo campo opcional "TMB pela bioimpedância" (600–4.000 kcal/dia). Preenchido, substitui Mifflin–St Jeor no GET e no VET; em branco, o cálculo é o original. Os limites de segurança (piso energético e déficit máximo) continuam valendo.
 - Pediatria e menopausa: acrescentada política de segurança que bloqueia conexões de saída.
 - Identidade do portal: monograma "TC" em laranja (cor da equipe) e nome "Dr. Túlio Castro" no cabeçalho. A logo do consultório não é usada no portal.
 

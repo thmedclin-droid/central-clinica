@@ -40,6 +40,12 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
     ok((await p.textContent('#ideal')).trim() === '59,9', `${modo}: nutrologia — IMC alvo 22 dá peso de referência 59,9 kg`);
     await p.click('[data-bmi="25"]');
     ok((await p.textContent('#ideal')).trim() === '68,1' && (await p.textContent('#vet')).trim() === '2.036', `${modo}: nutrologia — volta ao padrão 25 (68,1 kg; VET 2.036)`);
+    // TMB da bioimpedância: caso A com 1.600 kcal -> GET 2.480, VET 2.108; em branco volta ao original
+    await p.fill('#tmbMeasured', '1600');
+    ok((await p.textContent('#tmb')).trim() === '1.600' && (await p.textContent('#get')).trim() === '2.480' && (await p.textContent('#vet')).trim() === '2.108', `${modo}: nutrologia — TMB da bioimpedância 1.600 dá GET 2.480 e VET 2.108`);
+    ok((await p.inputValue('#summary')).includes('TMB (BIOIMPEDÂNCIA – VALOR INFORMADO): 1.600 KCAL/DIA'), `${modo}: nutrologia — resumo registra a TMB informada`);
+    await p.fill('#tmbMeasured', '');
+    ok((await p.textContent('#vet')).trim() === '2.036', `${modo}: nutrologia — TMB em branco volta a Mifflin (VET 2.036)`);
     await p.click('a:has-text("Voltar à Central Clínica")');
     ok(await p.locator('.cartao').count() === 3, `${modo}: nutrologia — link de retorno`);
 

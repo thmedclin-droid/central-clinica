@@ -4,7 +4,7 @@
 const DEFAULTS = Object.freeze({
   sex: '', age: '', height: '', weight: '', activity: '1.55', deficit: '15',
   targetBMI: '25', adjustedFactor: '0.25', tmbRef: 'actual', proteinRef: 'adjusted',
-  waterRef: 'actual', protein: '1.6', lipid: '25', water: '35'
+  waterRef: 'actual', protein: '1.6', lipid: '25', water: '35', tmbMeasured: ''
 });
 const REFS = {actual:'peso atual', ideal:'peso de referência (ideal)', adjusted:'peso ajustado'};
 const ACTIVITY = {
@@ -17,6 +17,8 @@ const EXAMPLES = [
   {label:'Caso fictício C · manutenção', sex:'female', age:'30', height:'1.70', weight:'68', activity:'1.55', deficit:'0', proteinRef:'actual'}
 ];
 const LIMITS = {age:[18,100],height:[1.2,2.3],weight:[30,350],activity:[1,2.4],deficit:[0,35],targetBMI:[18.5,30],adjustedFactor:[0,1],protein:[1.4,1.8],lipid:[20,25],water:[20,40]};
+// TMB informada (bioimpedância): opcional; em branco, usa Mifflin–St Jeor.
+const TMB_MEASURED_LIMITS = [600,4000];
 const ENERGY_LIMITS = {female:1200,male:1500,maxDeficit:750};
 function numberOf(value) {
   const str = String(value ?? '').trim().replace(',','.');
@@ -41,20 +43,29 @@ function calculate(input) {
   }
   if (!['female','male'].includes(data.sex)) errors.sex = 'Selecione o coeficiente de sexo.';
   for (const key of ['tmbRef','proteinRef','waterRef']) if (!(data[key] in REFS)) errors[key] = 'Selecione um peso de referência.';
+  const measuredRaw=String(data.tmbMeasured??'').trim();
+  let measured=null;
+  if (measuredRaw!=='') {
+    measured=numberOf(measuredRaw);
+    if (!Number.isFinite(measured)||measured<TMB_MEASURED_LIMITS[0]||measured>TMB_MEASURED_LIMITS[1]) errors.tmbMeasured='Valor permitido: 600 a 4.000 kcal/dia, ou deixe em branco.';
+  }
   if (Object.keys(errors).length) return {ok:false,errors};
+  const useMeasured=measured!==null;
   const v=values, bmi=v.weight/(v.height*v.height), ideal=v.targetBMI*v.height*v.height, adjusted=ideal+v.adjustedFactor*(v.weight-ideal);
   const weights={actual:v.weight,ideal,adjusted};
   const tmbWeight=weights[data.tmbRef], proteinWeight=weights[data.proteinRef], waterWeight=weights[data.waterRef];
-  const tmb=mifflin(tmbWeight,v.height*100,v.age,data.sex), get=tmb*v.activity;
-  const actualGet=mifflin(v.weight,v.height*100,v.age,data.sex)*v.activity;
+  const tmbMifflin=mifflin(tmbWeight,v.height*100,v.age,data.sex);
+  const tmb=useMeasured?measured:tmbMifflin, get=tmb*v.activity;
+  const actualGet=useMeasured?get:mifflin(v.weight,v.height*100,v.age,data.sex)*v.activity;
   const vet=get*(1-v.deficit/100), energyDeficit=get-vet;
   const protein=proteinWeight*v.protein, proteinKcal=protein*4;
   const hydration=waterWeight*v.water;
-  const result={ok:true,data,v,bmi,bmiClass:bmiClass(bmi),ideal,adjusted,weights,tmbWeight,proteinWeight,waterWeight,tmb,get,hydration,proteinRange:[proteinWeight*1.4,proteinWeight*1.8],warnings:[]};
-  if (data.tmbRef!=='actual') result.warnings.push('A TMB usa uma referência de peso alternativa. Esta simulação não corresponde à aplicação original da equação de Mifflin–St Jeor.');
-  if (v.weight<ideal && [data.tmbRef,data.proteinRef,data.waterRef].includes('adjusted')) result.warnings.push('O peso atual está abaixo do peso de referência. Reavalie a pertinência do peso ajustado; a fórmula pode elevar a estimativa.');
+  const result={ok:true,data,v,bmi,bmiClass:bmiClass(bmi),ideal,adjusted,weights,tmbWeight,proteinWeight,waterWeight,tmb,tmbMifflin,tmbMeasured:useMeasured,get,hydration,proteinRange:[proteinWeight*1.4,proteinWeight*1.8],warnings:[]};
+  if (useMeasured) result.warnings.push('TMB informada a partir da bioimpedância (estimativa do aparelho, não calorimetria). A equação de Mifflin–St Jeor não foi utilizada no cálculo do GET.');
+  if (!useMeasured && data.tmbRef!=='actual') result.warnings.push('A TMB usa uma referência de peso alternativa. Esta simulação não corresponde à aplicação original da equação de Mifflin–St Jeor.');
+  if (v.weight<ideal && (useMeasured?[data.proteinRef,data.waterRef]:[data.tmbRef,data.proteinRef,data.waterRef]).includes('adjusted')) result.warnings.push('O peso atual está abaixo do peso de referência. Reavalie a pertinência do peso ajustado; a fórmula pode elevar a estimativa.');
   if (bmi<18.5) result.warnings.push('IMC abaixo de 18,5: requer avaliação nutricional e clínica; não utilizar a ferramenta para restrição energética.');
-  if (v.age<19||v.age>78) result.warnings.push('Idade fora do intervalo de 19 a 78 anos do estudo original de Mifflin–St Jeor.');
+  if (!useMeasured && (v.age<19||v.age>78)) result.warnings.push('Idade fora do intervalo de 19 a 78 anos do estudo original de Mifflin–St Jeor.');
   const blocks=[];
   if (bmi<18.5 && (v.deficit>0||actualGet>vet+0.01)) blocks.push('Não é adequado gerar uma meta de restrição energética em caso de baixo peso.');
   if (vet<ENERGY_LIMITS[data.sex]) blocks.push('Meta energética abaixo do limite de segurança desta ferramenta. Reavalie os parâmetros e as necessidades clínicas.');
@@ -73,7 +84,9 @@ function summary(r) {
     '# AVALIAÇÃO NUTROLÓGICA – ESTIMATIVAS #',
     `IDADE: ${fmt(v.age)} ANOS | COEFICIENTE MIFFLIN: ${data.sex==='male'?'MASCULINO':'FEMININO'} | ALTURA: ${fmt(v.height,2)} M | PESO ATUAL: ${fmt(v.weight,1)} KG`,
     `IMC: ${fmt(r.bmi,1)} KG/M² (${r.bmiClass.toUpperCase()}) | PESO DE REFERÊNCIA (IMC ${fmt(v.targetBMI,1)}): ${fmt(r.ideal,1)} KG | PESO AJUSTADO (FATOR ${fmt(v.adjustedFactor,2)}): ${fmt(r.adjusted,1)} KG`,
-    `TMB (MIFFLIN–ST JEOR): ${fmt(r.tmb)} KCAL/DIA | PESO UTILIZADO: ${REFS[data.tmbRef].toUpperCase()} (${fmt(r.tmbWeight,1)} KG)`,
+    r.tmbMeasured
+      ? `TMB (BIOIMPEDÂNCIA – VALOR INFORMADO): ${fmt(r.tmb)} KCAL/DIA | ESTIMATIVA MIFFLIN–ST JEOR: ${fmt(r.tmbMifflin)} KCAL/DIA`
+      : `TMB (MIFFLIN–ST JEOR): ${fmt(r.tmb)} KCAL/DIA | PESO UTILIZADO: ${REFS[data.tmbRef].toUpperCase()} (${fmt(r.tmbWeight,1)} KG)`,
     `GET: ${fmt(r.get)} KCAL/DIA | FATOR DE ATIVIDADE: ${fmt(v.activity,3).replace(/0+$/,'').replace(/,$/,'')} | DÉFICIT: ${fmt(v.deficit,1)}% (${fmt(r.energyDeficit)} KCAL/DIA) | VET: ${fmt(r.vet)} KCAL/DIA`,
     `PROTEÍNA: ${fmt(r.protein,1)} G/DIA (${fmt(v.protein,1)} G/KG DE ${REFS[data.proteinRef].toUpperCase()} – ${fmt(r.proteinWeight,1)} KG; ${fmt(r.proteinKcal)} KCAL)`,
     `LIPÍDIOS: ${fmt(r.lipid,1)} G/DIA (${fmt(v.lipid,1)}% DO VET; ${fmt(r.lipidKcal)} KCAL) | CARBOIDRATOS: ${fmt(r.carb,1)} G/DIA (POR DIFERENÇA; ${fmt(r.carbKcal)} KCAL)`,
@@ -82,6 +95,6 @@ function summary(r) {
     'ESTIMATIVAS A SEREM INDIVIDUALIZADAS CONFORME AVALIAÇÃO CLÍNICA, COMPOSIÇÃO CORPORAL, COMORBIDADES, TOLERÂNCIA E EVOLUÇÃO.'
   ].join('\n');
 }
-const api={DEFAULTS,REFS,ACTIVITY,EXAMPLES,LIMITS,ENERGY_LIMITS,numberOf,bmiClass,mifflin,calculate,fmt,summary};
+const api={DEFAULTS,REFS,ACTIVITY,EXAMPLES,LIMITS,ENERGY_LIMITS,TMB_MEASURED_LIMITS,numberOf,bmiClass,mifflin,calculate,fmt,summary};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NutroCalc=api;
 })(typeof self!=='undefined'?self:this);
