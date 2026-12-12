@@ -9,5 +9,5 @@ module.exports = () => {
       throw new Error('Ferramenta disponível sem página: ' + x.id);
   }
   if (new Set(f.map(x => x.id)).size !== f.length) throw new Error('id repetido no cadastro');
-  return { total: f.length, especialidades: new Set(f.map(x => x.especialidade)).size, pediatria: f.filter(x => x.especialidade === 'Pediatria').length };
+  return { total: f.length, especialidades: new Set(f.map(x => x.especialidade)).size, ubs: f.filter(x => x.especialidade === 'UBS').length };
 };

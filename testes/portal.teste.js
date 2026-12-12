@@ -27,8 +27,8 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
     await p.goto(alvo); await p.waitForTimeout(400);
     ok(await p.locator('.cartao').count() === n.total, `${nome}: ${n.total} cartões exibidos`);
     ok(await p.locator('.grupo h2').count() === n.especialidades, `${nome}: ${n.especialidades} especialidades`);
-    await p.fill('#busca', 'pediatr');
-    ok(await p.locator('.cartao').count() === n.pediatria, `${nome}: busca filtra por especialidade`);
+    await p.fill('#busca', 'ubs');
+    ok(await p.locator('.cartao').count() === n.ubs, `${nome}: busca filtra por especialidade`);
     await p.fill('#busca', 'zzzz');
     ok(await p.locator('#vazio').isVisible(), `${nome}: aviso de busca sem resultado`);
     ok(erros.length === 0, `${nome}: sem erros no console ${erros.join(' | ')}`);
