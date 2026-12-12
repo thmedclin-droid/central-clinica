@@ -20,11 +20,11 @@ test('Datação pela DUM: IG, DPP e trimestre', () => {
 
 test('Datação pela ultrassonografia e escolha da base', () => {
   // USG em 01/09/2026 com 10 semanas e 2 dias -> dia zero 21/06/2026
-  const u = P.datar({ hoje: '2026-12-12', usgData: '2026-09-01', usgSem: '10', usgDias: '2' });
+  const u = P.datar({ hoje: '2026-12-12', usgData: '2026-09-01', usgIg: '10+2' });
   assert.equal(u.base, 'usg'); assert.equal(u.igDias, 174); assert.equal(P.dataBR(u.dpp), '28/03/2027');
-  const dois = P.datar({ hoje: '2026-12-12', dum: '2026-06-20', usgData: '2026-09-01', usgSem: '10', usgDias: '2' });
+  const dois = P.datar({ hoje: '2026-12-12', dum: '2026-06-20', usgData: '2026-09-01', usgIg: '10+2' });
   assert.equal(dois.base, 'dum'); assert.equal(dois.diferenca, 1);
-  assert.equal(P.datar({ hoje: '2026-12-12', dum: '2026-06-20', usgData: '2026-09-01', usgSem: '10', usgDias: '2', base: 'usg' }).igDias, 174);
+  assert.equal(P.datar({ hoje: '2026-12-12', dum: '2026-06-20', usgData: '2026-09-01', usgIg: '10+2', base: 'usg' }).igDias, 174);
 });
 
 test('Datas inválidas, futuras ou em branco não geram erro', () => {
@@ -89,4 +89,13 @@ test('Marcos com datas', () => {
   assert.equal(P.dataBR(totg.inicio), '05/12/2026'); assert.equal(P.dataBR(totg.fim), '02/01/2027'); assert.equal(totg.estado, 'agora');
   assert.equal(m.find(x => /estreptococo/.test(x.texto)).estado, ''); assert.equal(m[2].estado, 'passou');
   assert.equal(P.marcos(P.datar({}))[0].inicio, null);
+});
+
+test('Idade gestacional no formato semanas+dias', () => {
+  assert.equal(P.igLer('8+3'), 59); assert.equal(P.igLer(' 8 + 3 '), 59); assert.equal(P.igLer('8s3d'), 59);
+  assert.equal(P.igLer('8 3'), 59); assert.equal(P.igLer('8'), 56); assert.equal(P.igLer('12+0'), 84);
+  assert.equal(P.igLer('8+7'), null); assert.equal(P.igLer('43+0'), null); assert.equal(P.igLer('abc'), null); assert.equal(P.igLer(''), null);
+  assert.equal(P.igCurta(59), '8+3'); assert.equal(P.igCurta(175), '25+0'); assert.equal(P.igCurta(null), '—');
+  const d = P.datar({ hoje: '2026-12-12', usgData: '2026-09-01', usgIg: '8+7' });
+  assert.equal(d.igDias, null); assert.equal(d.alertas.length, 1);
 });

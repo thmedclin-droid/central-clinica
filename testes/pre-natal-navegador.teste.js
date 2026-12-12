@@ -15,12 +15,15 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok((await p.inputValue('#hoje')).length === 10, 'data da consulta preenchida com o dia de hoje');
   await p.fill('#hoje', '2026-12-12'); await p.fill('#dum', '2026-06-20');
   const ig = await p.locator('#out_ig').innerText();
-  ok(ig.includes('25 semanas') && ig.includes('27/03/2027') && ig.includes('2º') && ig.includes('mensal'), 'DUM 20/06/2026 em 12/12/2026: 25 semanas, DPP 27/03/2027, 2º trimestre, retorno mensal');
+  ok(ig.includes('25+0 (25 semanas)') && ig.includes('27/03/2027') && ig.includes('2º') && ig.includes('mensal'), 'DUM 20/06/2026 em 12/12/2026: 25 semanas, DPP 27/03/2027, 2º trimestre, retorno mensal');
   ok(await p.locator('#marcos tr.agora').count() === 2 && (await p.locator('#marcos tr.agora >> nth=1').innerText()).includes('05/12/2026'), 'marcos: período atual destacado com datas');
-  await p.fill('#usg_data', '2026-09-01'); await p.fill('#usg_sem', '10'); await p.fill('#usg_dias', '2');
+  await p.fill('#usg_data', '2026-09-01'); await p.fill('#usg_ig', '10+2');
   ok((await p.locator('#av_ig').innerText()).includes('1 dia'), 'diferença entre DUM e ultrassonografia informada');
   await p.click('[data-base="usg"]');
-  ok((await p.locator('#out_ig').innerText()).includes('24 semanas e 6 dias') && (await p.locator('#out_ig').innerText()).includes('28/03/2027'), 'datação pela ultrassonografia');
+  ok((await p.locator('#out_ig').innerText()).includes('24+6 (24 semanas e 6 dias)') && (await p.locator('#out_ig').innerText()).includes('28/03/2027'), 'datação pela ultrassonografia');
+  await p.fill('#usg_ig', '10+9');
+  ok(await p.getAttribute('#usg_ig', 'aria-invalid') === 'true' && (await p.locator('#av_ig').innerText()).includes('8+3'), 'IG inválida (10+9): campo marcado e orientação do formato');
+  await p.fill('#usg_ig', '10+2');
   await p.click('[data-base="dum"]');
   await p.fill('#altura', '160'); await p.fill('#peso_pre', '60'); await p.fill('#peso', '66'); await p.fill('#pas', '150'); await p.fill('#pad', '85');
   await p.fill('#gj', '95'); await p.fill('#hb', '10,5'); await p.fill('#tsh', '2,8');
