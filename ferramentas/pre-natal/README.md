@@ -40,6 +40,7 @@ Ganho de peso (tabela do Institute of Medicine reproduzida em [A], p. 7):
 
 - A regra de Naegele e a divisão em trimestres são convenções obstétricas correntes; o protocolo não as descreve.
 - A "faixa esperada até esta IG" é derivada da tabela: ganho até a 14ª semana + ganho semanal × semanas após a 14ª. A tela avisa que é um cálculo.
+- O "Texto para o prontuário" resume os dados informados e as classificações; quando a página é aberta dentro da Evolução clínica, o botão "Inserir na evolução" envia esse texto e as datas (IG, DUM, DPP, 1ª USG) para ela, sem gravar nada.
 - Com DUM e ultrassonografia preenchidas, a calculadora mostra a diferença em dias e deixa a escolha ao médico; não aplica critério de redatação.
 - O protocolo escreve o TSH acima de 10 mU/L como "suspeita de hipotireoidismo subclínico"; a frase foi mantida como citação, sem interpretação.
 

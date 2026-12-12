@@ -164,6 +164,13 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
   </section>
 
   <section class="cartao">
+    <h2>Texto para o prontuário</h2>
+    <p class="dica">Resumo dos dados informados e das classificações. O texto pode ser editado antes de copiar.</p>
+    <textarea id="texto" rows="9" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical" tabindex="-1"></textarea>
+    <p style="margin-top:10px"><button type="button" class="botao" id="copiar" tabindex="-1">Copiar texto</button> <span class="fonte" id="copiado" role="status"></span></p>
+  </section>
+
+  <section class="cartao">
     <h2>Fontes</h2>
     <ol class="refs" id="refs"></ol>
   </section>
@@ -326,6 +333,42 @@ var PreNatal = (function () {
     return r;
   }
 
+  // Texto para o prontuário: só o que foi informado, com as classificações do protocolo.
+  function texto(x) {
+    var d = datar(x), L = [], M = function (s) { return String(s).toLocaleUpperCase("pt-BR"); };
+    if (d.base === null) return "";
+    var a = [];
+    if (d.igDias !== null) a.push("IG: " + igCurta(d.igDias) + " (" + (d.base === "usg" ? "USG" : "DUM") + ")");
+    a.push("DPP: " + dataBR(d.dpp)); if (d.tri) a.push(d.tri + "º TRIMESTRE");
+    L.push("PRÉ-NATAL – DATAÇÃO E ACOMPANHAMENTO"); L.push(a.join(" | "));
+    var b = []; if (dia(x.dum) !== null) b.push("DUM: " + dataBR(dia(x.dum)));
+    if (dia(x.usgData) !== null && igLer(x.usgIg) !== null) b.push("USG " + dataBR(dia(x.usgData)) + ": IG " + igCurta(igLer(x.usgIg)));
+    if (b.length) L.push(b.join(" | "));
+    var p = peso({ altura: x.altura, pesoPre: x.pesoPre, peso: x.peso, igDias: d.igDias });
+    if (p.imc !== null) {
+      var s = "IMC PRÉ-GESTACIONAL: " + fmt(p.imc, 1) + " KG/M² (" + p.faixa.nome + ")";
+      if (p.ganho !== null) s += " | GANHO ATÉ HOJE: " + (p.ganho > 0 ? "+" : "") + fmt(p.ganho, 1) + " KG";
+      s += " | GANHO TOTAL RECOMENDADO: " + fmt(p.faixa.total[0], 1) + " A " + fmt(p.faixa.total[1], 1) + " KG";
+      L.push(s);
+    }
+    var pa = pressao(x.pas, x.pad); if (pa) L.push("PA: " + (num(x.pas) === null ? "—" : fmt(num(x.pas))) + "/" + (num(x.pad) === null ? "—" : fmt(num(x.pad))) + " MMHG – " + pa.texto);
+    var hb = hemoglobina(x.hb); if (hb) L.push("HEMOGLOBINA: " + fmt(num(x.hb), 1) + " G/DL – " + hb.texto);
+    var ts = tsh(x.tsh, d.tri); if (ts) L.push("TSH: " + fmt(num(x.tsh), 2) + " MU/L – " + ts.texto);
+    var gj = glicemiaJejum(x.gj, d.igDias); if (gj) L.push("GLICEMIA DE JEJUM: " + fmt(num(x.gj)) + " MG/DL – " + gj.texto);
+    var tt = totg(x.t0, x.t1, x.t2); if (tt) L.push("TOTG 75 G: " + [x.t0, x.t1, x.t2].map(function (v) { return num(v) === null ? "—" : fmt(num(v)); }).join(" / ") + " MG/DL – " + tt.texto);
+    var as = aas(x.aasAlto || 0, x.aasMod || 0, d.igDias); if (as.indicado) L.push("AAS: INDICADO PELO QUADRO DE FATORES DE RISCO DO PROTOCOLO (" + ((x.aasAlto || 0) >= 1 ? x.aasAlto + " DE ALTO RISCO" : x.aasMod + " MODERADOS") + ")");
+    return L.map(M).join("\n");
+  }
+  // Campos que a evolução clínica aproveita (datas no formato dd/mm/aaaa).
+  function campos(x) {
+    var d = datar(x), c = {};
+    if (d.base === null) return c;
+    if (d.igDias !== null) { c.ig = igCurta(d.igDias); c.metodo = d.base === "usg" ? "USG" : "DUM"; }
+    c.dpp = dataBR(d.dpp); if (dia(x.dum) !== null) c.dum = dataBR(dia(x.dum));
+    if (dia(x.usgData) !== null && igLer(x.usgIg) !== null) c.usg = dataBR(dia(x.usgData)) + " - IG " + igCurta(igLer(x.usgIg)) + "s";
+    return c;
+  }
+
   var ROTINA = {
     primeira: ["Tipagem sanguínea e fator Rh (Rh negativo sem confirmação do Rh do parceiro: Coombs indireto, mensal até 27 semanas se negativo)", "Hemograma completo", "Teste rápido e sorologia para sífilis", "Teste rápido e sorologia para HIV", "Glicemia de jejum (até 20 semanas)", "Urina I e urocultura", "Hepatite B (HBsAg e anti-HBc total)", "Hepatite C (anti-HCV, preferencialmente teste rápido)", "HTLV", "Toxoplasmose IgG e IgM", "Preventivo do colo do útero, conforme o protocolo do INCA", "Avaliação odontológica", "TSH se idade > 30 anos, doença autoimune na família, IMC > 30 ou história de abortamento ou parto prematuro", "Eletroforese de hemoglobina se houver suspeita (mulheres negras, antecedente familiar de anemia falciforme ou anemia crônica)"],
     segundo: ["Sorologia para sífilis (ao redor da 20ª semana)", "Sorologia para HIV", "Urina I e urocultura", "Toxoplasmose, se inicialmente negativa", "TOTG 75 g entre 24 e 28 semanas, se glicemia de jejum < 92 mg/dL", "Ultrassonografia obstétrica (preferencialmente entre a 11ª e a 20ª semana)"],
@@ -334,7 +377,7 @@ var PreNatal = (function () {
     medicacoes: ["Ácido fólico 0,4 mg/dia (40 gotas), durante toda a gestação", "Sulfato ferroso: 40 mg de ferro elementar/dia até o final da gravidez", "Carbonato de cálcio: 2 comprimidos de 1.250 mg/dia, da 12ª semana até o parto"]
   };
 
-  return { FONTES: FONTES, MARCOS: MARCOS, GANHO: GANHO, AAS_ALTO: AAS_ALTO, AAS_MOD: AAS_MOD, ROTINA: ROTINA, TSH: TSH, num: num, invalido: invalido, fmt: fmt, dia: dia, dataBR: dataBR, igLer: igLer, igCurta: igCurta, igTexto: igTexto, datar: datar, retorno: retorno, marcos: marcos, peso: peso, pressao: pressao, glicemiaJejum: glicemiaJejum, totg: totg, hemoglobina: hemoglobina, tsh: tsh, aas: aas };
+  return { texto: texto, campos: campos, FONTES: FONTES, MARCOS: MARCOS, GANHO: GANHO, AAS_ALTO: AAS_ALTO, AAS_MOD: AAS_MOD, ROTINA: ROTINA, TSH: TSH, num: num, invalido: invalido, fmt: fmt, dia: dia, dataBR: dataBR, igLer: igLer, igCurta: igCurta, igTexto: igTexto, datar: datar, retorno: retorno, marcos: marcos, peso: peso, pressao: pressao, glicemiaJejum: glicemiaJejum, totg: totg, hemoglobina: hemoglobina, tsh: tsh, aas: aas };
 })();
 if (typeof module !== "undefined") module.exports = PreNatal;
 </script>
@@ -406,13 +449,43 @@ if (typeof module !== "undefined") module.exports = PreNatal;
     var a = P.aas(na, nm, d.igDias);
     $("av_aas").innerHTML = (a.texto ? aviso(a.texto, a.indicado) : "") + (a.janela ? aviso(a.janela) : "");
     rotina(d.tri);
+    if (document.activeElement !== $("texto")) $("texto").value = P.texto(entrada(na, nm));
+    $("copiado").textContent = "";
   }
+  function entrada(na, nm) { return { hoje: $("hoje").value, dum: $("dum").value, usgData: $("usg_data").value, usgIg: $("usg_ig").value, base: base, altura: $("altura").value, pesoPre: $("peso_pre").value, peso: $("peso").value, pas: $("pas").value, pad: $("pad").value, hb: $("hb").value, tsh: $("tsh").value, gj: $("gj").value, t0: $("t0").value, t1: $("t1").value, t2: $("t2").value, aasAlto: na, aasMod: nm }; }
+  window.camposEvolucao = function () { return P.campos(entrada(document.querySelectorAll("#aas_alto input:checked").length, document.querySelectorAll("#aas_mod input:checked").length)); };
+  $("copiar").addEventListener("click", function () {
+    var t = $("texto"); if (!t.value) { $("copiado").textContent = "Nada para copiar."; return; }
+    var feito = function () { $("copiado").textContent = "Texto copiado."; };
+    var reserva = function () { t.focus(); t.select(); var okc = false; try { okc = document.execCommand("copy"); } catch (x) {} if (okc) feito(); else $("copiado").textContent = "Selecione o texto e copie manualmente."; t.blur(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
+  });
 
-  $("form").addEventListener("input", desenhar); $("form").addEventListener("change", desenhar);
+  $("form").addEventListener("input", function (ev) { if (ev.target.id !== "texto") desenhar(); }); $("form").addEventListener("change", function (ev) { if (ev.target.id !== "texto") desenhar(); });
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-base]"); if (b) { base = b.dataset.base; desenhar(); } });
   $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); base = null; $("hoje").value = hojeISO(); desenhar(); });
   $("form").addEventListener("submit", function (e) { e.preventDefault(); });
   $("hoje").value = hojeISO(); desenhar();
+})();
+</script>
+<script id="embutir">
+/* Só age quando a página é aberta dentro da Evolução clínica: envia o texto do resultado à página que a abriu. Nada é salvo. */
+(function () {
+  "use strict";
+  if (window.parent === window || location.hash.indexOf("#evolucao") !== 0) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var st = document.createElement("style"); st.textContent = "header.topo,.rodape{display:none}"; document.head.appendChild(st);
+  var m = /sexo=([fm])/.exec(location.hash), bs = m && document.querySelector('[data-sexo="' + m[1] + '"]'); if (bs) bs.click();
+  var c = $("copiar"), b = document.createElement("button");
+  b.type = "button"; b.className = "botao"; b.id = "inserir"; b.tabIndex = -1; b.textContent = "Inserir na evolução"; b.style.marginRight = "8px";
+  c.parentNode.insertBefore(b, c);
+  b.addEventListener("click", function () {
+    var t = $("texto").value; if (!t) { $("copiado").textContent = "Nada para inserir."; return; }
+    var msg = { tipo: "central-clinica:texto", ferramenta: "pre-natal", texto: t };
+    if (typeof window.camposEvolucao === "function") msg.campos = window.camposEvolucao();
+    window.parent.postMessage(msg, location.protocol === "file:" ? "*" : location.origin);
+    $("copiado").textContent = "Inserido na evolução.";
+  });
 })();
 </script>
 </body>
