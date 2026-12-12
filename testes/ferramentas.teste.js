@@ -34,6 +34,12 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
     ok((await p.textContent('#vet')).trim() === '2.036', `${modo}: nutrologia — caso A, VET 2.036 kcal`);
     ok((await p.textContent('#bmi')).trim() === '31,2', `${modo}: nutrologia — caso A, IMC 31,2`);
     ok((await p.inputValue('#summary')).includes('PROTEÍNA: 115,7 G/DIA'), `${modo}: nutrologia — resumo com proteína 115,7 g/dia`);
+    // IMC alvo visível e com atalhos: caso A (1,65 m) com alvo 22 -> peso de referência 59,9 kg
+    ok(await p.locator('#targetBMI').isVisible(), `${modo}: nutrologia — campo IMC alvo visível`);
+    await p.click('[data-bmi="22"]');
+    ok((await p.textContent('#ideal')).trim() === '59,9', `${modo}: nutrologia — IMC alvo 22 dá peso de referência 59,9 kg`);
+    await p.click('[data-bmi="25"]');
+    ok((await p.textContent('#ideal')).trim() === '68,1' && (await p.textContent('#vet')).trim() === '2.036', `${modo}: nutrologia — volta ao padrão 25 (68,1 kg; VET 2.036)`);
     await p.click('a:has-text("Voltar à Central Clínica")');
     ok(await p.locator('.cartao').count() === 3, `${modo}: nutrologia — link de retorno`);
 

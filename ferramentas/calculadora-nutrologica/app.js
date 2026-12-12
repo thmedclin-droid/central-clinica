@@ -14,6 +14,10 @@ function setInputs(input={}){
 function syncPresets(){
   const raw=numberOf($('activity').value);
   $('activityPreset').value=Object.hasOwn(ACTIVITY,String(raw))?String(raw):'custom';
+  for(const button of document.querySelectorAll('[data-bmi]')){
+    const active=numberOf($('targetBMI').value)===Number(button.dataset.bmi);
+    button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));
+  }
   for(const button of document.querySelectorAll('[data-deficit]')){
     const active=numberOf($('deficit').value)===Number(button.dataset.deficit);
     button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));
@@ -73,6 +77,7 @@ function render(){
 form.addEventListener('submit',e=>e.preventDefault());
 form.addEventListener('input',e=>{if(fields.includes(e.target.id)){touched.add(e.target.id);$('example').value='';render();}});
 form.addEventListener('change',e=>{if(e.target.id==='activityPreset'&&e.target.value!=='custom'){$('activity').value=asLocal(e.target.value);touched.add('activity');$('example').value='';render();}else if(e.target.id==='activityPreset'){$('activity').focus();$('activity').select();}});
+document.querySelectorAll('[data-bmi]').forEach(btn=>btn.addEventListener('click',()=>{$('targetBMI').value=btn.dataset.bmi;touched.add('targetBMI');$('example').value='';render();}));
 document.querySelectorAll('[data-deficit]').forEach(btn=>btn.addEventListener('click',()=>{$('deficit').value=btn.dataset.deficit;touched.add('deficit');$('example').value='';render();}));
 $('example').addEventListener('change',()=>{const selected=$('example').value;if(selected!==''){touched=new Set();setInputs(EXAMPLES[Number(selected)]);render();}});
 $('reset').addEventListener('click',()=>{touched=new Set();$('example').value='';setInputs();$('summary').value='';render();$('age').focus();});

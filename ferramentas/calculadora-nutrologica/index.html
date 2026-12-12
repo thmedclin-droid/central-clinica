@@ -47,6 +47,8 @@
         </section>
         <section class="card form-card">
           <div class="section-head"><span class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="2" fill="currentColor" stroke="none"/></svg></span><div><h2>Parâmetros nutricionais</h2><p>Defina as referências individualmente.</p></div></div>
+          <div class="field"><label for="targetBMI">IMC alvo</label><div class="input-wrap"><input id="targetBMI" inputmode="decimal" aria-describedby="err-targetBMI"><span>kg/m²</span></div><small class="field-note">Faixa: 18,5–30. Define o peso de referência (ideal) e o peso ajustado.</small><small id="err-targetBMI" class="error"></small></div>
+          <div class="quick" aria-label="IMC alvo predefinido"><button type="button" data-bmi="21">21</button><button type="button" data-bmi="22">22</button><button type="button" data-bmi="23">23</button><button type="button" data-bmi="25">25 · padrão</button></div>
           <div class="field"><label for="proteinRef">Peso de referência · proteína</label><select id="proteinRef" aria-describedby="err-proteinRef"><option value="actual">Peso atual</option><option value="ideal">Peso de referência (ideal)</option><option value="adjusted">Peso ajustado</option></select><small id="err-proteinRef" class="error"></small></div>
           <div class="fields">
             <div class="field"><label for="protein">Proteína</label><div class="input-wrap"><input id="protein" inputmode="decimal" aria-describedby="err-protein"><span>g/kg</span></div><small class="field-note">Faixa: 1,4–1,8</small><small id="err-protein" class="error"></small></div>
@@ -57,7 +59,6 @@
           <details class="advanced">
             <summary>Configurações de peso e TMB</summary>
             <div class="fields">
-              <div class="field"><label for="targetBMI">IMC de referência</label><div class="input-wrap"><input id="targetBMI" inputmode="decimal" aria-describedby="err-targetBMI"><span>kg/m²</span></div><small id="err-targetBMI" class="error"></small></div>
               <div class="field"><label for="adjustedFactor">Fator de ajuste</label><div class="input-wrap"><input id="adjustedFactor" inputmode="decimal" aria-describedby="err-adjustedFactor"><span>×</span></div><small id="err-adjustedFactor" class="error"></small></div>
             </div>
             <div class="field"><label for="tmbRef">Peso de referência · TMB</label><select id="tmbRef" aria-describedby="err-tmbRef"><option value="actual">Peso atual (recomendado)</option><option value="ideal">Peso de referência (simulação)</option><option value="adjusted">Peso ajustado (simulação)</option></select><small id="err-tmbRef" class="error"></small><small class="field-note">A equação original utiliza o peso atual.</small></div>
