@@ -366,6 +366,8 @@ var PreNatal = (function () {
     if (d.igDias !== null) { c.ig = igCurta(d.igDias); c.metodo = d.base === "usg" ? "USG" : "DUM"; }
     c.dpp = dataBR(d.dpp); if (dia(x.dum) !== null) c.dum = dataBR(dia(x.dum));
     if (dia(x.usgData) !== null && igLer(x.usgIg) !== null) c.usg = dataBR(dia(x.usgData)) + " - IG " + igCurta(igLer(x.usgIg)) + "s";
+    var p = peso({ altura: x.altura, pesoPre: x.pesoPre, peso: x.peso, igDias: d.igDias });
+    if (p.imc !== null) c.imc = p.imc; if (p.ganho !== null) c.ganho = p.ganho;
     return c;
   }
 

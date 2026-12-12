@@ -108,7 +108,9 @@ test('texto para o prontuário e campos enviados à evolução clínica', () => 
   assert.equal(t[2], 'DUM: 20/06/2026 | USG 24/11/2026: IG 21+2');
   assert.ok(t[3].startsWith('IMC PRÉ-GESTACIONAL: 22,9 KG/M²') && t[3].includes('GANHO ATÉ HOJE: +6,0 KG'));
   assert.ok(t.some(l => l.startsWith('PA: 120/80 MMHG')) && t.some(l => l.startsWith('AAS: INDICADO')));
-  assert.equal(JSON.stringify(P.campos(x)), JSON.stringify({ ig: '23+6', metodo: 'USG', dpp: '04/04/2027', dum: '20/06/2026', usg: '24/11/2026 - IG 21+2s' }));
+  const c = P.campos(x);
+  assert.deepEqual([c.ig, c.metodo, c.dpp, c.dum, c.usg, c.ganho], ['23+6', 'USG', '04/04/2027', '20/06/2026', '24/11/2026 - IG 21+2s', 6]);
+  assert.ok(Math.abs(c.imc - 60 / (1.62 * 1.62)) < 1e-9);
   assert.equal(P.texto({ hoje: '2026-12-12' }), '');
   assert.ok(!P.texto({ hoje: '2026-12-12', dum: '2026-06-20', pas: 'abc' }).includes('NaN'));
 });

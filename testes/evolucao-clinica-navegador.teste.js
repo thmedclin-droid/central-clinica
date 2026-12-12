@@ -13,7 +13,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.goto(url);
   const texto = () => p.inputValue('#texto');
   ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && await p.locator('#exame .lin').count() === 6 && await p.locator('#exame input:checked').count() === 0, 'página em branco: só cabeçalho e META 01; exame do adulto desmarcado');
-  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 4, 'lista da REMUME e fontes carregadas');
+  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 5, 'lista da REMUME e fontes carregadas');
   await p.click('[data-grupo="tipo"] [data-v="demanda"]');
   ok((await texto()).startsWith('#DEMANDA LIVRE#\nREALIZO META 01'), 'demanda livre troca o cabeçalho');
   await p.click('[data-grupo="tipo"] [data-v="consulta"]');
@@ -75,6 +75,14 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.waitForFunction(() => document.getElementById('pn_ig').value !== '', null, { timeout: 5000 }).catch(() => {});
   ok((await p.inputValue('#pn_ig')) === '23+6' && (await p.inputValue('#pn_dpp')) === '04/04/2027' && (await p.inputValue('#pn_dum')) === '20/06/2026' && (await p.inputValue('#pn_usg')) === '24/11/2026 - IG 21+2s', 'calculadora de pré-natal preenche IG, DPP, DUM e 1ª USG');
   ok((await texto()).includes('IG: 23+6 USG\nDUM: 20/06/2026\nDPP: 04/04/2027') && (await texto()).includes('PRÉ-NATAL – DATAÇÃO E ACOMPANHAMENTO'), 'dados do pré-natal e resumo da calculadora no texto');
+  ok((await texto()).endsWith('CONDUTA:\nENCAMINHO PARA ODONTOLOGIA.\nMANTENHO MEDICAÇÕES.\nRETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.') && (await p.locator('#pn_alertas').innerText()).includes('odontologia') && (await p.locator('#pn_vac_lista').innerText()).includes('dentro da janela preferencial'), 'IG 23+6 sem odontologia: encaminhamento e retorno em 30 dias com a enfermagem; lembrete da dTpa');
+  await p.fill('#pn_odonto', '27/11/2026'); await p.click('#pn_obesa');
+  ok((await texto()).endsWith('CONDUTA:\nENCAMINHO PARA NUTRICIONISTA.\nMANTENHO MEDICAÇÕES.\nRETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.'), 'odontologia registrada tira o encaminhamento; obesidade inclui a nutricionista');
+  await p.uncheck('[data-auto="nutri"]'); await p.fill('#pn_ig', '36+1');
+  ok((await texto()).endsWith('CONDUTA:\nMANTENHO MEDICAÇÕES.\nRETORNO EM 7 DIAS, EM CONSULTA DE ENFERMAGEM.'), 'linha automática pode ser desmarcada; IG 36+1 muda o retorno para 7 dias');
+  await p.fill('#pn_ig', 'xyz');
+  ok(!(await texto()).includes('RETORNO EM') && (await p.locator('#pn_alertas').innerText()).includes('IG não reconhecida') && !(await texto()).includes('NaN'), 'IG inválida: sem retorno, com aviso');
+  await p.fill('#pn_ig', '23+6'); await p.check('[data-auto="nutri"]');
   if (process.env.CAPTURAS) await p.screenshot({ path: path.join(process.env.CAPTURAS, 'evolucao-prenatal.png'), fullPage: true });
   await p.click('[data-grupo="modelo"] [data-v="puerperio"]');
   await p.click('#copiar'); await p.waitForFunction(() => document.getElementById('copiado').textContent.length > 0, null, { timeout: 3000 }).catch(() => {});
@@ -84,7 +92,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   const focaveis = await p.evaluate(() => Array.from(document.querySelectorAll('button,input[type=checkbox],.lin textarea,#texto,a.voltar,iframe')).every(e => e.tabIndex === -1));
   ok(focaveis, 'Tab passa só pelos campos digitáveis');
   p.once('dialog', d => d.accept()); await p.click('#limpar');
-  ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && (await p.inputValue('#queixa')) === '' && await p.locator('#exame .lin').count() === 6 && await p.locator('#meds .med').count() === 1 && await p.locator('#calc_inseridos .inserido').count() === 0 && await p.locator('#bloco_pn').isHidden(), 'limpar tudo: volta ao estado inicial');
+  ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && (await p.inputValue('#queixa')) === '' && await p.locator('#exame .lin').count() === 6 && await p.locator('#meds .med').count() === 1 && await p.locator('#calc_inseridos .inserido').count() === 0 && await p.locator('#bloco_pn').isHidden() && await p.locator('#bloco_auto').isHidden(), 'limpar tudo: volta ao estado inicial');
   const guardado = await p.evaluate(() => { let n = 0; try { n = localStorage.length + sessionStorage.length; } catch (e) {} return n + document.cookie.length; });
   ok(guardado === 0, 'nada gravado em cookies ou armazenamento local');
   await p.setViewportSize({ width: 360, height: 800 });

@@ -150,3 +150,44 @@ test('pré-natal: sífilis em tratamento com datas das doses e parceiro', () => 
   const f = Array.from(E.faltamPrenatal({ pn: { sifilis: 'EM TRATAMENTO' } }));
   assert.ok(f.includes('data da 1ª dose (sífilis)') && f.includes('parceiro tratado (sífilis)') && !f.includes('sífilis'));
 });
+
+test('pré-natal: IG digitada em dias', () => {
+  assert.deepEqual([E.igDias('23+4'), E.igDias('8'), E.igDias('36s2d'), E.igDias('40 0'), E.igDias('23+7'), E.igDias('44+0'), E.igDias('abc'), E.igDias('')], [165, 56, 254, 280, null, null, null, null]);
+});
+
+test('pré-natal: retorno pela IG igual à periodicidade da calculadora de pré-natal', () => {
+  const h = fs.readFileSync(path.join(__dirname, '..', 'ferramentas', 'pre-natal', 'index.html'), 'utf8');
+  const c = { module: { exports: {} } };
+  vm.runInNewContext(/<script id="motor">([\s\S]*?)<\/script>/.exec(h)[1], c);
+  for (let d = 0; d <= 43 * 7; d++) assert.equal(E.retornoPrenatal(d).regra, c.module.exports.retorno(d));
+  assert.deepEqual([E.retornoPrenatal(27 * 7 + 6).dias, E.retornoPrenatal(28 * 7).dias, E.retornoPrenatal(35 * 7 + 6).dias, E.retornoPrenatal(36 * 7).dias], [30, 15, 15, 7]);
+  assert.equal(E.retornoPrenatal(null), null);
+});
+
+test('pré-natal: conduta automática (retorno com a enfermagem, odontologia, nutricionista, vacinas)', () => {
+  const ids = r => Array.from(r.linhas).map(l => l.id);
+  let r = E.condutaPrenatal({ pn: { ig: '23+4', odonto: '27/11/2026', vacinas: 'EM DIA' } });
+  assert.deepEqual(ids(r), []); assert.equal(r.retorno.t, 'RETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.');
+  r = E.condutaPrenatal({ pn: { ig: '30+0', odonto: 'pendente', obesa: true, vacinas: 'PENDENTES PARA IDADE' } });
+  assert.deepEqual(ids(r), ['odonto', 'nutri', 'vacinas']); assert.equal(r.retorno.t, 'RETORNO EM 15 DIAS, EM CONSULTA DE ENFERMAGEM.');
+  r = E.condutaPrenatal({ comorb: ['OBESIDADE'], pn: { ig: '37+1', odonto: '' } });
+  assert.deepEqual(ids(r), ['odonto', 'nutri']); assert.equal(r.retorno.t, 'RETORNO EM 7 DIAS, EM CONSULTA DE ENFERMAGEM.');
+  r = E.condutaPrenatal({ pn: { ig: '20+0', odonto: 'ok', perdaPeso: true } });
+  assert.deepEqual(ids(r), ['nutri']);
+  r = E.condutaPrenatal({ pn: { ig: '20+0', odonto: 'ok', ganho: -3 } });
+  assert.deepEqual(ids(r), []); assert.ok(Array.from(r.alertas).some(a => a.includes('perda de 3 kg')));
+  r = E.condutaPrenatal({ pn: { ig: '41+0', odonto: 'ok' } });
+  assert.equal(r.retorno, undefined); assert.ok(Array.from(r.alertas).some(a => a.startsWith('41 semanas')));
+  r = E.condutaPrenatal({ pn: { odonto: 'ok' } });
+  assert.equal(r.retorno, undefined); assert.equal(Array.from(r.vacinas).length, 0);
+});
+
+test('pré-natal: lembrete da dTpa muda com a IG', () => {
+  const v = d => Array.from(E.vacinasPrenatal(d))[0];
+  assert.ok(v(10 * 7).includes('Ainda antes da janela') && v(24 * 7).includes('dentro da janela preferencial') && v(30 * 7).includes('no máximo até 36 semanas') && v(37 * 7).includes('passou de 36 semanas'));
+});
+
+test('conduta automática e retorno entram na conduta, com o retorno por último', () => {
+  const t = E.montar({ tipo: 'prenatal', pn: {}, condutaAuto: ['ENCAMINHO PARA ODONTOLOGIA.'], condutaLivre: 'solicito exames', retornoAuto: 'RETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.' });
+  assert.ok(t.endsWith('CONDUTA:\nENCAMINHO PARA ODONTOLOGIA.\nSOLICITO EXAMES\nRETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.'));
+});

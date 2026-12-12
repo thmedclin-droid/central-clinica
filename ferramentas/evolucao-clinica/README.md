@@ -28,6 +28,14 @@ Seções sem preenchimento não aparecem no texto.
 
 O modelo de pré-natal segue a evolução fornecida pelo médico, cujos itens são conferidos pela comissão de prontuários: 1ª USG, IG, DUM, DPP, risco obstétrico, vacinas, sífilis (nega tratamento ou em tratamento, com as datas das doses e a situação do parceiro), acompanhamento PNAR, antecedentes gineco-obstétricos (G P C A), antecedentes patológicos pessoais, medicações de uso contínuo, consulta odontologia, consulta nutricionista, parceiro e exame físico. A tela lista os itens ainda sem registro; a lista não entra no texto.
 
+### Conduta automática e lembretes
+
+- **Retorno:** pela IG informada, segue a periodicidade do protocolo da SMS/SP (mensal até a 28ª semana, quinzenal até a 36ª, semanal até a 41ª), traduzida em 30, 15 e 7 dias, sempre "EM CONSULTA DE ENFERMAGEM" (consultas intercaladas com o médico). Com 41 semanas ou mais não há retorno: a tela lembra o encaminhamento à maternidade.
+- **Odontologia:** sem consulta registrada (campo vazio ou "Pendente"), entra "ENCAMINHO PARA ODONTOLOGIA."
+- **Nutricionista:** com obesidade (botão, comorbidade ou IMC pré-gestacional ≥ 30 vindo da calculadora) ou "Perda de peso excessiva" marcada, entra "ENCAMINHO PARA NUTRICIONISTA." A perda de peso não tem ponto de corte definido: se a calculadora indicar perda, a tela avisa e a marcação é do médico.
+- **Vacinas:** com "Pendentes", entra "ENCAMINHO PARA ATUALIZAÇÃO DO CALENDÁRIO VACINAL."; a tela mostra os lembretes do protocolo para a IG (janela da dTpa, hepatite B, influenza, covid-19).
+- As linhas automáticas entram no texto sem clique e podem ser desmarcadas. Os lembretes aparecem só na tela.
+
 ## Calculadoras dentro da evolução
 
 Os botões de risco cardiovascular, puericultura, pré-natal e função renal abrem a calculadora correspondente em um quadro na própria página (`#evolucao` no endereço). O botão "Inserir na evolução" da calculadora envia o texto do resultado à evolução por mensagem entre as duas páginas; nada é gravado nem transmitido pela rede. A evolução só aceita mensagem vinda do próprio quadro e, fora do uso por arquivo local, da mesma origem. As fórmulas não são duplicadas: valem as da calculadora. A calculadora de pré-natal também preenche IG, DUM, DPP e 1ª USG, se estiverem em branco.
