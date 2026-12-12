@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7F3EC">
-<title>Risco cardiovascular (OMS/HEARTS e SBC) | Dr. Túlio Castro</title>
+<title>Risco cardiovascular (SBC) | Dr. Túlio Castro</title>
 <link rel="icon" href="../../assets/icone-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/icone-180.png">
 <style>
@@ -91,95 +91,58 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <div>
       <p class="sobre">UBS · Hipertensão e diabetes</p>
       <h1>Risco cardiovascular</h1>
-      <p class="apoio">Risco em 10 anos por dois escores: o da OMS (2019) para a região do Brasil, com a via clínica HEARTS 2.0 da OPAS, e o PREVENT, adotado pela Diretriz de Dislipidemias da SBC de 2025, com as categorias e metas lipídicas da diretriz. Apoio à consulta: a decisão é do médico. Nada é salvo nem enviado.</p>
+      <p class="apoio">Escore PREVENT, categoria de risco e metas lipídicas conforme a Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose da SBC (2025), com texto pronto para o prontuário. Apoio à consulta: a decisão é do médico. Nada é salvo nem enviado.</p>
     </div>
     <button type="button" class="botao claro" id="limpar" tabindex="-1">Limpar tudo</button>
   </section>
 
   <section class="cartao">
     <h2>Dados do paciente</h2>
-    <p class="dica">OMS: com colesterol total usa o modelo com laboratório; sem ele, o modelo com IMC. PREVENT (SBC): exige também HDL e TFGe. O valor de referência aparece ao lado de cada campo.</p>
+    <p class="dica">O escore vale para 30 a 79 anos, sem doença cardiovascular prévia. Exige sexo, idade, PA sistólica, colesterol total, HDL-c e TFGe.</p>
     <div class="duas">
       <div>
         <div class="campos">
-          <div><label for="idade">Idade <small>anos · OMS 40–80 · SBC 30–79</small></label><input id="idade" inputmode="numeric"></div>
+          <div><label for="idade">Idade <small>anos · 30 a 79</small></label><input id="idade" inputmode="numeric"></div>
           <div><label>Sexo</label><div class="seg"><button type="button" class="botao claro" data-sexo="f" tabindex="-1">Feminino</button><button type="button" class="botao claro" data-sexo="m" tabindex="-1">Masculino</button></div></div>
-          <div><label for="pas">PA sistólica <small>mmHg · ref. &lt; 120</small></label><input id="pas" inputmode="numeric"></div>
-          <div><label for="pad">PA diastólica <small>mmHg · ref. &lt; 80</small></label><input id="pad" inputmode="numeric"></div>
+          <div><label for="pas">PA sistólica <small>mmHg</small></label><input id="pas" inputmode="numeric"></div>
+          <div><label for="pad">PA diastólica <small>mmHg · opcional</small></label><input id="pad" inputmode="numeric"></div>
           <div><label for="col">Colesterol total <small>mg/dL · ref. &lt; 190</small></label><input id="col" inputmode="numeric"></div>
           <div><label for="hdl">HDL-c <small>mg/dL · ref. &gt; 40</small></label><input id="hdl" inputmode="numeric"></div>
-          <div><label for="ldl">LDL-c <small>mg/dL · meta por categoria</small></label><input id="ldl" inputmode="numeric"></div>
-          <div><label for="tfg">TFGe <small>mL/min/1,73 m² · ref. ≥ 60</small></label><input id="tfg" inputmode="numeric"></div>
-          <div><label for="peso">Peso <small>kg</small></label><input id="peso" inputmode="decimal"></div>
-          <div><label for="altura">Altura <small>cm · IMC ref. 18,5–24,9</small></label><input id="altura" inputmode="decimal"></div>
-          <div><label for="cintura">Circunferência abdominal <small>cm · sem corte nas fontes</small></label><input id="cintura" inputmode="decimal"></div>
+          <div><label for="ldl">LDL-c <small>mg/dL · opcional · meta por categoria</small></label><input id="ldl" inputmode="numeric"></div>
+          <div><label for="tfg">TFGe <small>mL/min/1,73 m²</small></label><input id="tfg" inputmode="numeric"></div>
+          <div><label for="peso">Peso <small>kg · opcional</small></label><input id="peso" inputmode="decimal"></div>
+          <div><label for="altura">Altura <small>cm · opcional</small></label><input id="altura" inputmode="decimal"></div>
+          <div><label for="cintura">Circunferência abdominal <small>cm · opcional · ref. M &lt; 80 / H &lt; 94</small></label><input id="cintura" inputmode="decimal"></div>
         </div>
         <div class="checks">
           <label><input type="checkbox" id="fuma" tabindex="-1">Tabagismo atual</label>
           <label><input type="checkbox" id="antihas" tabindex="-1">Em uso de anti-hipertensivo</label>
           <label><input type="checkbox" id="estatina" tabindex="-1">Em uso de estatina</label>
-          <label><input type="checkbox" id="dm" tabindex="-1">Diabetes mellitus (HbA1c ≥ 6,5%; ou glicemia de jejum ≥ 126 mg/dL em duas consultas; ou glicemia aleatória ≥ 200 mg/dL)</label>
-          <label><input type="checkbox" id="dcv" tabindex="-1">Doença cardiovascular estabelecida (doença coronariana, doença vascular periférica)</label>
-          <label><input type="checkbox" id="drc" tabindex="-1">Doença renal crônica (TFGe &lt; 60 mL/min/1,73 m² e/ou relação albumina-creatinina ≥ 30 mg/g, por mais de 3 meses)</label>
+          <label><input type="checkbox" id="dm" tabindex="-1">Diabetes mellitus tipo 2</label>
+          <label><input type="checkbox" id="dcv" tabindex="-1">Doença aterosclerótica significativa ou evento cardiovascular prévio</label>
+          <label><input type="checkbox" id="agravante" tabindex="-1">Fator agravante de risco presente (Tabela 4.3 da diretriz), a critério clínico</label>
         </div>
       </div>
-      <div>
-        <p class="sub">Risco de evento cardiovascular em 10 anos</p>
-        <p class="risco" id="risco">—</p>
-        <p><span class="faixa" id="faixa" hidden></span></p>
-        <div class="res" id="out"></div>
-        <div class="avisos" id="avisos"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cartao">
-    <h2>Escore PREVENT e categoria de risco (SBC 2025)</h2>
-    <p class="dica">Risco de evento aterosclerótico (morte coronária, infarto não fatal ou AVC) em 10 anos, para 30 a 79 anos sem doença cardiovascular prévia. Categorias e metas da Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025.</p>
-    <div class="duas">
       <div>
         <p class="sub">PREVENT · evento aterosclerótico em 10 anos</p>
         <p class="risco" id="risco_sbc">—</p>
         <p><span class="faixa" id="faixa_sbc" hidden></span></p>
-        <div class="checks"><label><input type="checkbox" id="agravante" tabindex="-1">Fator agravante de risco presente (Tabela 4.3 da diretriz), a critério clínico</label></div>
+        <div class="res" id="out_sbc"></div>
         <div class="avisos" id="av_sbc"></div>
       </div>
-      <div><div class="res" id="out_sbc"></div></div>
     </div>
   </section>
 
   <section class="cartao">
     <h2>Valores informados e referência</h2>
-    <div style="overflow-x:auto"><table class="tab"><thead><tr><th>Parâmetro</th><th>Informado</th><th>Referência</th><th>Fonte</th></tr></thead><tbody id="refs_tab"></tbody></table></div>
-  </section>
-
-  <section class="cartao">
-    <h2>Classificação e metas (HEARTS 2.0)</h2>
-    <p class="dica">Alto risco: doença cardiovascular estabelecida, doença renal crônica, diabetes mellitus ou escore de risco ≥ 10%.</p>
-    <div class="duas">
-      <div><div class="res" id="out_class"></div><div class="avisos" id="av_class"></div></div>
-      <div>
-        <p class="sub">Tratamento complementar para grupos de alto risco</p>
-        <div style="overflow-x:auto"><table class="tab"><thead><tr><th></th><th>Doença cardiovascular</th><th>Diabetes ou doença renal crônica</th><th>Escore ≥ 10%</th></tr></thead><tbody id="trat"></tbody></table></div>
-        <p class="fonte">Os medicamentos da via clínica são exemplos da lista da OMS; ela admite substituição por outro da mesma classe. Conferir a disponibilidade na REMUME.</p>
-      </div>
-    </div>
+    <div style="overflow-x:auto"><table class="tab"><thead><tr><th>Parâmetro</th><th>Informado</th><th>Referência</th></tr></thead><tbody id="refs_tab"></tbody></table></div>
   </section>
 
   <section class="cartao">
     <h2>Texto para o prontuário</h2>
     <p class="dica">Resumo dos dados informados e do resultado. Não inclui tratamento: a conduta é registrada pelo médico. O texto pode ser editado antes de copiar.</p>
-    <textarea id="texto" rows="15" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical" tabindex="-1"></textarea>
+    <textarea id="texto" rows="10" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical" tabindex="-1"></textarea>
     <p style="margin-top:10px"><button type="button" class="botao" id="copiar" tabindex="-1">Copiar texto</button> <span class="fonte" id="copiado" role="status"></span></p>
-  </section>
-
-  <section class="cartao">
-    <h2>Protocolo de hipertensão da via clínica</h2>
-    <p class="dica">Reavaliar a cada 2 semanas e avançar se a pressão continuar acima da meta após repetir a medida. Não indicado para mulheres com potencial reprodutivo.</p>
-    <div class="duas">
-      <div><ol class="lista" id="passos"></ol></div>
-      <div><p class="sub">Continuidade do cuidado</p><div class="res" id="out_seg"></div><p class="sub">Metas ideais</p><div class="res" id="out_ideal"></div></div>
-    </div>
   </section>
 
   <section class="cartao">
@@ -192,54 +155,18 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
 
 <script id="motor">
 /* Motor de cálculo — sem acesso à página. Usado também pelos testes automáticos.
-   Coeficientes e parâmetros de recalibração: modelos da OMS de 2019 (FONTES.A), na implementação de FONTES.B.
-   Classificação, metas e tratamento: via clínica HEARTS 2.0 (FONTES.C). Nada foi estimado. */
+   Escore PREVENT [E] com as categorias e metas da Diretriz de Dislipidemias da SBC de 2025 [D]. Nada foi estimado. */
 var RiscoCV = (function () {
   "use strict";
   var FONTES = {
-    A: "Kaptoge S, Pennells L, De Bacquer D, et al. (WHO CVD Risk Chart Working Group). World Health Organization cardiovascular disease risk charts: revised models to estimate risk in 21 global regions. Lancet Glob Health. 2019;7(10):e1332-e1345.",
-    B: "WHORiskCalculator, versão 1.1.0 (pacote R que reproduz o programa whocvdrisk dos autores): coeficientes dos modelos e parâmetros de recalibração da região América Latina Tropical (Brasil e Paraguai), ano de 2017.",
     D: "Rached FH, et al. Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025. Arq Bras Cardiol. 2025;122(9):e20250640. Tabela 3.1 (valores referenciais e alvos) e Tabela 4.1 (categorias de risco).",
     E: "Khan SS, Matsushita K, Sang Y, et al. Development and validation of the American Heart Association's PREVENT equations. Circulation. 2024;149(6):430-449. Coeficientes do modelo básico de 10 anos na implementação do pacote preventr, versão 0.12.2.",
-    C: "Organização Pan-Americana da Saúde. Via clínica padrão HEARTS 2.0: manejo integrado cardiovascular, renal e metabólico na Atenção Primária à Saúde. Arquivo de agosto de 2026."
+    F: "Ministério da Saúde. Protocolo Clínico e Diretrizes Terapêuticas de Sobrepeso e Obesidade em Adultos. Portaria SCTIE/MS nº 53, de 11 de novembro de 2020. Quadro 3 (parâmetros para risco cardiovascular, segundo perímetro da cintura): mulher ≥ 80 cm e homem ≥ 94 cm, risco elevado; mulher ≥ 88 cm e homem ≥ 102 cm, risco significativamente elevado."
   };
   function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; return parseFloat(s.replace(",", ".")); }
   function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
   function fmt(n, casas) { if (n === null || n === undefined || !isFinite(n)) return "—"; return n.toLocaleString("pt-BR", { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 }); }
 
-  // Coeficientes (log da razão de riscos) e sobrevida basal em 10 anos. Centralização: idade 60, PAS 120, colesterol 6 mmol/L, IMC 25.
-  var LAB = {
-    chd: { m: { age: 0.0719227, x: 0.2284944, sbp: 0.0132183, dm: 0.6410114, smk: 0.5638109, xAge: -0.0045806, sbpAge: -0.0001576, dmAge: -0.0124966, smkAge: -0.0182545, s0: 0.9540108 },
-           f: { age: 0.1020713, x: 0.2050377, sbp: 0.015823, dm: 1.070358, smk: 1.053223, xAge: -0.0051932, sbpAge: -0.0001378, dmAge: -0.0234174, smkAge: -0.0332666, s0: 0.9894159 } },
-    stroke: { m: { age: 0.0986578, x: 0.029526, sbp: 0.0222629, dm: 0.6268712, smk: 0.4981217, xAge: 0.00142, sbpAge: -0.0004147, dmAge: -0.026302, smkAge: -0.0150561, s0: 0.9849257 },
-              f: { age: 0.1056632, x: 0.0257782, sbp: 0.0206278, dm: 0.8581998, smk: 0.7443627, xAge: -0.0021387, sbpAge: -0.0004897, dmAge: -0.0209826, smkAge: -0.0200822, s0: 0.9890569 } }
-  };
-  var NONLAB = {
-    chd: { m: { age: 0.073593, x: 0.0337219, sbp: 0.0133937, smk: 0.5954767, xAge: -0.0010432, sbpAge: -0.0001837, smkAge: -0.0200831, s0: 0.9544258 },
-           f: { age: 0.1049418, x: 0.0257616, sbp: 0.016726, smk: 1.093132, xAge: -0.0006537, sbpAge: -0.0001966, smkAge: -0.0343739, s0: 0.9887124 } },
-    stroke: { m: { age: 0.097674, x: 0.0159518, sbp: 0.0227294, smk: 0.4999862, xAge: -0.0003516, sbpAge: -0.0004374, smkAge: -0.0153895, s0: 0.9848260 },
-              f: { age: 0.1046105, x: 0.0036406, sbp: 0.0216741, smk: 0.7399405, xAge: -0.0000129, sbpAge: -0.0005311, smkAge: -0.0203997, s0: 0.9885706 } }
-  };
-  // Recalibração [constante, inclinação] — região América Latina Tropical, 2017
-  var CAL = {
-    m: { lab: { chd: [-0.8861995935440063, 0.8525794744491577], stroke: [-1.0206325054168701, 0.606601893901825] }, nonlab: { chd: [-0.8524379730224609, 0.9414605498313904], stroke: [-1.054226040840149, 0.5955473184585571] } },
-    f: { lab: { chd: [-1.1042664051055908, 0.6739416122436523], stroke: [-1.4410560131072998, 0.5095553994178772] }, nonlab: { chd: [-1.0668799877166748, 0.712387204170227], stroke: [-1.365731954574585, 0.524005651473999] } }
-  };
-  var MGDL_POR_MMOL = 38.67;
-
-  function bruto(b, a, x, sbp, smk, dm) {
-    var lp = b.age * a + b.x * x + b.sbp * sbp + b.smk * smk + b.xAge * x * a + b.sbpAge * sbp * a + b.smkAge * smk * a;
-    if (b.dm !== undefined) lp += b.dm * dm + b.dmAge * dm * a;
-    return 1 - Math.pow(b.s0, Math.exp(lp));
-  }
-  function recal(p, c) { return 1 - Math.exp(-Math.exp(c[0] + c[1] * Math.log(-Math.log(1 - p)))); }
-  // Risco em 10 anos (proporção). x: { modelo: "lab"|"nonlab", sexo: "m"|"f", idade, pas, colMmol|imc, fuma, dm }. cal opcional (testes).
-  function riscoOMS(x, cal) {
-    var T = x.modelo === "lab" ? LAB : NONLAB, c = cal ? cal[x.modelo] : CAL[x.sexo][x.modelo];
-    var a = x.idade - 60, s = x.pas - 120, v = x.modelo === "lab" ? x.colMmol - 6 : x.imc - 25, smk = x.fuma ? 1 : 0, dm = x.dm ? 1 : 0;
-    var pc = recal(bruto(T.chd[x.sexo], a, v, s, smk, dm), c.chd), ps = recal(bruto(T.stroke[x.sexo], a, v, s, smk, dm), c.stroke);
-    return 1 - (1 - pc) * (1 - ps);
-  }
 
   // PREVENT, modelo básico, evento aterosclerótico em 10 anos [E]. Ordem dos termos: idade/10; não-HDL; HDL/0,3; PAS<110; PAS≥110; DM; tabagismo;
   // IMC<30; IMC≥30; TFGe<60; TFGe≥60; anti-hipertensivo; estatina; anti-HAS×PAS≥110; estatina×não-HDL; idade×não-HDL; idade×HDL; idade×PAS≥110;
@@ -295,102 +222,57 @@ var RiscoCV = (function () {
     if (r.cat !== null && !e.dcv) r.alertas.push("Não avaliados nesta tela: aterosclerose subclínica, escore de cálcio e lipoproteína(a), que também podem elevar a categoria.");
     return r;
   }
-  // Valores informados × referência. ok: true, false ou null (sem referência ou sem valor).
-  function referencias(e, c, k, sb) {
-    var L = [], v = function (x) { return num(x); }, cat = sb.cat ? CAT[sb.cat] : null;
-    var add = function (nome, val, txt, ref, fonte, ok) { L.push({ nome: nome, valor: val === null ? "—" : txt, ref: ref, fonte: fonte, ok: val === null ? null : ok }); };
-    var m = k.definido ? metas(k.alto) : null, s = v(e.pas), d = v(e.pad);
-    add("PA sistólica", s, fmt(s) + " mmHg", "ideal < 120" + (m ? "; meta " + m.pa.replace(" mmHg", "").replace("/" + m.paLim[1], "") : ""), "C", s !== null && s < (m ? m.paLim[0] : 120));
-    add("PA diastólica", d, fmt(d) + " mmHg", "ideal < 80" + (m ? "; meta < " + m.paLim[1] : ""), "C", d !== null && d < (m ? m.paLim[1] : 80));
-    add("Colesterol total", v(e.col), fmt(v(e.col)) + " mg/dL", "< 190 mg/dL", "D", v(e.col) < 190);
-    add("HDL-c", v(e.hdl), fmt(v(e.hdl)) + " mg/dL", "> 40 mg/dL", "D", v(e.hdl) > 40);
-    add("LDL-c", v(e.ldl), fmt(v(e.ldl)) + " mg/dL", cat ? cat.ldl + " (risco " + cat.nome.toLowerCase() + ")" : "conforme a categoria de risco", "D", cat ? v(e.ldl) < cat.ldlLim : null);
-    add("Não-HDL-c", sb.naoHdl, fmt(sb.naoHdl) + " mg/dL", cat ? cat.naoHdl + " (risco " + cat.nome.toLowerCase() + ")" : "conforme a categoria de risco", "D", cat ? sb.naoHdl < cat.nhLim : null);
-    add("TFGe", v(e.tfg), fmt(v(e.tfg)) + " mL/min/1,73 m²", "≥ 60 (abaixo disso, por mais de 3 meses: DRC)", "C", v(e.tfg) >= 60);
-    add("IMC", c.imc, fmt(c.imc, 1) + " kg/m²", "18,5 a 24,9 kg/m²", "C", c.imc !== null && c.imc >= 18.5 && c.imc < 25);
-    add("Circunferência abdominal", v(e.cintura), fmt(v(e.cintura), 1) + " cm", "sem ponto de corte nas fontes desta ferramenta", "—", null);
-    return L;
-  }
-
-  // Leitura dos campos e escolha do modelo
-  function calcular(e) {
-    var idade = num(e.idade), pas = num(e.pas), col = num(e.col), peso = num(e.peso), alt = num(e.altura);
-    var r = { risco: null, modelo: null, imc: null, rce: null, falta: [], alertas: [] };
+  // Antropometria: só as contas, sem classificação (a diretriz não traz pontos de corte de circunferência).
+  function antropometria(e) {
+    var peso = num(e.peso), alt = num(e.altura), cin = num(e.cintura), r = { imc: null, rce: null };
     if (peso !== null && alt !== null && peso > 0 && alt > 0) r.imc = peso / Math.pow(alt / 100, 2);
-    var cin = num(e.cintura); if (cin !== null && alt !== null && cin > 0 && alt > 0) r.rce = cin / alt; // relação cintura-estatura: só a divisão, sem classificação
-    if (e.sexo !== "m" && e.sexo !== "f") r.falta.push("sexo");
-    if (idade === null) r.falta.push("idade");
-    if (pas === null) r.falta.push("PA sistólica");
-    if (col === null && r.imc === null) r.falta.push("colesterol total ou peso e altura");
-    if (r.falta.length) return r;
-    if (idade < 40 || idade > 80) { r.alertas.push("Os modelos da OMS foram desenvolvidos para 40 a 80 anos; fora dessa faixa o escore não é calculado."); return r; }
-    if (pas < 70 || pas > 250) r.alertas.push("PA sistólica fora do intervalo usual (70 a 250 mmHg): conferir o valor.");
-    if (col !== null) {
-      r.modelo = "lab"; var mm = col / MGDL_POR_MMOL;
-      if (mm < 2 || mm > 12) r.alertas.push("Colesterol total fora do intervalo usual (77 a 464 mg/dL): conferir o valor.");
-      r.risco = riscoOMS({ modelo: "lab", sexo: e.sexo, idade: idade, pas: pas, colMmol: mm, fuma: !!e.fuma, dm: !!e.dm });
-    } else {
-      r.modelo = "nonlab";
-      if (r.imc < 12 || r.imc > 60) r.alertas.push("IMC fora do intervalo usual (12 a 60 kg/m²): conferir peso e altura.");
-      r.risco = riscoOMS({ modelo: "nonlab", sexo: e.sexo, idade: idade, pas: pas, imc: r.imc, fuma: !!e.fuma });
-      if (e.dm) r.alertas.push("O modelo sem laboratório não inclui o diabetes no cálculo; a classificação de alto risco abaixo considera o diabetes.");
-    }
+    if (cin !== null && alt !== null && cin > 0 && alt > 0) r.rce = cin / alt;
     return r;
   }
-
-  // Classificação HEARTS 2.0: alto risco com qualquer condição ou escore ≥ 10% [C]
-  function classificar(e, risco) {
-    var m = [];
-    if (e.dcv) m.push("doença cardiovascular estabelecida"); if (e.drc) m.push("doença renal crônica"); if (e.dm) m.push("diabetes mellitus");
-    if (risco !== null && risco !== undefined && risco >= 0.10) m.push("escore de risco ≥ 10%");
-    var definido = m.length > 0 || (risco !== null && risco !== undefined);
-    return { alto: m.length > 0, motivos: m, definido: definido,
-      grupo: e.dcv ? "dcv" : (e.dm || e.drc) ? "dmdrc" : (risco !== null && risco !== undefined && risco >= 0.10) ? "escore" : null };
+  // Perímetro da cintura: Quadro 3 do PCDT de Sobrepeso e Obesidade [F], pontos de corte fixos por sexo
+  // (80/88 cm em mulheres; 94/102 cm em homens — primeira linha do quadro; as demais linhas não são usadas).
+  var CINTURA = { f: { elev: 80, sig: 88 }, m: { elev: 94, sig: 102 } };
+  function cintura(e) {
+    var c = num(e.cintura), q = CINTURA[e.sexo], r = { nivel: null, rotulo: null, ref: null };
+    if (!q) return r;
+    r.ref = "< " + fmt(q.elev) + " cm";
+    if (c === null || c <= 0) return r;
+    if (c >= q.sig) { r.nivel = 2; r.rotulo = "risco cardiovascular significativamente elevado (≥ " + fmt(q.sig) + " cm)"; }
+    else if (c >= q.elev) { r.nivel = 1; r.rotulo = "risco cardiovascular elevado (≥ " + fmt(q.elev) + " cm)"; }
+    else { r.nivel = 0; r.rotulo = "abaixo do ponto de corte (< " + fmt(q.elev) + " cm)"; }
+    return r;
   }
-  function metas(alto) {
-    return { diagnostico: alto ? "≥ 130/80 mmHg" : "≥ 140/90 mmHg", pa: alto ? "< 130/80 mmHg" : "< 140/90 mmHg", paLim: alto ? [130, 80] : [140, 90],
-      ldl: alto ? "< 70 mg/dL" : "< 100 mg/dL", retorno: alto ? "a cada 3 meses" : "a cada 6 meses" };
-  }
-  function pressaoNaMeta(pas, pad, alto) {
-    var s = num(pas), d = num(pad); if (s === null) return null; var l = metas(alto).paLim;
-    return s < l[0] && (d === null || d < l[1]);
+  // Valores informados × referência da Tabela 3.1 [D]. ok: true, false ou null (sem valor ou sem categoria).
+  function referencias(e, sb) {
+    var L = [], cat = sb.cat ? CAT[sb.cat] : null, v = function (x) { return num(x); };
+    var add = function (nome, val, ref, ok) { L.push({ nome: nome, valor: val === null ? "—" : fmt(val) + " mg/dL", ref: ref, ok: val === null ? null : ok }); };
+    add("Colesterol total", v(e.col), "< 190 mg/dL", v(e.col) < 190);
+    add("HDL-c", v(e.hdl), "> 40 mg/dL", v(e.hdl) > 40);
+    add("LDL-c", v(e.ldl), cat ? cat.ldl + " (risco " + cat.nome.toLowerCase() + ")" : "conforme a categoria de risco", cat ? v(e.ldl) < cat.ldlLim : null);
+    add("Não-HDL-c", sb.naoHdl, cat ? cat.naoHdl + " (risco " + cat.nome.toLowerCase() + ")" : "conforme a categoria de risco", cat ? sb.naoHdl < cat.nhLim : null);
+    var ci = cintura(e), cv = v(e.cintura);
+    L.push({ nome: "Circunferência abdominal", valor: cv === null ? "—" : fmt(cv, 1) + " cm", ref: ci.ref ? ci.ref + " (PCDT de obesidade)" : "mulher < 80 cm; homem < 94 cm", ok: ci.nivel === null ? null : ci.nivel === 0 });
+    return L;
   }
   // Texto para o prontuário: só dados informados e resultado; campos em branco são omitidos. Sem tratamento.
-  function texto(e, c, k, sb) {
-    var L = ["AVALIAÇÃO DE RISCO CARDIOVASCULAR (OMS 2019/HEARTS 2.0 E PREVENT/SBC 2025)"], a = [], v = function (x) { return num(x) !== null; }, sn = function (b) { return b ? "SIM" : "NÃO"; };
-    if (v(e.idade)) a.push("IDADE: " + fmt(num(e.idade)) + " ANOS"); if (e.sexo) a.push("SEXO: " + (e.sexo === "m" ? "MASCULINO" : "FEMININO")); if (a.length) L.push(a.join(" | "));
-    if (v(e.pas)) L.push("PA: " + fmt(num(e.pas)) + (v(e.pad) ? "/" + fmt(num(e.pad)) : " (SISTÓLICA)") + " MMHG (REF. IDEAL < 120/80)");
-    a = []; if (v(e.col)) a.push("CT: " + fmt(num(e.col)) + " MG/DL (REF. < 190)"); if (v(e.hdl)) a.push("HDL-C: " + fmt(num(e.hdl)) + " MG/DL (REF. > 40)"); if (v(e.ldl)) a.push("LDL-C: " + fmt(num(e.ldl)) + " MG/DL"); if (sb && sb.naoHdl !== null) a.push("NÃO-HDL-C: " + fmt(sb.naoHdl) + " MG/DL"); if (a.length) L.push(a.join(" | "));
-    if (v(e.tfg)) L.push("TFGE: " + fmt(num(e.tfg)) + " ML/MIN/1,73 M² (REF. ≥ 60)");
-    a = []; if (v(e.peso)) a.push("PESO: " + fmt(num(e.peso), 1) + " KG"); if (v(e.altura)) a.push("ALTURA: " + fmt(num(e.altura)) + " CM"); if (c.imc !== null) a.push("IMC: " + fmt(c.imc, 1) + " KG/M² (REF. 18,5 A 24,9)"); if (a.length) L.push(a.join(" | "));
-    if (v(e.cintura)) L.push("CIRCUNFERÊNCIA ABDOMINAL: " + fmt(num(e.cintura), 1) + " CM" + (c.rce !== null ? " | RELAÇÃO CINTURA-ESTATURA: " + fmt(c.rce, 2) : ""));
-    L.push("TABAGISMO: " + sn(e.fuma) + " | DIABETES: " + sn(e.dm) + " | DCV ESTABELECIDA: " + sn(e.dcv) + " | DRC: " + sn(e.drc) + " | ANTI-HIPERTENSIVO: " + sn(e.antihas) + " | ESTATINA: " + sn(e.estatina));
-    L.push("ESCORE OMS, RISCO EM 10 ANOS: " + (c.risco === null ? "NÃO CALCULADO" : fmt(c.risco * 100, 1) + "% (MODELO " + (c.modelo === "lab" ? "COM" : "SEM") + " LABORATÓRIO; ALTO RISCO SE ≥ 10%)"));
-    if (k.definido) {
-      var m = metas(k.alto), na = pressaoNaMeta(e.pas, e.pad, k.alto);
-      L.push("CLASSIFICAÇÃO HEARTS: " + (k.alto ? "ALTO RISCO (" + k.motivos.join("; ").toUpperCase() + ")" : "SEM ALTO RISCO"));
-      L.push("META DE PA: " + m.pa.toUpperCase() + (na === null ? "" : na ? " (PA INFORMADA DENTRO DA META)" : " (PA INFORMADA ACIMA DA META)"));
-      L.push("ACOMPANHAMENTO (HEARTS): " + m.retorno.toUpperCase());
-    }
-    if (sb) {
-      if (sb.risco !== null) L.push("ESCORE PREVENT, EVENTO ATEROSCLERÓTICO EM 10 ANOS: " + fmt(sb.risco * 100, 1) + "% (BAIXO < 5%; INTERMEDIÁRIO 5 A < 20%; ALTO ≥ 20%)");
-      if (sb.cat !== null) {
-        L.push("CATEGORIA DE RISCO SBC 2025: " + CAT[sb.cat].nome.toUpperCase() + " (" + sb.motivos.join("; ").toUpperCase() + ")");
-        L.push("METAS SBC: LDL-C " + CAT[sb.cat].ldl.toUpperCase() + " | NÃO-HDL-C " + CAT[sb.cat].naoHdl.toUpperCase());
-      }
-    }
+  function texto(e, sb) {
+    var L = ["ESTRATIFICAÇÃO DE RISCO CARDIOVASCULAR (SBC 2025)"], a = [], v = function (x) { return num(x) !== null; }, an = antropometria(e), cat = sb.cat ? CAT[sb.cat] : null;
+    if (v(e.idade)) a.push("IDADE: " + fmt(num(e.idade)) + " ANOS"); if (e.sexo) a.push("SEXO: " + (e.sexo === "m" ? "MASCULINO" : "FEMININO"));
+    if (v(e.pas)) a.push("PA: " + fmt(num(e.pas)) + (v(e.pad) ? "/" + fmt(num(e.pad)) : " (SISTÓLICA)") + " MMHG"); if (a.length) L.push(a.join(" | "));
+    a = []; if (v(e.col)) a.push("CT: " + fmt(num(e.col)) + " (REF. < 190)"); if (v(e.hdl)) a.push("HDL-C: " + fmt(num(e.hdl)) + " (REF. > 40)"); if (v(e.ldl)) a.push("LDL-C: " + fmt(num(e.ldl))); if (sb.naoHdl !== null) a.push("NÃO-HDL-C: " + fmt(sb.naoHdl));
+    if (a.length) L.push(a.join(" | ") + " MG/DL");
+    a = []; if (v(e.tfg)) a.push("TFGE: " + fmt(num(e.tfg)) + " ML/MIN/1,73 M²"); if (an.imc !== null) a.push("IMC: " + fmt(an.imc, 1) + " KG/M²"); if (v(e.cintura)) a.push("CIRCUNFERÊNCIA ABDOMINAL: " + fmt(num(e.cintura), 1) + " CM" + (cintura(e).ref ? " (REF. " + cintura(e).ref.toUpperCase() + ")" : "")); if (a.length) L.push(a.join(" | "));
+    var ci = cintura(e); if (ci.nivel !== null) L.push("MARCADOR DE RISCO CARDIOMETABÓLICO (CIRCUNFERÊNCIA ABDOMINAL): " + ci.rotulo.toUpperCase());
+    a = []; if (e.fuma) a.push("TABAGISMO"); if (e.dm) a.push("DM2"); if (e.antihas) a.push("ANTI-HIPERTENSIVO"); if (e.estatina) a.push("ESTATINA"); if (e.dcv) a.push("DOENÇA ATEROSCLERÓTICA OU EVENTO PRÉVIO"); if (e.agravante) a.push("FATOR AGRAVANTE");
+    L.push("FATORES: " + (a.length ? a.join(", ") : "NENHUM ASSINALADO"));
+    if (sb.risco !== null) L.push("ESCORE PREVENT (EVENTO ATEROSCLERÓTICO EM 10 ANOS): " + fmt(sb.risco * 100, 1) + "%");
+    if (cat) {
+      L.push("CATEGORIA DE RISCO: " + cat.nome.toUpperCase() + " (" + sb.motivos.join("; ").toUpperCase() + ")");
+      L.push("METAS: LDL-C " + cat.ldl.toUpperCase() + " | NÃO-HDL-C " + cat.naoHdl.toUpperCase());
+    } else L.push("CATEGORIA DE RISCO: NÃO DEFINIDA (DADOS INSUFICIENTES)");
     return L.join("\n");
   }
-  var TRATAMENTO = [
-    { nome: "Atorvastatina", dcv: "80 mg/dia", dmdrc: "20 mg/dia", escore: "20 mg/dia" },
-    { nome: "Empagliflozina", dcv: "10 mg/dia", dmdrc: "10 mg/dia", escore: "—" },
-    { nome: "Ácido acetilsalicílico", dcv: "81 mg/dia", dmdrc: "—", escore: "—" }
-  ];
-  var PASSOS = ["Valsartana/anlodipino 160/5 mg, 1 comprimido", "Valsartana/anlodipino 320/10 mg, 1 comprimido", "Valsartana/anlodipino/hidroclorotiazida 320/10/25 mg, 1 comprimido", "Valsartana/anlodipino/hidroclorotiazida 320/10/25 mg, 1 comprimido + hidroclorotiazida 25 mg, 1 comprimido", "Valsartana/anlodipino/hidroclorotiazida 320/10/25 mg + hidroclorotiazida 25 mg + espironolactona 25 mg, ½ comprimido", "Encaminhar ao nível seguinte de atenção se a pressão não for controlada após um mês no passo 5"];
-  var IDEAIS = [["Pressão arterial", "< 120/80 mmHg"], ["Índice de massa corporal", "18,5 a 24,9 kg/m²"], ["Colesterol LDL", "< 100 mg/dL; < 70 mg/dL em alto risco"], ["Glicemia de jejum", "< 100 mg/dL"], ["Hemoglobina glicada", "< 5,7%; < 7% em pessoas com diabetes"], ["Relação albumina-creatinina urinária", "< 30 mg/g"]];
-  var SEGUIMENTO = [["Monitoramento de lipídios e glicose", "inicialmente e a cada 3 anos"], ["Função renal (TFGe, RAC e eletrólitos)", "inicialmente e a cada 3 anos"], ["ECG", "inicialmente e anualmente"], ["Fornecimento de medicamentos", "para 3 meses"], ["Vacinação contra influenza e covid-19", "anualmente"]];
-
-  return { FONTES: FONTES, LAB: LAB, NONLAB: NONLAB, CAL: CAL, MGDL_POR_MMOL: MGDL_POR_MMOL, TRATAMENTO: TRATAMENTO, PASSOS: PASSOS, IDEAIS: IDEAIS, SEGUIMENTO: SEGUIMENTO, num: num, invalido: invalido, fmt: fmt, riscoOMS: riscoOMS, calcular: calcular, classificar: classificar, metas: metas, pressaoNaMeta: pressaoNaMeta, texto: texto, PREV: PREV, CAT: CAT, prevent: prevent, sbc: sbc, referencias: referencias };
+  return { FONTES: FONTES, PREV: PREV, CAT: CAT, num: num, invalido: invalido, fmt: fmt, prevent: prevent, sbc: sbc, antropometria: antropometria, CINTURA: CINTURA, cintura: cintura, referencias: referencias, texto: texto };
 })();
 if (typeof module !== "undefined") module.exports = RiscoCV;
 </script>
@@ -399,49 +281,30 @@ if (typeof module !== "undefined") module.exports = RiscoCV;
 (function () {
   "use strict";
   var R = RiscoCV, $ = function (id) { return document.getElementById(id); }, sexo = null;
+  var NUMS = ["idade", "pas", "pad", "col", "hdl", "ldl", "tfg", "peso", "altura", "cintura"], CHK = ["fuma", "antihas", "estatina", "dm", "dcv", "agravante"];
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var linha = function (r, v, d) { return '<div class="r' + (d ? " destaque" : "") + '"><span>' + esc(r) + "</span><strong>" + esc(v) + "</strong></div>"; };
-  var aviso = function (t, alerta) { return '<div class="aviso' + (alerta ? " alerta" : "") + '">' + esc(t) + "</div>"; };
+  var aviso = function (t) { return '<div class="aviso">' + esc(t) + "</div>"; };
   $("refs").innerHTML = Object.keys(R.FONTES).map(function (k) { return "<li><strong>[" + k + "]</strong> " + esc(R.FONTES[k]) + "</li>"; }).join("");
-  $("passos").innerHTML = R.PASSOS.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
-  $("out_ideal").innerHTML = R.IDEAIS.map(function (i) { return linha(i[0], i[1]); }).join("");
 
   function desenhar() {
-    ["idade", "pas", "pad", "col", "hdl", "ldl", "tfg", "peso", "altura", "cintura"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(R.invalido($(id).value))); });
+    NUMS.forEach(function (id) { $(id).setAttribute("aria-invalid", String(R.invalido($(id).value))); });
     document.querySelectorAll("[data-sexo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.sexo === sexo)); });
-    var e = { idade: $("idade").value, sexo: sexo, pas: $("pas").value, col: $("col").value, peso: $("peso").value, altura: $("altura").value, cintura: $("cintura").value, pad: $("pad").value, hdl: $("hdl").value, ldl: $("ldl").value, tfg: $("tfg").value, antihas: $("antihas").checked, estatina: $("estatina").checked, agravante: $("agravante").checked, fuma: $("fuma").checked, dm: $("dm").checked, dcv: $("dcv").checked, drc: $("drc").checked };
-    var c = R.calcular(e), k = R.classificar(e, c.risco), m = R.metas(k.alto), sb = R.sbc(e);
-    $("risco").textContent = c.risco === null ? "—" : R.fmt(c.risco * 100, 1) + "%";
-    var fx = $("faixa"); fx.hidden = !k.definido; fx.className = "faixa" + (k.alto ? " alto" : ""); fx.textContent = k.alto ? "Alto risco" : "Sem alto risco";
-    $("out").innerHTML = linha("Modelo", c.modelo === "lab" ? "com laboratório (colesterol total)" : c.modelo === "nonlab" ? "sem laboratório (IMC)" : "—") + linha("IMC", c.imc === null ? "—" : R.fmt(c.imc, 1) + " kg/m²") + linha("Circunferência abdominal", R.num(e.cintura) === null ? "—" : R.fmt(R.num(e.cintura), 1) + " cm" + (c.rce !== null ? " · relação cintura-estatura " + R.fmt(c.rce, 2) : "")) + linha("Desfecho", "infarto, morte coronariana ou AVC, fatal ou não") + linha("Referência", "alto risco se ≥ 10% (HEARTS)");
-    var av = c.alertas.map(function (t) { return aviso(t); });
-    if (c.falta.length && (e.idade || e.pas || sexo)) av.unshift(aviso("Para calcular o escore da OMS, falta informar: " + c.falta.join("; ") + "."));
-    $("avisos").innerHTML = av.join("");
-
-    var na = R.pressaoNaMeta(e.pas, $("pad").value, k.alto);
-    $("out_class").innerHTML = linha("Classificação", !k.definido ? "—" : k.alto ? "Alto risco" : "Sem alto risco", true)
-      + linha("Motivo", k.motivos.length ? k.motivos.join("; ") : k.definido ? "sem condição de alto risco e escore < 10%" : "—")
-      + linha("Diagnóstico de hipertensão", k.definido ? m.diagnostico : "—") + linha("Meta de pressão arterial", k.definido ? m.pa : "—", true)
-      + linha("Pressão informada", na === null || !k.definido ? "—" : na ? "dentro da meta" : "acima da meta")
-      + linha("Meta de colesterol LDL (HEARTS)", k.definido ? m.ldl : "—") + linha("Hemoglobina glicada", e.dm ? "< 7% (diabetes)" : "< 5,7%") + linha("Intervalo mínimo de acompanhamento", k.definido ? m.retorno : "—");
-    var ac = [];
-    if (R.num(e.pas) >= 180 || R.num($("pad").value) >= 120) ac.push(aviso("PA sistólica ≥ 180 e/ou diastólica ≥ 120 mmHg: na hipertensão grave assintomática, a via clínica orienta seguir o protocolo de tratamento em vez de encaminhar diretamente à emergência.", true));
-    if (k.definido && !k.alto) ac.push(aviso("Sem indicação de tratamento complementar pela via clínica; manter as medidas de estilo de vida."));
-    $("av_class").innerHTML = ac.join("");
-    $("trat").innerHTML = R.TRATAMENTO.map(function (t) { return "<tr><td>" + esc(t.nome) + "</td>" + ["dcv", "dmdrc", "escore"].map(function (g) { return '<td class="' + (k.grupo === g && t[g] !== "—" ? "sim" : "") + '">' + esc(t[g]) + "</td>"; }).join("") + "</tr>"; }).join("");
+    var e = { sexo: sexo }; NUMS.forEach(function (id) { e[id] = $(id).value; }); CHK.forEach(function (id) { e[id] = $(id).checked; });
+    var sb = R.sbc(e), an = R.antropometria(e), ci = R.cintura(e), ct = sb.cat ? R.CAT[sb.cat] : null;
     $("risco_sbc").textContent = sb.risco === null ? "—" : R.fmt(sb.risco * 100, 1) + "%";
-    var fs = $("faixa_sbc"); fs.hidden = sb.cat === null; fs.className = "faixa" + (sb.cat === "alto" || sb.cat === "muitoalto" ? " alto" : ""); fs.textContent = sb.cat ? "Risco " + R.CAT[sb.cat].nome.toLowerCase() : "";
-    var ct = sb.cat ? R.CAT[sb.cat] : null;
+    var fs = $("faixa_sbc"); fs.hidden = !ct; fs.className = "faixa" + (sb.cat === "alto" || sb.cat === "muitoalto" ? " alto" : ""); fs.textContent = ct ? "Risco " + ct.nome.toLowerCase() : "";
     $("out_sbc").innerHTML = linha("Categoria de risco", ct ? ct.nome : "—", true) + linha("Critério", sb.motivos.length ? sb.motivos.join("; ") : "—") + linha("Faixas do escore", "baixo < 5% · intermediário 5 a < 20% · alto ≥ 20%")
-      + linha("Meta de LDL-c", ct ? ct.ldl : "—", true) + linha("Meta de não-HDL-c", ct ? ct.naoHdl : "—") + linha("Não-HDL-c calculado", sb.naoHdl === null ? "—" : R.fmt(sb.naoHdl) + " mg/dL");
-    var as = sb.alertas.map(function (t) { return aviso(t); });
-    if (sb.falta.length && (e.idade || e.pas || sexo)) as.unshift(aviso("Para calcular o PREVENT, falta informar: " + sb.falta.join("; ") + "."));
+      + linha("Meta de LDL-c", ct ? ct.ldl : "—", true) + linha("Meta de não-HDL-c", ct ? ct.naoHdl : "—") + linha("Não-HDL-c calculado", sb.naoHdl === null ? "—" : R.fmt(sb.naoHdl) + " mg/dL")
+      + linha("IMC", an.imc === null ? "—" : R.fmt(an.imc, 1) + " kg/m²") + linha("Circunferência abdominal", R.num(e.cintura) === null ? "—" : R.fmt(R.num(e.cintura), 1) + " cm" + (an.rce !== null ? " · cintura/estatura " + R.fmt(an.rce, 2) : ""))
+      + linha("Marcador de risco cardiometabólico", ci.nivel === null ? "—" : ci.rotulo.charAt(0).toUpperCase() + ci.rotulo.slice(1));
+    var preenchido = sexo || NUMS.some(function (id) { return $(id).value.trim() !== ""; }) || CHK.some(function (id) { return $(id).checked; });
+    var as = sb.alertas.map(aviso);
+    if (sb.falta.length && preenchido) as.unshift(aviso("Para calcular o escore, falta informar: " + sb.falta.join("; ") + "."));
     $("av_sbc").innerHTML = as.join("");
-    $("refs_tab").innerHTML = R.referencias(e, c, k, sb).map(function (x) { return "<tr><td>" + esc(x.nome) + "</td><td" + (x.ok === false ? ' class="sim"' : "") + ">" + esc(x.valor) + (x.ok === false ? " ▲" : "") + "</td><td>" + esc(x.ref) + "</td><td>" + (x.fonte === "—" ? "—" : "[" + x.fonte + "]") + "</td></tr>"; }).join("");
-    var vazio = !sexo && ["idade", "pas", "pad", "col", "hdl", "ldl", "tfg", "peso", "altura", "cintura"].every(function (id) { return $(id).value.trim() === ""; }) && !e.fuma && !e.dm && !e.dcv && !e.drc && !e.antihas && !e.estatina && !e.agravante;
-    if (document.activeElement !== $("texto")) $("texto").value = vazio ? "" : R.texto(e, c, k, sb);
+    $("refs_tab").innerHTML = R.referencias(e, sb).map(function (x) { return "<tr><td>" + esc(x.nome) + "</td><td" + (x.ok === false ? ' class="sim"' : "") + ">" + esc(x.valor) + (x.ok === false ? " ▲" : "") + "</td><td>" + esc(x.ref) + "</td></tr>"; }).join("");
+    if (document.activeElement !== $("texto")) $("texto").value = preenchido ? R.texto(e, sb) : "";
     $("copiado").textContent = "";
-    $("out_seg").innerHTML = linha("Intervalo mínimo de acompanhamento", k.definido ? m.retorno : "6 meses sem alto risco; 3 meses em alto risco") + R.SEGUIMENTO.map(function (i) { return linha(i[0], i[1]); }).join("");
   }
 
   $("form").addEventListener("input", function (ev) { if (ev.target.id !== "texto") desenhar(); }); $("form").addEventListener("change", function (ev) { if (ev.target.id !== "texto") desenhar(); });
