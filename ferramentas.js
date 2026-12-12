@@ -36,5 +36,14 @@ self.FERRAMENTAS = [
     finalidade: "Fluxograma",
     status: "disponivel",
     arquivos: ["index.html"]
+  },
+  {
+    id: "hidratacao-esporte",
+    titulo: "Hidratação no esporte",
+    descricao: "Teste de sudorese, plano de hidratação e sódio por prova e folha de orientação para impressão.",
+    especialidade: "Medicina do Esporte",
+    finalidade: "Calculadora",
+    status: "disponivel",
+    arquivos: ["index.html"]
   }
 ];
