@@ -103,8 +103,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
       <div><label for="hoje">Data da consulta</label><input id="hoje" type="date"></div>
       <div><label for="dum">Última menstruação <small>DUM</small></label><input id="dum" type="date"></div>
       <div><label for="usg_data">Data da ultrassonografia</label><input id="usg_data" type="date"></div>
-      <div><label for="usg_sem">IG na ultrassonografia <small>semanas</small></label><input id="usg_sem" inputmode="numeric"></div>
-      <div><label for="usg_dias">IG na ultrassonografia <small>dias</small></label><input id="usg_dias" inputmode="numeric"></div>
+      <div><label for="usg_ig">IG na ultrassonografia <small>semanas+dias · ex.: 8+3</small></label><input id="usg_ig" inputmode="text" placeholder="8+3"></div>
       <div><label>Datar por</label><div class="seg"><button type="button" class="botao claro" data-base="dum" tabindex="-1">DUM</button><button type="button" class="botao claro" data-base="usg" tabindex="-1">Ultrassonografia</button></div></div>
     </div>
     <div class="res" id="out_ig" style="margin-top:16px"></div>
@@ -190,15 +189,23 @@ var PreNatal = (function () {
   // Datas como número de dias (UTC), para não depender de fuso horário
   function dia(s) { if (!s) return null; var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim()); if (!m) return null; var t = Date.UTC(+m[1], +m[2] - 1, +m[3]); var d = new Date(t); if (d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null; return Math.round(t / DIA); }
   function dataBR(n) { if (n === null) return "—"; var d = new Date(n * DIA); var z = function (x) { return (x < 10 ? "0" : "") + x; }; return z(d.getUTCDate()) + "/" + z(d.getUTCMonth() + 1) + "/" + d.getUTCFullYear(); }
+  // Idade gestacional no formato semanas+dias: "8+3", "8 + 3", "8s3d", "8 3" ou apenas "8". Devolve dias ou null.
+  function igLer(v) {
+    if (v === null || v === undefined) return null; var t = String(v).trim().toLowerCase(); if (t === "") return null;
+    var m = /^(\d{1,2})\s*(?:\+|s|sem|semanas|\s)\s*(\d)\s*(?:d|dias?)?$/.exec(t) || /^(\d{1,2})\s*(?:s|sem|semanas)?$/.exec(t);
+    if (!m) return null; var sem = +m[1], dd = m[2] === undefined ? 0 : +m[2];
+    if (sem > 42 || dd > 6) return null; return sem * 7 + dd;
+  }
+  function igCurta(d) { return d === null || d === undefined ? "—" : Math.floor(d / 7) + "+" + (d % 7); }
   function igTexto(d) { if (d === null) return "—"; var s = Math.floor(d / 7), r = d % 7; return s + (s === 1 ? " semana" : " semanas") + (r ? " e " + r + (r === 1 ? " dia" : " dias") : ""); }
 
   // Datação: devolve o dia zero (equivalente à DUM), a IG em dias na consulta e a DPP
   function datar(x) {
-    var hoje = dia(x.hoje), dum = dia(x.dum), ud = dia(x.usgData), us = num(x.usgSem), udd = num(x.usgDias);
+    var hoje = dia(x.hoje), dum = dia(x.dum), ud = dia(x.usgData), ui = igLer(x.usgIg);
     var r = { base: null, zero: null, igDias: null, dpp: null, tri: null, alertas: [] };
-    var temDum = dum !== null, temUsg = ud !== null && us !== null;
-    var zeroUsg = temUsg ? ud - (us * 7 + (udd || 0)) : null;
-    if (temUsg && (us > 42 || (udd !== null && udd > 6))) { r.alertas.push("Idade gestacional da ultrassonografia fora do intervalo (0 a 42 semanas; dias de 0 a 6)."); temUsg = false; }
+    var temDum = dum !== null, temUsg = ud !== null && ui !== null;
+    var zeroUsg = temUsg ? ud - ui : null;
+    if (ud !== null && ui === null && x.usgIg !== undefined && String(x.usgIg).trim() !== "") r.alertas.push("Idade gestacional da ultrassonografia não reconhecida. Use semanas+dias, por exemplo 8+3 (0 a 42 semanas; dias de 0 a 6).");
     var base = x.base === "usg" && temUsg ? "usg" : x.base === "dum" && temDum ? "dum" : temDum ? "dum" : temUsg ? "usg" : null;
     if (!base) return r;
     r.base = base; r.zero = base === "dum" ? dum : zeroUsg; r.dpp = r.zero + 280;
@@ -327,7 +334,7 @@ var PreNatal = (function () {
     medicacoes: ["Ácido fólico 0,4 mg/dia (40 gotas), durante toda a gestação", "Sulfato ferroso: 40 mg de ferro elementar/dia até o final da gravidez", "Carbonato de cálcio: 2 comprimidos de 1.250 mg/dia, da 12ª semana até o parto"]
   };
 
-  return { FONTES: FONTES, MARCOS: MARCOS, GANHO: GANHO, AAS_ALTO: AAS_ALTO, AAS_MOD: AAS_MOD, ROTINA: ROTINA, TSH: TSH, num: num, invalido: invalido, fmt: fmt, dia: dia, dataBR: dataBR, igTexto: igTexto, datar: datar, retorno: retorno, marcos: marcos, peso: peso, pressao: pressao, glicemiaJejum: glicemiaJejum, totg: totg, hemoglobina: hemoglobina, tsh: tsh, aas: aas };
+  return { FONTES: FONTES, MARCOS: MARCOS, GANHO: GANHO, AAS_ALTO: AAS_ALTO, AAS_MOD: AAS_MOD, ROTINA: ROTINA, TSH: TSH, num: num, invalido: invalido, fmt: fmt, dia: dia, dataBR: dataBR, igLer: igLer, igCurta: igCurta, igTexto: igTexto, datar: datar, retorno: retorno, marcos: marcos, peso: peso, pressao: pressao, glicemiaJejum: glicemiaJejum, totg: totg, hemoglobina: hemoglobina, tsh: tsh, aas: aas };
 })();
 if (typeof module !== "undefined") module.exports = PreNatal;
 </script>
@@ -354,11 +361,12 @@ if (typeof module !== "undefined") module.exports = PreNatal;
   }
 
   function desenhar() {
-    ["usg_sem", "usg_dias", "idade", "altura", "peso_pre", "peso", "pas", "pad", "hb", "tsh", "gj", "t0", "t1", "t2"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(P.invalido($(id).value))); });
-    var d = P.datar({ hoje: $("hoje").value, dum: $("dum").value, usgData: $("usg_data").value, usgSem: $("usg_sem").value, usgDias: $("usg_dias").value, base: base });
+    ["idade", "altura", "peso_pre", "peso", "pas", "pad", "hb", "tsh", "gj", "t0", "t1", "t2"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(P.invalido($(id).value))); });
+    $("usg_ig").setAttribute("aria-invalid", String($("usg_ig").value.trim() !== "" && P.igLer($("usg_ig").value) === null));
+    var d = P.datar({ hoje: $("hoje").value, dum: $("dum").value, usgData: $("usg_data").value, usgIg: $("usg_ig").value, base: base });
     document.querySelectorAll("[data-base]").forEach(function (b) { b.setAttribute("aria-pressed", String(d.base === b.dataset.base)); });
     var h = "";
-    h += linha("Idade gestacional na consulta", P.igTexto(d.igDias), true);
+    h += linha("Idade gestacional na consulta", d.igDias === null ? "—" : P.igCurta(d.igDias) + " (" + P.igTexto(d.igDias) + ")", true);
     h += linha("Data provável do parto", P.dataBR(d.dpp), true);
     h += linha("Trimestre", d.tri ? d.tri + "º" : "—");
     h += linha("Datação usada", d.base === "dum" ? "DUM" : d.base === "usg" ? "Ultrassonografia" : "—");

@@ -5,6 +5,7 @@ Calculadora de apoio à consulta de pré-natal na UBS. Arquivo único (`index.ht
 ## O que calcula
 
 - **Datação:** idade gestacional na data da consulta e data provável do parto, pela DUM ou por ultrassonografia (data do exame + idade gestacional no exame). DPP = dia zero + 280 dias.
+- **Formato da idade gestacional:** semanas+dias (por exemplo, 8+3 = 8 semanas e 3 dias), tanto na entrada da ultrassonografia quanto no resultado. A entrada aceita também "8s3d", "8 3" ou só "8".
 - **Trimestre:** até 13 semanas e 6 dias; 14 a 27 semanas e 6 dias; 28 semanas em diante.
 - **Retorno:** mensal até a 28ª semana; quinzenal da 28ª à 36ª; semanal da 36ª à 41ª.
 - **Marcos com data:** 15 marcos do protocolo (exames, vacinas, medicações, encaminhamentos).
