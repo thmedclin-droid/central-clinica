@@ -71,6 +71,8 @@ As três ferramentas vieram do pacote `Central_Clinica_GitHub.zip` e foram manti
 node --test testes/nutrologia.teste.js
 node testes/portal.teste.js
 node testes/ferramentas.teste.js
+node --test testes/hidratacao.teste.js
+node testes/hidratacao-navegador.teste.js
 ```
 
 ## Pendências
