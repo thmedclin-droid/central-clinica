@@ -37,6 +37,22 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
   await p.fill('#f_int', '20');
   ok((await p.locator('#folha').innerText()).includes('283 mL a cada 20 minutos'), 'folha: intervalo entre goles editável');
 
+  // Sugestões (atalhos): só valores já calculados
+  const sug = await p.locator('#p1_sug').innerText();
+  ok(sug.includes('piso 812') && sug.includes('meio 956') && sug.includes('teto 1.100'), 'sugestões de ingestão: piso, meio e teto calculados');
+  await p.click('#p1_sug .chip:has-text("teto")');
+  ok(await p.inputValue('#p1_ing') === '1100' && !(await p.locator('#p1_avisos').innerText()).includes('acima do teto'), 'sugestão "teto" preenche a ingestão sem alerta');
+  await p.click('#p1_sug .chip:has-text("piso")');
+  ok(await p.inputValue('#p1_ing') === '812' && !(await p.locator('#p1_avisos').innerText()).includes('abaixo do piso'), 'sugestão "piso" preenche a ingestão sem alerta');
+  await p.fill('#p1_ing', '850');
+  await p.click('[data-alvo="f_int"][data-valor="10"]');
+  ok((await p.locator('#folha').innerText()).includes('142 mL a cada 10 minutos'), 'sugestão de intervalo entre goles');
+  await p.fill('#f_int', '20');
+  await p.click('#obs_sug .chip >> nth=0'); await p.click('#obs_sug .chip >> nth=0'); await p.click('#obs_sug .chip >> nth=1');
+  ok((await p.inputValue('#f_obs')) === 'Testar esta estratégia em treinos longos antes da prova.\nPesar-se antes e depois da prova, nas mesmas condições.', 'frases de observação: inseridas sem repetir');
+  ok(await p.locator('#p1_mod').getAttribute('list') === 'dl_mod' && await p.locator('#dl_clima option').count() === 4, 'listas de modalidade e clima');
+  ok(await p.locator('#p2_sug .chip').count() === 0, 'prova vazia: sem sugestões');
+
   // Impressão: só a folha
   await p.emulateMedia({ media: 'print' });
   ok(await p.locator('#folha').isVisible() && !(await p.locator('#t_out').isVisible()) && !(await p.locator('#p1_avisos').isVisible()) && !(await p.locator('#limpar').isVisible()), 'impressão: só a folha, sem cálculos nem alertas');

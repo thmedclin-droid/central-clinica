@@ -82,6 +82,9 @@ test('Alertas da prova: teto, piso, taxa ajustada, zona e fatores de risco', () 
   assert.ok(acima.alertas.some(a => a.texto.includes('Zona do teste (Z3) diferente da zona prevista (Z2)')));
   assert.deepEqual(Array.from(acima.riscos), ['prova acima de 240 min', 'sexo feminino', 'uso de AINE', 'ganho de peso prévio em prova']);
   assert.ok(H.calcProva({ duracao: '300', peso: '72', ingestao: '500' }, ctx).alertas.some(a => a.texto.includes('abaixo do piso')));
+  const just = H.calcProva({ duracao: '300', peso: '72', ingestao: '812' }, { taxaTeste: 2.2000000000000030 / 2 });
+  assert.ok(!just.alertas.some(a => a.texto.includes('abaixo do piso')), 'ingestão igual ao piso exibido não gera alerta');
+  assert.ok(!H.calcProva({ duracao: '300', peso: '72', ingestao: '1100' }, { taxaTeste: 1.1 }).alertas.some(a => a.texto.includes('acima do teto')));
   const aj = H.calcProva({ duracao: '300', peso: '72', taxaAjustada: '1,4' }, ctx);
   assert.equal(aj.origemTaxa, 'ajustada'); assert.equal(H.fmt(aj.teto), '1.400');
   assert.ok(aj.alertas.some(a => a.texto.includes('Taxa ajustada em uso'))); assert.ok(aj.alertas.some(a => a.texto.includes('a definir')));
