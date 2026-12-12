@@ -18,12 +18,12 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
   const out = () => p.locator('#out').innerText();
 
   ok(!/NaN|undefined|Infinity/.test(await texto()) && !(await p.locator('#bloco_calc').isVisible()), 'em branco: sem NaN e sem painel de cálculo');
-  ok(await p.locator('#cond option').count() === 8 && await p.locator('#refs li').count() === 6, '7 condições e 6 fontes listadas');
+  ok(await p.locator('#cond option').count() === 8 && await p.locator('#refs li').count() === 10, '7 condições e 10 fontes listadas');
 
   // Otite, 12 kg, 18 meses
   await p.fill('#peso', '12'); await p.fill('#anos', '1'); await p.fill('#meses', '6');
   await p.selectOption('#cond', 'oma');
-  ok(await p.locator('#esquemas .opcao').count() === 5 && (await p.locator('#cond_notas').innerText()).includes('Menores de 6 meses'), 'otite: 5 esquemas e critérios de tratamento');
+  ok(await p.locator('#esquemas .opcao').count() === 7 && (await p.locator('#cond_notas').innerText()).includes('Menores de 6 meses'), 'otite: 7 esquemas e critérios de tratamento');
   await p.click('#esquemas .opcao >> nth=0');
   ok(await p.inputValue('#dose') === '50' && await p.inputValue('#dias') === '10' && await p.inputValue('#conc') === '50', 'otite: dose mínima, 10 dias em menor de 2 anos, concentração da Rename');
   let o = await out();
@@ -43,7 +43,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
   // REMUME São Paulo
   ok((await p.locator('#esquemas .opcao >> nth=0').innerText()).toUpperCase().includes('REMUME SP') && (await p.locator('#esquemas .opcao:has-text("Cefuroxima")').innerText()).toUpperCase().includes('FORA DA REMUME SP'), 'selos de disponibilidade na REMUME São Paulo');
   await p.check('#so_remume');
-  ok(await p.locator('#esquemas .opcao').count() === 3 && await p.locator('#bloco_calc').isVisible(), 'filtro REMUME: 3 esquemas na otite, esquema escolhido mantido');
+  ok(await p.locator('#esquemas .opcao').count() === 5 && await p.locator('#bloco_calc').isVisible(), 'filtro REMUME: 5 esquemas na otite, esquema escolhido mantido');
   await p.uncheck('#so_remume');
   await p.click('#esquemas .opcao:has-text("clavulanato")');
   ok(await p.inputValue('#conc') === '' && (await p.locator('#avisos').innerText()).includes('Não consta da REMUME') && await p.locator('#conc_sug .chip').count() === 1, 'amoxicilina + clavulanato: fora da REMUME, concentração da Rename como atalho');

@@ -87,6 +87,19 @@ test('Consistência dos dados com as fontes', () => {
   assert.equal(linha('faringo', 'amoxicilina'), '50 mg/kg/dia de 8/8 h, máx. 500 mg/dose por 10 dias');
   assert.equal(linha('faringo', 'azitromicina'), '12 mg/kg/dia 1 vez ao dia, máx. 500 mg/dia por 5 dias');
   assert.equal(linha('rsa', 'amoxicilina'), '50 mg/kg/dia de 8/8 h por 5–7 dias');
+  // Opções de 12/12 h, cada uma com a sua fonte
+  const doze = (c, f) => A.COND.find(x => x.id === c).esquemas.find(e => e.med === 'amoxicilina' && e.fonte === f);
+  assert.equal(A.resumo(doze('oma', 'J')), '80–90 mg/kg/dia de 12/12 h por 5–7 dias (menores de 2 anos: 10 dias)');
+  assert.equal(A.resumo(doze('oma', 'H')), '40–50 mg/kg/dia de 12/12 h ou de 8/8 h por 10 dias');
+  assert.equal(A.resumo(doze('faringo', 'G')), '30–50 mg/kg/dia de 12/12 h ou de 8/8 h por 10 dias');
+  assert.equal(A.resumo(doze('faringo', 'I')), '50 mg/kg/dia de 12/12 h ou 1 vez ao dia, máx. 1.000 mg/dia por 10 dias');
+  assert.equal(A.resumo(doze('rsa', 'H')), '40–50 mg/kg/dia de 12/12 h ou de 8/8 h por 7–10 dias');
+  // Mesma dose diária em menos tomadas: 12 kg, 50 mg/kg/dia, 50 mg/mL -> 6 mL de 12/12 h (em vez de 4 mL de 8/8 h)
+  const r12 = A.calc(doze('faringo', 'G'), { peso: '12', dose: '50', tomadas: 2, conc: '50', dias: '10' });
+  assert.equal(A.fmt(r12.ml, 1), '6,0');
+  // IDSA: teto de 1.000 mg/dia limita a tomada de 12/12 h a 500 mg
+  const r40 = A.calc(doze('faringo', 'I'), { peso: '40', dose: '50', tomadas: 2, conc: '50', dias: '10' });
+  assert.equal(Math.round(r40.porTomada), 500);
   assert.equal(linha('pac', 'amoxicilina'), '50 mg/kg/dia de 8/8 h ou de 12/12 h, máx. 4.000 mg/dia por 7 dias');
   assert.equal(linha('pac', 'azitromicina'), '10 mg/kg/dia 1 vez ao dia por 5 dias');
   assert.equal(linha('pac', 'eritromicina'), '40 mg/kg/dia de 6/6 h, máx. 2.000 mg/dia por 7–10 dias');
