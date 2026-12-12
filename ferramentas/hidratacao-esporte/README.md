@@ -59,6 +59,15 @@ Variação de peso, % de perda e faixa, suor total, taxa real (L/h), ingestão r
 
 Valores exatos nos limites: o limite pertence à faixa de cima (1,0 % → "1–2 %"; sódio 125 → "125–130"; 130 → "130–135"), exceto 5,0 %, que fica em "3–5 %". Prova de 60 min exatos = "de acordo com a sede"; 90 min exatos = "avaliar calor e sudorese".
 
+## Sugestões (atalhos)
+
+Atalhos de preenchimento; nenhum traz valor clínico novo, e todo campo continua editável.
+
+- **Ingestão planejada:** botões "piso", "meio" e "teto" com os valores calculados para a prova (o piso é arredondado para cima e o teto para baixo; "meio" é o ponto médio). Só aparecem quando piso e teto estão calculados.
+- **Intervalo entre goles:** 10, 15 ou 20 min.
+- **Modalidade e clima:** lista de opções ao digitar, com texto livre mantido.
+- **Observações:** três frases prontas, inseridas uma única vez cada.
+
 ## Alertas
 
 - **Teste:** peso depois ≥ peso antes; condição diferente da prova; condição não informada.
