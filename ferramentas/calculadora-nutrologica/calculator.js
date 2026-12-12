@@ -16,7 +16,7 @@ const EXAMPLES = [
   {label:'Caso fictício B · 40 anos, masculino', sex:'male', age:'40', height:'1.80', weight:'100', activity:'1.55', deficit:'20'},
   {label:'Caso fictício C · manutenção', sex:'female', age:'30', height:'1.70', weight:'68', activity:'1.55', deficit:'0', proteinRef:'actual'}
 ];
-const LIMITS = {age:[18,100],height:[1.2,2.3],weight:[30,350],activity:[1,2.4],deficit:[0,35],surplus:[0,20],targetBMI:[18.5,30],adjustedFactor:[0,1],protein:[1.4,1.8],lipid:[20,25],water:[20,40]};
+const LIMITS = {age:[18,100],height:[1.2,2.3],weight:[30,350],activity:[1,2.4],deficit:[0,35],surplus:[0,20],targetBMI:[18.5,30],adjustedFactor:[0,1],protein:[1.4,2.2],lipid:[20,25],water:[20,40]};
 // TMB informada (bioimpedância): opcional; em branco, usa Mifflin–St Jeor.
 const TMB_MEASURED_LIMITS = [600,4000];
 const ENERGY_LIMITS = {female:1200,male:1500,maxDeficit:750};
@@ -66,6 +66,7 @@ function calculate(input) {
   if (!useMeasured && data.tmbRef!=='actual') result.warnings.push('A TMB usa uma referência de peso alternativa. Esta simulação não corresponde à aplicação original da equação de Mifflin–St Jeor.');
   if (v.weight<ideal && (useMeasured?[data.proteinRef,data.waterRef]:[data.tmbRef,data.proteinRef,data.waterRef]).includes('adjusted')) result.warnings.push('O peso atual está abaixo do peso de referência. Reavalie a pertinência do peso ajustado; a fórmula pode elevar a estimativa.');
   if (v.surplus>0 && bmi>=25) result.warnings.push('Superávit energético com IMC ≥ 25 kg/m²: confirme o objetivo de hipertrofia pela composição corporal.');
+  if (v.protein>1.8) result.warnings.push('Proteína acima da faixa habitual de 1,4–1,8 g/kg: confirme a indicação (hipertrofia) e considere a função renal.');
   if (bmi<18.5) result.warnings.push('IMC abaixo de 18,5: requer avaliação nutricional e clínica; não utilizar a ferramenta para restrição energética.');
   if (!useMeasured && (v.age<19||v.age>78)) result.warnings.push('Idade fora do intervalo de 19 a 78 anos do estudo original de Mifflin–St Jeor.');
   const blocks=[];

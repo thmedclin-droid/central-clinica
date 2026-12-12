@@ -28,7 +28,7 @@ test('Validação numérica, decimal com vírgula, vazio, limites',()=>{
   close(numberOf('1,65'),1.65);assert.ok(Number.isNaN(numberOf('1,6.5')));
   assert.equal(calculate(DEFAULTS).ok,false);assert.equal(calculate({...EXAMPLES[0],age:17}).ok,false);
   assert.equal(calculate({...EXAMPLES[0],height:0}).ok,false);assert.equal(calculate({...EXAMPLES[0],weight:'abc'}).ok,false);
-  assert.equal(calculate({...EXAMPLES[0],protein:2.1}).ok,false);assert.equal(calculate({...EXAMPLES[0],lipid:26}).ok,false);
+  assert.equal(calculate({...EXAMPLES[0],protein:2.3}).ok,false);assert.equal(calculate({...EXAMPLES[0],lipid:26}).ok,false);
 });
 test('Proteção para meta abaixo do piso feminino',()=>{
   const r=calculate({...EXAMPLES[2],weight:50,height:1.55,activity:1.2,deficit:25});
@@ -85,4 +85,12 @@ test('Hipertrofia: déficit e superávit juntos são recusados; faixa 0–20%',(
   assert.equal(calculate({...EXAMPLES[0],surplus:'10'}).ok,false);
   assert.equal(calculate({...EXAMPLES[2],surplus:'25'}).ok,false);
   assert.ok(calculate({...EXAMPLES[1],deficit:'0',surplus:'10'}).warnings.some(w=>w.includes('Superávit')));
+});
+
+// --- Proteína até 2,2 g/kg (limite ampliado em 12/12/2026; o teste original recusava 2,1) ---
+test('Proteína: aceita até 2,2 g/kg com aviso acima de 1,8; recusa 2,3',()=>{
+  const r=calculate({...EXAMPLES[2],surplus:'10',protein:'2,2'});assert.equal(r.energyOk,true);close(r.protein,68*2.2);
+  assert.ok(r.warnings.some(w=>w.includes('Proteína acima da faixa habitual')));
+  assert.ok(!calculate({...EXAMPLES[2],protein:'1,8'}).warnings.some(w=>w.includes('Proteína acima')));
+  assert.equal(calculate({...EXAMPLES[2],protein:'2,3'}).ok,false);
 });
