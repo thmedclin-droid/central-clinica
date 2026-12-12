@@ -47,6 +47,15 @@ self.FERRAMENTAS = [
     arquivos: ["index.html"]
   },
   {
+    id: "risco-cardiovascular",
+    titulo: "Risco cardiovascular (OMS/HEARTS e SBC)",
+    descricao: "Risco em 10 anos pela OMS/HEARTS e pelo PREVENT (SBC 2025), com categorias, metas, valores de referência e texto para o prontuário.",
+    especialidade: "UBS",
+    finalidade: "Calculadora",
+    status: "disponivel",
+    arquivos: ["index.html"]
+  },
+  {
     id: "pre-natal",
     titulo: "Pré-natal de risco habitual",
     descricao: "Idade gestacional, data provável do parto, marcos com data, ganho de peso e rotina do protocolo municipal.",
