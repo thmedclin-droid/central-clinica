@@ -75,6 +75,8 @@ node --test testes/hidratacao.teste.js
 node testes/hidratacao-navegador.teste.js
 node --test testes/antibioticos.teste.js
 node testes/antibioticos-navegador.teste.js
+node --test testes/pre-natal.teste.js
+node testes/pre-natal-navegador.teste.js
 ```
 
 ## Pendências

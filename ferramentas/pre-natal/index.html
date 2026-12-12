@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F3EC">
+<title>Pré-natal de risco habitual | Dr. Túlio Castro</title>
+<link rel="icon" href="../../assets/icone-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icone-180.png">
+<style>
+:root{--fundo:#F7F3EC;--sup:#FFFDF9;--grafite:#2E2E2C;--suave:#6A665F;--laranja:#D9691F;--laranja-escuro:#B5500F;--linha:#E3DACB;--alerta:#9B2C1C;--serifa:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--texto:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--grafite);font:15px/1.5 var(--texto)}
+[hidden]{display:none!important}
+.largura{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;line-height:1.2}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+.topo{border-bottom:1px solid var(--linha)}
+.topo .largura{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marca{display:flex;align-items:center;gap:12px;font:400 20px/1 var(--serifa)}
+.marca img{width:36px;height:36px;border-radius:8px;display:block}
+.voltar{color:var(--laranja-escuro);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.abertura{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 20px}
+.sobre{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja-escuro);margin:0 0 8px}
+h1{font-size:clamp(28px,4vw,40px)}
+.apoio{margin:8px 0 0;color:var(--suave);font-size:14px;max-width:680px}
+.botao{font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:6px;padding:11px 16px;cursor:pointer}
+.botao.claro{background:transparent;color:var(--grafite);border-color:var(--linha)}
+.botao.claro:hover{border-color:var(--laranja)}
+.botao[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:22px;margin-bottom:18px}
+.cartao>h2{font-size:22px;margin-bottom:4px}
+.dica{margin:0 0 16px;color:var(--suave);font-size:13px}
+.campos{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+label small{font-weight:400;color:var(--suave)}
+input,select{width:100%;font:15px/1.3 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:9px 10px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+input:focus,select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 2px rgba(217,105,31,.2)}
+input[aria-invalid="true"]{border-color:var(--alerta)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.sub{font:600 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-escuro);margin:18px 0 10px}
+.sub:first-child{margin-top:0}
+.nota{font-size:13px;margin:0 0 6px;padding-left:14px;position:relative}
+.nota::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--laranja)}
+.opcoes{display:grid;gap:8px}
+.opcao{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--linha);border-radius:8px;padding:10px 12px;cursor:pointer}
+.opcao:hover{border-color:var(--laranja)}
+.opcao[aria-pressed="true"]{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
+.opcao b{display:block;font-weight:600}
+.opcao span{display:block;font-size:13px;color:var(--suave)}
+.selo{display:inline-block;font:600 10px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha);border-radius:999px;padding:3px 7px;margin-left:8px;color:var(--suave);vertical-align:middle}
+.selo.sim{border-color:var(--laranja);color:var(--laranja-escuro)}
+.opcao em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro)}
+.sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.chip{font:600 12px/1 var(--texto);color:var(--grafite);background:transparent;border:1px solid var(--linha);border-radius:999px;padding:6px 10px;cursor:pointer}
+.chip:hover{border-color:var(--laranja);background:#fff}
+.res{border-top:1px solid var(--linha);margin-top:6px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.r span{color:var(--suave)}
+.r strong{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.r.destaque strong{font-size:20px;color:var(--laranja-escuro)}
+.avisos{margin-top:12px;display:grid;gap:8px}
+.aviso{font-size:13px;padding:8px 10px;border-left:3px solid var(--laranja);background:#fff;border-radius:0 6px 6px 0}
+.aviso.alerta{border-left-color:var(--alerta);color:var(--alerta);font-weight:600}
+.receita{margin-top:14px;padding:12px;background:#fff;border:1px dashed var(--linha);border-radius:8px;font-size:14px;white-space:pre-wrap}
+.fonte{font-size:12px;color:var(--suave);margin-top:10px}
+.refs{font-size:13px;color:var(--suave);margin:0;padding-left:0;list-style:none}
+.refs li{margin-bottom:6px}
+.rodape{color:var(--suave);font-size:12px;padding:6px 0 34px}
+.linha-check{display:flex;align-items:center;font-size:13px;margin-top:10px}
+@media (max-width:900px){.duas{grid-template-columns:1fr}}
+.marcos{width:100%;border-collapse:collapse;font-size:14px}.marcos td{padding:7px 6px;border-bottom:1px solid var(--linha);vertical-align:top}.marcos td:first-child{white-space:nowrap;font-weight:600;width:1%}.marcos td:nth-child(2){white-space:nowrap;color:var(--suave);width:1%;font-variant-numeric:tabular-nums}.marcos tr.passou td{color:var(--suave)}.marcos tr.agora td{background:#fff}.marcos tr.agora td:first-child{box-shadow:inset 3px 0 0 var(--laranja)}.checks{display:grid;gap:6px}.checks label{display:flex;align-items:flex-start;font-weight:400;font-size:13px;margin:0}.lista{margin:0;padding-left:18px;font-size:14px}.lista li{margin-bottom:5px}@media (max-width:640px){.marcos tr{display:block;padding:8px 0;border-bottom:1px solid var(--linha)}.marcos td{display:block;border:0;padding:1px 6px;width:auto!important;white-space:normal!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="largura">
+    <div class="marca"><img src="../../assets/icone-180.png" alt=""><span>Dr. Túlio Castro</span></div>
+    <a class="voltar" href="../../index.html" tabindex="-1">‹ Voltar à Central Clínica</a>
+  </div>
+</header>
+
+<main class="largura">
+<form id="form" autocomplete="off" novalidate>
+  <section class="abertura">
+    <div>
+      <p class="sobre">UBS · Saúde da mulher</p>
+      <h1>Pré-natal de risco habitual</h1>
+      <p class="apoio">Idade gestacional, data provável do parto, marcos com data, ganho de peso e rotina do protocolo da Prefeitura de São Paulo (2025). Apoio à consulta: a decisão é do médico. Nada é salvo nem enviado.</p>
+    </div>
+    <button type="button" class="botao claro" id="limpar" tabindex="-1">Limpar tudo</button>
+  </section>
+
+  <section class="cartao">
+    <h2>Datação</h2>
+    <p class="dica">Informe a data da última menstruação ou uma ultrassonografia. Se as duas forem preenchidas, escolha qual usar.</p>
+    <div class="campos">
+      <div><label for="hoje">Data da consulta</label><input id="hoje" type="date"></div>
+      <div><label for="dum">Última menstruação <small>DUM</small></label><input id="dum" type="date"></div>
+      <div><label for="usg_data">Data da ultrassonografia</label><input id="usg_data" type="date"></div>
+      <div><label for="usg_sem">IG na ultrassonografia <small>semanas</small></label><input id="usg_sem" inputmode="numeric"></div>
+      <div><label for="usg_dias">IG na ultrassonografia <small>dias</small></label><input id="usg_dias" inputmode="numeric"></div>
+      <div><label>Datar por</label><div class="seg"><button type="button" class="botao claro" data-base="dum" tabindex="-1">DUM</button><button type="button" class="botao claro" data-base="usg" tabindex="-1">Ultrassonografia</button></div></div>
+    </div>
+    <div class="res" id="out_ig" style="margin-top:16px"></div>
+    <div class="avisos" id="av_ig"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Marcos da gestação</h2>
+    <p class="dica">Datas calculadas pela datação escolhida. A linha destacada é o período da consulta.</p>
+    <table class="marcos"><tbody id="marcos"></tbody></table>
+    <p class="fonte">Fonte: [A], cronograma de consultas, exames da rotina, vacinas e medicações.</p>
+  </section>
+
+  <section class="cartao">
+    <h2>Consulta de hoje</h2>
+    <p class="dica">Todos os campos são opcionais; cada um gera a sua classificação.</p>
+    <div class="duas">
+      <div>
+        <div class="campos">
+          <div><label for="idade">Idade materna <small>anos</small></label><input id="idade" inputmode="numeric"></div>
+          <div><label for="altura">Altura <small>cm</small></label><input id="altura" inputmode="decimal"></div>
+          <div><label for="peso_pre">Peso pré-gestacional <small>kg</small></label><input id="peso_pre" inputmode="decimal"></div>
+          <div><label for="peso">Peso atual <small>kg</small></label><input id="peso" inputmode="decimal"></div>
+          <div><label for="pas">PA sistólica <small>mmHg</small></label><input id="pas" inputmode="numeric"></div>
+          <div><label for="pad">PA diastólica <small>mmHg</small></label><input id="pad" inputmode="numeric"></div>
+          <div><label for="hb">Hemoglobina <small>g/dL</small></label><input id="hb" inputmode="decimal"></div>
+          <div><label for="tsh">TSH <small>mU/L</small></label><input id="tsh" inputmode="decimal"></div>
+          <div><label for="gj">Glicemia de jejum <small>mg/dL</small></label><input id="gj" inputmode="numeric"></div>
+          <div><label for="t0">TOTG 75 g: jejum <small>mg/dL</small></label><input id="t0" inputmode="numeric"></div>
+          <div><label for="t1">TOTG: 1ª hora <small>mg/dL</small></label><input id="t1" inputmode="numeric"></div>
+          <div><label for="t2">TOTG: 2ª hora <small>mg/dL</small></label><input id="t2" inputmode="numeric"></div>
+        </div>
+      </div>
+      <div>
+        <div class="res" id="out_cons"></div>
+        <div class="avisos" id="av_cons"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Ácido acetilsalicílico na prevenção de pré-eclâmpsia</h2>
+    <p class="dica">Um fator de alto risco ou dois fatores moderados indicam AAS 100 mg 1 vez ao dia. Obesidade e idade são marcadas pelos dados da consulta.</p>
+    <div class="duas">
+      <div><p class="sub">Alto risco</p><div class="checks" id="aas_alto"></div></div>
+      <div><p class="sub">Risco moderado</p><div class="checks" id="aas_mod"></div><div class="avisos" id="av_aas"></div></div>
+    </div>
+    <p class="fonte">Fonte: [A], quadro de fatores de risco (RBEHG, 2023).</p>
+  </section>
+
+  <section class="cartao">
+    <h2>Rotina do protocolo</h2>
+    <p class="dica">Resumo para conferência. Os itens do trimestre atual aparecem primeiro quando há datação.</p>
+    <div class="duas">
+      <div id="rotina_a"></div>
+      <div id="rotina_b"></div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Fontes</h2>
+    <ol class="refs" id="refs"></ol>
+  </section>
+</form>
+<p class="rodape">Ferramenta de apoio profissional: não substitui o julgamento clínico nem a consulta ao protocolo vigente. Nenhum dado é armazenado ou transmitido.</p>
+</main>
+
+<script id="motor">
+/* Motor de cálculo — sem acesso à página. Usado também pelos testes automáticos.
+   Limiares, prazos e rotinas foram transcritos do protocolo em FONTES.A; nada foi estimado. */
+var PreNatal = (function () {
+  "use strict";
+  var DIA = 86400000;
+  var FONTES = {
+    A: "Prefeitura do Município de São Paulo, Secretaria Municipal da Saúde, Área Técnica da Saúde da Mulher. Protocolo de pré-natal (PN) com risco habitual (baixo risco). 2025.",
+    B: "Institute of Medicine. Parâmetros de ganho de peso por IMC pré-gestacional (tabela reproduzida em [A], p. 7).",
+    C: "Rede Brasileira de Estudos sobre Hipertensão na Gravidez. Pré-eclâmpsia — Protocolo 2023 (quadro de fatores de risco reproduzido em [A], p. 14).",
+    D: "Regra de Naegele (DPP = DUM + 280 dias) e divisão em trimestres (até 13 semanas e 6 dias; 14 a 27 semanas e 6 dias; 28 semanas em diante): convenções obstétricas correntes, não descritas em [A]."
+  };
+  function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; return parseFloat(s.replace(",", ".")); }
+  function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
+  function fmt(n, casas) { if (n === null || n === undefined || !isFinite(n)) return "—"; return n.toLocaleString("pt-BR", { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 }); }
+  // Datas como número de dias (UTC), para não depender de fuso horário
+  function dia(s) { if (!s) return null; var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim()); if (!m) return null; var t = Date.UTC(+m[1], +m[2] - 1, +m[3]); var d = new Date(t); if (d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null; return Math.round(t / DIA); }
+  function dataBR(n) { if (n === null) return "—"; var d = new Date(n * DIA); var z = function (x) { return (x < 10 ? "0" : "") + x; }; return z(d.getUTCDate()) + "/" + z(d.getUTCMonth() + 1) + "/" + d.getUTCFullYear(); }
+  function igTexto(d) { if (d === null) return "—"; var s = Math.floor(d / 7), r = d % 7; return s + (s === 1 ? " semana" : " semanas") + (r ? " e " + r + (r === 1 ? " dia" : " dias") : ""); }
+
+  // Datação: devolve o dia zero (equivalente à DUM), a IG em dias na consulta e a DPP
+  function datar(x) {
+    var hoje = dia(x.hoje), dum = dia(x.dum), ud = dia(x.usgData), us = num(x.usgSem), udd = num(x.usgDias);
+    var r = { base: null, zero: null, igDias: null, dpp: null, tri: null, alertas: [] };
+    var temDum = dum !== null, temUsg = ud !== null && us !== null;
+    var zeroUsg = temUsg ? ud - (us * 7 + (udd || 0)) : null;
+    if (temUsg && (us > 42 || (udd !== null && udd > 6))) { r.alertas.push("Idade gestacional da ultrassonografia fora do intervalo (0 a 42 semanas; dias de 0 a 6)."); temUsg = false; }
+    var base = x.base === "usg" && temUsg ? "usg" : x.base === "dum" && temDum ? "dum" : temDum ? "dum" : temUsg ? "usg" : null;
+    if (!base) return r;
+    r.base = base; r.zero = base === "dum" ? dum : zeroUsg; r.dpp = r.zero + 280;
+    if (temDum && temUsg) r.diferenca = Math.abs(dum - zeroUsg);
+    if (hoje === null) return r;
+    var ig = hoje - r.zero;
+    if (ig < 0) { r.alertas.push("A data de referência é posterior à data da consulta."); return r; }
+    if (ig > 44 * 7) { r.alertas.push("Idade gestacional acima de 44 semanas: conferir as datas."); return r; }
+    r.igDias = ig; r.tri = ig < 14 * 7 ? 1 : ig < 28 * 7 ? 2 : 3;
+    return r;
+  }
+
+  // Rotina de consultas [A, p. 5]
+  function retorno(igDias) {
+    if (igDias === null) return null;
+    var s = igDias / 7;
+    if (s < 28) return "mensal (até a 28ª semana)";
+    if (s < 36) return "quinzenal (da 28ª à 36ª semana)";
+    return "semanal (da 36ª à 41ª semana)";
+  }
+
+  // Marcos com semana inicial e final (em semanas completas) [A]
+  var MARCOS = [
+    { de: 0, ate: 20, t: "Glicemia de jejum (até 20 semanas). Exames, testes rápidos e sorologias da primeira consulta." },
+    { de: 11, ate: 20, t: "Ultrassonografia obstétrica (preferencialmente entre a 11ª e a 20ª semana)." },
+    { de: 12, ate: 12, t: "Batimentos cardíacos fetais audíveis a partir da 12ª semana. Início do carbonato de cálcio. Início do AAS, se indicado (preferencialmente antes da 16ª, no máximo até a 20ª semana)." },
+    { de: 20, ate: 20, t: "Segunda sorologia para sífilis (ao redor da 20ª semana). Sorologia para HIV do segundo trimestre." },
+    { de: 20, ate: 28, t: "Vacina dTpa (preferencialmente entre 20 e 28 semanas; no máximo até 36)." },
+    { de: 24, ate: 28, t: "TOTG com 75 g de glicose, se a glicemia de jejum foi inferior a 92 mg/dL." },
+    { de: 27, ate: 27, t: "Gestante Rh negativo com Coombs indireto negativo: imunoglobulina anti-Rh." },
+    { de: 28, ate: 28, t: "Terceira sorologia para sífilis e sorologia para HIV. Consultas passam a quinzenais." },
+    { de: 32, ate: 32, t: "Repetir o teste rápido de sífilis na gestante até então negativa." },
+    { de: 34, ate: 34, t: "Início do mobilograma. Alta vulnerabilidade: mais uma sorologia para sífilis e para HIV." },
+    { de: 35, ate: 37, t: "Pesquisa de estreptococo do grupo B (swab vaginal e retal)." },
+    { de: 36, ate: 36, t: "Consultas passam a semanais. Suspender o AAS. Prazo máximo da dTpa." },
+    { de: 37, ate: 37, t: "Toque vaginal a partir de 37 semanas, se não houver contraindicação." },
+    { de: 40, ate: 40, t: "Encaminhar à maternidade de referência para cardiotocografia a cada 2 dias." },
+    { de: 41, ate: 41, t: "Encaminhar à maternidade de referência para resolução do parto." }
+  ];
+  function marcos(d) {
+    return MARCOS.map(function (m) {
+      var ini = d.zero === null ? null : d.zero + m.de * 7, fim = d.zero === null ? null : d.zero + m.ate * 7 + (m.ate > m.de ? 0 : 6);
+      var st = d.igDias === null ? "" : d.igDias > m.ate * 7 + (m.ate > m.de ? 0 : 6) ? "passou" : d.igDias >= m.de * 7 ? "agora" : "";
+      return { semanas: m.de === m.ate ? m.de + " sem" : m.de + "–" + m.ate + " sem", inicio: ini, fim: fim, texto: m.t, estado: st };
+    });
+  }
+
+  // Ganho de peso por IMC pré-gestacional [A, p. 7; B]
+  var GANHO = [
+    { nome: "Baixo peso (IMC < 18,5)", max: 18.5, ate14: [1.0, 3.0], sem: [0.44, 0.58], semMed: 0.51, total: [12.5, 18.0] },
+    { nome: "Adequado (18,5 ≤ IMC ≤ 24,9)", max: 25, ate14: [1.0, 3.0], sem: [0.35, 0.50], semMed: 0.42, total: [11.5, 16.0] },
+    { nome: "Sobrepeso (25 ≤ IMC ≤ 29,9)", max: 30, ate14: [1.0, 3.0], sem: [0.23, 0.33], semMed: 0.28, total: [7.0, 11.5] },
+    { nome: "Obesidade (IMC ≥ 30)", max: Infinity, ate14: [0.2, 2.0], sem: [0.17, 0.27], semMed: 0.22, total: [5.0, 9.0] }
+  ];
+  function peso(x) {
+    var alt = num(x.altura), pre = num(x.pesoPre), atual = num(x.peso), r = { imc: null, faixa: null, ganho: null, esperado: null };
+    if (alt === null || alt <= 0 || pre === null || pre <= 0) return r;
+    var m = alt / 100; r.imc = pre / (m * m);
+    r.faixa = GANHO.filter(function (g) { return r.imc < g.max; })[0];
+    if (atual !== null) r.ganho = atual - pre;
+    // Faixa esperada até a IG atual: tabela até a 14ª semana + ganho semanal a partir da 14ª (cálculo derivado da tabela)
+    if (x.igDias !== null && x.igDias !== undefined && x.igDias >= 14 * 7) { var s = (x.igDias - 98) / 7; r.esperado = [r.faixa.ate14[0] + r.faixa.sem[0] * s, r.faixa.ate14[1] + r.faixa.sem[1] * s]; }
+    else if (x.igDias !== null && x.igDias !== undefined) r.esperado14 = r.faixa.ate14;
+    return r;
+  }
+
+  // Critérios de hipertensão [A, p. 6]
+  function pressao(pas, pad) {
+    var s = num(pas), d = num(pad); if (s === null && d === null) return null;
+    var nv = function (v, a, b, c) { return v === null ? 0 : v >= c ? 3 : v >= b ? 2 : v >= a ? 1 : 0; };
+    var n = Math.max(nv(s, 140, 150, 160), nv(d, 90, 100, 110));
+    if (n === 3) return { nivel: 3, texto: "Hipertensão arterial grave (PAS ≥ 160 e/ou PAD ≥ 110 mmHg)" };
+    if (n === 2) return { nivel: 2, texto: "Hipertensão arterial moderada (PAS 150–159 e/ou PAD 100–109 mmHg)" };
+    if (n === 1) return { nivel: 1, texto: "Hipertensão arterial leve (PAS 140–149 e/ou PAD 90–99 mmHg)" };
+    if ((s !== null && s > 130 && s < 140) || (d !== null && d > 80 && d < 90)) return { nivel: 0.5, texto: "PAS 131–139 e/ou PAD 81–89 mmHg: controle na UBS com retorno semanal" };
+    return { nivel: 0, texto: "Abaixo dos critérios de hipertensão do protocolo" };
+  }
+
+  // Rastreamento de diabetes [A, p. 9–10]
+  function glicemiaJejum(v, igDias) {
+    var g = num(v); if (g === null) return null;
+    if (g >= 126) return { nivel: 2, texto: "≥ 126 mg/dL: diabetes mellitus diagnosticado na gestação — encaminhar ao PNAR" };
+    if (g >= 92) return { nivel: 1, texto: "92 a 125 mg/dL: diabetes mellitus gestacional" };
+    return { nivel: 0, texto: "< 92 mg/dL: normal — TOTG 75 g entre 24 e 28 semanas" + (igDias !== null && igDias !== undefined && igDias > 28 * 7 ? " (já passou de 28 semanas: TOTG imediato)" : "") };
+  }
+  function totg(j, h1, h2) {
+    var a = num(j), b = num(h1), c = num(h2); if (a === null && b === null && c === null) return null;
+    if ((a !== null && a >= 126) || (c !== null && c >= 200)) return { nivel: 2, texto: "Jejum ≥ 126 ou 2ª hora ≥ 200 mg/dL: diabetes mellitus — encaminhar ao PNAR" };
+    if ((a !== null && a >= 92) || (b !== null && b >= 180) || (c !== null && c >= 153)) return { nivel: 1, texto: "Ao menos um valor alterado (jejum 92–125, 1ª hora ≥ 180 ou 2ª hora 153–199 mg/dL): diabetes mellitus gestacional" };
+    if (a === null || b === null || c === null) return { nivel: 0, texto: "Valores informados normais; faltam dosagens para concluir (jejum, 1ª e 2ª hora)" };
+    return { nivel: 0, texto: "Três valores normais (jejum < 92, 1ª hora < 180, 2ª hora < 153 mg/dL): pré-natal habitual na UBS" };
+  }
+  function hemoglobina(v) { var h = num(v); if (h === null) return null; return h < 11 ? { nivel: 1, texto: "Hb < 11 g/dL: anemia" } : { nivel: 0, texto: "Hb ≥ 11 g/dL" }; }
+  // Valores de referência de TSH por trimestre [A, p. 11–12]
+  var TSH = { 1: [0.1, 2.5], 2: [0.2, 3], 3: [0.3, 3] };
+  function tsh(v, tri) {
+    var t = num(v); if (t === null) return null;
+    if (t > 10) return { nivel: 2, texto: "TSH acima de 10 mU/L: o protocolo cita esse valor como suspeita de hipotireoidismo subclínico" };
+    if (!tri) return { nivel: 0, texto: "Informe a datação para comparar com a referência do trimestre" };
+    var f = TSH[tri], fx = fmt(f[0], 1) + " a " + fmt(f[1], 1) + " mU/L";
+    return t < f[0] || t > f[1] ? { nivel: 1, texto: "Fora da referência do " + tri + "º trimestre (" + fx + ")" } : { nivel: 0, texto: "Dentro da referência do " + tri + "º trimestre (" + fx + ")" };
+  }
+
+  // AAS [A, p. 14; C]
+  var AAS_ALTO = ["História de pré-eclâmpsia, principalmente acompanhada de desfechos adversos", "Gestação múltipla", "Obesidade (IMC > 30)", "Hipertensão arterial crônica", "Diabetes tipo 1 ou 2", "Doença renal", "Doenças autoimunes (ex.: lúpus eritematoso sistêmico, síndrome antifosfolípide)", "Gestação decorrente de reprodução assistida"];
+  var AAS_MOD = ["Nuliparidade", "História familiar de pré-eclâmpsia (mãe e/ou irmãs)", "Idade ≥ 35 anos", "Gravidez prévia com desfecho adverso (descolamento prematuro de placenta, baixo peso ao nascer com > 37 semanas, trabalho de parto prematuro)", "Intervalo > 10 anos desde a última gestação"];
+  function aas(alto, mod, igDias) {
+    var r = { indicado: alto >= 1 || mod >= 2, texto: "" };
+    if (!r.indicado) { r.texto = alto + mod === 0 ? "" : "Um fator moderado isolado: sem indicação de AAS pelo quadro."; return r; }
+    r.texto = "AAS 100 mg 1 vez ao dia indicado (" + (alto >= 1 ? alto + " fator(es) de alto risco" : mod + " fatores moderados") + "). Iniciar a partir da 12ª semana, preferencialmente antes da 16ª e no máximo até a 20ª; manter até a 36ª. Suspender se houver diagnóstico de pré-eclâmpsia.";
+    if (igDias !== null && igDias !== undefined) {
+      if (igDias < 12 * 7) r.janela = "Ainda antes da 12ª semana: aguardar para iniciar.";
+      else if (igDias < 16 * 7) r.janela = "Dentro da janela preferencial de início (12ª a 16ª semana).";
+      else if (igDias <= 20 * 7) r.janela = "Após a 16ª semana: ainda pode ser iniciado até a 20ª.";
+      else if (igDias < 36 * 7) r.janela = "Já passou da 20ª semana, limite de início descrito no protocolo.";
+      else r.janela = "A partir da 36ª semana o AAS é suspenso.";
+    }
+    return r;
+  }
+
+  var ROTINA = {
+    primeira: ["Tipagem sanguínea e fator Rh (Rh negativo sem confirmação do Rh do parceiro: Coombs indireto, mensal até 27 semanas se negativo)", "Hemograma completo", "Teste rápido e sorologia para sífilis", "Teste rápido e sorologia para HIV", "Glicemia de jejum (até 20 semanas)", "Urina I e urocultura", "Hepatite B (HBsAg e anti-HBc total)", "Hepatite C (anti-HCV, preferencialmente teste rápido)", "HTLV", "Toxoplasmose IgG e IgM", "Preventivo do colo do útero, conforme o protocolo do INCA", "Avaliação odontológica", "TSH se idade > 30 anos, doença autoimune na família, IMC > 30 ou história de abortamento ou parto prematuro", "Eletroforese de hemoglobina se houver suspeita (mulheres negras, antecedente familiar de anemia falciforme ou anemia crônica)"],
+    segundo: ["Sorologia para sífilis (ao redor da 20ª semana)", "Sorologia para HIV", "Urina I e urocultura", "Toxoplasmose, se inicialmente negativa", "TOTG 75 g entre 24 e 28 semanas, se glicemia de jejum < 92 mg/dL", "Ultrassonografia obstétrica (preferencialmente entre a 11ª e a 20ª semana)"],
+    terceiro: ["Sorologia para sífilis e para HIV com 28 semanas", "Teste rápido de sífilis com 32 semanas", "Urina I e urocultura", "Toxoplasmose, se inicialmente negativa", "Estreptococo do grupo B entre 35 e 37 semanas", "Exame especular"],
+    vacinas: ["dT e dTpa: não vacinada, esquema há mais de 5 anos, desconhecido ou incompleto — três doses (2 de dT e 1 de dTpa)", "Vacinada há menos de 5 anos ou esquema completo: uma dose de dTpa", "dTpa preferencialmente entre 20 e 28 semanas, no máximo até 36", "Hepatite B: três doses se não vacinada, iniciando no primeiro trimestre", "Influenza: durante a campanha", "Covid-19: conforme o esquema vigente do Ministério da Saúde"],
+    medicacoes: ["Ácido fólico 0,4 mg/dia (40 gotas), durante toda a gestação", "Sulfato ferroso: 40 mg de ferro elementar/dia até o final da gravidez", "Carbonato de cálcio: 2 comprimidos de 1.250 mg/dia, da 12ª semana até o parto"]
+  };
+
+  return { FONTES: FONTES, MARCOS: MARCOS, GANHO: GANHO, AAS_ALTO: AAS_ALTO, AAS_MOD: AAS_MOD, ROTINA: ROTINA, TSH: TSH, num: num, invalido: invalido, fmt: fmt, dia: dia, dataBR: dataBR, igTexto: igTexto, datar: datar, retorno: retorno, marcos: marcos, peso: peso, pressao: pressao, glicemiaJejum: glicemiaJejum, totg: totg, hemoglobina: hemoglobina, tsh: tsh, aas: aas };
+})();
+if (typeof module !== "undefined") module.exports = PreNatal;
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var P = PreNatal, $ = function (id) { return document.getElementById(id); }, base = null;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var linha = function (r, v, d) { return '<div class="r' + (d ? " destaque" : "") + '"><span>' + esc(r) + "</span><strong>" + esc(v) + "</strong></div>"; };
+  var aviso = function (t, alerta) { return '<div class="aviso' + (alerta ? " alerta" : "") + '">' + esc(t) + "</div>"; };
+  function hojeISO() { var d = new Date(); var z = function (x) { return (x < 10 ? "0" : "") + x; }; return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+
+  function checks(el, lista, pre) { el.innerHTML = lista.map(function (t, i) { return '<label><input type="checkbox" id="' + pre + i + '" tabindex="-1">' + esc(t) + "</label>"; }).join(""); }
+  checks($("aas_alto"), P.AAS_ALTO, "ah"); checks($("aas_mod"), P.AAS_MOD, "am");
+  $("refs").innerHTML = Object.keys(P.FONTES).map(function (k) { return "<li><strong>[" + k + "]</strong> " + esc(P.FONTES[k]) + "</li>"; }).join("");
+
+  function bloco(t, itens) { return '<p class="sub">' + esc(t) + '</p><ul class="lista">' + itens.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>"; }
+  function rotina(tri) {
+    var R = P.ROTINA, ex = [["Primeira consulta e 1º trimestre", R.primeira, 1], ["2º trimestre", R.segundo, 2], ["3º trimestre", R.terceiro, 3]];
+    if (tri) ex.sort(function (a, b) { return (a[2] === tri ? -1 : 0) - (b[2] === tri ? -1 : 0); });
+    $("rotina_a").innerHTML = ex.map(function (e) { return bloco(e[0] + (e[2] === tri ? " — atual" : ""), e[1]); }).join("");
+    $("rotina_b").innerHTML = bloco("Vacinas", R.vacinas) + bloco("Medicações de rotina", R.medicacoes) + '<p class="fonte">Fonte: [A], exames da rotina, vacinas e medicações.</p>';
+  }
+
+  function desenhar() {
+    ["usg_sem", "usg_dias", "idade", "altura", "peso_pre", "peso", "pas", "pad", "hb", "tsh", "gj", "t0", "t1", "t2"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(P.invalido($(id).value))); });
+    var d = P.datar({ hoje: $("hoje").value, dum: $("dum").value, usgData: $("usg_data").value, usgSem: $("usg_sem").value, usgDias: $("usg_dias").value, base: base });
+    document.querySelectorAll("[data-base]").forEach(function (b) { b.setAttribute("aria-pressed", String(d.base === b.dataset.base)); });
+    var h = "";
+    h += linha("Idade gestacional na consulta", P.igTexto(d.igDias), true);
+    h += linha("Data provável do parto", P.dataBR(d.dpp), true);
+    h += linha("Trimestre", d.tri ? d.tri + "º" : "—");
+    h += linha("Datação usada", d.base === "dum" ? "DUM" : d.base === "usg" ? "Ultrassonografia" : "—");
+    h += linha("Retorno", P.retorno(d.igDias) || "—");
+    $("out_ig").innerHTML = h;
+    var av = d.alertas.map(function (t) { return aviso(t, true); });
+    if (d.diferenca !== undefined && d.diferenca > 0) av.push(aviso("Diferença entre a DUM e a ultrassonografia: " + d.diferenca + (d.diferenca === 1 ? " dia" : " dias") + ". O protocolo não define critério de redatação; a escolha é do médico."));
+    $("av_ig").innerHTML = av.join("");
+
+    $("marcos").innerHTML = P.marcos(d).map(function (m) {
+      var quando = m.inicio === null ? "" : m.inicio === m.fim - 6 ? P.dataBR(m.inicio) : P.dataBR(m.inicio) + " a " + P.dataBR(m.fim);
+      return '<tr class="' + m.estado + '"><td>' + esc(m.semanas) + "</td><td>" + esc(quando) + "</td><td>" + esc(m.texto) + "</td></tr>";
+    }).join("");
+
+    var p = P.peso({ altura: $("altura").value, pesoPre: $("peso_pre").value, peso: $("peso").value, igDias: d.igDias });
+    var c = "", ac = [];
+    c += linha("IMC pré-gestacional", p.imc === null ? "—" : P.fmt(p.imc, 1) + " kg/m²");
+    c += linha("Classificação", p.faixa ? p.faixa.nome : "—");
+    c += linha("Ganho total recomendado", p.faixa ? P.fmt(p.faixa.total[0], 1) + " a " + P.fmt(p.faixa.total[1], 1) + " kg" : "—");
+    c += linha("Ganho semanal no 2º e 3º trimestres", p.faixa ? P.fmt(p.faixa.semMed, 2) + " kg (" + P.fmt(p.faixa.sem[0], 2) + "–" + P.fmt(p.faixa.sem[1], 2) + ")" : "—");
+    c += linha("Ganho até hoje", p.ganho === null ? "—" : (p.ganho > 0 ? "+" : "") + P.fmt(p.ganho, 1) + " kg");
+    c += linha("Faixa esperada até esta IG", p.esperado ? P.fmt(p.esperado[0], 1) + " a " + P.fmt(p.esperado[1], 1) + " kg" : p.esperado14 ? P.fmt(p.esperado14[0], 1) + " a " + P.fmt(p.esperado14[1], 1) + " kg até a 14ª semana" : "—");
+    if (p.esperado && p.ganho !== null) { if (p.ganho > p.esperado[1] + 1e-9) ac.push(aviso("Ganho de peso acima da faixa calculada para esta idade gestacional.")); else if (p.ganho < p.esperado[0] - 1e-9) ac.push(aviso("Ganho de peso abaixo da faixa calculada para esta idade gestacional.")); }
+    if (p.esperado) ac.push(aviso("A faixa até esta IG é um cálculo a partir da tabela (ganho até a 14ª semana + ganho semanal), não um valor do protocolo."));
+    var pa = P.pressao($("pas").value, $("pad").value); c += linha("Pressão arterial", pa ? pa.texto : "—"); if (pa && pa.nivel >= 1) ac.push(aviso(pa.texto + ".", pa.nivel === 3));
+    var hb = P.hemoglobina($("hb").value); c += linha("Hemoglobina", hb ? hb.texto : "—");
+    var ts = P.tsh($("tsh").value, d.tri); c += linha("TSH", ts ? ts.texto : "—");
+    var gj = P.glicemiaJejum($("gj").value, d.igDias); c += linha("Glicemia de jejum", gj ? gj.texto : "—"); if (gj && gj.nivel === 2) ac.push(aviso(gj.texto + ".", true));
+    var tt = P.totg($("t0").value, $("t1").value, $("t2").value); c += linha("TOTG 75 g", tt ? tt.texto : "—"); if (tt && tt.nivel === 2) ac.push(aviso(tt.texto + ".", true));
+    $("out_cons").innerHTML = c; $("av_cons").innerHTML = ac.join("");
+
+    // AAS: obesidade e idade marcadas pelos dados
+    var ob = $("ah2"), id35 = $("am2"), idade = P.num($("idade").value);
+    if (p.imc !== null) { ob.checked = p.imc > 30; ob.disabled = true; } else ob.disabled = false;
+    if (idade !== null) { id35.checked = idade >= 35; id35.disabled = true; } else id35.disabled = false;
+    var na = document.querySelectorAll("#aas_alto input:checked").length, nm = document.querySelectorAll("#aas_mod input:checked").length;
+    var a = P.aas(na, nm, d.igDias);
+    $("av_aas").innerHTML = (a.texto ? aviso(a.texto, a.indicado) : "") + (a.janela ? aviso(a.janela) : "");
+    rotina(d.tri);
+  }
+
+  $("form").addEventListener("input", desenhar); $("form").addEventListener("change", desenhar);
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-base]"); if (b) { base = b.dataset.base; desenhar(); } });
+  $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); base = null; $("hoje").value = hojeISO(); desenhar(); });
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("hoje").value = hojeISO(); desenhar();
+})();
+</script>
+</body>
+</html>

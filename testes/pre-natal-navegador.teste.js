@@ -1,0 +1,45 @@
+// Teste de navegador da calculadora de pré-natal (dados fictícios).
+const { chromium } = require('playwright');
+const path = require('path');
+const url = 'file://' + path.join(__dirname, '..', 'ferramentas', 'pre-natal', 'index.html');
+let falhas = 0;
+const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falhas++; };
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1180, height: 1400 }, deviceScaleFactor: 2 });
+  const erros = [], pedidos = [];
+  p.on('pageerror', e => erros.push(e.message));
+  p.on('request', r => { if (!r.url().startsWith('file://')) pedidos.push(r.url()); });
+  await p.goto(url);
+  ok(!(await p.locator('body').innerText()).includes('NaN') && await p.locator('#marcos tr').count() === 15 && await p.locator('#refs li').count() === 4, 'página em branco: sem NaN, 15 marcos e 4 fontes');
+  ok((await p.inputValue('#hoje')).length === 10, 'data da consulta preenchida com o dia de hoje');
+  await p.fill('#hoje', '2026-12-12'); await p.fill('#dum', '2026-06-20');
+  const ig = await p.locator('#out_ig').innerText();
+  ok(ig.includes('25 semanas') && ig.includes('27/03/2027') && ig.includes('2º') && ig.includes('mensal'), 'DUM 20/06/2026 em 12/12/2026: 25 semanas, DPP 27/03/2027, 2º trimestre, retorno mensal');
+  ok(await p.locator('#marcos tr.agora').count() === 2 && (await p.locator('#marcos tr.agora >> nth=1').innerText()).includes('05/12/2026'), 'marcos: período atual destacado com datas');
+  await p.fill('#usg_data', '2026-09-01'); await p.fill('#usg_sem', '10'); await p.fill('#usg_dias', '2');
+  ok((await p.locator('#av_ig').innerText()).includes('1 dia'), 'diferença entre DUM e ultrassonografia informada');
+  await p.click('[data-base="usg"]');
+  ok((await p.locator('#out_ig').innerText()).includes('24 semanas e 6 dias') && (await p.locator('#out_ig').innerText()).includes('28/03/2027'), 'datação pela ultrassonografia');
+  await p.click('[data-base="dum"]');
+  await p.fill('#altura', '160'); await p.fill('#peso_pre', '60'); await p.fill('#peso', '66'); await p.fill('#pas', '150'); await p.fill('#pad', '85');
+  await p.fill('#gj', '95'); await p.fill('#hb', '10,5'); await p.fill('#tsh', '2,8');
+  const c = await p.locator('#out_cons').innerText();
+  ok(c.includes('23,4') && c.includes('Adequado') && c.includes('11,5 a 16,0') && c.includes('+6,0') && c.includes('4,9 a 8,5'), 'peso: IMC 23,4, adequado, 11,5–16 kg, ganho +6,0 e faixa 4,9–8,5');
+  ok(c.includes('moderada') && c.includes('gestacional') && c.includes('anemia') && c.includes('Dentro da referência do 2º'), 'PA moderada, DMG, anemia e TSH do 2º trimestre');
+  await p.fill('#idade', '36');
+  ok(await p.locator('#am2').isChecked() && (await p.locator('#av_aas').innerText()).includes('Um fator moderado'), 'idade ≥ 35 marcada automaticamente; um fator moderado não indica AAS');
+  await p.check('#am0');
+  ok((await p.locator('#av_aas').innerText()).includes('AAS 100 mg') && (await p.locator('#av_aas').innerText()).includes('passou da 20ª'), 'dois fatores moderados: AAS indicado, com aviso da janela');
+  ok((await p.locator('#rotina_a .sub >> nth=0').innerText()).toUpperCase().includes('2º TRIMESTRE — ATUAL'), 'rotina: trimestre atual em primeiro lugar');
+  await p.fill('#peso', 'abc');
+  ok(!(await p.locator('body').innerText()).includes('NaN') && await p.getAttribute('#peso', 'aria-invalid') === 'true', 'valor inválido: campo marcado, sem NaN');
+  if (process.env.CAPTURAS) { await p.fill('#peso', '66'); await p.screenshot({ path: path.join(process.env.CAPTURAS, 'pre-natal.png'), fullPage: true }); }
+  p.once('dialog', d => d.accept()); await p.click('#limpar');
+  ok(await p.inputValue('#dum') === '' && (await p.locator('#out_ig').innerText()).includes('—'), 'limpar tudo');
+  const m = await b.newPage({ viewport: { width: 360, height: 800 } }); await m.goto(url); await m.fill('#dum', '2026-06-20');
+  ok(await m.evaluate(() => document.documentElement.scrollWidth <= 360), 'celular 360 px sem rolagem horizontal');
+  ok(erros.length === 0 && pedidos.length === 0, 'sem erros de script e sem requisições externas');
+  await b.close();
+  console.log(falhas ? falhas + ' falha(s)' : 'Todos os testes passaram'); process.exit(falhas ? 1 : 0);
+})();
