@@ -65,6 +65,15 @@ self.FERRAMENTAS = [
     arquivos: ["index.html"]
   },
   {
+    id: "puericultura",
+    titulo: "Puericultura",
+    descricao: "Escores z da OMS com classificação nutricional, calendário vacinal do PNI 2026 e marcos do desenvolvimento, de 0 a 10 anos, com texto para o prontuário.",
+    especialidade: "UBS",
+    finalidade: "Calculadora",
+    status: "disponivel",
+    arquivos: ["index.html"]
+  },
+  {
     id: "pre-natal",
     titulo: "Pré-natal de risco habitual",
     descricao: "Idade gestacional, data provável do parto, marcos com data, ganho de peso e rotina do protocolo municipal.",
