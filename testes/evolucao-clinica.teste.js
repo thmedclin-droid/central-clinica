@@ -44,7 +44,7 @@ test('concordância por sexo nos textos-padrão', () => {
 test('modelos: quantidade de linhas dos textos fornecidos', () => {
   const M = E.MODELOS;
   assert.equal(M.adulto.exame.length, 6);
-  assert.deepEqual([M.puericultura.historia.length, M.puericultura.exame.length, M.puericultura.conduta.length, M.puericultura.grupos.length], [6, 10, 8, 5]);
+  assert.deepEqual([M.puericultura.historia.length, M.puericultura.exame.length, M.puericultura.conduta.length, M.puericultura.grupos.length], [5, 10, 8, 5]);
   assert.deepEqual([M.puerperio.exame.length, M.puerperio.conduta.length], [7, 10]);
   assert.equal(M.mental.exame.length, 13);
   assert.deepEqual([M.prenatal.historia.length, M.prenatal.exame.length], [16, 6]);
@@ -190,4 +190,50 @@ test('pré-natal: lembrete da dTpa muda com a IG', () => {
 test('conduta automática e retorno entram na conduta, com o retorno por último', () => {
   const t = E.montar({ tipo: 'prenatal', pn: {}, condutaAuto: ['ENCAMINHO PARA ODONTOLOGIA.'], condutaLivre: 'solicito exames', retornoAuto: 'RETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.' });
   assert.ok(t.endsWith('CONDUTA:\nENCAMINHO PARA ODONTOLOGIA.\nSOLICITO EXAMES\nRETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.'));
+});
+
+test('pré-natal: exames por trimestre e ultrassonografias no texto', () => {
+  const ex = { 1: { data: '10/08/2026', itens: { tipagem: 'O positivo', hb: '12,1', sifilis: 'Não reagente', hiv: 'Não reagente' } }, 2: { data: '', itens: { totg: '82 / 140 / 118' } }, 3: { itens: {} } };
+  const usgs = [{ tipo: 'morfológica de 2º trimestre', data: '24/11/2026', ig: '21+2', laudo: 'sem alterações' }, { tipo: '', data: '', ig: '', laudo: '' }];
+  assert.deepEqual(Array.from(E.examesPrenatal(ex, usgs)), [
+    'EXAMES 1º TRIMESTRE (10/08/2026): TIPAGEM E RH: O POSITIVO | HB: 12,1 | SÍFILIS: NÃO REAGENTE | HIV: NÃO REAGENTE',
+    'EXAMES 2º TRIMESTRE: TOTG 75 G: 82 / 140 / 118',
+    'USG MORFOLÓGICA DE 2º TRIMESTRE (24/11/2026, IG 21+2): SEM ALTERAÇÕES'
+  ]);
+  const txt = E.montar({ tipo: 'prenatal', pn: {}, pnExames: ex, pnUsgs: usgs, exame: [{ t: 'ACV: SEM SOPROS.' }], hd: 'gestação' });
+  assert.ok(txt.includes('ACV: SEM SOPROS.\n\nEXAMES 1º TRIMESTRE (10/08/2026):') && txt.includes('SEM ALTERAÇÕES\n\nHIPÓTESES DIAGNÓSTICAS:'));
+  assert.ok(!E.montar({ tipo: 'consulta', pnExames: ex }).includes('EXAMES 1º'));
+  assert.equal(Array.from(E.examesPrenatal({}, [])).length, 0);
+});
+
+test('pré-natal: lembrete dos exames de rotina sem registro, até o trimestre atual', () => {
+  const f = Array.from(E.faltamExames({ 1: { itens: { tipagem: 'O+', hb: '12', sifilis: 'NR', hiv: 'NR', glicemia: '85', urina: 'ok', urocultura: 'neg', hepb: 'NR', hepc: 'NR', htlv: 'NR', toxo: 'x' } } }, 24 * 7));
+  assert.equal(f.length, 1); assert.equal(f[0].tri, 2);
+  assert.deepEqual(Array.from(f[0].exames), ['Sífilis (teste rápido / sorologia)', 'HIV (teste rápido / sorologia)', 'Urina I', 'Urocultura', 'TOTG 75 g (jejum / 1ª hora / 2ª hora)']);
+  assert.equal(Array.from(E.faltamExames({}, 10 * 7)).length, 1);
+  assert.equal(Array.from(E.faltamExames({}, 30 * 7)).length, 3);
+  assert.equal(Array.from(E.faltamExames({}, null)).length, 0);
+  assert.deepEqual([E.EXAMES_PN[1].length, E.EXAMES_PN[2].length, E.EXAMES_PN[3].length], [14, 6, 6]);
+});
+
+test('puericultura: aleitamento materno ou complementar e linha da fórmula', () => {
+  assert.deepEqual(Array.from(E.aleitamento({ tipo: 'MATERNO' })), ['EM ALEITAMENTO MATERNO.']);
+  assert.deepEqual(Array.from(E.aleitamento({ tipo: 'COMPLEMENTAR', formula: 'fórmula infantil de partida', qtd: '90', freq: '3/3 h' })), ['EM ALEITAMENTO COMPLEMENTAR.', 'FÓRMULA: FÓRMULA INFANTIL DE PARTIDA, 90 ML, 3/3 H.']);
+  assert.deepEqual(Array.from(E.aleitamento({ qtd: '120 mL', freq: '6x/dia' })), ['FÓRMULA: 120 ML, 6X/DIA.']);
+  assert.equal(Array.from(E.aleitamento({})).length, 0); assert.equal(Array.from(E.aleitamento(null)).length, 0);
+  const t = E.montar({ historia: ['SONO ADEQUADO.'], aleitamento: { tipo: 'MATERNO' } });
+  assert.ok(t.endsWith('SONO ADEQUADO.\nEM ALEITAMENTO MATERNO.'));
+  assert.ok(!E.MODELOS.puericultura.historia.some(l => String(l.t || l).includes('ALEITAMENTO')));
+});
+
+test('puericultura: tipos de aleitamento e introdução alimentar', () => {
+  assert.deepEqual(Array.from(E.aleitamento({ tipo: 'MATERNO EXCLUSIVO' })), ['EM ALEITAMENTO MATERNO EXCLUSIVO.']);
+  assert.deepEqual(Array.from(E.aleitamento({ tipo: 'DESMAMADA' })), ['CRIANÇA DESMAMADA.']);
+  assert.deepEqual(Array.from(E.aleitamento({ ia: { status: 'NÃO INICIADA' } })), ['INTRODUÇÃO ALIMENTAR: NÃO INICIADA.']);
+  assert.deepEqual(Array.from(E.aleitamento({ tipo: 'MISTO', ia: { status: 'INICIADA', inicio: 'aos 6 meses', metodo: ['PARTICIPATIVA'], consist: ['AMASSADA', 'EM PEDAÇOS'], grupos: ['FRUTAS', 'FEIJÕES', 'CARNES'], refeicoes: '2 papas principais e 2 frutas', recebe: [], nenhum: true, obs: 'boa aceitação' } })), [
+    'EM ALEITAMENTO MISTO.',
+    'INTRODUÇÃO ALIMENTAR: INICIADA AOS 6 MESES. MÉTODO: PARTICIPATIVA. CONSISTÊNCIA: AMASSADA, EM PEDAÇOS. GRUPOS OFERECIDOS: FRUTAS, FEIJÕES, CARNES. REFEIÇÕES: 2 PAPAS PRINCIPAIS E 2 FRUTAS. NÃO RECEBE AÇÚCAR, SAL ADICIONADO, ULTRAPROCESSADOS, SUCOS, MEL OU LEITE DE VACA. BOA ACEITAÇÃO.'
+  ]);
+  assert.deepEqual(Array.from(E.aleitamento({ ia: { status: 'INICIADA', recebe: ['AÇÚCAR', 'SUCOS'], nenhum: true } })), ['INTRODUÇÃO ALIMENTAR: INICIADA. RECEBE: AÇÚCAR, SUCOS.']);
+  assert.equal(Array.from(E.aleitamento({ ia: { metodo: ['BLW'] } })).length, 0);
 });
