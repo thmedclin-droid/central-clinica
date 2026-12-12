@@ -36,6 +36,13 @@ O modelo de pré-natal segue a evolução fornecida pelo médico, cujos itens s�
 - **Vacinas:** com "Pendentes", entra "ENCAMINHO PARA ATUALIZAÇÃO DO CALENDÁRIO VACINAL."; a tela mostra os lembretes do protocolo para a IG (janela da dTpa, hepatite B, influenza, covid-19).
 - As linhas automáticas entram no texto sem clique e podem ser desmarcadas. Os lembretes aparecem só na tela.
 
+### Exames e ultrassonografias
+
+- **Grade por trimestre:** exames da rotina do protocolo da SMS/SP (1º trimestre: tipagem e Rh, Coombs indireto, hemograma, sífilis, HIV, glicemia de jejum, urina I, urocultura, hepatites B e C, HTLV, toxoplasmose, TSH e eletroforese de hemoglobina; 2º: sífilis, HIV, urina I, urocultura, toxoplasmose, TOTG; 3º: sífilis, HIV, urina I, urocultura, toxoplasmose, estreptococo B), cada um com resultado e uma data por trimestre.
+- **Ultrassonografias:** tipo, data, IG e laudo resumido, em quantas linhas forem necessárias.
+- Só entra no texto o que foi registrado, depois do exame físico. A tela lembra os exames de rotina ainda sem registro até o trimestre da IG informada; os pedidos apenas em situações específicas (Coombs, TSH, eletroforese, toxoplasmose de repetição) ficam fora do lembrete.
+- É apenas registro: não há interpretação automática dos resultados (as classificações estão na calculadora de pré-natal).
+
 ## Calculadoras dentro da evolução
 
 Os botões de risco cardiovascular, puericultura, pré-natal e função renal abrem a calculadora correspondente em um quadro na própria página (`#evolucao` no endereço). O botão "Inserir na evolução" da calculadora envia o texto do resultado à evolução por mensagem entre as duas páginas; nada é gravado nem transmitido pela rede. A evolução só aceita mensagem vinda do próprio quadro e, fora do uso por arquivo local, da mesma origem. As fórmulas não são duplicadas: valem as da calculadora. A calculadora de pré-natal também preenche IG, DUM, DPP e 1ª USG, se estiverem em branco.
@@ -48,7 +55,9 @@ Os botões de risco cardiovascular, puericultura, pré-natal e função renal ab
 - A lista da REMUME é usada só como lista de nomes e apresentações, sem informação de disponibilidade.
 - A anamnese do pré-natal tem 16 frases clicáveis: as do modelo do médico, com a frase de sinais de alerta sem o termo genérico "perdas vaginais" (cada perda é citada pelo nome), e as frases complementares aprovadas por ele. As duas frases de movimentação fetal são alternativas.
 - No modelo de pré-natal ficaram só as frases gerais da história; achados do caso entram no campo de queixa. "REFERE PERCEPÇÃO DE MOVIMENTAÇÃO FETAL PRESENTE" recebeu ponto final.
-- "EM ALEITAMENTO MATERNO" recebeu ponto final, para uniformizar com as demais frases.
+- Na puericultura, a frase fixa de aleitamento deu lugar a uma escolha (materno exclusivo, materno predominante, materno, complementar, misto, artificial ou desmamada) e a uma linha de fórmula com tipo, quantidade e frequência.
+- Introdução alimentar (6 meses ou mais): não iniciada ou iniciada; neste caso, início, método, consistência, grupos oferecidos, refeições por dia, o que recebe (açúcar, sal adicionado, ultraprocessados, sucos, mel, leite de vaca) e observações. É só registro, sem recomendação automática. Se a calculadora de puericultura inserida indicar 6 meses ou mais e o item estiver em branco, a tela lembra.
+- Ao escolher o modelo de puericultura ou de pré-natal, a calculadora correspondente abre sozinha no cartão de calculadoras, que fica depois do exame físico; nos demais modelos as calculadoras ficam nos botões.
 
 ## Testes
 

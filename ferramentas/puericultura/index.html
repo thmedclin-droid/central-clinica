@@ -407,6 +407,10 @@ if (typeof module !== "undefined") module.exports = Puericultura;
   desenhar();
 })();
 </script>
+<script>
+/* Idade em meses, para a Evolução clínica lembrar a introdução alimentar. */
+window.camposEvolucao = function () { var i = Puericultura.idade(document.getElementById("nasc").value, document.getElementById("hoje").value); return i ? { meses: i.mesesTot } : {}; };
+</script>
 <script id="embutir">
 /* Só age quando a página é aberta dentro da Evolução clínica: envia o texto do resultado à página que a abriu. Nada é salvo. */
 (function () {
