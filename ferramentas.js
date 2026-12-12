@@ -38,6 +38,15 @@ self.FERRAMENTAS = [
     arquivos: ["index.html"]
   },
   {
+    id: "funcao-renal",
+    titulo: "Função renal e medicamentos",
+    descricao: "TFG estimada (CKD-EPI), categoria da doença renal e as precauções renais dos medicamentos da REMUME no guia da SMS/SP.",
+    especialidade: "UBS",
+    finalidade: "Calculadora",
+    status: "disponivel",
+    arquivos: ["index.html"]
+  },
+  {
     id: "insulinizacao-dm2",
     titulo: "Insulinização no DM2",
     descricao: "Início e titulação da NPH, segunda dose, insulina regular e correção, conforme o PCDT do Ministério da Saúde.",

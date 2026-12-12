@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F3EC">
+<title>Função renal e medicamentos | Dr. Túlio Castro</title>
+<link rel="icon" href="../../assets/icone-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icone-180.png">
+<style>
+:root{--fundo:#F7F3EC;--sup:#FFFDF9;--grafite:#2E2E2C;--suave:#6A665F;--laranja:#D9691F;--laranja-escuro:#B5500F;--linha:#E3DACB;--alerta:#9B2C1C;--serifa:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--texto:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--grafite);font:15px/1.5 var(--texto)}
+[hidden]{display:none!important}
+.largura{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;line-height:1.2}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+.topo{border-bottom:1px solid var(--linha)}
+.topo .largura{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marca{display:flex;align-items:center;gap:12px;font:400 20px/1 var(--serifa)}
+.marca img{width:36px;height:36px;border-radius:8px;display:block}
+.voltar{color:var(--laranja-escuro);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.abertura{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 20px}
+.sobre{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja-escuro);margin:0 0 8px}
+h1{font-size:clamp(28px,4vw,40px)}
+.apoio{margin:8px 0 0;color:var(--suave);font-size:14px;max-width:680px}
+.botao{font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:6px;padding:11px 16px;cursor:pointer}
+.botao.claro{background:transparent;color:var(--grafite);border-color:var(--linha)}
+.botao.claro:hover{border-color:var(--laranja)}
+.botao[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:22px;margin-bottom:18px}
+.cartao>h2{font-size:22px;margin-bottom:4px}
+.dica{margin:0 0 16px;color:var(--suave);font-size:13px}
+.campos{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+label small{font-weight:400;color:var(--suave)}
+input,select{width:100%;font:15px/1.3 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:9px 10px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+input:focus,select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 2px rgba(217,105,31,.2)}
+input[aria-invalid="true"]{border-color:var(--alerta)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.sub{font:600 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-escuro);margin:18px 0 10px}
+.sub:first-child{margin-top:0}
+.nota{font-size:13px;margin:0 0 6px;padding-left:14px;position:relative}
+.nota::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--laranja)}
+.opcoes{display:grid;gap:8px}
+.opcao{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--linha);border-radius:8px;padding:10px 12px;cursor:pointer}
+.opcao:hover{border-color:var(--laranja)}
+.opcao[aria-pressed="true"]{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
+.opcao b{display:block;font-weight:600}
+.opcao span{display:block;font-size:13px;color:var(--suave)}
+.selo{display:inline-block;font:600 10px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha);border-radius:999px;padding:3px 7px;margin-left:8px;color:var(--suave);vertical-align:middle}
+.selo.sim{border-color:var(--laranja);color:var(--laranja-escuro)}
+.opcao em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro)}
+.sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.chip{font:600 12px/1 var(--texto);color:var(--grafite);background:transparent;border:1px solid var(--linha);border-radius:999px;padding:6px 10px;cursor:pointer}
+.chip:hover{border-color:var(--laranja);background:#fff}
+.res{border-top:1px solid var(--linha);margin-top:6px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.r span{color:var(--suave)}
+.r strong{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.r.destaque strong{font-size:20px;color:var(--laranja-escuro)}
+.avisos{margin-top:12px;display:grid;gap:8px}
+.aviso{font-size:13px;padding:8px 10px;border-left:3px solid var(--laranja);background:#fff;border-radius:0 6px 6px 0}
+.aviso.alerta{border-left-color:var(--alerta);color:var(--alerta);font-weight:600}
+.receita{margin-top:14px;padding:12px;background:#fff;border:1px dashed var(--linha);border-radius:8px;font-size:14px;white-space:pre-wrap}
+.fonte{font-size:12px;color:var(--suave);margin-top:10px}
+.refs{font-size:13px;color:var(--suave);margin:0;padding-left:0;list-style:none}
+.refs li{margin-bottom:6px}
+.rodape{color:var(--suave);font-size:12px;padding:6px 0 34px}
+.linha-check{display:flex;align-items:center;font-size:13px;margin-top:10px}
+@media (max-width:900px){.duas{grid-template-columns:1fr}}
+.duas>div{min-width:0}.checks{display:grid;gap:6px;margin-top:12px}.checks label{display:flex;align-items:flex-start;font-weight:400;font-size:13px;margin:0}.tab{width:100%;border-collapse:collapse;font-size:14px}.tab th,.tab td{padding:8px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}.tab th{font-size:12px;color:var(--suave);font-weight:600}.tab tr.aplica td{background:#FBEFE4}.tab td.tipo{font-weight:600;white-space:nowrap}.risco{font:400 54px/1 var(--serifa);color:var(--laranja-escuro);margin:4px 0}.faixa{display:inline-block;font:600 12px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 10px;color:#fff;background:var(--grafite)}.faixa.alto{background:var(--alerta)}@media (max-width:640px){.tab.med thead{display:none}.tab.med tr,.tab.med td{display:block}.tab.med td{border:0;padding:2px 0}.tab.med tr{border-bottom:1px solid var(--linha);padding:8px 0}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="largura">
+    <div class="marca"><img src="../../assets/icone-180.png" alt=""><span>Dr. Túlio Castro</span></div>
+    <a class="voltar" href="../../index.html" tabindex="-1">‹ Voltar à Central Clínica</a>
+  </div>
+</header>
+
+<main class="largura">
+<form id="form" autocomplete="off" novalidate>
+  <section class="abertura">
+    <div>
+      <p class="sobre">UBS · Função renal</p>
+      <h1>Função renal e medicamentos</h1>
+      <p class="apoio">TFG estimada pela creatinina, categoria da doença renal e as contraindicações e precauções renais dos medicamentos da REMUME, como constam no Guia Farmacêutico da SMS/SP. Não calcula dose ajustada. Apoio à consulta: a decisão é do médico. Nada é salvo nem enviado.</p>
+    </div>
+    <button type="button" class="botao claro" id="limpar" tabindex="-1">Limpar tudo</button>
+  </section>
+
+  <section class="cartao">
+    <h2>TFG estimada</h2>
+    <p class="dica">Adultos (18 anos ou mais). Creatinina estável; a estimativa não vale para lesão renal aguda.</p>
+    <div class="duas">
+      <div>
+        <div class="campos">
+          <div><label for="cr">Creatinina sérica <small>mg/dL</small></label><input id="cr" inputmode="decimal"></div>
+          <div><label for="idade">Idade <small>anos</small></label><input id="idade" inputmode="numeric"></div>
+          <div><label>Sexo</label><div class="seg"><button type="button" class="botao claro" data-sexo="f" tabindex="-1">Feminino</button><button type="button" class="botao claro" data-sexo="m" tabindex="-1">Masculino</button></div></div>
+          <div><label for="rac">Relação albumina-creatinina <small>mg/g · opcional · ref. &lt; 30</small></label><input id="rac" inputmode="decimal"></div>
+        </div>
+        <div class="avisos" id="avisos"></div>
+      </div>
+      <div>
+        <p class="sub">TFGe · CKD-EPI 2021 · mL/min/1,73 m²</p>
+        <p class="risco" id="tfg">—</p>
+        <p><span class="faixa" id="faixa" hidden></span></p>
+        <div class="res" id="out"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Regras por faixa de TFG no PCDT de diabete tipo 2</h2>
+    <p class="dica">Únicos limites numéricos de TFG com conduta definida nas fontes desta ferramenta. A linha que se aplica à TFGe calculada fica destacada.</p>
+    <div style="overflow-x:auto"><table class="tab"><thead><tr><th>Medicamento</th><th>Regra</th><th>Situação</th></tr></thead><tbody id="regras"></tbody></table></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Medicamentos da REMUME com menção renal</h2>
+    <p class="dica">Texto do Guia Farmacêutico de Consulta Rápida da SMS/SP (junho de 2025), com a coluna em que aparece. O guia raramente traz ajuste numérico; quando cita um limite de depuração de creatinina, a linha é destacada se a TFGe estiver abaixo dele.</p>
+    <div class="campos"><div><label for="busca">Buscar medicamento</label><input id="busca" type="search" placeholder="ex.: metformina"></div></div>
+    <div style="overflow-x:auto;margin-top:12px"><table class="tab med"><thead><tr><th>Medicamento</th><th>Coluna do guia</th><th>Texto</th><th>Pág.</th></tr></thead><tbody id="meds"></tbody></table></div>
+    <p class="fonte" id="conta"></p>
+  </section>
+
+  <section class="cartao">
+    <h2>Texto para o prontuário</h2>
+    <p class="dica">Resumo dos dados informados e do resultado. O texto pode ser editado antes de copiar.</p>
+    <textarea id="texto" rows="7" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical" tabindex="-1"></textarea>
+    <p style="margin-top:10px"><button type="button" class="botao" id="copiar" tabindex="-1">Copiar texto</button> <span class="fonte" id="copiado" role="status"></span></p>
+  </section>
+
+  <section class="cartao">
+    <h2>Fontes</h2>
+    <ol class="refs" id="refs"></ol>
+  </section>
+</form>
+<p class="rodape">Ferramenta de apoio profissional: não substitui o julgamento clínico, a bula nem a consulta às fontes originais. Nenhum dado é armazenado ou transmitido.</p>
+</main>
+
+<script id="motor">
+/* Motor de cálculo — sem acesso à página. Usado também pelos testes automáticos. Nada foi estimado. */
+var Renal = (function () {
+  "use strict";
+  var FONTES = {
+    A: "Inker LA, Eneanya ND, Coresh J, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. N Engl J Med. 2021;385(19):1737-1749. Equação CKD-EPI 2021 pela creatinina; coeficientes conferidos com a implementação do pacote preventr, versão 0.12.2.",
+    B: "Ministério da Saúde. Protocolo Clínico e Diretrizes Terapêuticas de Diabete Melito Tipo 2. Portaria SCTIE/MS nº 13, de 21 de fevereiro de 2026. Equação CKD-EPI impressa no protocolo (versão de 2009) e regras por TFG de metformina, sulfonilureias e dapagliflozina.",
+    C: "Secretaria Municipal da Saúde de São Paulo, Área Técnica de Assistência Farmacêutica. Guia Farmacêutico de Consulta Rápida: informações de uso sobre medicamentos da lista de dispensação da REMUME. Junho de 2025.",
+    D: "Rached FH, et al. Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025. Arq Bras Cardiol. 2025;122(9):e20250640. Tabela 4.7: estágios por TFG (G1 a G4-G5) e faixas de albuminúria.",
+    E: "Organização Pan-Americana da Saúde. Via clínica padrão HEARTS 2.0. Arquivo de agosto de 2026. Critério de doença renal crônica: TFGe < 60 e/ou relação albumina-creatinina ≥ 30 mg/g por mais de 3 meses."
+  };
+  function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; return parseFloat(s.replace(",", ".")); }
+  function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
+  function fmt(n, casas) { if (n === null || n === undefined || !isFinite(n)) return "—"; return n.toLocaleString("pt-BR", { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 }); }
+
+  // CKD-EPI 2021 pela creatinina, sem raça [A]: 142 × min(Cr/k,1)^a × max(Cr/k,1)^-1,200 × 0,9938^idade × 1,012 [se mulher]; k 0,7/0,9; a -0,241/-0,302
+  function ckd2021(cr, idade, sexo) { var f = sexo === "f", k = f ? 0.7 : 0.9, a = f ? -0.241 : -0.302; return 142 * Math.pow(Math.min(cr / k, 1), a) * Math.pow(Math.max(cr / k, 1), -1.200) * Math.pow(0.9938, idade) * (f ? 1.012 : 1); }
+  // Equação impressa no PCDT de DM2 [B]: 141 × min(Cr/k,1)^a × max(Cr/k,1)^-1,209 × 0,993^idade × 1,018 [se mulher] × 1,159 [se negro]; k 0,7/0,9; a -0,329/-0,411
+  function ckd2009(cr, idade, sexo, negro) { var f = sexo === "f", k = f ? 0.7 : 0.9, a = f ? -0.329 : -0.411; return 141 * Math.pow(Math.min(cr / k, 1), a) * Math.pow(Math.max(cr / k, 1), -1.209) * Math.pow(0.993, idade) * (f ? 1.018 : 1) * (negro ? 1.159 : 1); }
+  // Estágios por TFG [D]
+  var ESTAGIOS = [{ id: "G1", min: 90, nome: "Normal ou alta" }, { id: "G2", min: 60, nome: "Levemente reduzida" }, { id: "G3a", min: 45, nome: "Leve a moderadamente reduzida" }, { id: "G3b", min: 30, nome: "Moderadamente reduzida" }, { id: "G4-G5", min: -Infinity, nome: "Muito reduzida ou falência renal" }];
+  function estagio(tfg) { if (tfg === null) return null; var t = Math.round(tfg); for (var i = 0; i < ESTAGIOS.length; i++) if (t >= ESTAGIOS[i].min) return ESTAGIOS[i]; return null; }
+  function albuminuria(rac) { if (rac === null) return null; return rac < 30 ? "normal (< 30 mg/g)" : rac < 300 ? "moderadamente aumentada (30 a 299 mg/g)" : "muito aumentada (≥ 300 mg/g)"; }
+  function calcular(e) {
+    var cr = num(e.cr), idade = num(e.idade), rac = num(e.rac), r = { tfg: null, tfg2009: null, tfg2009negro: null, estagio: null, alb: albuminuria(rac), drc: null, falta: [], alertas: [] };
+    if (cr === null) r.falta.push("creatinina"); if (idade === null) r.falta.push("idade"); if (e.sexo !== "m" && e.sexo !== "f") r.falta.push("sexo");
+    if (!r.falta.length) {
+      if (idade < 18) r.alertas.push("A equação CKD-EPI é para adultos; abaixo de 18 anos a TFGe não é calculada.");
+      else if (cr <= 0) r.alertas.push("Creatinina deve ser maior que zero.");
+      else {
+        if (cr < 0.2 || cr > 15) r.alertas.push("Creatinina fora do intervalo usual (0,2 a 15 mg/dL): conferir o valor e a unidade.");
+        r.tfg = ckd2021(cr, idade, e.sexo); r.tfg2009 = ckd2009(cr, idade, e.sexo, false); r.tfg2009negro = ckd2009(cr, idade, e.sexo, true); r.estagio = estagio(r.tfg);
+      }
+    }
+    if (r.tfg !== null || rac !== null) r.drc = (r.tfg !== null && Math.round(r.tfg) < 60) || (rac !== null && rac >= 30);
+    return r;
+  }
+  // Regras com limite numérico de TFG e conduta, do texto do PCDT de DM2 [B]. aplica(tfg arredondada) → true/false
+  var REGRAS = [
+    { nome: "Metformina", regra: "Não usar mais de 1 g/dia com TFG de 30 a 45 mL/min/1,73 m².", aplica: function (t) { return t >= 30 && t <= 45; } },
+    { nome: "Metformina", regra: "Contraindicada e deve ser suspensa com TFG < 30 mL/min/1,73 m².", aplica: function (t) { return t < 30; } },
+    { nome: "Sulfonilureias", regra: "Contraindicadas com TFG < 30 mL/min/1,73 m². A gliclazida de liberação modificada pode ser considerada na doença renal do diabetes com TFG < 30, com muita cautela e em doses reduzidas.", aplica: function (t) { return t < 30; } },
+    { nome: "Dapagliflozina", regra: "Limite de TFG para início: > 25 mL/min/1,73 m².", aplica: function (t) { return t <= 25; } },
+    { nome: "Metformina, secretagogos e dapagliflozina", regra: "Com TFG menor que 25 mL/min/1,73 m² (estágios 4 e 5): suspender, manter insulinoterapia exclusiva até a consulta com endocrinologista e encaminhar a endocrinologista e nefrologista.", aplica: function (t) { return t < 25; } }
+  ];
+  function regras(tfg) { var t = tfg === null ? null : Math.round(tfg); return REGRAS.map(function (x) { return { nome: x.nome, regra: x.regra, aplica: t === null ? null : x.aplica(t) }; }); }
+  // Guia Farmacêutico SMS/SP [C]: texto da coluna indicada. lim = limite de depuração de creatinina citado no próprio texto.
+  var MED = [
+    {"nome": "Aciclovir 200 mg", "tipo": "Precaução", "texto": "Nefropatia preexistente (requer ajuste de dose). Pacientes que fazem uso de outros medicamentos nefrotóxicos (evitar uso concomitante).", "pag": 6},
+    {"nome": "Ácido acetilsalicílico 100 mg", "tipo": "Contraindicação", "texto": "Insuficiência renal grave.", "pag": 7},
+    {"nome": "Alendronato de sódio 10 mg e 70 mg", "tipo": "Precaução", "texto": "Não recomendado a paciente com quadros graves de insuficiência renal.", "pag": 8},
+    {"nome": "Alopurinol 100 mg", "tipo": "Precaução", "texto": "Insuficiência renal e hepática.", "pag": 11},
+    {"nome": "Amiodarona 200 mg", "tipo": "Precaução", "texto": "Insuficiência hepática e insuficiência renal grave.", "pag": 12},
+    {"nome": "Anlodipino 10 mg", "tipo": "Precaução", "texto": "Insuficiência hepática e renal.", "pag": 13},
+    {"nome": "Atenolol 50 mg", "tipo": "Precaução", "texto": "Insuficiência renal.", "pag": 14},
+    {"nome": "Bupropiona 150 mg", "tipo": "Precaução", "texto": "Hipertensão, enfarte do miocárdio, tumores do SNC, angina instável, nefropatia, insuficiência hepática e diabete tratado com hipoglicemiantes orais ou insulina.", "pag": 17},
+    {"nome": "Captopril 25 mg", "tipo": "Precaução", "texto": "Insuficiência renal.", "pag": 17},
+    {"nome": "Carbamazepina (suspensão 2% e 200 mg)", "tipo": "Precaução", "texto": "Avaliar o uso em pacientes com disfunção renal.", "pag": 18},
+    {"nome": "Carbonato de lítio 300 mg", "tipo": "Contraindicação", "texto": "Insuficiência renal, insuficiência cardíaca e pacientes muito enfraquecidos.", "pag": 20},
+    {"nome": "Carbonato de lítio 300 mg", "tipo": "Precaução", "texto": "Idosos (administrar doses mais baixas e manter maior vigilância em virtude da função renal diminuída). Acompanhar função renal (depuração de creatinina endógena) e função tireoidiana a cada 6-12 meses em esquemas que obtiveram controle.", "pag": 20},
+    {"nome": "Clomipramina 25 mg", "tipo": "Precaução", "texto": "Pacientes cardiopatas, epilépticos, idosos, portadores de hipertrofia prostática, hipertireoidismo, glaucoma de ângulo fechado, asma, alcoolismo, psicoses, ideação suicida ou distúrbios da cognição, agravo da depressão, insuficiência renal.", "pag": 22},
+    {"nome": "Clonazepam 0,5 mg", "tipo": "Precaução", "texto": "Pacientes com diagnósticos de insuficiência renal, insuficiência hepática, doença respiratória, depressão, porfiria, histórico de dependência e ou uso de álcool e outros depressores do sistema nervoso central.", "pag": 23},
+    {"nome": "Digoxina 0,25 mg", "tipo": "Precaução", "texto": "Necessita de ajuste em caso de insuficiência renal.", "pag": 27},
+    {"nome": "Dipirona (500 mg e gotas 500 mg/mL)", "tipo": "Precaução", "texto": "Insuficiência renal.", "pag": 28},
+    {"nome": "Espironolactona 25 mg e 100 mg", "tipo": "Contraindicação", "texto": "Anúria e insuficiência renal grave.", "pag": 30},
+    {"nome": "Espironolactona 25 mg e 100 mg", "tipo": "Precaução", "texto": "Diabetes e nefropatia diabética. Insuficiência renal e hepática.", "pag": 30},
+    {"nome": "Estriol creme vaginal 1 mg/g", "tipo": "Precaução", "texto": "Complicações hepáticas ou renais.", "pag": 32},
+    {"nome": "Fenitoína 100 mg", "tipo": "Precaução", "texto": "Requer cautela quando pacientes hipoglicemiantes, hipotensão, insuficiência renal.", "pag": 32},
+    {"nome": "Fenobarbital 100 mg", "tipo": "Contraindicação", "texto": "Insuficiência hepática e renal graves.", "pag": 33},
+    {"nome": "Fluconazol 150 mg", "tipo": "Precaução", "texto": "Insuficiência renal, especialmente para tratamento prolongado.", "pag": 34},
+    {"nome": "Furosemida 40 mg", "tipo": "Contraindicação", "texto": "Insuficiência renal com anúria.", "pag": 37},
+    {"nome": "Furosemida 40 mg", "tipo": "Precaução", "texto": "Indução de diurese em insuficiência renal moderada (pode ser necessário aumentar a dose).", "pag": 37},
+    {"nome": "Gliclazida 60 mg (liberação controlada)", "tipo": "Contraindicação", "texto": "Insuficiência renal grave.", "pag": 37},
+    {"nome": "Hidroclorotiazida 25 mg", "tipo": "Contraindicação", "texto": "Anúria.", "pag": 40},
+    {"nome": "Hidroclorotiazida 25 mg", "tipo": "Precaução", "texto": "Uso de altas doses do fármaco ou em insuficiência renal (monitorar nível sérico dos eletrólitos). Insuficiência renal.", "pag": 40},
+    {"nome": "Hidróxido de alumínio (suspensão oral)", "tipo": "Precaução", "texto": "Idosos (são mais propensos à disfunção renal, que pode levar à retenção de alumínio). Insuficiência renal.", "pag": 41},
+    {"nome": "Ibuprofeno (300 mg e gotas 50 mg/mL)", "tipo": "Precaução", "texto": "Insuficiência renal DCE inferior a 30 mL/minuto. Evitar o uso prolongado devido ao aumento do risco de efeitos gastrintestinais, dano renal e anemia.", "pag": 42, "lim": 30},
+    {"nome": "Insulina humana NPH e regular", "tipo": "Precaução", "texto": "Diarreia, vômitos, hipotireoidismo, insuficiência renal grave e insuficiência hepática (reduzem a necessidade de insulina).", "pag": 43},
+    {"nome": "Itraconazol 100 mg", "tipo": "Contraindicação", "texto": "Insuficiência hepática e renal: uso com precaução.", "pag": 45},
+    {"nome": "Itraconazol 100 mg", "tipo": "Precaução", "texto": "Insuficiência hepática, fator de risco para insuficiência cardíaca congestiva, como doença cardíaca valvar e isquêmica, doença pulmonar grave, insuficiência renal e outros transtornos edematosos.", "pag": 45},
+    {"nome": "Levodopa + benserazida", "tipo": "Contraindicação", "texto": "Doença pulmonar grave, doença coronária preexistente, osteoporose, pacientes com função endócrina, renal ou hepática descompensadas.", "pag": 48},
+    {"nome": "Levonorgestrel 0,15 mg + etinilestradiol 0,03 mg", "tipo": "Precaução", "texto": "Disfunção renal ou hepática.", "pag": 46},
+    {"nome": "Loratadina (solução 1 mg/mL e 10 mg)", "tipo": "Precaução", "texto": "Funções renais comprometidas.", "pag": 49},
+    {"nome": "Losartana 50 mg", "tipo": "Precaução", "texto": "Pode ocorrer deterioração da função renal, monitorar pacientes com potencial risco.", "pag": 50},
+    {"nome": "Metformina 500 mg e 850 mg", "tipo": "Contraindicação", "texto": "Insuficiência renal severa.", "pag": 53},
+    {"nome": "Metformina 500 mg e 850 mg", "tipo": "Precaução", "texto": "Meios de contraste: descontinuar metformina caso um exame de imagem for realizado com contraste iodado em pacientes com insuficiência renal.", "pag": 53},
+    {"nome": "Metildopa 250 mg", "tipo": "Precaução", "texto": "Pacientes em diálise, há risco de hipertensão após as sessões.", "pag": 53},
+    {"nome": "Nicotina adesivo (7, 14 e 21 mg)", "tipo": "Precaução", "texto": "Devem ser utilizados com precaução em doentes com insuficiência hepática moderada a grave e/ou insuficiência renal.", "pag": 57},
+    {"nome": "Nitrofurantoína 100 mg", "tipo": "Contraindicação", "texto": "Em casos de anúria, oligúria ou insuficiência renal com depuração de creatinina abaixo de 60 mL/minuto/1,73 m².", "pag": 92, "lim": 60},
+    {"nome": "Omeprazol 20 mg", "tipo": "Precaução", "texto": "Omeprazol pode causar problemas renais.", "pag": 62},
+    {"nome": "Pirimetamina 25 mg", "tipo": "Contraindicação", "texto": "Insuficiência hepática ou renal.", "pag": 67},
+    {"nome": "Prednisona (5 e 20 mg) e prednisolona (solução 3 mg/mL)", "tipo": "Precaução", "texto": "Pacientes com hipertensão, diabetes, insuficiência renal ou hepática, úlcera péptica e imunodeficiência.", "pag": 68},
+    {"nome": "Rifampicina + isoniazida + pirazinamida + etambutol (adultos)", "tipo": "Contraindicação", "texto": "Disfunções renais (deve ser avaliado pelo médico).", "pag": 94},
+    {"nome": "Sais para reidratação oral", "tipo": "Precaução", "texto": "Usar com cautela em pacientes com insuficiência renal e/ou hipernatremia.", "pag": 71},
+    {"nome": "Sertralina 50 mg", "tipo": "Precaução", "texto": "Utilizar com cuidado em pacientes com disfunção hepática renal nos idosos.", "pag": 71},
+    {"nome": "Sulfametoxazol + trimetoprima (suspensão e 800 + 160 mg)", "tipo": "Contraindicação", "texto": "Usar com cuidado em casos de insuficiência renal, insuficiência hepática grave, crianças menores de 6 anos.", "pag": 97},
+    {"nome": "Varfarina 2,5 mg e 5 mg", "tipo": "Contraindicação", "texto": "Não deve ser administrada diante de grave doença hepática ou renal, hemorragias, hipertensão arterial grave não controlada, endocardite bacteriana e a pacientes com conhecida hipersensibilidade à varfarina.", "pag": 75}
+  ];
+  function semAcento(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function medicamentos(busca, tfg) {
+    var q = semAcento(busca || "").trim(), t = tfg === null || tfg === undefined ? null : Math.round(tfg);
+    return MED.filter(function (m) { return !q || semAcento(m.nome).indexOf(q) >= 0; }).map(function (m) { return { nome: m.nome, tipo: m.tipo, texto: m.texto, pag: m.pag, aplica: m.lim !== undefined && t !== null ? t < m.lim : null }; });
+  }
+  function texto(e, r) {
+    var L = ["FUNÇÃO RENAL"], a = [], v = function (x) { return num(x) !== null; };
+    if (v(e.cr)) a.push("CREATININA: " + fmt(num(e.cr), 2) + " MG/DL"); if (v(e.idade)) a.push("IDADE: " + fmt(num(e.idade)) + " ANOS"); if (e.sexo) a.push("SEXO: " + (e.sexo === "m" ? "MASCULINO" : "FEMININO")); if (a.length) L.push(a.join(" | "));
+    L.push("TFGE (CKD-EPI 2021): " + (r.tfg === null ? "NÃO CALCULADA" : fmt(r.tfg) + " ML/MIN/1,73 M² (REF. ≥ 60)"));
+    if (r.estagio) L.push("CATEGORIA: " + r.estagio.id + " (" + r.estagio.nome.toUpperCase() + ")");
+    if (v(e.rac)) L.push("RELAÇÃO ALBUMINA-CREATININA: " + fmt(num(e.rac), 1) + " MG/G (REF. < 30), " + r.alb.split(" (")[0].toUpperCase());
+    if (r.drc === true) L.push("CRITÉRIO DE DRC PRESENTE (TFGE < 60 E/OU RAC ≥ 30 MG/G), A CONFIRMAR POR MAIS DE 3 MESES");
+    return L.join("\n");
+  }
+  return { FONTES: FONTES, ESTAGIOS: ESTAGIOS, REGRAS: REGRAS, MED: MED, num: num, invalido: invalido, fmt: fmt, ckd2021: ckd2021, ckd2009: ckd2009, estagio: estagio, albuminuria: albuminuria, calcular: calcular, regras: regras, medicamentos: medicamentos, texto: texto };
+})();
+if (typeof module !== "undefined") module.exports = Renal;
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var R = Renal, $ = function (id) { return document.getElementById(id); }, sexo = null;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var linha = function (r, v, d) { return '<div class="r' + (d ? " destaque" : "") + '"><span>' + esc(r) + "</span><strong>" + esc(v) + "</strong></div>"; };
+  var aviso = function (t, alerta) { return '<div class="aviso' + (alerta ? " alerta" : "") + '">' + esc(t) + "</div>"; };
+  $("refs").innerHTML = Object.keys(R.FONTES).map(function (k) { return "<li><strong>[" + k + "]</strong> " + esc(R.FONTES[k]) + "</li>"; }).join("");
+  function desenhar() {
+    ["cr", "idade", "rac"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(R.invalido($(id).value))); });
+    document.querySelectorAll("[data-sexo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.sexo === sexo)); });
+    var e = { cr: $("cr").value, idade: $("idade").value, rac: $("rac").value, sexo: sexo }, r = R.calcular(e);
+    $("tfg").textContent = r.tfg === null ? "—" : R.fmt(r.tfg);
+    var fx = $("faixa"); fx.hidden = !r.estagio; fx.className = "faixa" + (r.estagio && Math.round(r.tfg) < 60 ? " alto" : ""); fx.textContent = r.estagio ? r.estagio.id + " · " + r.estagio.nome : "";
+    $("out").innerHTML = linha("Referência", "≥ 60; abaixo disso, por mais de 3 meses: doença renal crônica")
+      + linha("Categorias", "G1 ≥ 90 · G2 60–89 · G3a 45–59 · G3b 30–44 · G4-G5 < 30")
+      + linha("Equação do PCDT (CKD-EPI 2009)", r.tfg2009 === null ? "—" : R.fmt(r.tfg2009) + " (com o fator “se negro”: " + R.fmt(r.tfg2009negro) + ")")
+      + linha("Albuminúria", r.alb || "—") + linha("Critério de DRC", r.drc === null ? "—" : r.drc ? "presente, se mantido por mais de 3 meses" : "ausente pelos dados informados", true);
+    var av = r.alertas.map(function (t) { return aviso(t); });
+    if (r.falta.length && (e.cr || e.idade || sexo)) av.unshift(aviso("Para calcular a TFGe, falta informar: " + r.falta.join("; ") + "."));
+    $("avisos").innerHTML = av.join("");
+    $("regras").innerHTML = R.regras(r.tfg).map(function (x) { return '<tr class="' + (x.aplica ? "aplica" : "") + '"><td>' + esc(x.nome) + "</td><td>" + esc(x.regra) + '</td><td class="tipo">' + (x.aplica === null ? "—" : x.aplica ? "Aplica-se" : "Não se aplica") + "</td></tr>"; }).join("");
+    var ms = R.medicamentos($("busca").value, r.tfg);
+    $("meds").innerHTML = ms.map(function (m) { return '<tr class="' + (m.aplica ? "aplica" : "") + '"><td><strong>' + esc(m.nome) + '</strong></td><td class="tipo">' + esc(m.tipo) + "</td><td>" + esc(m.texto) + (m.aplica ? " <strong>TFGe abaixo do limite citado.</strong>" : "") + "</td><td>" + m.pag + "</td></tr>"; }).join("") || '<tr><td colspan="4">Nenhum medicamento do guia com menção renal para essa busca. A ausência na lista não significa ausência de risco: conferir a bula.</td></tr>';
+    $("conta").textContent = ms.length + " de " + R.MED.length + " registros. Medicamentos fora desta lista não têm menção renal no guia; isso não dispensa a consulta à bula.";
+    var vazio = !sexo && ["cr", "idade", "rac"].every(function (id) { return $(id).value.trim() === ""; });
+    if (document.activeElement !== $("texto")) $("texto").value = vazio ? "" : R.texto(e, r);
+    $("copiado").textContent = "";
+  }
+  $("form").addEventListener("input", function (ev) { if (ev.target.id !== "texto") desenhar(); });
+  document.addEventListener("click", function (ev) { var b = ev.target.closest("[data-sexo]"); if (b) { sexo = b.dataset.sexo; desenhar(); } });
+  $("copiar").addEventListener("click", function () {
+    var t = $("texto"); if (!t.value) { $("copiado").textContent = "Nada para copiar."; return; }
+    var feito = function () { $("copiado").textContent = "Texto copiado."; };
+    var reserva = function () { t.focus(); t.select(); var okc = false; try { okc = document.execCommand("copy"); } catch (x) {} if (okc) feito(); else $("copiado").textContent = "Selecione o texto e copie manualmente."; t.blur(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
+  });
+  $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); sexo = null; desenhar(); });
+  $("form").addEventListener("submit", function (ev) { ev.preventDefault(); });
+  desenhar();
+})();
+</script>
+</body>
+</html>
