@@ -60,6 +60,15 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   // Modelo de pré-natal com a calculadora de pré-natal
   await p.click('[data-grupo="modelo"] [data-v="prenatal"]');
   ok((await texto()).startsWith('#CONSULTA PRÉ NATAL#\n#REALIZADO META 01#') && await p.locator('#bloco_pn').isVisible() && (await p.locator('#pn_faltam').innerText()).includes('1ª USG') && await p.locator('#exame .lin').count() === 6, 'modelo pré-natal: cabeçalho próprio, dados obrigatórios visíveis e lista do que falta');
+  await p.click('[data-todas="historia"]');
+  ok(await p.locator('#historia .lin').count() === 16 && await p.locator('#historia input:checked').count() === 15 && (await texto()).includes('REFERE PERCEPÇÃO DE MOVIMENTAÇÃO FETAL PRESENTE.') && !(await texto()).includes('AINDA NÃO REFERE'), 'pré-natal: 16 frases de anamnese; marcar todas deixa só uma das frases de movimentação fetal');
+  await p.locator('#historia .lin[data-x="mf"] input').nth(1).check();
+  ok((await texto()).includes('AINDA NÃO REFERE PERCEPÇÃO DE MOVIMENTAÇÃO FETAL') && !(await texto()).includes('REFERE PERCEPÇÃO DE MOVIMENTAÇÃO FETAL PRESENTE.'), 'frases de movimentação fetal são alternativas: marcar uma desmarca a outra');
+  ok(await p.locator('#pn_sif1').isHidden(), 'sífilis: datas das doses ocultas até marcar "em tratamento"');
+  await p.click('[data-grupo="pn_sifilis"] [data-v="EM TRATAMENTO"]'); await p.fill('#pn_sif1', '01/12/2026'); await p.click('[data-grupo="pn_sif_parceiro"] [data-v="SIM"]');
+  ok((await texto()).includes('SÍFILIS: EM TRATAMENTO – 1ª DOSE: 01/12/2026 – PARCEIRO TRATADO: SIM'), 'sífilis em tratamento: dose e parceiro no texto');
+  await p.click('[data-grupo="pn_sifilis"] [data-v="NEGA TRATAMENTO"]');
+  ok((await texto()).includes('SÍFILIS: NEGA TRATAMENTO') && await p.locator('#pn_sif1').isHidden(), 'sífilis: nega tratamento');
   await p.click('[data-calc="pre-natal"]');
   await q.locator('#hoje').fill('2026-12-12'); await q.locator('#dum').fill('2026-06-20'); await q.locator('#usg_data').fill('2026-11-24'); await q.locator('#usg_ig').fill('21+2'); await q.locator('[data-base="usg"]').click();
   await q.locator('#inserir').click();

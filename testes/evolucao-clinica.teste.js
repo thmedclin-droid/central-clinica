@@ -47,7 +47,7 @@ test('modelos: quantidade de linhas dos textos fornecidos', () => {
   assert.deepEqual([M.puericultura.historia.length, M.puericultura.exame.length, M.puericultura.conduta.length, M.puericultura.grupos.length], [6, 10, 8, 5]);
   assert.deepEqual([M.puerperio.exame.length, M.puerperio.conduta.length], [7, 10]);
   assert.equal(M.mental.exame.length, 13);
-  assert.deepEqual([M.prenatal.historia.length, M.prenatal.exame.length], [5, 6]);
+  assert.deepEqual([M.prenatal.historia.length, M.prenatal.exame.length], [16, 6]);
   assert.deepEqual(Array.from(E.COMORBIDADES), ['HAS', 'DM2', 'DM2 INSULINO-DEPENDENTE', 'HIPOTIREOIDISMO', 'DISLIPIDEMIA', 'OBESIDADE', 'DPOC', 'DEPRESSÃO', 'ANSIEDADE']);
 });
 
@@ -112,14 +112,14 @@ test('pré-natal: cabeçalho próprio e dados obrigatórios na ordem do modelo',
   const M = E.MODELOS.prenatal;
   const e = {
     tipo: 'prenatal', sexo: 'f', historia: M.historia.slice(0, 2), comorbNega: true, medsNega: true, go: { g: '4', p: '3', a: '0' },
-    pn: { usg: '24/11/2026 - IG 21+2s', ig: '23+4', metodo: 'USG', dum: '20/06/2026', dpp: '27/03/2027', risco: 'ALTO RISCO', riscoObs: 'mau passado obstétrico', vacinas: 'PENDENTES PARA IDADE', vacinasObs: 'hoje irá aplicar hep B + influenza', pnar: 'encaminhada', odonto: '27/11/2026', nutri: 'não se aplica', parceiro: 'pendente pré natal do homem' },
+    pn: { usg: '24/11/2026 - IG 21+2s', ig: '23+4', metodo: 'USG', dum: '20/06/2026', dpp: '27/03/2027', risco: 'ALTO RISCO', riscoObs: 'mau passado obstétrico', vacinas: 'PENDENTES PARA IDADE', vacinasObs: 'hoje irá aplicar hep B + influenza', sifilis: 'NEGA TRATAMENTO', pnar: 'encaminhada', odonto: '27/11/2026', nutri: 'não se aplica', parceiro: 'pendente pré natal do homem' },
     tituloExame: M.tituloExame, exame: M.exame.slice(0, 1)
   };
   assert.equal(E.montar(e), [
     '#CONSULTA PRÉ NATAL#', '#REALIZADO META 01#', '',
     'GESTANTE EM ACOMPANHAMENTO PRÉ-NATAL DE ROTINA. REFERE BOM ESTADO GERAL.', 'DESCONHECE ANTECEDENTES DE TROMBOFILIA.', '',
     '1ª USG: 24/11/2026 - IG 21+2S', 'IG: 23+4 USG', 'DUM: 20/06/2026', 'DPP: 27/03/2027', 'RISCO OBSTÉTRICO: ALTO RISCO (MAU PASSADO OBSTÉTRICO)', 'VACINAS: PENDENTES PARA IDADE (HOJE IRÁ APLICAR HEP B + INFLUENZA)',
-    'ACOMPANHAMENTO PNAR: ENCAMINHADA', 'ANT. GINECO-OBSTÉTRICOS: G4P3A0', 'ANTECEDENTES PATOLÓGICOS PESSOAIS: NEGA', 'MEDICAÇÕES DE USO CONTÍNUO: NEGA',
+    'SÍFILIS: NEGA TRATAMENTO', 'ACOMPANHAMENTO PNAR: ENCAMINHADA', 'ANT. GINECO-OBSTÉTRICOS: G4P3A0', 'ANTECEDENTES PATOLÓGICOS PESSOAIS: NEGA', 'MEDICAÇÕES DE USO CONTÍNUO: NEGA',
     'CONSULTA ODONTOLOGIA: 27/11/2026', 'CONSULTA NUTRICIONISTA: NÃO SE APLICA', 'PARCEIRO: PENDENTE PRÉ NATAL DO HOMEM', '',
     'EXAME FÍSICO:', 'BEG, CONSCIENTE, ORIENTADA, CORADA, HIDRATADA, ACIANÓTICA E AFEBRIL.'
   ].join('\n'));
@@ -128,10 +128,25 @@ test('pré-natal: cabeçalho próprio e dados obrigatórios na ordem do modelo',
 
 test('pré-natal: lista o que ainda falta dos itens obrigatórios', () => {
   const f = Array.from(E.faltamPrenatal({ pn: { ig: '23+4' }, go: {}, meds: [{ nome: '' }], exame: [] }));
-  assert.deepEqual(f, ['1ª USG', 'DUM', 'DPP', 'risco obstétrico', 'vacinas', 'acompanhamento PNAR', 'G P A', 'antecedentes patológicos', 'medicações de uso contínuo', 'consulta odontologia', 'consulta nutricionista', 'parceiro', 'exame físico']);
+  assert.deepEqual(f, ['1ª USG', 'DUM', 'DPP', 'risco obstétrico', 'vacinas', 'sífilis', 'acompanhamento PNAR', 'G P A', 'antecedentes patológicos', 'medicações de uso contínuo', 'consulta odontologia', 'consulta nutricionista', 'parceiro', 'exame físico']);
 });
 
 test('resultado de calculadora entra depois do exame e antes das hipóteses', () => {
   const t = E.montar({ exame: [{ t: 'ACV: SEM SOPROS.' }], calculadoras: ['Estratificação de risco\nEscore: 9,5%'], hd: 'has' });
   assert.ok(t.endsWith('EXAME FÍSICO:\nACV: SEM SOPROS.\n\nESTRATIFICAÇÃO DE RISCO\nESCORE: 9,5%\n\nHIPÓTESES DIAGNÓSTICAS:\nHAS'));
+});
+
+test('pré-natal: frase de sinais de alerta sem o termo genérico "perdas vaginais"', () => {
+  const h = E.MODELOS.prenatal.historia.map(l => typeof l === 'string' ? l : l.t);
+  assert.ok(!h.some(t => t.includes('PERDAS VAGINAIS')));
+  assert.ok(h[2].startsWith('NEGA SANGRAMENTO VAGINAL, PERDA DE LÍQUIDO AMNIÓTICO, CORRIMENTO VAGINAL,'));
+  assert.equal(E.MODELOS.prenatal.historia.filter(l => l.x === 'mf').length, 2);
+});
+
+test('pré-natal: sífilis em tratamento com datas das doses e parceiro', () => {
+  const pn = { sifilis: 'EM TRATAMENTO', sif1: '01/12/2026', sif2: '08/12/2026', sifParceiro: 'NÃO', sifParceiroObs: 'convocado' };
+  assert.ok(E.montar({ tipo: 'prenatal', pn }).includes('SÍFILIS: EM TRATAMENTO – 1ª DOSE: 01/12/2026 | 2ª DOSE: 08/12/2026 – PARCEIRO TRATADO: NÃO (CONVOCADO)'));
+  assert.ok(E.montar({ tipo: 'prenatal', pn: { sifilis: 'EM TRATAMENTO' } }).endsWith('SÍFILIS: EM TRATAMENTO'));
+  const f = Array.from(E.faltamPrenatal({ pn: { sifilis: 'EM TRATAMENTO' } }));
+  assert.ok(f.includes('data da 1ª dose (sífilis)') && f.includes('parceiro tratado (sífilis)') && !f.includes('sífilis'));
 });

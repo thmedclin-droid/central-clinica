@@ -136,6 +136,11 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
       <div><label for="pn_dpp">DPP</label><input id="pn_dpp" type="text" placeholder="dd/mm/aaaa"></div>
       <div><label for="pn_risco_obs">Risco obstétrico</label><div class="seg" data-grupo="pn_risco"><button type="button" class="chip" data-v="RISCO HABITUAL" tabindex="-1">Risco habitual</button><button type="button" class="chip" data-v="ALTO RISCO" tabindex="-1">Alto risco</button></div><input id="pn_risco_obs" type="text" placeholder="motivo, se houver" style="margin-top:6px"></div>
       <div><label for="pn_vac_obs">Vacinas</label><div class="seg" data-grupo="pn_vacinas"><button type="button" class="chip" data-v="EM DIA" tabindex="-1">Em dia</button><button type="button" class="chip" data-v="PENDENTES PARA IDADE" tabindex="-1">Pendentes</button></div><input id="pn_vac_obs" type="text" placeholder="observação" style="margin-top:6px"></div>
+      <div><label>Sífilis</label><div class="seg" data-grupo="pn_sifilis"><button type="button" class="chip" data-v="NEGA TRATAMENTO" tabindex="-1">Nega tratamento</button><button type="button" class="chip" data-v="EM TRATAMENTO" tabindex="-1">Em tratamento</button></div></div>
+      <div class="sif" hidden><label for="pn_sif1">Sífilis: 1ª dose</label><input id="pn_sif1" type="text" placeholder="dd/mm/aaaa"></div>
+      <div class="sif" hidden><label for="pn_sif2">Sífilis: 2ª dose</label><input id="pn_sif2" type="text" placeholder="dd/mm/aaaa"></div>
+      <div class="sif" hidden><label for="pn_sif3">Sífilis: 3ª dose</label><input id="pn_sif3" type="text" placeholder="dd/mm/aaaa"></div>
+      <div class="sif" hidden><label for="pn_sif_parc_obs">Parceiro tratado?</label><div class="seg" data-grupo="pn_sif_parceiro"><button type="button" class="chip" data-v="SIM" tabindex="-1">Sim</button><button type="button" class="chip" data-v="NÃO" tabindex="-1">Não</button></div><input id="pn_sif_parc_obs" type="text" placeholder="observação (datas, pendência)" style="margin-top:6px"></div>
       <div><label for="pn_pnar">Acompanhamento PNAR</label><input id="pn_pnar" type="text"><div class="sug"><button type="button" class="chip" data-preenche="pn_pnar" data-v="Não se aplica" tabindex="-1">Não se aplica</button></div></div>
       <div><label for="pn_odonto">Consulta odontologia</label><input id="pn_odonto" type="text" placeholder="data e profissional"><div class="sug"><button type="button" class="chip" data-preenche="pn_odonto" data-v="Pendente" tabindex="-1">Pendente</button></div></div>
       <div><label for="pn_nutri">Consulta nutricionista</label><input id="pn_nutri" type="text"><div class="sug"><button type="button" class="chip" data-preenche="pn_nutri" data-v="Não se aplica" tabindex="-1">Não se aplica</button><button type="button" class="chip" data-preenche="pn_nutri" data-v="Pendente" tabindex="-1">Pendente</button></div></div>
@@ -345,9 +350,20 @@ var Evolucao = (function () {
       historia: [
         "GESTANTE EM ACOMPANHAMENTO PRÉ-NATAL DE ROTINA. REFERE BOM ESTADO GERAL.",
         "DESCONHECE ANTECEDENTES DE TROMBOFILIA.",
-        "NEGA PERDAS VAGINAIS, SANGRAMENTO VAGINAL, PERDA DE LÍQUIDO AMNIÓTICO, CONTRAÇÕES UTERINAS, CEFALEIA, ALTERAÇÕES VISUAIS, ZUMBIDOS, EPIGASTRALGIA, DISPNEIA, FEBRE OU OUTROS SINAIS DE ALERTA OBSTÉTRICO.",
-        "REFERE PERCEPÇÃO DE MOVIMENTAÇÃO FETAL PRESENTE.",
-        "RELATA USO REGULAR DAS MEDICAÇÕES PRESCRITAS (SULFATO FERROSO, ÁCIDO FÓLICO E DEMAIS SUPLEMENTAÇÕES CONFORME ORIENTAÇÃO)."
+        "NEGA SANGRAMENTO VAGINAL, PERDA DE LÍQUIDO AMNIÓTICO, CORRIMENTO VAGINAL, CONTRAÇÕES UTERINAS, CEFALEIA, ALTERAÇÕES VISUAIS, ZUMBIDOS, EPIGASTRALGIA, DISPNEIA, FEBRE OU OUTROS SINAIS DE ALERTA OBSTÉTRICO.",
+        "NEGA DOR EM BAIXO VENTRE OU CÓLICAS.",
+        "NEGA EDEMA DE MEMBROS INFERIORES, FACE OU MÃOS.",
+        "NEGA DISÚRIA, POLACIÚRIA, URGÊNCIA MICCIONAL OU DOR LOMBAR.",
+        "NEGA NÁUSEAS, VÔMITOS OU PIROSE.",
+        "HÁBITO INTESTINAL PRESERVADO.",
+        "SONO E APETITE PRESERVADOS.",
+        { t: "REFERE PERCEPÇÃO DE MOVIMENTAÇÃO FETAL PRESENTE.", x: "mf" },
+        { t: "AINDA NÃO REFERE PERCEPÇÃO DE MOVIMENTAÇÃO FETAL (IDADE GESTACIONAL PRECOCE).", x: "mf" },
+        "RELATA USO REGULAR DAS MEDICAÇÕES PRESCRITAS (SULFATO FERROSO, ÁCIDO FÓLICO E DEMAIS SUPLEMENTAÇÕES CONFORME ORIENTAÇÃO).",
+        "NEGA USO DE MEDICAÇÕES SEM PRESCRIÇÃO.",
+        "NEGA TABAGISMO, ETILISMO E USO DE DROGAS NA GESTAÇÃO.",
+        "GESTAÇÃO DESEJADA E ACEITA. REFERE REDE DE APOIO FAMILIAR.",
+        "NEGA HUMOR DEPRIMIDO, ANSIEDADE EXCESSIVA OU SITUAÇÃO DE VIOLÊNCIA."
       ],
       exame: [
         { t: "BEG, CONSCIENTE, ORIENTADA, CORADA, HIDRATADA, ACIANÓTICA E AFEBRIL." },
@@ -439,6 +455,12 @@ var Evolucao = (function () {
     if (mai(p.dpp)) L.push("DPP: " + mai(p.dpp));
     if (comObs(p.risco, p.riscoObs)) L.push("RISCO OBSTÉTRICO: " + comObs(p.risco, p.riscoObs));
     if (comObs(p.vacinas, p.vacinasObs)) L.push("VACINAS: " + comObs(p.vacinas, p.vacinasObs));
+    if (p.sifilis === "EM TRATAMENTO") {
+      var sf = ["SÍFILIS: EM TRATAMENTO"], ds = [["1ª DOSE", p.sif1], ["2ª DOSE", p.sif2], ["3ª DOSE", p.sif3]].filter(function (x) { return mai(x[1]) !== ""; }).map(function (x) { return x[0] + ": " + mai(x[1]); });
+      if (ds.length) sf.push(ds.join(" | "));
+      if (comObs(p.sifParceiro, p.sifParceiroObs)) sf.push("PARCEIRO TRATADO: " + comObs(p.sifParceiro, p.sifParceiroObs));
+      L.push(sf.join(" – "));
+    } else if (mai(p.sifilis)) L.push("SÍFILIS: " + mai(p.sifilis));
     if (mai(p.pnar)) L.push("ACOMPANHAMENTO PNAR: " + mai(p.pnar));
     if (gpca(e.go)) L.push("ANT. GINECO-OBSTÉTRICOS: " + gpca(e.go));
     if (cm.length) L.push("ANTECEDENTES PATOLÓGICOS PESSOAIS: " + cm.join(", ")); else if (e.comorbNega) L.push("ANTECEDENTES PATOLÓGICOS PESSOAIS: NEGA");
@@ -453,7 +475,8 @@ var Evolucao = (function () {
   function faltamPrenatal(e) {
     var p = e.pn || {}, F = [], tem = function (v) { return mai(v) !== ""; };
     if (!tem(p.usg)) F.push("1ª USG"); if (!tem(p.ig)) F.push("IG"); if (!tem(p.dum)) F.push("DUM"); if (!tem(p.dpp)) F.push("DPP");
-    if (!tem(p.risco)) F.push("risco obstétrico"); if (!tem(p.vacinas)) F.push("vacinas"); if (!tem(p.pnar)) F.push("acompanhamento PNAR");
+    if (!tem(p.risco)) F.push("risco obstétrico"); if (!tem(p.vacinas)) F.push("vacinas");
+    if (!tem(p.sifilis)) F.push("sífilis"); else if (p.sifilis === "EM TRATAMENTO") { if (!tem(p.sif1)) F.push("data da 1ª dose (sífilis)"); if (!tem(p.sifParceiro)) F.push("parceiro tratado (sífilis)"); } if (!tem(p.pnar)) F.push("acompanhamento PNAR");
     if (!gpca(e.go)) F.push("G P A");
     if (!(e.comorb || []).length && !tem(e.comorbOutras) && !e.comorbNega) F.push("antecedentes patológicos");
     if (!(e.meds || []).some(function (m) { return tem(m.nome); }) && !e.medsNega) F.push("medicações de uso contínuo");
@@ -531,7 +554,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   $("remume").innerHTML = E.REMUME.map(function (n) { return '<option value="' + esc(n) + '">'; }).join("");
   $("comorb").innerHTML = E.COMORBIDADES.map(function (c) { return '<button type="button" class="chip" data-comorb="' + esc(c) + '" aria-pressed="false" tabindex="-1">' + esc(c) + "</button>"; }).join("") + '<button type="button" class="chip" data-nega="comorb" tabindex="-1">Nega</button>';
 
-  function linhaHtml(l, i) { var t = E.flex(typeof l === "string" ? l : l.t, est.sexo); return '<div class="lin" data-i="' + i + '"' + (l.p ? ' data-p="' + l.p + '"' : "") + '><input type="checkbox" tabindex="-1" aria-label="Incluir linha"><textarea rows="' + Math.max(1, Math.ceil(t.length / 62)) + '" tabindex="-1" spellcheck="false">' + esc(t) + "</textarea></div>"; }
+  function linhaHtml(l, i) { var t = E.flex(typeof l === "string" ? l : l.t, est.sexo); return '<div class="lin" data-i="' + i + '"' + (l.p ? ' data-p="' + l.p + '"' : "") + (l.x ? ' data-x="' + l.x + '"' : "") + '><input type="checkbox" tabindex="-1" aria-label="Incluir linha"><textarea rows="' + Math.max(1, Math.ceil(t.length / 62)) + '" tabindex="-1" spellcheck="false">' + esc(t) + "</textarea></div>"; }
   function montarLinhas(id, arr) { $(id).innerHTML = (arr || []).map(linhaHtml).join(""); }
   function lerLinhas(id) { return Array.prototype.filter.call($(id).querySelectorAll(".lin"), function (d) { return d.firstChild.checked; }).map(function (d) { return { t: d.lastChild.value, p: d.dataset.p || null }; }); }
   function medLinha() { var d = document.createElement("div"); d.className = "med"; d.innerHTML = '<input type="text" list="remume" placeholder="medicação" aria-label="Medicação"><input type="text" placeholder="dose (ex.: 1 cp)" aria-label="Dose"><input type="text" list="freqs" placeholder="de quanto em quanto tempo" aria-label="Frequência"><button type="button" class="chip" data-remove tabindex="-1" aria-label="Remover medicação">×</button>'; $("meds").appendChild(d); return d; }
@@ -568,7 +591,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       tituloConduta: m.tituloConduta, conduta: lerLinhas("conduta"), condutaLivre: v("conduta_livre"), retorno: lerLinhas("retorno"),
       grupo: est.grupo === null ? null : m.grupos[est.grupo],
       calculadoras: est.calc.map(function (c) { return c.texto; }),
-      pn: m.prenatal ? { usg: v("pn_usg"), ig: v("pn_ig"), metodo: est.pn_metodo, dum: v("pn_dum"), dpp: v("pn_dpp"), risco: est.pn_risco, riscoObs: v("pn_risco_obs"), vacinas: est.pn_vacinas, vacinasObs: v("pn_vac_obs"), pnar: v("pn_pnar"), odonto: v("pn_odonto"), nutri: v("pn_nutri"), parceiro: v("pn_parceiro") } : null
+      pn: m.prenatal ? { usg: v("pn_usg"), ig: v("pn_ig"), metodo: est.pn_metodo, dum: v("pn_dum"), dpp: v("pn_dpp"), risco: est.pn_risco, riscoObs: v("pn_risco_obs"), vacinas: est.pn_vacinas, vacinasObs: v("pn_vac_obs"), sifilis: est.pn_sifilis, sif1: v("pn_sif1"), sif2: v("pn_sif2"), sif3: v("pn_sif3"), sifParceiro: est.pn_sif_parceiro, sifParceiroObs: v("pn_sif_parc_obs"), pnar: v("pn_pnar"), odonto: v("pn_odonto"), nutri: v("pn_nutri"), parceiro: v("pn_parceiro") } : null
     };
   }
 
@@ -586,6 +609,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     var ct = E.cargaTabagica($("cig").value, $("anos_tab").value); $("carga").textContent = ct === null ? "—" : E.fmt(ct);
     var e = estado(), pre = !!E.MODELOS[est.modelo].prenatal, falta = pre ? E.faltamPrenatal(e) : [];
     $("bloco_pn").hidden = !pre;
+    document.querySelectorAll("#bloco_pn .sif").forEach(function (d) { d.hidden = est.pn_sifilis !== "EM TRATAMENTO"; });
     $("pn_faltam").innerHTML = pre ? (falta.length ? '<div class="aviso">Ainda sem registro: ' + esc(falta.join("; ")) + ".</div>" : '<div class="aviso">Todos os itens obrigatórios do pré-natal foram preenchidos.</div>') : "";
     $("calc_inseridos").innerHTML = est.calc.map(function (c, i) { return '<div class="inserido"><span>Inserido no texto: <strong>' + esc(CALC[c.id] || c.id) + '</strong></span><button type="button" class="chip" data-calc-remove="' + i + '" tabindex="-1">Remover</button></div>'; }).join("");
     document.querySelectorAll("[data-calc]").forEach(function (b) { b.setAttribute("aria-pressed", String(est.calcAberta === b.dataset.calc)); });
@@ -598,6 +622,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   $("form").addEventListener("input", function (ev) {
     var t = ev.target; if (t.id === "texto") return;
     if (t.tagName === "TEXTAREA" && t.parentNode.classList.contains("lin")) t.parentNode.firstChild.checked = true;
+    // Frases alternativas (mesmo data-x): marcar uma desmarca a outra.
+    var li = t.parentNode; if (li && li.classList && li.classList.contains("lin") && li.dataset.x && li.firstChild.checked) Array.prototype.forEach.call(li.parentNode.querySelectorAll('.lin[data-x="' + li.dataset.x + '"]'), function (o) { if (o !== li) o.firstChild.checked = false; });
     if (t.id === "alergia" && t.value.trim()) est.alergiaNega = false;
     if (t.id === "comorb_outras" && t.value.trim()) est.comorbNega = false;
     if (t.id === "atividade" && t.value.trim()) est.sedentario = false;
@@ -625,7 +651,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     else if (b.dataset.calc) { if (est.calcAberta === b.dataset.calc) fecharCalc(); else { est.calcAberta = b.dataset.calc; $("calc_quadro").src = "../" + b.dataset.calc + "/index.html#evolucao" + (est.sexo ? ";sexo=" + est.sexo : ""); } }
     else if (b.id === "calc_fechar") fecharCalc();
     else if (b.dataset.calcRemove !== undefined) est.calc.splice(Number(b.dataset.calcRemove), 1);
-    else if (b.dataset.todas || b.dataset.nenhuma) { var id = b.dataset.todas || b.dataset.nenhuma; $(id).querySelectorAll("input[type=checkbox]").forEach(function (c) { c.checked = !!b.dataset.todas; }); }
+    else if (b.dataset.todas || b.dataset.nenhuma) { var id = b.dataset.todas || b.dataset.nenhuma; var vistos = {}; $(id).querySelectorAll("input[type=checkbox]").forEach(function (c) { var x = c.parentNode.dataset.x; c.checked = !!b.dataset.todas && !(x && vistos[x]); if (x) vistos[x] = true; }); }
     else return;
     desenhar();
   });
@@ -647,7 +673,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     var reserva = function () { t.focus(); t.select(); var okc = false; try { okc = document.execCommand("copy"); } catch (x) {} if (okc) feito(); else $("copiado").textContent = "Selecione o texto e copie manualmente."; t.blur(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
   });
-  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("meds").innerHTML = ""; medLinha(); aplicarModelo(); desenhar(); }
+  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("meds").innerHTML = ""; medLinha(); aplicarModelo(); desenhar(); }
   $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); iniciar(); });
   $("form").addEventListener("submit", function (ev) { ev.preventDefault(); });
   iniciar();
