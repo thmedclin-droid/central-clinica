@@ -1,0 +1,47 @@
+// Teste de navegador da calculadora de insulinização no DM2 (dados fictícios).
+const { chromium } = require('playwright');
+const path = require('path');
+const url = 'file://' + path.join(__dirname, '..', 'ferramentas', 'insulinizacao-dm2', 'index.html');
+let falhas = 0;
+const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falhas++; };
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1180, height: 1400 }, deviceScaleFactor: 2 });
+  const erros = [], pedidos = [];
+  p.on('pageerror', e => erros.push(e.message));
+  p.on('request', r => { if (!r.url().startsWith('file://')) pedidos.push(r.url()); });
+  await p.goto(url);
+  const txt = async s => (await p.locator(s).innerText());
+  ok(!(await txt('body')).includes('NaN') && (await txt('#out_metas')).includes('80 a 130') && (await txt('#out_inicio')).includes('10 U'), 'página em branco: sem NaN, metas do adulto e dose fixa de 10 U');
+  await p.fill('#peso', '80'); await p.fill('#a1c', '9,5');
+  ok((await txt('#out_inicio')).includes('8,0 a 16,0 U') && (await txt('#av_metas')).includes('HbA1c > 9%'), '80 kg: 8 a 16 U; HbA1c 9,5% sinaliza hiperglicemia');
+  await p.fill('#nph_noite', '30'); await p.fill('#gj', '160');
+  ok((await txt('#out_tit')).includes('Aumentar 2 U') && (await txt('#out_tit')).includes('32 U'), 'jejum 160 com 30 U: aumentar para 32 U');
+  await p.selectOption('#perfil', 'muito');
+  ok((await txt('#out_tit')).includes('manter') && (await txt('#out_metas')).includes('100 a 180'), 'idoso muito comprometido: meta 100 a 180, mesma glicemia mantém a dose');
+  await p.selectOption('#perfil', 'adulto'); await p.fill('#gj', '65');
+  ok((await txt('#out_tit')).includes('26 a 28 U') && (await txt('#av_tit')).includes('Diminuir 2 U a 4 U'), 'jejum 65: reduzir para 26 a 28 U');
+  ok((await txt('#out_seg')).includes('24,0 U') && (await txt('#out_seg')).includes('16,0 U') && (await txt('#out_seg')).includes('8,0 U'), 'segunda dose com 30 U: 24 U, sendo 16 U pela manhã e 8 U à noite');
+  await p.fill('#nph_manha', '14'); await p.fill('#gjantar', '170');
+  ok((await txt('#out_tit')).includes('15 a 17 U') && (await txt('#av_total')).includes('0,5 U/kg'), 'manhã 14 U com pré-jantar 170: 15 a 17 U; basal 0,55 U/kg gera alerta');
+  await p.fill('#nph_noite', '20'); await p.fill('#nph_manha', '9'); await p.fill('#reg', '7');
+  await p.fill('#prandial', '7'); await p.fill('#gpre', '190'); await p.fill('#lsog', '130');
+  ok((await txt('#fc_sug')).includes('1800/DTDI = 50'), 'fator de correção sugerido: 1800/36 = 50');
+  await p.click('#fc_sug .chip >> nth=1');
+  ok((await txt('#out_reg')).includes('1,2 U') && (await txt('#out_reg')).includes('8,2 U ≈ 8 U') && (await txt('#out_reg')).includes('+2 U'), 'exemplo do Quadro 7: correção 1,2 U, total 8,2 ≈ 8 U; Quadro 8: +2 U');
+  ok((await txt('#out_total')).includes('29 U') && (await txt('#out_total')).includes('36 U') && (await txt('#out_total')).includes('0,45'), 'totais: basal 29 U, DTDI 36 U, 0,45 U/kg/dia');
+  await p.fill('#idade', '72');
+  ok((await txt('#out_glar')).includes('elegível') && (await txt('#out_glar')).includes('29 U') && (await txt('#out_glar')).includes('23,2 U 1 vez ao dia') && (await txt('#out_glar')).includes('à noite'), 'glargina: 72 anos elegível; NPH 20 + 9 = 29 U, menos 20% = 23,2 U, à noite');
+  await p.fill('#idade', '60');
+  ok((await txt('#av_glar')).includes('70 anos ou mais'), 'glargina: menos de 70 anos fora do público atual da APS');
+  await p.fill('#peso', 'abc');
+  ok(!(await txt('body')).includes('NaN') && await p.getAttribute('#peso', 'aria-invalid') === 'true', 'valor inválido: campo marcado, sem NaN');
+  if (process.env.CAPTURAS) { await p.fill('#peso', '80'); await p.screenshot({ path: path.join(process.env.CAPTURAS, 'insulinizacao.png'), fullPage: true }); }
+  p.once('dialog', d => d.accept()); await p.click('#limpar');
+  ok(await p.inputValue('#nph_noite') === '' && (await txt('#out_tit')).includes('—'), 'limpar tudo');
+  const m = await b.newPage({ viewport: { width: 360, height: 800 } }); await m.goto(url); await m.fill('#peso', '80');
+  ok(await m.evaluate(() => document.documentElement.scrollWidth <= 360), 'celular 360 px sem rolagem horizontal');
+  ok(erros.length === 0 && pedidos.length === 0, 'sem erros de script e sem requisições externas');
+  await b.close();
+  console.log(falhas ? falhas + ' falha(s)' : 'Todos os testes passaram'); process.exit(falhas ? 1 : 0);
+})();

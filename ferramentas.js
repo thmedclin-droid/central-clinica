@@ -38,6 +38,24 @@ self.FERRAMENTAS = [
     arquivos: ["index.html"]
   },
   {
+    id: "insulinizacao-dm2",
+    titulo: "Insulinização no DM2",
+    descricao: "Início e titulação da NPH, segunda dose, insulina regular e correção, conforme o PCDT do Ministério da Saúde.",
+    especialidade: "UBS",
+    finalidade: "Calculadora",
+    status: "disponivel",
+    arquivos: ["index.html"]
+  },
+  {
+    id: "pre-natal",
+    titulo: "Pré-natal de risco habitual",
+    descricao: "Idade gestacional, data provável do parto, marcos com data, ganho de peso e rotina do protocolo municipal.",
+    especialidade: "UBS",
+    finalidade: "Calculadora",
+    status: "disponivel",
+    arquivos: ["index.html"]
+  },
+  {
     id: "terapia-hormonal-menopausa",
     titulo: "Menopausa e terapia hormonal",
     descricao: "Fluxograma de avaliação, elegibilidade, opções de tratamento e acompanhamento.",
