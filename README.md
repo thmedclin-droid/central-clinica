@@ -63,7 +63,7 @@ As três ferramentas vieram do pacote `Central_Clinica_GitHub.zip` e foram manti
 - Calculadora nutrológica: novo campo "Superávit energético · hipertrofia" (0–20% acima do GET, atalhos +5/+10/+15%), excludente com o déficit. Com superávit zero, o cálculo é o original.
 - Calculadora nutrológica: limite de proteína ampliado de 1,8 para 2,2 g/kg (aviso acima de 1,8). O teste original que recusava 2,1 g/kg passou a recusar 2,3.
 - Pediatria e menopausa: acrescentada política de segurança que bloqueia conexões de saída.
-- Identidade do portal: monograma "TC" em laranja (cor da equipe) e nome "Dr. Túlio Castro" no cabeçalho. A logo do consultório não é usada no portal.
+- Identidade do portal: monograma "TC" em laranja (cor da equipe) e nome "Dr. Túlio Castro" no cabeçalho. A logo do consultório (`assets/logo/logo.png`, arquivo original intacto) aparece só no cabeçalho da calculadora nutrológica.
 
 ## Testes
 

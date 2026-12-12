@@ -5,7 +5,7 @@ importScripts("ferramentas.js");
 var CACHE = "central-clinica";
 var BASE = [
   "./", "index.html", "ferramentas.js", "css/base.css", "js/portal.js",
-  "manifest.webmanifest", "assets/icone-64.png", "assets/icone-180.png", "assets/icone-512.png"
+  "manifest.webmanifest", "assets/icone-64.png", "assets/icone-180.png", "assets/icone-512.png", "assets/logo/logo.png"
 ];
 var PAGINAS = [];
 self.FERRAMENTAS.forEach(function (f) {

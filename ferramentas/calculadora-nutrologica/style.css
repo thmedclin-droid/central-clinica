@@ -15,3 +15,7 @@
 
 /* Espaço entre atalhos e o campo seguinte (acrescentado na integração) */
 .quick+.field{margin-top:14px}
+
+/* Logo do consultório: arquivo original intacto (4050x3240); o CSS apenas enquadra a área desenhada (x 833-3221, y 1098-1997). */
+.logo-consultorio{--e:.08;display:block;flex:none;width:calc(2388px*var(--e));height:calc(899px*var(--e));background:url("../../assets/logo/logo.png") no-repeat calc(-833px*var(--e)) calc(-1098px*var(--e))/calc(4050px*var(--e)) auto}
+.header-inner{height:auto;min-height:69px;padding-top:12px;padding-bottom:12px}

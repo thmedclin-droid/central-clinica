@@ -30,6 +30,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
 
     // Nutrologia: caso fictício A (valores dos testes originais)
     await p.click('a.cartao:has-text("Calculadora nutrológica")');
+    ok(await p.locator('.logo-consultorio').evaluate(e => getComputedStyle(e).backgroundImage.includes('logo.png') && e.offsetWidth > 150), `${modo}: nutrologia — logo do consultório no cabeçalho`);
     await p.selectOption('#example', '0');
     ok((await p.textContent('#vet')).trim() === '2.036', `${modo}: nutrologia — caso A, VET 2.036 kcal`);
     ok((await p.textContent('#bmi')).trim() === '31,2', `${modo}: nutrologia — caso A, IMC 31,2`);
