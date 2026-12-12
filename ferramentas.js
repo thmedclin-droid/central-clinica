@@ -48,8 +48,8 @@ self.FERRAMENTAS = [
   },
   {
     id: "risco-cardiovascular",
-    titulo: "Risco cardiovascular (OMS/HEARTS e SBC)",
-    descricao: "Risco em 10 anos pela OMS/HEARTS e pelo PREVENT (SBC 2025), com categorias, metas, valores de referência e texto para o prontuário.",
+    titulo: "Risco cardiovascular (SBC)",
+    descricao: "Escore PREVENT, categoria de risco e metas lipídicas pela diretriz da SBC de 2025, com valores de referência e texto para o prontuário.",
     especialidade: "UBS",
     finalidade: "Calculadora",
     status: "disponivel",
