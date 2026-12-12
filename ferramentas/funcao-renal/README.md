@@ -45,3 +45,7 @@ node testes/funcao-renal-navegador.teste.js
 - SMS/SP. Guia Farmacêutico de Consulta Rápida. Junho de 2025.
 - Rached FH, et al. Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025. Tabela 4.7.
 - OPAS. Via clínica padrão HEARTS 2.0.
+
+## Uso dentro da Evolução clínica
+
+Quando a página é aberta pela Evolução clínica (`#evolucao` no endereço), aparece o botão "Inserir na evolução", que envia o texto do resultado à página que a abriu. Nada é gravado nem transmitido pela rede.

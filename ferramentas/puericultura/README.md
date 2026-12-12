@@ -60,3 +60,7 @@ O primeiro confere que as colunas de −4 a +4 DP das tabelas expandidas da OMS 
 - Sociedade Brasileira de Pediatria. Manual de Orientação: Avaliação Nutricional da Criança e do Adolescente. 2ª edição atualizada, 2021.
 - Ministério da Saúde. Instrução Normativa do Calendário Nacional de Vacinação – Ano 2026.
 - Sociedade Brasileira de Pediatria. Cartilha de marcos do desenvolvimento, 2 meses a 5 anos, 2024.
+
+## Uso dentro da Evolução clínica
+
+Quando a página é aberta pela Evolução clínica (`#evolucao` no endereço), aparece o botão "Inserir na evolução", que envia o texto do resultado à página que a abriu. Nada é gravado nem transmitido pela rede.

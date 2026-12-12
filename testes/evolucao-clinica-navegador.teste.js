@@ -13,7 +13,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.goto(url);
   const texto = () => p.inputValue('#texto');
   ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && await p.locator('#exame .lin').count() === 6 && await p.locator('#exame input:checked').count() === 0, 'página em branco: só cabeçalho e META 01; exame do adulto desmarcado');
-  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 3, 'lista da REMUME e fontes carregadas');
+  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 4, 'lista da REMUME e fontes carregadas');
   await p.click('[data-grupo="tipo"] [data-v="demanda"]');
   ok((await texto()).startsWith('#DEMANDA LIVRE#\nREALIZO META 01'), 'demanda livre troca o cabeçalho');
   await p.click('[data-grupo="tipo"] [data-v="consulta"]');
@@ -47,14 +47,35 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok(await p.locator('#exame .lin').count() === 13 && (await p.locator('#dica_exame').innerText()).includes('achados alterados'), 'modelo saúde mental: 13 linhas e aviso de achados alterados');
   await p.click('[data-grupo="modelo"] [data-v="puerperio"]'); await p.click('[data-todas="exame"]');
   ok((await texto()).includes('EXAME FÍSICO PUERPERAL:') && await p.locator('#conduta .lin').count() === 10, 'modelo puerpério: título próprio e 10 linhas de conduta');
+  // Calculadora aberta dentro da evolução: função renal devolve o texto
+  await p.click('[data-calc="funcao-renal"]');
+  const q = p.frameLocator('#calc_quadro');
+  await q.locator('#cr').fill('1,0'); await q.locator('#idade').fill('50');
+  ok(await q.locator('#inserir').count() === 1 && await q.locator('[data-sexo="m"]').getAttribute('aria-pressed') === 'true' && await q.locator('header.topo').isHidden(), 'função renal aberta no quadro: botão de inserir, sexo já marcado, cabeçalho oculto');
+  await q.locator('#inserir').click();
+  await p.waitForFunction(() => document.getElementById('texto').value.includes('TFGE'), null, { timeout: 5000 }).catch(() => {});
+  ok((await texto()).includes('TFGE (CKD-EPI 2021)') && await p.locator('#calc_quadro').isHidden() && (await p.locator('#calc_inseridos').innerText()).includes('Função renal'), 'resultado da função renal inserido no texto e quadro fechado');
+  await p.click('[data-calc-remove="0"]');
+  ok(!(await texto()).includes('TFGE'), 'remover retira o resultado do texto');
+  // Modelo de pré-natal com a calculadora de pré-natal
+  await p.click('[data-grupo="modelo"] [data-v="prenatal"]');
+  ok((await texto()).startsWith('#CONSULTA PRÉ NATAL#\n#REALIZADO META 01#') && await p.locator('#bloco_pn').isVisible() && (await p.locator('#pn_faltam').innerText()).includes('1ª USG') && await p.locator('#exame .lin').count() === 6, 'modelo pré-natal: cabeçalho próprio, dados obrigatórios visíveis e lista do que falta');
+  await p.click('[data-calc="pre-natal"]');
+  await q.locator('#hoje').fill('2026-12-12'); await q.locator('#dum').fill('2026-06-20'); await q.locator('#usg_data').fill('2026-11-24'); await q.locator('#usg_ig').fill('21+2'); await q.locator('[data-base="usg"]').click();
+  await q.locator('#inserir').click();
+  await p.waitForFunction(() => document.getElementById('pn_ig').value !== '', null, { timeout: 5000 }).catch(() => {});
+  ok((await p.inputValue('#pn_ig')) === '23+6' && (await p.inputValue('#pn_dpp')) === '04/04/2027' && (await p.inputValue('#pn_dum')) === '20/06/2026' && (await p.inputValue('#pn_usg')) === '24/11/2026 - IG 21+2s', 'calculadora de pré-natal preenche IG, DPP, DUM e 1ª USG');
+  ok((await texto()).includes('IG: 23+6 USG\nDUM: 20/06/2026\nDPP: 04/04/2027') && (await texto()).includes('PRÉ-NATAL – DATAÇÃO E ACOMPANHAMENTO'), 'dados do pré-natal e resumo da calculadora no texto');
+  if (process.env.CAPTURAS) await p.screenshot({ path: path.join(process.env.CAPTURAS, 'evolucao-prenatal.png'), fullPage: true });
+  await p.click('[data-grupo="modelo"] [data-v="puerperio"]');
   await p.click('#copiar'); await p.waitForFunction(() => document.getElementById('copiado').textContent.length > 0, null, { timeout: 3000 }).catch(() => {});
   ok((await p.locator('#copiado').innerText()).length > 0, 'botão copiar responde');
   await p.fill('#agua', 'abc');
   ok(!(await p.locator('body').innerText()).includes('NaN') && !(await texto()).includes('NaN') && await p.getAttribute('#agua', 'aria-invalid') === 'true', 'valor inválido: campo marcado, sem NaN');
-  const focaveis = await p.evaluate(() => Array.from(document.querySelectorAll('button,input[type=checkbox],.lin textarea,#texto,a.voltar')).every(e => e.tabIndex === -1));
+  const focaveis = await p.evaluate(() => Array.from(document.querySelectorAll('button,input[type=checkbox],.lin textarea,#texto,a.voltar,iframe')).every(e => e.tabIndex === -1));
   ok(focaveis, 'Tab passa só pelos campos digitáveis');
   p.once('dialog', d => d.accept()); await p.click('#limpar');
-  ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && (await p.inputValue('#queixa')) === '' && await p.locator('#exame .lin').count() === 6 && await p.locator('#meds .med').count() === 1, 'limpar tudo: volta ao estado inicial');
+  ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && (await p.inputValue('#queixa')) === '' && await p.locator('#exame .lin').count() === 6 && await p.locator('#meds .med').count() === 1 && await p.locator('#calc_inseridos .inserido').count() === 0 && await p.locator('#bloco_pn').isHidden(), 'limpar tudo: volta ao estado inicial');
   const guardado = await p.evaluate(() => { let n = 0; try { n = localStorage.length + sessionStorage.length; } catch (e) {} return n + document.cookie.length; });
   ok(guardado === 0, 'nada gravado em cookies ou armazenamento local');
   await p.setViewportSize({ width: 360, height: 800 });

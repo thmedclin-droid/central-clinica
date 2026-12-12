@@ -48,3 +48,7 @@ O primeiro reproduz o exemplo publicado do PREVENT nos cinco desfechos (`testes/
 - Khan SS, Matsushita K, Sang Y, et al. Development and validation of the American Heart Association's PREVENT equations. Circulation. 2024;149(6):430-449.
 - preventr, versão 0.12.2 (pacote R com os coeficientes do PREVENT).
 - Ministério da Saúde. Protocolo Clínico e Diretrizes Terapêuticas de Sobrepeso e Obesidade em Adultos. Portaria SCTIE/MS nº 53, de 11 de novembro de 2020.
+
+## Uso dentro da Evolução clínica
+
+Quando a página é aberta pela Evolução clínica (`#evolucao` no endereço), aparece o botão "Inserir na evolução", que envia o texto do resultado à página que a abriu. Nada é gravado nem transmitido pela rede.
