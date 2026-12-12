@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F3EC">
+<title>Insulinização no DM2 | Dr. Túlio Castro</title>
+<link rel="icon" href="../../assets/icone-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icone-180.png">
+<style>
+:root{--fundo:#F7F3EC;--sup:#FFFDF9;--grafite:#2E2E2C;--suave:#6A665F;--laranja:#D9691F;--laranja-escuro:#B5500F;--linha:#E3DACB;--alerta:#9B2C1C;--serifa:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--texto:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--grafite);font:15px/1.5 var(--texto)}
+[hidden]{display:none!important}
+.largura{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;line-height:1.2}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+.topo{border-bottom:1px solid var(--linha)}
+.topo .largura{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marca{display:flex;align-items:center;gap:12px;font:400 20px/1 var(--serifa)}
+.marca img{width:36px;height:36px;border-radius:8px;display:block}
+.voltar{color:var(--laranja-escuro);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.abertura{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 20px}
+.sobre{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja-escuro);margin:0 0 8px}
+h1{font-size:clamp(28px,4vw,40px)}
+.apoio{margin:8px 0 0;color:var(--suave);font-size:14px;max-width:680px}
+.botao{font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:6px;padding:11px 16px;cursor:pointer}
+.botao.claro{background:transparent;color:var(--grafite);border-color:var(--linha)}
+.botao.claro:hover{border-color:var(--laranja)}
+.botao[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:22px;margin-bottom:18px}
+.cartao>h2{font-size:22px;margin-bottom:4px}
+.dica{margin:0 0 16px;color:var(--suave);font-size:13px}
+.campos{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+label small{font-weight:400;color:var(--suave)}
+input,select{width:100%;font:15px/1.3 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:9px 10px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+input:focus,select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 2px rgba(217,105,31,.2)}
+input[aria-invalid="true"]{border-color:var(--alerta)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.sub{font:600 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-escuro);margin:18px 0 10px}
+.sub:first-child{margin-top:0}
+.nota{font-size:13px;margin:0 0 6px;padding-left:14px;position:relative}
+.nota::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--laranja)}
+.opcoes{display:grid;gap:8px}
+.opcao{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--linha);border-radius:8px;padding:10px 12px;cursor:pointer}
+.opcao:hover{border-color:var(--laranja)}
+.opcao[aria-pressed="true"]{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
+.opcao b{display:block;font-weight:600}
+.opcao span{display:block;font-size:13px;color:var(--suave)}
+.selo{display:inline-block;font:600 10px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha);border-radius:999px;padding:3px 7px;margin-left:8px;color:var(--suave);vertical-align:middle}
+.selo.sim{border-color:var(--laranja);color:var(--laranja-escuro)}
+.opcao em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro)}
+.sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.chip{font:600 12px/1 var(--texto);color:var(--grafite);background:transparent;border:1px solid var(--linha);border-radius:999px;padding:6px 10px;cursor:pointer}
+.chip:hover{border-color:var(--laranja);background:#fff}
+.res{border-top:1px solid var(--linha);margin-top:6px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.r span{color:var(--suave)}
+.r strong{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.r.destaque strong{font-size:20px;color:var(--laranja-escuro)}
+.avisos{margin-top:12px;display:grid;gap:8px}
+.aviso{font-size:13px;padding:8px 10px;border-left:3px solid var(--laranja);background:#fff;border-radius:0 6px 6px 0}
+.aviso.alerta{border-left-color:var(--alerta);color:var(--alerta);font-weight:600}
+.receita{margin-top:14px;padding:12px;background:#fff;border:1px dashed var(--linha);border-radius:8px;font-size:14px;white-space:pre-wrap}
+.fonte{font-size:12px;color:var(--suave);margin-top:10px}
+.refs{font-size:13px;color:var(--suave);margin:0;padding-left:0;list-style:none}
+.refs li{margin-bottom:6px}
+.rodape{color:var(--suave);font-size:12px;padding:6px 0 34px}
+.linha-check{display:flex;align-items:center;font-size:13px;margin-top:10px}
+@media (max-width:900px){.duas{grid-template-columns:1fr}}
+.lista{margin:0;padding-left:18px;font-size:14px}.lista li{margin-bottom:5px}.cartao h3{font-size:17px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="largura">
+    <div class="marca"><img src="../../assets/icone-180.png" alt=""><span>Dr. Túlio Castro</span></div>
+    <a class="voltar" href="../../index.html" tabindex="-1">‹ Voltar à Central Clínica</a>
+  </div>
+</header>
+
+<main class="largura">
+<form id="form" autocomplete="off" novalidate>
+  <section class="abertura">
+    <div>
+      <p class="sobre">UBS · Diabetes</p>
+      <h1>Insulinização no DM2</h1>
+      <p class="apoio">Início e titulação da insulina NPH, segunda dose, insulina regular e correção, conforme o PCDT de Diabete Melito Tipo 2 do Ministério da Saúde (2026). Apoio à prescrição: a decisão é do médico. Nada é salvo nem enviado.</p>
+    </div>
+    <button type="button" class="botao claro" id="limpar" tabindex="-1">Limpar tudo</button>
+  </section>
+
+  <section class="cartao">
+    <h2>Paciente e metas</h2>
+    <p class="dica">O perfil define as metas glicêmicas usadas nos ajustes (Quadro 6 do PCDT).</p>
+    <div class="duas">
+      <div class="campos">
+        <div><label for="peso">Peso <small>kg</small></label><input id="peso" inputmode="decimal"></div>
+        <div><label for="idade">Idade <small>anos</small></label><input id="idade" inputmode="numeric"></div>
+        <div><label for="perfil">Perfil</label><select id="perfil" tabindex="-1"></select></div>
+        <div><label for="a1c">HbA1c <small>% · opcional</small></label><input id="a1c" inputmode="decimal"></div>
+        <div><label for="gj0">Glicemia de jejum <small>mg/dL · opcional</small></label><input id="gj0" inputmode="numeric"></div>
+      </div>
+      <div><div class="res" id="out_metas"></div><div class="avisos" id="av_metas"></div></div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>1. Início da NPH antes de dormir</h2>
+    <p class="dica">Dose inicial à noite, próximo às 22 horas ou 8 horas antes do desjejum; pode ser somada ao hipoglicemiante oral em uso.</p>
+    <div class="res" id="out_inicio"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>2. Titulação da NPH</h2>
+    <p class="dica">Informe as doses em uso e as glicemias capilares. O ajuste é feito a cada 3 dias.</p>
+    <div class="duas">
+      <div>
+        <div class="campos">
+          <div><label for="nph_noite">NPH antes de dormir <small>U</small></label><input id="nph_noite" inputmode="decimal"></div>
+          <div><label for="gj">Glicemia de jejum <small>mg/dL</small></label><input id="gj" inputmode="numeric"></div>
+          <div><label for="nph_manha">NPH antes do desjejum <small>U · se usa</small></label><input id="nph_manha" inputmode="decimal"></div>
+          <div><label for="gjantar">Glicemia antes do jantar <small>mg/dL</small></label><input id="gjantar" inputmode="numeric"></div>
+        </div>
+        <label class="linha-check"><input type="checkbox" id="hipo" tabindex="-1">Hipoglicemia noturna</label>
+      </div>
+      <div><div class="res" id="out_tit"></div><div class="avisos" id="av_tit"></div></div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>3. Segunda dose de NPH</h2>
+    <p class="dica">Para quem usa NPH antes de dormir, tem glicemia de jejum no alvo e HbA1c acima da meta: 80% da dose noturna, dividida em 2/3 pela manhã e 1/3 antes de dormir.</p>
+    <div class="res" id="out_seg"></div>
+    <div class="avisos" id="av_seg"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>4. Insulina regular e correção</h2>
+    <p class="dica">Indicada com HbA1c acima da meta, glicemia de jejum adequada e duas doses diárias de NPH. A primeira dose entra na refeição de maior glicemia pós-prandial.</p>
+    <div class="duas">
+      <div>
+        <div class="campos">
+          <div><label for="reg">Regular em uso <small>U/dia · soma</small></label><input id="reg" inputmode="decimal"></div>
+          <div><label for="prandial">Dose prandial da refeição <small>U</small></label><input id="prandial" inputmode="decimal"></div>
+          <div><label for="gpre">Glicemia antes da refeição <small>mg/dL</small></label><input id="gpre" inputmode="numeric"></div>
+          <div><label for="lsog">Limite superior do objetivo <small>mg/dL</small></label><input id="lsog" inputmode="numeric"></div>
+          <div><label for="fc">Fator de correção</label><input id="fc" inputmode="decimal"><div class="sug" id="fc_sug"></div></div>
+        </div>
+      </div>
+      <div><div class="res" id="out_reg"></div><div class="avisos" id="av_reg"></div></div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>5. Glargina no SUS</h2>
+    <p class="dica">Transição da NPH para a insulina glargina na Atenção Primária, conforme a Nota Técnica Conjunta nº 169/2026 do Ministério da Saúde. Usa as doses de NPH informadas na etapa 2.</p>
+    <div class="duas">
+      <div><div class="res" id="out_glar"></div><div class="avisos" id="av_glar"></div></div>
+      <div>
+        <p class="sub">Princípios da transição [B]</p><ul class="lista" id="glar_princ"></ul>
+        <p class="sub">Populações priorizadas para análogos de ação prolongada [A]</p><ul class="lista" id="glar_prior"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Doses totais e sinais de excesso de basal</h2>
+    <div class="duas">
+      <div><div class="res" id="out_total"></div><div class="avisos" id="av_total"></div></div>
+      <div><p class="sub">Critérios de dose excessiva de insulina basal</p><ul class="lista" id="excesso"></ul></div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Fontes</h2>
+    <ol class="refs" id="refs"></ol>
+  </section>
+</form>
+<p class="rodape">Ferramenta de apoio profissional: não substitui o julgamento clínico nem a consulta ao protocolo vigente. Nenhum dado é armazenado ou transmitido.</p>
+</main>
+
+<script id="motor">
+/* Motor de cálculo — sem acesso à página. Usado também pelos testes automáticos.
+   Doses, passos de titulação e metas foram transcritos do PCDT em FONTES.A; nada foi estimado. */
+var Insulina = (function () {
+  "use strict";
+  var FONTES = { A: "Ministério da Saúde. Protocolo Clínico e Diretrizes Terapêuticas do Diabete Melito Tipo 2. Portaria SCTIE/MS nº 13, de 21 de fevereiro de 2026. Seções 8.3.4 (insulinas), 8.8 (esquemas de administração), Quadros 6, 7, 8 e 15.",
+    B: "Ministério da Saúde. Nota Técnica Conjunta nº 169/2026-DAF/SCTIE/DEPROS/SAPS/DAET/SAES/MS, de 15 de junho de 2026. Orientações para transição da insulina humana (NPH) para insulina análoga de ação prolongada (glargina) no âmbito da Atenção Primária à Saúde. Item 3.1 e Anexo (Quadro 3)." };
+  function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; return parseFloat(s.replace(",", ".")); }
+  function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
+  function fmt(n, casas) { if (n === null || n === undefined || !isFinite(n)) return "—"; return n.toLocaleString("pt-BR", { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 }); }
+
+  // Quadro 6 — metas no tratamento do DM2
+  var PERFIS = [
+    { id: "adulto", nome: "Adulto com DM2", a1c: 7.0, a1cTexto: "< 7,0%", jejum: [80, 130], pos: 180, deitar: [90, 150] },
+    { id: "idoso", nome: "Idoso saudável", a1c: 7.5, a1cTexto: "< 7,5%", jejum: [80, 130], pos: 180, deitar: [90, 150] },
+    { id: "comprometido", nome: "Idoso comprometido", a1c: 8.0, a1cTexto: "< 8,0%", jejum: [90, 150], pos: 180, deitar: [100, 180] },
+    { id: "muito", nome: "Idoso muito comprometido", a1c: null, a1cTexto: "evitar sintomas de hiperglicemia ou hipoglicemia", jejum: [100, 180], pos: null, deitar: [110, 200] }
+  ];
+  function perfil(id) { return PERFIS.filter(function (p) { return p.id === id; })[0] || PERFIS[0]; }
+
+  // Indicação de insulina basal e bolus [seção 8.3.4]
+  function indicacao(a1c, gj) {
+    var a = num(a1c), g = num(gj), m = [];
+    if (a !== null && a > 9) m.push("HbA1c > 9%"); if (g !== null && g >= 300) m.push("glicemia de jejum ≥ 300 mg/dL");
+    return m;
+  }
+
+  // Dose inicial da NPH antes de dormir: 10 U ou 0,1 a 0,2 U/kg [8.3.4.1]
+  function inicio(peso) { var p = num(peso); return { fixa: 10, min: p === null || p <= 0 ? null : 0.1 * p, max: p === null || p <= 0 ? null : 0.2 * p }; }
+
+  // Titulação da NPH noturna pela glicemia de jejum [8.3.4.1]
+  function titularNoite(x) {
+    var dose = num(x.dose), g = num(x.gj), pf = perfil(x.perfil), r = { acao: null, texto: null, nova: null };
+    if (x.hipo || (g !== null && g < 70)) { r.acao = "reduzir"; r.texto = "Diminuir 2 U a 4 U (" + (x.hipo ? "hipoglicemia noturna" : "glicemia de jejum < 70 mg/dL") + ")"; if (dose !== null) r.nova = [Math.max(0, dose - 4), Math.max(0, dose - 2)]; return r; }
+    if (g === null) return r;
+    if (g > pf.jejum[1]) { r.acao = "aumentar"; r.texto = "Aumentar 2 U a cada 3 dias, até a meta de jejum (" + pf.jejum[0] + " a " + pf.jejum[1] + " mg/dL)"; if (dose !== null) r.nova = [dose + 2, dose + 2]; return r; }
+    if (g >= pf.jejum[0]) { r.acao = "manter"; r.texto = "Glicemia de jejum na meta (" + pf.jejum[0] + " a " + pf.jejum[1] + " mg/dL): manter a dose"; if (dose !== null) r.nova = [dose, dose]; return r; }
+    r.acao = "avaliar"; r.texto = "Glicemia de jejum entre 70 mg/dL e o limite inferior da meta (" + pf.jejum[0] + " mg/dL): o protocolo não define ajuste; avaliar";
+    return r;
+  }
+  // Titulação da NPH da manhã pela glicemia antes do jantar: 1 U a 3 U a cada 3 dias, alvo 80 a 130 [8.3.4.1]
+  function titularManha(x) {
+    var dose = num(x.dose), g = num(x.gjantar), r = { acao: null, texto: null, nova: null };
+    if (g === null) return r;
+    if (g > 130) { r.acao = "aumentar"; r.texto = "Aumentar 1 U a 3 U a cada 3 dias, até glicemia antes do jantar entre 80 e 130 mg/dL"; if (dose !== null) r.nova = [dose + 1, dose + 3]; }
+    else if (g >= 80) { r.acao = "manter"; r.texto = "Glicemia antes do jantar no alvo (80 a 130 mg/dL): manter a dose"; if (dose !== null) r.nova = [dose, dose]; }
+    else { r.acao = "avaliar"; r.texto = "Glicemia antes do jantar abaixo de 80 mg/dL: o protocolo não define o passo de redução; avaliar"; }
+    return r;
+  }
+  // Segunda dose: 80% da dose noturna, 2/3 pela manhã e 1/3 antes de dormir [8.3.4.1]
+  function segundaDose(doseNoite) { var d = num(doseNoite); if (d === null || d <= 0) return null; var t = 0.8 * d; return { total: t, manha: t * 2 / 3, noite: t / 3 }; }
+
+  // Bolus de correção = (glicemia atual − limite superior do objetivo) / fator de correção [Quadro 7]
+  function fatorCorrecao(dtdi) { var d = num(dtdi); return d === null || d <= 0 ? null : 1800 / d; }
+  function correcao(x) {
+    var ga = num(x.glicemia), ls = num(x.limite), fc = num(x.fc), pr = num(x.prandial);
+    if (ga === null || ls === null || fc === null || fc <= 0) return null;
+    var c = Math.max(0, (ga - ls) / fc);
+    return { correcao: c, total: pr === null ? null : pr + c, arredondado: pr === null ? null : Math.round(pr + c) };
+  }
+  // Quadro 8 — algoritmo de correção (somado ou subtraído do bolus prandial)
+  function algoritmo(v) {
+    var g = num(v); if (g === null) return null;
+    if (g < 50) return -2; if (g < 70) return -1; if (g <= 130) return 0; if (g <= 180) return 1; if (g <= 230) return 2; if (g <= 280) return 3; if (g <= 330) return 4; return 5;
+  }
+
+  // Doses totais e limites por peso [8.3.4.1 e Quadro 15]
+  function totais(x) {
+    var p = num(x.peso), n = num(x.noite) || 0, m = num(x.manha) || 0, rg = num(x.regular) || 0, r = { basal: n + m, dtdi: n + m + rg, basalKg: null, dtdiKg: null, alertas: [] };
+    if (r.dtdi === 0) return { basal: null, dtdi: null, basalKg: null, dtdiKg: null, alertas: [] };
+    if (p !== null && p > 0) {
+      r.basalKg = r.basal / p; r.dtdiKg = r.dtdi / p;
+      if (r.basalKg > 0.75) r.alertas.push({ nivel: "alerta", texto: "Insulina basal acima de 0,75 U/kg/dia, dose máxima descrita no protocolo mesmo para maior obesidade e resistência à insulina." });
+      else if (r.basalKg > 0.5) r.alertas.push({ nivel: "alerta", texto: "Insulina basal acima de 0,5 U/kg/dia: critério de dose excessiva de basal. Doses de até 0,75 U/kg/dia ficam reservadas a maior obesidade e resistência à insulina." });
+      if (r.dtdiKg > 1.5) r.alertas.push({ nivel: "alerta", texto: "Dose total diária acima de 1,5 U/kg/dia, limite superior citado no protocolo." });
+    }
+    return r;
+  }
+  // Glargina na APS: elegibilidade [B, item 3.1] e conversão da NPH [B, Quadro 3; A, seção 8.3.4.2]
+  function glargina(x) {
+    var n = num(x.noite) || 0, m = num(x.manha) || 0, id = num(x.idade), p = num(x.peso), r = { elegivel: null, situacao: null, dose: null, horario: null, inicio: null };
+    if (id !== null) r.elegivel = id >= 70;
+    if (n > 0 && m > 0) { r.situacao = "NPH duas vezes ao dia"; r.total = n + m; r.dose = 0.8 * (n + m); r.horario = n === m ? "no horário de uma das doses anteriores (doses iguais)" : m > n ? "pela manhã (horário da maior dose anterior de NPH)" : "à noite (horário da maior dose anterior de NPH)"; }
+    else if (n + m > 0) { r.situacao = "NPH uma vez ao dia"; r.total = n + m; r.dose = n + m; r.horario = "manter o horário de aplicação"; }
+    else if (p !== null && p > 0) r.inicio = [0.1 * p, 0.2 * p];
+    return r;
+  }
+  var GLARGINA_PRINCIPIOS = ["Administrar uma vez ao dia, em horário fixo (manhã ou noite)", "Em geral, não há necessidade de segunda dose diária", "A substituição da insulina basal não implica troca automática da insulina prandial", "Ajuste individualizado pela glicemia de jejum; quando necessário, titular em intervalos de até três dias", "Monitoramento glicêmico e reavaliações mais frequentes nas semanas iniciais após a transição"];
+  var GLARGINA_PRIORIDADE = ["Maior risco de hipoglicemias noturnas e graves", "IMC < 30 kg/m²", "Idosos", "Grande variabilidade glicêmica", "Redução das funções renal e hepática", "Gestantes com DM2", "Dificuldade para administrar múltiplas doses diárias de insulina basal"];
+
+  var EXCESSO = ["Dose de insulina basal > 0,5 U/kg/dia", "Decaimento da glicemia entre a hora de dormir e o despertar > 50 mg/dL", "Glicemia pós-prandial > 180 mg/dL", "HbA1c acima da meta terapêutica, com glicemia de jejum na meta", "Presença de hipoglicemia, com ou sem sintomas", "Grande variabilidade glicêmica"];
+
+  return { FONTES: FONTES, PERFIS: PERFIS, EXCESSO: EXCESSO, GLARGINA_PRINCIPIOS: GLARGINA_PRINCIPIOS, GLARGINA_PRIORIDADE: GLARGINA_PRIORIDADE, glargina: glargina, num: num, invalido: invalido, fmt: fmt, perfil: perfil, indicacao: indicacao, inicio: inicio, titularNoite: titularNoite, titularManha: titularManha, segundaDose: segundaDose, fatorCorrecao: fatorCorrecao, correcao: correcao, algoritmo: algoritmo, totais: totais };
+})();
+if (typeof module !== "undefined") module.exports = Insulina;
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var I = Insulina, $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var linha = function (r, v, d) { return '<div class="r' + (d ? " destaque" : "") + '"><span>' + esc(r) + "</span><strong>" + esc(v) + "</strong></div>"; };
+  var aviso = function (t, alerta) { return '<div class="aviso' + (alerta ? " alerta" : "") + '">' + esc(t) + "</div>"; };
+  var u = function (n, c) { return I.fmt(n, c === undefined ? 0 : c) + " U"; };
+  var faixaU = function (f) { return f[0] === f[1] ? u(f[0], f[0] % 1 ? 1 : 0) : I.fmt(f[0], f[0] % 1 ? 1 : 0) + " a " + u(f[1], f[1] % 1 ? 1 : 0); };
+
+  $("perfil").innerHTML = I.PERFIS.map(function (p) { return '<option value="' + p.id + '">' + esc(p.nome) + "</option>"; }).join("");
+  $("excesso").innerHTML = I.EXCESSO.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+  $("refs").innerHTML = Object.keys(I.FONTES).map(function (k) { return "<li><strong>[" + k + "]</strong> " + esc(I.FONTES[k]) + "</li>"; }).join("");
+  $("glar_princ").innerHTML = I.GLARGINA_PRINCIPIOS.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+  $("glar_prior").innerHTML = I.GLARGINA_PRIORIDADE.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+  var CAMPOS = ["idade", "peso", "a1c", "gj0", "nph_noite", "gj", "nph_manha", "gjantar", "reg", "prandial", "gpre", "lsog", "fc"];
+
+  function desenhar() {
+    CAMPOS.forEach(function (id) { $(id).setAttribute("aria-invalid", String(I.invalido($(id).value))); });
+    var pf = I.perfil($("perfil").value), peso = $("peso").value;
+    var h = linha("HbA1c", pf.a1cTexto) + linha("Glicemia de jejum", pf.jejum[0] + " a " + pf.jejum[1] + " mg/dL") + linha("Glicemia 2 h pós-prandial", pf.pos ? "< " + pf.pos + " mg/dL" : "—") + linha("Glicemia ao deitar", pf.deitar[0] + " a " + pf.deitar[1] + " mg/dL");
+    $("out_metas").innerHTML = h;
+    var ind = I.indicacao($("a1c").value, $("gj0").value), a1c = I.num($("a1c").value), am = [];
+    if (ind.length) am.push(aviso("Hiperglicemia (" + ind.join(" e ") + "): o protocolo indica considerar insulina basal e bolus.", true));
+    if (a1c !== null && pf.a1c !== null) am.push(aviso(a1c < pf.a1c ? "HbA1c dentro da meta do perfil." : "HbA1c acima da meta do perfil (" + pf.a1cTexto + ")."));
+    $("av_metas").innerHTML = am.join("");
+
+    var ini = I.inicio(peso);
+    $("out_inicio").innerHTML = linha("Dose fixa", u(ini.fixa), true) + linha("Ou por peso (0,1 a 0,2 U/kg)", ini.min === null ? "informe o peso" : I.fmt(ini.min, 1) + " a " + u(ini.max, 1), true) + linha("Ajuste", "2 U a cada 3 dias, até a meta de jejum") + linha("Manutenção habitual (Quadro 15)", "0,3 a 0,5 U/kg/dia" + (ini.min === null ? "" : " = " + I.fmt(ini.min * 3, 0) + " a " + u(ini.max * 2.5, 0)));
+
+    var tn = I.titularNoite({ dose: $("nph_noite").value, gj: $("gj").value, hipo: $("hipo").checked, perfil: pf.id });
+    var tm = I.titularManha({ dose: $("nph_manha").value, gjantar: $("gjantar").value });
+    var t = linha("NPH antes de dormir", tn.texto || "—") + linha("Nova dose antes de dormir", tn.nova ? faixaU(tn.nova) : "—", true) + linha("NPH antes do desjejum", tm.texto || "—") + linha("Nova dose antes do desjejum", tm.nova ? faixaU(tm.nova) : "—", true);
+    $("out_tit").innerHTML = t;
+    var at = [];
+    if (tn.acao === "reduzir") at.push(aviso(tn.texto + ".", true));
+    if (tn.acao === "manter" && I.num($("gj").value) > pf.jejum[1] - 10) at.push(aviso("Glicemia de jejum próxima do limite superior da meta: o protocolo recomenda avaliar o perfil glicêmico no período do sono."));
+    $("av_tit").innerHTML = at.join("");
+
+    var sd = I.segundaDose($("nph_noite").value);
+    $("out_seg").innerHTML = linha("80% da dose noturna atual", sd ? u(sd.total, 1) : "—") + linha("Antes do desjejum (2/3)", sd ? u(sd.manha, 1) : "—", true) + linha("Antes de dormir (1/3)", sd ? u(sd.noite, 1) : "—", true) + linha("Titulação da dose da manhã", "1 U a 3 U a cada 3 dias, pela glicemia antes do jantar (80 a 130 mg/dL)");
+    $("av_seg").innerHTML = sd ? aviso("Os valores são o resultado exato da regra; o arredondamento para unidades inteiras fica a critério do médico.") : "";
+
+    var tot = I.totais({ peso: peso, noite: $("nph_noite").value, manha: $("nph_manha").value, regular: $("reg").value });
+    var fcCalc = I.fatorCorrecao(tot.dtdi);
+    $("fc_sug").innerHTML = '<button type="button" class="chip" data-fc="50" tabindex="-1">50 (inicial)</button>' + (fcCalc ? '<button type="button" class="chip" data-fc="' + I.fmt(fcCalc, 0) + '" tabindex="-1">1800/DTDI = ' + I.fmt(fcCalc, 0) + "</button>" : "");
+    var cr = I.correcao({ glicemia: $("gpre").value, limite: $("lsog").value, fc: $("fc").value, prandial: $("prandial").value }), alg = I.algoritmo($("gpre").value);
+    $("out_reg").innerHTML = linha("Primeira dose de regular", "3 U a 4 U") + linha("Titulação", "1 U, duas vezes por semana") + linha("Alvo da glicemia pós-prandial", "90 a 180 mg/dL") + linha("Bolus de correção", cr ? u(cr.correcao, 1) : "—", true) + linha("Prandial + correção", cr && cr.total !== null ? u(cr.total, 1) + " ≈ " + u(cr.arredondado) : "—", true) + linha("Algoritmo simplificado (Quadro 8)", alg === null ? "—" : (alg > 0 ? "+" : "") + alg + " U sobre o bolus prandial");
+    $("av_reg").innerHTML = aviso("As sulfonilureias geralmente não trazem benefício em quem usa insulina bolus; o protocolo as mantém apenas com insulina basal isolada.") + aviso("Após adequar a glicemia depois do jantar, observar a necessidade de reduzir a NPH antes de dormir.");
+
+    var g = I.glargina({ noite: $("nph_noite").value, manha: $("nph_manha").value, idade: $("idade").value, peso: peso });
+    var dec = function (n) { return n % 1 ? 1 : 0; };
+    $("out_glar").innerHTML = linha("Elegibilidade na APS (DM2)", g.elegivel === null ? "informe a idade" : g.elegivel ? "70 anos ou mais: elegível" : "menos de 70 anos: fora do público atual")
+      + linha("Situação", g.situacao || (g.inicio ? "sem NPH em uso" : "—"))
+      + linha("Dose total diária de NPH", g.total ? u(g.total, dec(g.total)) : "—")
+      + linha("Dose inicial de glargina", g.dose !== null ? u(g.dose, dec(g.dose)) + " 1 vez ao dia" : g.inicio ? I.fmt(g.inicio[0], 1) + " a " + u(g.inicio[1], 1) + " (0,1 a 0,2 U/kg)" : "—", true)
+      + linha("Regra", g.situacao === "NPH uma vez ao dia" ? "equivalência de dose (1:1)" : g.situacao ? "redução de aproximadamente 20% da dose total" : g.inicio ? "iniciar e titular como a NPH [A]" : "—")
+      + linha("Horário", g.horario || (g.inicio ? "manhã ou noite, em horário fixo" : "—"));
+    var ag = [];
+    if (g.elegivel === false) ag.push(aviso("A nota técnica limita a dispensação na APS, no DM2, a pessoas com 70 anos ou mais; a ampliação das faixas etárias será gradual."));
+    if (g.dose !== null) ag.push(aviso("Depois da troca, ajustar pela glicemia de jejum. Quem já recebe análogo pelo Componente Especializado mantém o fluxo vigente."));
+    $("av_glar").innerHTML = ag.join("");
+
+    $("out_total").innerHTML = linha("Insulina basal (NPH)", tot.basal === null ? "—" : u(tot.basal, tot.basal % 1 ? 1 : 0) + (tot.basalKg !== null ? " · " + I.fmt(tot.basalKg, 2) + " U/kg/dia" : "")) + linha("Dose total diária (DTDI)", tot.dtdi === null ? "—" : u(tot.dtdi, tot.dtdi % 1 ? 1 : 0) + (tot.dtdiKg !== null ? " · " + I.fmt(tot.dtdiKg, 2) + " U/kg/dia" : "")) + linha("DTDI habitual no DM2", "0,5 a 1,0 U/kg/dia; até 1,5 nos mais obesos") + linha("Basal em pacientes plenamente insulinizados", "< 0,5 U/kg/dia; até 0,75 com maior resistência");
+    $("av_total").innerHTML = tot.alertas.map(function (a) { return aviso(a.texto, true); }).join("");
+  }
+
+  $("form").addEventListener("input", desenhar); $("form").addEventListener("change", desenhar);
+  document.addEventListener("mousedown", function (e) { if (e.target.closest("[data-fc]")) e.preventDefault(); });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-fc]"); if (b) { $("fc").value = b.dataset.fc; desenhar(); } });
+  $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); desenhar(); });
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); });
+  desenhar();
+})();
+</script>
+</body>
+</html>
