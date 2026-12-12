@@ -65,6 +65,21 @@ O primeiro lê os dados e o cálculo de dentro do `index.html` e confere contas 
 - **[E]** Ministério da Saúde. Relação Nacional de Medicamentos Essenciais: Rename 2024.
 
 - **[F]** Prefeitura de São Paulo, Secretaria Municipal da Saúde. Relação Municipal de Medicamentos (REMUME) — itens entregues à população. Atualizada em setembro de 2026.
+- **[G]** Sociedade Brasileira de Cardiologia, Sociedade Brasileira de Pediatria e Sociedade Brasileira de Reumatologia. Diretrizes Brasileiras para o Diagnóstico, Tratamento e Prevenção da Febre Reumática. 2009 (Tabela 5).
+- **[H]** Sociedade Brasileira de Pediatria. Antimicrobianos na prática clínica pediátrica — guia prático. Módulo B, fascículo XIV: Antibióticos em otorrinolaringologia pediátrica (gestão 2001–2003).
+- **[I]** Shulman ST et al. Clinical Practice Guideline for the Diagnosis and Management of Group A Streptococcal Pharyngitis: 2012 Update by the IDSA. Clin Infect Dis, 2012.
+- **[J]** Lieberthal AS et al. The Diagnosis and Management of Acute Otitis Media. American Academy of Pediatrics. Pediatrics 2013;131:e964–e999.
+
+## Opções de 12/12 h
+
+A dose diária é a mesma; muda o número de tomadas. Cada opção é um esquema à parte, com a sua fonte:
+
+- Otite média aguda: amoxicilina 80–90 mg/kg/dia de 12/12 h [J]; amoxicilina 40–50 mg/kg/dia em duas ou três tomadas por 10 dias [H].
+- Faringoamigdalite: amoxicilina 30–50 mg/kg/dia de 8/8 h ou 12/12 h por 10 dias [G]; amoxicilina 50 mg/kg 1 vez ao dia (máx. 1.000 mg) ou 25 mg/kg de 12/12 h (máx. 500 mg por tomada) por 10 dias [I].
+- Rinossinusite: amoxicilina 40–50 mg/kg/dia em duas ou três doses por 7–10 dias [H].
+- Pneumonia: amoxicilina de 8/8 h ou 12/12 h [B] (já existia).
+- Amoxicilina + clavulanato permanece de 8/8 h: o esquema de 12/12 h de [J] usa formulação 14:1, que não consta da Rename nem da REMUME.
+- [G], [H] e [J] não definem dose máxima pediátrica para esses esquemas; [H] é anterior ao guia [A].
 
 ## REMUME São Paulo (setembro de 2026)
 
