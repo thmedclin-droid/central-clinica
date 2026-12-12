@@ -41,7 +41,7 @@ self.FERRAMENTAS = [
     id: "hidratacao-esporte",
     titulo: "Hidratação no esporte",
     descricao: "Teste de sudorese, plano de hidratação e sódio por prova e folha de orientação para impressão.",
-    especialidade: "Medicina do Esporte",
+    especialidade: "Nutrologia",
     finalidade: "Calculadora",
     status: "disponivel",
     arquivos: ["index.html"]
