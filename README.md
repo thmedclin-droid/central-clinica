@@ -73,6 +73,8 @@ node testes/portal.teste.js
 node testes/ferramentas.teste.js
 node --test testes/hidratacao.teste.js
 node testes/hidratacao-navegador.teste.js
+node --test testes/antibioticos.teste.js
+node testes/antibioticos-navegador.teste.js
 ```
 
 ## Pendências
