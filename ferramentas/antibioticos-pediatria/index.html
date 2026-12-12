@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F3EC">
+<title>Antibióticos em pediatria | Dr. Túlio Castro</title>
+<link rel="icon" href="../../assets/icone-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icone-180.png">
+<style>
+:root{--fundo:#F7F3EC;--sup:#FFFDF9;--grafite:#2E2E2C;--suave:#6A665F;--laranja:#D9691F;--laranja-escuro:#B5500F;--linha:#E3DACB;--alerta:#9B2C1C;--serifa:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--texto:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--grafite);font:15px/1.5 var(--texto)}
+[hidden]{display:none!important}
+.largura{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;line-height:1.2}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+.topo{border-bottom:1px solid var(--linha)}
+.topo .largura{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marca{display:flex;align-items:center;gap:12px;font:400 20px/1 var(--serifa)}
+.marca img{width:36px;height:36px;border-radius:8px;display:block}
+.voltar{color:var(--laranja-escuro);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.abertura{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 20px}
+.sobre{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja-escuro);margin:0 0 8px}
+h1{font-size:clamp(28px,4vw,40px)}
+.apoio{margin:8px 0 0;color:var(--suave);font-size:14px;max-width:680px}
+.botao{font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:6px;padding:11px 16px;cursor:pointer}
+.botao.claro{background:transparent;color:var(--grafite);border-color:var(--linha)}
+.botao.claro:hover{border-color:var(--laranja)}
+.botao[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:22px;margin-bottom:18px}
+.cartao>h2{font-size:22px;margin-bottom:4px}
+.dica{margin:0 0 16px;color:var(--suave);font-size:13px}
+.campos{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+label small{font-weight:400;color:var(--suave)}
+input,select{width:100%;font:15px/1.3 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:9px 10px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+input:focus,select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 2px rgba(217,105,31,.2)}
+input[aria-invalid="true"]{border-color:var(--alerta)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.sub{font:600 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-escuro);margin:18px 0 10px}
+.sub:first-child{margin-top:0}
+.nota{font-size:13px;margin:0 0 6px;padding-left:14px;position:relative}
+.nota::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--laranja)}
+.opcoes{display:grid;gap:8px}
+.opcao{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--linha);border-radius:8px;padding:10px 12px;cursor:pointer}
+.opcao:hover{border-color:var(--laranja)}
+.opcao[aria-pressed="true"]{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
+.opcao b{display:block;font-weight:600}
+.opcao span{display:block;font-size:13px;color:var(--suave)}
+.selo{display:inline-block;font:600 10px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha);border-radius:999px;padding:3px 7px;margin-left:8px;color:var(--suave);vertical-align:middle}
+.selo.sim{border-color:var(--laranja);color:var(--laranja-escuro)}
+.opcao em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro)}
+.sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.chip{font:600 12px/1 var(--texto);color:var(--grafite);background:transparent;border:1px solid var(--linha);border-radius:999px;padding:6px 10px;cursor:pointer}
+.chip:hover{border-color:var(--laranja);background:#fff}
+.res{border-top:1px solid var(--linha);margin-top:6px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.r span{color:var(--suave)}
+.r strong{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.r.destaque strong{font-size:20px;color:var(--laranja-escuro)}
+.avisos{margin-top:12px;display:grid;gap:8px}
+.aviso{font-size:13px;padding:8px 10px;border-left:3px solid var(--laranja);background:#fff;border-radius:0 6px 6px 0}
+.aviso.alerta{border-left-color:var(--alerta);color:var(--alerta);font-weight:600}
+.receita{margin-top:14px;padding:12px;background:#fff;border:1px dashed var(--linha);border-radius:8px;font-size:14px;white-space:pre-wrap}
+.fonte{font-size:12px;color:var(--suave);margin-top:10px}
+.refs{font-size:13px;color:var(--suave);margin:0;padding-left:0;list-style:none}
+.refs li{margin-bottom:6px}
+.rodape{color:var(--suave);font-size:12px;padding:6px 0 34px}
+.linha-check{display:flex;align-items:center;font-size:13px;margin-top:10px}
+@media (max-width:900px){.duas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="largura">
+    <div class="marca"><img src="../../assets/icone-180.png" alt=""><span>Dr. Túlio Castro</span></div>
+    <a class="voltar" href="../../index.html" tabindex="-1">‹ Voltar à Central Clínica</a>
+  </div>
+</header>
+
+<main class="largura">
+<form id="form" autocomplete="off" novalidate>
+  <section class="abertura">
+    <div>
+      <p class="sobre">UBS · Pediatria</p>
+      <h1>Antibióticos em pediatria</h1>
+      <p class="apoio">Sugestões de esquema e cálculo de dose por peso, com a fonte de cada conduta. Apoio à prescrição: a decisão é do médico. Nada é salvo nem enviado.</p>
+    </div>
+    <button type="button" class="botao claro" id="limpar" tabindex="-1">Limpar tudo</button>
+  </section>
+
+  <section class="cartao">
+    <h2>Criança</h2>
+    <p class="dica">O peso é obrigatório para o cálculo. A idade é opcional e ajusta durações e alertas.</p>
+    <div class="campos">
+      <div><label for="peso">Peso <small>kg</small></label><input id="peso" inputmode="decimal"></div>
+      <div><label for="anos">Idade <small>anos</small></label><input id="anos" inputmode="numeric"></div>
+      <div><label for="meses">Idade <small>meses</small></label><input id="meses" inputmode="numeric"></div>
+      <div><label>Modo</label><div class="seg"><button type="button" class="botao claro" data-modo="dx" tabindex="-1">Por diagnóstico</button><button type="button" class="botao claro" data-modo="med" tabindex="-1">Por medicamento</button></div></div>
+    </div>
+  </section>
+
+  <section class="cartao" id="bloco_dx">
+    <h2>Diagnóstico</h2>
+    <p class="dica">Escolha a condição e, em seguida, o esquema. As sugestões reproduzem os documentos citados.</p>
+    <div class="duas">
+      <div>
+        <label for="cond">Condição</label>
+        <select id="cond"></select>
+        <div id="cond_notas" style="margin-top:14px"></div>
+      </div>
+      <div>
+        <p class="sub">Esquemas sugeridos</p>
+        <label class="linha-check" style="margin:0 0 10px"><input type="checkbox" id="so_remume" tabindex="-1">Mostrar só o que consta da REMUME São Paulo</label>
+        <div class="opcoes" id="esquemas"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cartao" id="bloco_med" hidden>
+    <h2>Medicamento</h2>
+    <p class="dica">Cálculo livre. A faixa mostrada é a do quadro "Posologia em pediatria" do guia para a atenção primária; as apresentações são as da REMUME São Paulo.</p>
+    <div class="campos"><div><label for="med">Antimicrobiano</label><select id="med"></select></div></div>
+  </section>
+
+  <section class="cartao" id="bloco_calc" hidden>
+    <h2 id="calc_titulo">Cálculo</h2>
+    <p class="dica" id="calc_sub"></p>
+    <div class="duas">
+      <div>
+        <div class="campos">
+          <div><label for="dose">Dose <small id="dose_un">mg/kg/dia</small></label><input id="dose" inputmode="decimal"><div class="sug" id="dose_sug"></div></div>
+          <div><label for="tomadas">Tomadas por dia</label><select id="tomadas"></select></div>
+          <div><label for="dias">Duração <small>dias</small></label><input id="dias" inputmode="numeric"><div class="sug" id="dias_sug"></div></div>
+          <div><label for="conc">Concentração <small>mg/mL</small></label><input id="conc" inputmode="decimal"><div class="sug" id="conc_sug"></div></div>
+          <div><label for="frasco">Volume do frasco <small>mL · opcional</small></label><input id="frasco" inputmode="decimal"></div>
+        </div>
+        <label class="linha-check"><input type="checkbox" id="arred" tabindex="-1">Arredondar o volume para 0,5 mL</label>
+        <p class="fonte" id="apres"></p>
+      </div>
+      <div>
+        <div class="res" id="out"></div>
+        <div class="avisos" id="avisos"></div>
+        <div class="receita" id="receita" hidden></div>
+        <button type="button" class="botao claro" id="copiar" tabindex="-1" style="margin-top:10px" hidden>Copiar texto da prescrição</button>
+        <p class="fonte" id="fonte"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Fontes</h2>
+    <p class="dica">Cada esquema indica o documento e a página de onde foi tirado. Confira a versão vigente antes de prescrever.</p>
+    <ol class="refs" id="refs"></ol>
+  </section>
+</form>
+<p class="rodape">Ferramenta de apoio profissional: não substitui o julgamento clínico nem a consulta às fontes originais. Nenhum dado é armazenado ou transmitido.</p>
+</main>
+
+<script id="motor">
+/* Dados e motor de cálculo — sem acesso à página. Usados também pelos testes automáticos.
+   Toda dose, intervalo, duração e teto abaixo foi transcrito dos documentos em FONTES; nada foi estimado. */
+var Atb = (function () {
+  "use strict";
+
+  var FONTES = {
+    A: "Antimicrobianos na prática clínica: um guia para profissionais da atenção primária. 1. ed. São Paulo: Hospital das Clínicas da FMUSP, 2024 (disponível no portal da Anvisa).",
+    B: "Sociedade Brasileira de Pediatria, Departamento Científico de Pneumologia. Abordagem diagnóstica e terapêutica das pneumonias adquiridas na comunidade não complicadas. Documento científico nº 08, fevereiro de 2022 (atualização julho de 2022).",
+    C: "Sociedade Brasileira de Pediatria, Departamento Científico de Nefrologia. Infecção do trato urinário em pediatria — existe consenso entre os consensos? Atualização 2021. Documento científico nº 7, setembro de 2021.",
+    D: "Sociedade Brasileira de Pediatria, Departamentos Científicos de Dermatologia e Infectologia. Infecções bacterianas superficiais cutâneas. Documento científico, dezembro de 2022.",
+    E: "Ministério da Saúde. Relação Nacional de Medicamentos Essenciais: Rename 2024 (apresentações do Componente Básico).",
+    F: "Prefeitura de São Paulo, Secretaria Municipal da Saúde, Área Técnica de Assistência Farmacêutica. Relação Municipal de Medicamentos (REMUME) — itens entregues à população. Atualizada em setembro de 2026."
+  };
+
+  // Disponibilidade e apresentações: REMUME do município de São Paulo (F). remume = consta da lista entregue nas Unidades de Saúde.
+  // conc = mg/mL da apresentação líquida da REMUME (null = sem líquido na REMUME). concAlt = concentração da Rename 2024 (E), oferecida como atalho.
+  var MED = {
+    amoxicilina: { nome: "Amoxicilina", remume: true, conc: 50, apres: "50 mg/mL pó para suspensão oral; 500 mg cápsula" },
+    amoxclav: { nome: "Amoxicilina + clavulanato", base: "amoxicilina", remume: false, conc: null, concAlt: 50, apres: "não consta da REMUME; na Rename: 50 mg/mL + 12,5 mg/mL suspensão oral e 500 mg + 125 mg comprimido" },
+    azitromicina: { nome: "Azitromicina", remume: true, conc: 40, apres: "40 mg/mL suspensão oral; 500 mg comprimido" },
+    cefalexina: { nome: "Cefalexina", remume: true, conc: 50, apres: "50 mg/mL suspensão oral; 500 mg comprimido" },
+    eritromicina: { nome: "Eritromicina (estolato)", remume: false, conc: null, concAlt: 50, apres: "não consta da REMUME; na Rename: 50 mg/mL suspensão oral e 500 mg comprimido" },
+    smxtmp: { nome: "Sulfametoxazol + trimetoprima", base: "trimetoprima", remume: true, conc: 8, apres: "40 mg/mL + 8 mg/mL suspensão oral (8 mg/mL de trimetoprima); 800 mg + 160 mg comprimido" },
+    nitrofurantoina: { nome: "Nitrofurantoína", remume: true, conc: null, concAlt: 5, apres: "100 mg comprimido (sem suspensão na REMUME; na Rename: 5 mg/mL suspensão oral)" },
+    claritromicina: { nome: "Claritromicina", remume: true, conc: 50, apres: "50 mg/mL pó para suspensão oral; 500 mg comprimido" },
+    clindamicina: { nome: "Clindamicina", remume: true, conc: null, apres: "300 mg cápsula (sem apresentação líquida)" },
+    cefuroxima: { nome: "Cefuroxima", remume: false, conc: null, apres: "não consta da REMUME nem do Componente Básico da Rename" },
+    cefaclor: { nome: "Cefaclor", remume: false, conc: null, apres: "não consta da REMUME nem do Componente Básico da Rename" },
+    penicilinav: { nome: "Penicilina V (fenoximetilpenicilina)", remume: false, conc: null, apres: "não consta da REMUME; na Rename: 80.000 UI/mL pó para solução oral (em UI; a calculadora não converte UI em mg)" },
+    metronidazol: { nome: "Metronidazol", remume: true, conc: 25, apres: "benzoilmetronidazol 40 mg/mL suspensão oral (equivalente a 25 mg/mL de metronidazol) ou secnidazol 30 mg/mL; metronidazol 250 mg comprimido" },
+    benzatina: { nome: "Benzilpenicilina benzatina", remume: true, conc: null, apres: "600.000 UI e 1.200.000 UI pó para suspensão injetável" }
+  };
+
+  // Esquema: med, papel, min/max (mg/kg/dia), tomadas (opções), dias [mín, máx], dias2 (duração em menores de 2 anos),
+  // maxDose (mg por tomada), maxDia (mg por dia), nota, fonte (letra) e pag.
+  var COND = [
+    { id: "oma", nome: "Otite média aguda",
+      notas: ["O diagnóstico é clínico; abaulamento da membrana timpânica é o sinal mais fidedigno.",
+        "A maior parte dos casos se resolve espontaneamente, sem antimicrobianos. Analgésico e antitérmico imediatos.",
+        "Menores de 6 meses: iniciar antimicrobiano sempre.",
+        "De 6 a 24 meses e maiores de 24 meses: iniciar se otorreia, otalgia intensa por mais de 48 horas ou de início rápido, acometimento bilateral, mau estado geral, sinais de toxemia ou doença que predispõe a OMA (fenda palatina, síndromes genéticas, imunodeficiência).",
+        "Orientar retorno se os sintomas piorarem ou persistirem após 48 a 72 horas."],
+      fonteNotas: "A, p. 31–33",
+      esquemas: [
+        { med: "amoxicilina", papel: "Primeira opção", min: 50, max: 90, tomadas: [3], dias: [5, 7], dias2: 10, maxDose: 500, fonte: "A", pag: "p. 33" },
+        { med: "cefuroxima", papel: "Opção", min: 30, max: 30, tomadas: [2], dias: [5, 7], dias2: 10, maxDose: 250, fonte: "A", pag: "p. 33" },
+        { med: "claritromicina", papel: "Alérgicos a beta-lactâmicos", min: 15, max: 15, tomadas: [2], dias: [5, 5], maxDose: 500, nota: "O guia alerta para alta resistência de S. pneumoniae aos macrolídeos no Brasil: não usar de forma empírica sistemática.", fonte: "A", pag: "p. 33" },
+        { med: "azitromicina", papel: "Alérgicos a beta-lactâmicos", min: 12, max: 12, tomadas: [1], dias: [5, 5], maxDia: 500, nota: "O guia alerta para alta resistência de S. pneumoniae aos macrolídeos no Brasil: não usar de forma empírica sistemática.", fonte: "A", pag: "p. 33" },
+        { med: "amoxclav", papel: "Não resposta, antimicrobiano nos últimos 30 dias ou OMA recorrente", min: 50, max: 90, tomadas: [3], dias: [5, 7], dias2: 10, fonte: "A", pag: "p. 33" }
+      ] },
+    { id: "faringo", nome: "Faringoamigdalite estreptocócica",
+      notas: ["A maior parte é viral; coriza, conjuntivite e tosse sugerem etiologia viral.",
+        "Centor modificado: febre > 38 °C (+1), ausência de tosse (+1), adenopatia cervical anterior (+1), exsudato ou edema amigdaliano (+1), idade 3–14 anos (+1), 15–44 anos (0), ≥ 45 anos (−1).",
+        "Escore 0, 1 ou 2: não prescrever antimicrobiano. Escore 3: considerar, se houver outros sinais sugestivos de infecção bacteriana. Escore ≥ 4: tratar.",
+        "Penicilina é o único antimicrobiano com eficácia comprovada em reduzir taxas de febre reumática."],
+      fonteNotas: "A, p. 8–9",
+      esquemas: [
+        { med: "benzatina", papel: "Primeira opção", fixa: true, fonte: "A", pag: "p. 9" },
+        { med: "amoxicilina", papel: "Primeira opção", min: 50, max: 50, tomadas: [3], dias: [10, 10], maxDose: 500, fonte: "A", pag: "p. 9" },
+        { med: "penicilinav", papel: "Primeira opção", min: 25, max: 75, tomadas: [3, 4], dias: [10, 10], fonte: "A", pag: "p. 9" },
+        { med: "azitromicina", papel: "Alérgicos a beta-lactâmicos", min: 12, max: 12, tomadas: [1], dias: [5, 5], maxDia: 500, fonte: "A", pag: "p. 9" },
+        { med: "cefalexina", papel: "Opção em caso de alergia", min: 40, max: 40, tomadas: [2], dias: [10, 10], nota: "O guia registra \"40 mg/kg dividido 12/12h\"; a calculadora trata como 40 mg/kg/dia.", fonte: "A", pag: "p. 9" },
+        { med: "cefuroxima", papel: "Opção em caso de alergia", min: 20, max: 20, tomadas: [2], dias: [10, 10], maxDose: 250, fonte: "A", pag: "p. 9" }
+      ] },
+    { id: "rsa", nome: "Rinossinusite aguda bacteriana",
+      notas: ["As causas mais comuns são alergia e vírus respiratórios (> 80 %). Sintomas por menos de 10 dias e sem sinais de piora: não prescrever antimicrobiano.",
+        "Indicativo de etiologia bacteriana: sintomas por mais de 10 dias ou piora após o 5º dia.",
+        "Considerar antimicrobiano se: piora após fase inicial mais branda; rinorreia predominantemente unilateral ou rinorreia posterior purulenta; dor facial intensa, principalmente unilateral; febre ≥ 37,8 °C.",
+        "Lavagem nasal com solução salina e hidratação."],
+      fonteNotas: "A, p. 36–37",
+      esquemas: [
+        { med: "amoxicilina", papel: "Antimicrobiano de escolha", min: 50, max: 50, tomadas: [3], dias: [5, 7], fonte: "A", pag: "p. 37" },
+        { med: "cefuroxima", papel: "Opção", min: 30, max: 30, tomadas: [2], dias: [5, 7], maxDose: 250, fonte: "A", pag: "p. 37" },
+        { med: "amoxclav", papel: "Em caso de não resposta", min: 50, max: 50, tomadas: [3], dias: [5, 7], fonte: "A", pag: "p. 37" }
+      ] },
+    { id: "pac", nome: "Pneumonia adquirida na comunidade (ambulatorial)",
+      notas: ["Criança sem sinais de gravidade e em boas condições clínicas pode ser tratada no domicílio.",
+        "Amoxicilina oral é a primeira opção, recomendada para crianças de dois meses a cinco anos. As diretrizes nacionais sugerem sete dias; esquemas mais curtos podem ser considerados em crianças sem gravidade.",
+        "Macrolídeo apenas na suspeita clínica de pneumonia atípica (em maiores de cinco anos não é mais eficaz que a amoxicilina).",
+        "Reavaliar em 48–72 horas. Sem melhora nesse prazo: falha terapêutica — rever o caso e avaliar internação.",
+        "Internação recomendada se: saturação de oxigênio < 92 % em ar ambiente; desidratação ou incapacidade de manter hidratação ou alimentação por via oral; frequência respiratória > 70 rpm em menores de 12 meses ou > 50 rpm nos maiores; gemência, batimento de asas nasais, retrações ou apneia; doença subjacente; complicações."],
+      fonteNotas: "B",
+      esquemas: [
+        { med: "amoxicilina", papel: "Primeira opção", min: 50, max: 50, tomadas: [3, 2], dias: [7, 7], maxDia: 4000, nota: "O guia para a atenção primária (A, p. 15) indica 50–90 mg/kg/dia de 8/8 h, máx. 500 mg/dose, por 5–7 dias.", fonte: "B", pag: "tratamento ambulatorial" },
+        { med: "azitromicina", papel: "Suspeita de pneumonia atípica", min: 10, max: 10, tomadas: [1], dias: [5, 5], fonte: "B", pag: "tratamento ambulatorial" },
+        { med: "claritromicina", papel: "Suspeita de pneumonia atípica", min: 15, max: 15, tomadas: [2], dias: [7, 10], maxDia: 1000, fonte: "B", pag: "tratamento ambulatorial" },
+        { med: "eritromicina", papel: "Suspeita de pneumonia atípica", min: 40, max: 40, tomadas: [4], dias: [7, 10], maxDia: 2000, fonte: "B", pag: "tratamento ambulatorial" }
+      ] },
+    { id: "itu", nome: "Infecção do trato urinário (maiores de 2 meses)",
+      notas: ["Solicitar urina I e urocultura em todos os casos suspeitos; iniciar antimicrobiano empírico e reavaliar em 48 a 72 horas com o antibiograma.",
+        "Com febre, nitrofurantoína é contraindicada (não atinge concentração suficiente no parênquima renal).",
+        "Duração: 5–7 dias no guia para a atenção primária; na infecção urinária febril, a SBP indica 10 dias.",
+        "Hospitalização: idade inferior a dois meses, paciente criticamente doente ou risco de não adesão ao tratamento. Em menores de 2 meses a distinção entre infecção baixa e pielonefrite é difícil: encaminhar."],
+      fonteNotas: "C; A, p. 23",
+      esquemas: [
+        { med: "cefalexina", papel: "Infecção afebril", min: 50, max: 50, tomadas: [4, 3], dias: [5, 7], nota: "O guia para a atenção primária (A, p. 23) indica 50–100 mg/kg/dia de 8/8 h por 5–7 dias.", fonte: "C", pag: "quadro 1" },
+        { med: "smxtmp", papel: "Infecção afebril", min: 8, max: 12, tomadas: [2], dias: [5, 7], nota: "Dose em mg de trimetoprima. O guia para a atenção primária (A, p. 23) indica 6–12 mg/kg/dia.", fonte: "C", pag: "quadro 1" },
+        { med: "nitrofurantoina", papel: "Infecção afebril", min: 5, max: 7, tomadas: [4], dias: [5, 7], nota: "Contraindicada na presença de febre (não trata pielonefrite).", fonte: "C", pag: "quadro 1" },
+        { med: "amoxicilina", papel: "Opção do guia para a atenção primária", min: 50, max: 90, tomadas: [3], dias: [5, 7], maxDose: 500, fonte: "A", pag: "p. 23" },
+        { med: "cefuroxima", papel: "Infecção febril, via oral", min: 30, max: 30, tomadas: [2], dias: [10, 10], fonte: "C", pag: "quadro 1" },
+        { med: "cefaclor", papel: "Infecção febril, via oral", min: 40, max: 40, tomadas: [3], dias: [10, 10], fonte: "C", pag: "quadro 1" }
+      ] },
+    { id: "impetigo", nome: "Impetigo",
+      notas: ["Casos leves e lesões localizadas: antimicrobiano tópico — mupirocina 2 % ou ácido fusídico, 3 vezes ao dia por 5 dias.",
+        "Na REMUME de São Paulo, a mupirocina 20 mg/g é entregue apenas em unidades de referência (Hospital Dia, AMAE, AE e Centros de Exame da Mulher); o ácido fusídico não consta.",
+        "Sistêmico (guia): episódios recorrentes, surtos ou múltiplas lesões.",
+        "Sistêmico (SBP): mais de 2 % da superfície corporal ou dois ou mais segmentos afetados, menores de 2 anos, MRSA suspeito ou confirmado, ou impetigo bolhoso. A cefalexina é a droga de escolha por via oral.",
+        "A criança pode voltar à escola 24 horas após o início da terapia eficaz."],
+      fonteNotas: "A, p. 6; D; F",
+      esquemas: [
+        { med: "cefalexina", papel: "Sistêmico", min: 25, max: 50, tomadas: [4], dias: [7, 7], maxDia: 4000, fonte: "A", pag: "p. 6" },
+        { med: "clindamicina", papel: "Sistêmico", min: 30, max: 40, tomadas: [4, 3], dias: [7, 7], fonte: "A", pag: "p. 6" },
+        { med: "smxtmp", papel: "Sistêmico", min: 6, max: 12, tomadas: [2], dias: [7, 7], nota: "Dose em mg de trimetoprima.", fonte: "A", pag: "p. 6" }
+      ] },
+    { id: "celulite", nome: "Celulite e erisipela",
+      notas: ["Hospitalização imediata se: sinais de sepse ou choque séptico, infecção rapidamente progressiva, dor desproporcional aos achados do exame ou sinais de infecção necrotizante.",
+        "Procurar porta de entrada; marcar a extensão da lesão para avaliar progressão; elevar o membro acometido."],
+      fonteNotas: "A, p. 7",
+      esquemas: [
+        { med: "cefalexina", papel: "Opção", min: 100, max: 100, tomadas: [4], dias: [5, 7], maxDose: 1000, fonte: "A", pag: "p. 7" },
+        { med: "amoxclav", papel: "Opção", min: 50, max: 90, tomadas: [3], dias: [5, 7], fonte: "A", pag: "p. 7" }
+      ] }
+  ];
+
+  // Quadro "Posologia em pediatria" do guia (A, p. 38), para o cálculo livre.
+  var LIVRE = [
+    { med: "amoxicilina", min: 50, max: 90, tomadas: [3], maxDose: 500 },
+    { med: "amoxclav", min: 50, max: 90, tomadas: [3] },
+    { med: "azitromicina", min: 5, max: 12, tomadas: [1], maxDia: 500 },
+    { med: "cefalexina", min: 25, max: 100, tomadas: [4], maxDose: 1000 },
+    { med: "cefuroxima", min: 20, max: 30, tomadas: [2], maxDia: 1000 },
+    { med: "claritromicina", min: 15, max: 15, tomadas: [2], maxDose: 500 },
+    { med: "clindamicina", min: 30, max: 40, tomadas: [4, 3], maxDia: 1800 },
+    { med: "metronidazol", min: 30, max: 40, tomadas: [3], maxDose: 500, nota: "O guia registra \"30-40mg/kg, dividido 8/8h\"; a calculadora trata como mg/kg/dia." },
+    { med: "nitrofurantoina", min: 5, max: 7, tomadas: [4] },
+    { med: "penicilinav", min: 25, max: 75, tomadas: [4, 3] },
+    { med: "smxtmp", min: 6, max: 12, tomadas: [2], nota: "Dose em mg de trimetoprima." }
+  ].map(function (e) { e.papel = "Cálculo livre"; e.fonte = "A"; e.pag = "p. 38"; e.livre = true; return e; });
+
+  function num(v) {
+    if (v === null || v === undefined) return null;
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    var s = String(v).trim().replace(",", ".");
+    if (!/^(\d+(\.\d*)?|\.\d+)$/.test(s)) return null;
+    return Number(s);
+  }
+  function invalido(v) { var s = String(v == null ? "" : v).trim(); return s !== "" && num(s) === null; }
+  function fmt(n, casas) {
+    if (n === null || n === undefined || !isFinite(n)) return "—";
+    var s = Math.abs(n).toFixed(casas || 0), p = s.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return (n < 0 && Number(s) !== 0 ? "−" : "") + p.join(",");
+  }
+  function idadeMeses(anos, meses) {
+    var a = num(anos), m = num(meses);
+    return a === null && m === null ? null : (a || 0) * 12 + (m || 0);
+  }
+  function intervalo(tomadas) { return tomadas === 1 ? "1 vez ao dia" : "de " + (24 / tomadas) + "/" + (24 / tomadas) + " h"; }
+  function faixa(e) { return e.min === e.max ? fmt(e.min) : fmt(e.min) + "–" + fmt(e.max); }
+  function resumo(e) {
+    if (e.fixa) return "≤ 30 kg: 600 mil unidades IM; ≥ 30 kg: 1,2 milhão de unidades IM, dose única";
+    var t = e.tomadas.map(intervalo).join(" ou ");
+    var teto = e.maxDose ? ", máx. " + fmt(e.maxDose) + " mg/dose" : e.maxDia ? ", máx. " + fmt(e.maxDia) + " mg/dia" : "";
+    var d = !e.dias ? "" : " por " + (e.dias[0] === e.dias[1] ? e.dias[0] : e.dias[0] + "–" + e.dias[1]) + " dias" + (e.dias2 ? " (menores de 2 anos: " + e.dias2 + " dias)" : "");
+    return faixa(e) + " mg/kg/dia " + t + teto + d;
+  }
+  function diasPadrao(e, idade) {
+    if (!e.dias) return null;
+    return e.dias2 && idade !== null && idade < 24 ? e.dias2 : e.dias[0];
+  }
+
+  var TOL = 1e-9;
+  // Cálculo de um esquema. Entradas em texto ou número; em branco ou inválido -> resultado em branco (nunca NaN).
+  function calc(e, x) {
+    x = x || {};
+    var peso = num(x.peso), dose = num(x.dose), tom = num(x.tomadas), conc = num(x.conc), dias = num(x.dias), frasco = num(x.frasco), idade = x.idadeMeses == null ? null : x.idadeMeses;
+    var r = { fixa: null, diaria: null, porTomada: null, limitado: null, ml: null, mlExato: null, mgReal: null, doseReal: null, total: null, frascos: null, alertas: [] };
+    var A = function (t) { r.alertas.push({ nivel: "alerta", texto: t }); }, I = function (t) { r.alertas.push({ nivel: "info", texto: t }); };
+
+    if (e.fixa) {
+      if (peso !== null && peso > 0) {
+        if (peso < 30) r.fixa = "600.000 UI por via intramuscular, dose única";
+        else if (peso > 30) r.fixa = "1.200.000 UI por via intramuscular, dose única";
+        else { r.fixa = "DADO A CONFIRMAR"; A("Com exatamente 30 kg o guia indica as duas doses (≤ 30 kg: 600 mil; ≥ 30 kg: 1,2 milhão). Definir a dose."); }
+      }
+      return r;
+    }
+    if (peso === null || peso <= 0 || dose === null || dose <= 0 || tom === null || tom <= 0) return r;
+
+    r.diaria = peso * dose;
+    r.porTomada = r.diaria / tom;
+    if (e.maxDose && r.porTomada > e.maxDose + TOL) { r.porTomada = e.maxDose; r.limitado = "teto de " + fmt(e.maxDose) + " mg por tomada"; }
+    if (e.maxDia && r.porTomada * tom > e.maxDia + TOL) { r.porTomada = e.maxDia / tom; r.limitado = "teto de " + fmt(e.maxDia) + " mg por dia"; }
+    r.diaria = r.porTomada * tom;
+    r.mgReal = r.porTomada;
+    if (conc !== null && conc > 0) {
+      r.mlExato = r.porTomada / conc;
+      r.ml = x.arredondar ? Math.max(0.5, Math.round(r.mlExato * 2 + TOL) / 2) : r.mlExato;
+      r.mgReal = r.ml * conc;
+      if (dias !== null && dias > 0) {
+        r.total = r.ml * tom * dias;
+        if (frasco !== null && frasco > 0) r.frascos = Math.ceil(r.total / frasco - TOL);
+      }
+    }
+    r.doseReal = r.mgReal * tom / peso;
+
+    if (r.limitado) I("Dose limitada pelo " + r.limitado + ".");
+    if (dose < e.min - TOL || dose > e.max + TOL) A("Dose digitada fora da faixa do documento (" + faixa(e) + " mg/kg/dia).");
+    if (e.maxDose && r.mgReal > e.maxDose + TOL) A("Com o arredondamento, a tomada ultrapassa o teto de " + fmt(e.maxDose) + " mg.");
+    if (e.maxDia && r.mgReal * tom > e.maxDia + TOL) A("Com o arredondamento, a dose diária ultrapassa o teto de " + fmt(e.maxDia) + " mg.");
+    if (dias !== null && e.dias && (dias < e.dias[0] || dias > Math.max(e.dias[1], e.dias2 || 0))) A("Duração digitada fora da indicada no documento.");
+    if (e.dias2 && idade !== null && idade < 24 && dias !== null && dias !== e.dias2) A("Menor de 2 anos: o documento indica " + e.dias2 + " dias.");
+    return r;
+  }
+
+  // Alertas ligados à condição e à idade (não dependem do esquema escolhido).
+  function alertasCondicao(id, idade) {
+    var a = [];
+    if (idade === null) return a;
+    if (id === "oma" && idade < 6) a.push("Menor de 6 meses: o guia indica iniciar antimicrobiano sempre.");
+    if (id === "itu" && idade < 2) a.push("Menor de 2 meses: indicação de hospitalização (SBP); o esquema empírico do guia é para maiores de 2 meses.");
+    if (id === "pac" && idade < 2) a.push("Menor de 2 meses: fora da faixa do tratamento ambulatorial descrito (dois meses a cinco anos).");
+    if (id === "pac" && idade > 60) a.push("Maior de 5 anos: a recomendação de amoxicilina como primeira opção é descrita para dois meses a cinco anos; macrolídeo apenas na suspeita de pneumonia atípica.");
+    return a;
+  }
+
+  function receita(e, r, x) {
+    var m = MED[e.med], tom = num(x.tomadas), dias = num(x.dias), conc = num(x.conc);
+    if (e.fixa) return r.fixa && r.fixa !== "DADO A CONFIRMAR" ? m.nome + " — aplicar " + r.fixa + "." : "";
+    if (r.porTomada === null) return "";
+    var quanto = r.ml !== null ? fmt(r.ml, r.ml % 1 === 0 ? 0 : (Math.abs(r.ml * 2 - Math.round(r.ml * 2)) < 1e-6 ? 1 : 2)) + " mL" : fmt(r.porTomada) + " mg";
+    var forma = r.ml !== null ? " " + fmt(conc, conc % 1 === 0 ? 0 : 1) + " mg/mL" + (m.base ? " de " + m.base : "") + ", suspensão oral" : "";
+    return m.nome + forma + " — dar " + quanto + " por via oral " + intervalo(tom) + (dias !== null && dias > 0 ? " por " + fmt(dias) + " dias" : "") + ".";
+  }
+
+  return { FONTES: FONTES, MED: MED, COND: COND, LIVRE: LIVRE, num: num, invalido: invalido, fmt: fmt, idadeMeses: idadeMeses,
+    intervalo: intervalo, faixa: faixa, resumo: resumo, diasPadrao: diasPadrao, calc: calc, alertasCondicao: alertasCondicao, receita: receita };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Atb;
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var A = Atb, fmt = A.fmt;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("form"), modo = "dx", esq = null;
+
+  function el(tag, attrs, texto) {
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (texto != null) n.textContent = texto;
+    return n;
+  }
+  var v = function (id) { return $(id).value; };
+  var idade = function () { return A.idadeMeses(v("anos"), v("meses")); };
+
+  $("cond").appendChild(el("option", { value: "" }, ""));
+  A.COND.forEach(function (c) { $("cond").appendChild(el("option", { value: c.id }, c.nome)); });
+  $("med").appendChild(el("option", { value: "" }, ""));
+  A.LIVRE.forEach(function (e, i) { $("med").appendChild(el("option", { value: String(i) }, A.MED[e.med].nome)); });
+  Object.keys(A.FONTES).forEach(function (k) { $("refs").appendChild(el("li", null, "[" + k + "] " + A.FONTES[k])); });
+
+  function condAtual() { return A.COND.filter(function (c) { return c.id === v("cond"); })[0] || null; }
+
+  // Preenche os campos do cálculo com os valores do esquema escolhido.
+  function carregar(e) {
+    esq = e;
+    if (!e || e.fixa) return;
+    var m = A.MED[e.med];
+    $("dose").value = String(e.min);
+    $("tomadas").textContent = "";
+    e.tomadas.forEach(function (t) { $("tomadas").appendChild(el("option", { value: String(t) }, t + " (" + A.intervalo(t) + ")")); });
+    var d = A.diasPadrao(e, idade());
+    $("dias").value = d === null ? "" : String(d);
+    $("conc").value = m.conc === null ? "" : String(m.conc);
+    $("arred").checked = true;
+    chips("dose_sug", "dose", e.min === e.max ? [] : [e.min, e.max]);
+    var ds = !e.dias ? [5, 7, 10] : [e.dias[0], e.dias[1], e.dias2].filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+    chips("dias_sug", "dias", ds.length > 1 ? ds : []);
+    chips("conc_sug", "conc", [m.conc, m.concAlt].filter(function (x) { return x != null; }));
+  }
+  function chips(alvoId, campo, valores) {
+    var a = $(alvoId); a.textContent = "";
+    valores.forEach(function (x) { a.appendChild(el("button", { type: "button", "class": "chip", "data-alvo": campo, "data-valor": String(x), tabindex: "-1" }, fmt(x))); });
+  }
+
+  function listarEsquemas() {
+    var c = condAtual(), lista = $("esquemas"), notas = $("cond_notas");
+    lista.textContent = ""; notas.textContent = "";
+    if (!c) return;
+    c.notas.forEach(function (n) { notas.appendChild(el("p", { "class": "nota" }, n)); });
+    notas.appendChild(el("p", { "class": "fonte" }, "Fonte: " + c.fonteNotas));
+    c.esquemas.forEach(function (e, i) {
+      var tem = A.MED[e.med].remume;
+      if ($("so_remume").checked && !tem) return;
+      var b = el("button", { type: "button", "class": "opcao", "data-esq": String(i), tabindex: "-1" });
+      b.appendChild(el("em", null, e.papel));
+      var nome = el("b", null, A.MED[e.med].nome);
+      nome.appendChild(el("span", { "class": "selo" + (tem ? " sim" : ""), style: "display:inline-block" }, tem ? "REMUME SP" : "Fora da REMUME SP"));
+      b.appendChild(nome);
+      b.appendChild(el("span", null, A.resumo(e) + " · [" + e.fonte + "] " + e.pag));
+      lista.appendChild(b);
+    });
+  }
+
+  function linhas(alvo, pares) {
+    alvo.textContent = "";
+    pares.forEach(function (p) {
+      var d = el("div", { "class": "r" + (p[2] ? " destaque" : "") });
+      d.appendChild(el("span", null, p[0])); d.appendChild(el("strong", null, p[1]));
+      alvo.appendChild(d);
+    });
+  }
+
+  function desenhar() {
+    ["peso", "anos", "meses", "dose", "dias", "conc", "frasco"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(A.invalido(v(id)))); });
+    document.querySelectorAll("[data-modo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.modo === modo)); });
+    $("bloco_dx").hidden = modo !== "dx"; $("bloco_med").hidden = modo !== "med";
+    document.querySelectorAll("[data-esq]").forEach(function (b) { var c = condAtual(); b.setAttribute("aria-pressed", String(!!c && c.esquemas[Number(b.dataset.esq)] === esq)); });
+    $("bloco_calc").hidden = !esq;
+    if (!esq) return;
+
+    var m = A.MED[esq.med], c = modo === "dx" ? condAtual() : null;
+    var x = { peso: v("peso"), dose: v("dose"), tomadas: v("tomadas"), conc: v("conc"), dias: v("dias"), frasco: v("frasco"), arredondar: $("arred").checked, idadeMeses: idade() };
+    var r = A.calc(esq, x);
+    $("calc_titulo").textContent = m.nome;
+    $("calc_sub").textContent = esq.papel + " · " + A.resumo(esq);
+    $("dose_un").textContent = "mg/kg/dia" + (m.base ? " de " + m.base : "");
+    $("apres").textContent = "REMUME São Paulo (set/2026): " + m.apres + ".";
+    form.querySelectorAll("#bloco_calc .campos, #bloco_calc .linha-check").forEach(function (n) { n.hidden = !!esq.fixa; });
+
+    var pares;
+    if (esq.fixa) pares = [["Dose", r.fixa || "—", true]];
+    else pares = [
+      ["Volume por tomada", r.ml === null ? "—" : fmt(r.ml, 1) + " mL", true],
+      ["Dose por tomada", r.porTomada === null ? "—" : fmt(r.mgReal, 0) + " mg"],
+      ["Dose diária", r.porTomada === null ? "—" : fmt(r.mgReal * A.num(x.tomadas), 0) + " mg · " + fmt(r.doseReal, 1) + " mg/kg/dia"],
+      ["Volume exato, sem arredondar", r.mlExato === null ? "—" : fmt(r.mlExato, 2) + " mL"],
+      ["Volume total do tratamento", r.total === null ? "—" : fmt(r.total, 0) + " mL"],
+      ["Frascos", r.frascos === null ? "—" : fmt(r.frascos)]
+    ];
+    linhas($("out"), pares);
+
+    var av = r.alertas.slice();
+    if (A.num(v("peso")) === null) av.unshift({ nivel: "info", texto: "Informe o peso para calcular." });
+    else if (!esq.fixa && A.num(v("conc")) === null && r.porTomada !== null) av.push({ nivel: "info", texto: "Sem concentração informada: resultado apenas em mg." });
+    if (c) A.alertasCondicao(c.id, idade()).forEach(function (t) { av.push({ nivel: "alerta", texto: t }); });
+    if (!m.remume) av.push({ nivel: "info", texto: "Não consta da REMUME de São Paulo (itens entregues à população)." });
+    if (esq.nota) av.push({ nivel: "info", texto: esq.nota });
+    var a = $("avisos"); a.textContent = "";
+    av.forEach(function (i) { a.appendChild(el("div", { "class": "aviso" + (i.nivel === "alerta" ? " alerta" : "") }, i.texto)); });
+
+    var txt = A.receita(esq, r, x);
+    $("receita").textContent = txt; $("receita").hidden = !txt; $("copiar").hidden = !txt;
+    $("fonte").textContent = "Fonte do esquema: [" + esq.fonte + "] " + esq.pag + ".";
+  }
+
+  form.addEventListener("input", function (e) {
+    if (e.target.id === "anos" || e.target.id === "meses") { if (esq && esq.dias2) { var d = A.diasPadrao(esq, idade()); $("dias").value = String(d); } }
+    desenhar();
+  });
+  form.addEventListener("change", function (e) {
+    if (e.target.id === "cond") { esq = null; listarEsquemas(); }
+    if (e.target.id === "so_remume") { if (esq && !A.MED[esq.med].remume && $("so_remume").checked) esq = null; listarEsquemas(); }
+    if (e.target.id === "med") carregar(v("med") === "" ? null : A.LIVRE[Number(v("med"))]);
+    desenhar();
+  });
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.modo) { modo = b.dataset.modo; esq = null; $("cond").value = ""; $("med").value = ""; listarEsquemas(); desenhar(); }
+    if (b.dataset.esq) { carregar(condAtual().esquemas[Number(b.dataset.esq)]); desenhar(); }
+    if (b.dataset.alvo) { $(b.dataset.alvo).value = b.dataset.valor; desenhar(); }
+    if (b.id === "copiar") copiar($("receita").textContent, b);
+    if (b.id === "limpar" && window.confirm("Limpar todos os dados da tela?")) limpar();
+  });
+  function copiar(texto, botao) {
+    var ok = function () { botao.textContent = "Copiado"; setTimeout(function () { botao.textContent = "Copiar texto da prescrição"; }, 1500); };
+    var reserva = function () {
+      var t = el("textarea"); t.value = texto; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); ok(); } catch (err) { /* sem área de transferência: o texto continua visível para seleção manual */ }
+      document.body.removeChild(t);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, reserva); else reserva();
+  }
+  function limpar() { form.reset(); modo = "dx"; esq = null; listarEsquemas(); desenhar(); $("peso").focus(); }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) limpar(); });
+
+  form.reset(); desenhar();
+})();
+</script>
+</body>
+</html>

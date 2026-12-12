@@ -29,6 +29,15 @@ self.FERRAMENTAS = [
     arquivos: ["index.html", "app.js"]
   },
   {
+    id: "antibioticos-pediatria",
+    titulo: "Antibióticos em pediatria",
+    descricao: "Sugestão de esquema por diagnóstico e cálculo de dose e volume por peso, com a fonte de cada conduta.",
+    especialidade: "UBS",
+    finalidade: "Calculadora",
+    status: "disponivel",
+    arquivos: ["index.html"]
+  },
+  {
     id: "terapia-hormonal-menopausa",
     titulo: "Menopausa e terapia hormonal",
     descricao: "Fluxograma de avaliação, elegibilidade, opções de tratamento e acompanhamento.",
