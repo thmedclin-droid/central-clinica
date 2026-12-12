@@ -45,6 +45,8 @@
             <div class="field"><label for="deficit">Déficit energético</label><div class="input-wrap"><input id="deficit" inputmode="decimal" aria-describedby="err-deficit"><span>%</span></div><small id="err-deficit" class="error"></small></div>
           </div>
           <div class="quick" aria-label="Déficits predefinidos"><button type="button" data-deficit="0">Manutenção</button><button type="button" data-deficit="15">15%</button><button type="button" data-deficit="20">20%</button></div>
+          <div class="field"><label for="surplus">Superávit energético · hipertrofia</label><div class="input-wrap"><input id="surplus" inputmode="decimal" aria-describedby="err-surplus"><span>%</span></div><small class="field-note">Faixa: 0–20% acima do GET. Não combinar com déficit.</small><small id="err-surplus" class="error"></small></div>
+          <div class="quick" aria-label="Superávits predefinidos"><button type="button" data-surplus="5">Hipertrofia +5%</button><button type="button" data-surplus="10">+10%</button><button type="button" data-surplus="15">+15%</button></div>
         </section>
         <section class="card form-card">
           <div class="section-head"><span class="icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="2" fill="currentColor" stroke="none"/></svg></span><div><h2>Parâmetros nutricionais</h2><p>Defina as referências individualmente.</p></div></div>
@@ -85,7 +87,7 @@
           <div class="energy-sub">
             <div><span>TMB · repouso</span><strong id="tmb">—</strong><small>kcal/dia</small></div>
             <div><span>GET · gasto total</span><strong id="get">—</strong><small>kcal/dia</small></div>
-            <div><span>Déficit do GET</span><strong id="deficitKcal">—</strong><small>kcal/dia</small></div>
+            <div><span id="deficitLabel">Déficit do GET</span><strong id="deficitKcal">—</strong><small>kcal/dia</small></div>
           </div>
           <div id="tmbNote" class="energy-ref">Mifflin–St Jeor · peso atual</div>
         </section>
@@ -116,7 +118,7 @@
         <div class="formula"><strong>Peso ajustado</strong><code>PA = PI + f × (peso atual − PI)</code><p>Fator de correção habitual f = 0,25, editável. É uma convenção clínica, não uma fórmula universalmente validada; reavaliar em baixo peso.</p></div>
         <div class="formula"><strong>TMB informada · bioimpedância</strong><code>GET = TMB informada × fator de atividade</code><p>Opcional. Quando preenchida (600–4.000 kcal/dia), substitui a equação de Mifflin–St Jeor. O valor do aparelho é uma estimativa derivada da composição corporal, não uma medida por calorimetria; depende do equipamento e das condições do exame.</p></div>
         <div class="formula"><strong>TMB estimada · Mifflin–St Jeor</strong><code>10 × peso + 6,25 × altura − 5 × idade + s</code><p>Peso em kg, altura em cm, idade em anos. s = +5 (masculino) ou −161 (feminino). Estima o gasto de repouso; usa os coeficientes binários do estudo original. Referências de peso alternativas são simulações.</p></div>
-        <div class="formula"><strong>Gasto e meta energética</strong><code>GET = TMB × fator de atividade</code><code>VET = GET × (1 − déficit/100)</code><p>Os multiplicadores de atividade são aproximações. O déficit incide no GET, não na TMB. Manutenção = 0%.</p></div>
+        <div class="formula"><strong>Gasto e meta energética</strong><code>GET = TMB × fator de atividade</code><code>VET = GET × (1 − déficit/100 + superávit/100)</code><p>Os multiplicadores de atividade são aproximações. O déficit incide no GET, não na TMB. Manutenção = 0%.</p></div>
         <div class="formula"><strong>Proteína e lipídios</strong><code>Proteína (g) = peso ref. × g/kg</code><code>Lipídios (g) = VET × %/100 ÷ 9</code><p>Protocolo habitual: 1,4–1,8 g/kg e 20–25% do VET. Ajustar às condições de saúde e à função renal, entre outros fatores.</p></div>
         <div class="formula"><strong>Carboidratos e hidratação</strong><code>CHO (g) = [VET − (proteína × 4 + lipídios × 9)] ÷ 4</code><code>Hidratação (mL) = peso ref. × mL/kg</code><p>Referência habitual: 35 mL/kg/dia de líquidos totais. Ajustar perdas, clima, exercício, função renal/cardíaca, edema e restrições prescritas.</p></div>
       </div></details>

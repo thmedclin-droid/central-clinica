@@ -71,3 +71,18 @@ test('TMB da bioimpedância: proteções de piso e de déficit continuam valendo
   const piso=calculate({...EXAMPLES[0],tmbMeasured:'900',activity:'1.2',deficit:'15'});assert.equal(piso.energyOk,false);assert.equal(piso.vet,undefined);
   const def=calculate({...EXAMPLES[1],tmbMeasured:'2600',activity:'1.9',deficit:'20'});assert.equal(def.energyOk,false);
 });
+
+// --- Superávit energético / hipertrofia (acrescentado em 12/12/2026) ---
+test('Hipertrofia: superávit de 10% sobre o GET',()=>{
+  const r=calculate({...EXAMPLES[2],surplus:'10'});assert.equal(r.energyOk,true);
+  close(r.vet,r.get*1.1);close(r.energySurplus,r.get*0.1);close(r.proteinKcal+r.lipidKcal+r.carbKcal,r.vet);
+  assert.match(summary(r),/SUPERÁVIT: 10,0% \(\+\d+ KCAL\/DIA\)/);assert.doesNotMatch(summary(r),/DÉFICIT:/);
+});
+test('Hipertrofia: superávit zero mantém o cálculo original',()=>{
+  for(const e of EXAMPLES){const a=calculate(e),b=calculate({...e,surplus:'0'});close(a.vet,b.vet);assert.equal(summary(a),summary(b));}
+});
+test('Hipertrofia: déficit e superávit juntos são recusados; faixa 0–20%',()=>{
+  assert.equal(calculate({...EXAMPLES[0],surplus:'10'}).ok,false);
+  assert.equal(calculate({...EXAMPLES[2],surplus:'25'}).ok,false);
+  assert.ok(calculate({...EXAMPLES[1],deficit:'0',surplus:'10'}).warnings.some(w=>w.includes('Superávit')));
+});

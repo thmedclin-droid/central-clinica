@@ -46,6 +46,12 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
     ok((await p.inputValue('#summary')).includes('TMB (BIOIMPEDÂNCIA – VALOR INFORMADO): 1.600 KCAL/DIA'), `${modo}: nutrologia — resumo registra a TMB informada`);
     await p.fill('#tmbMeasured', '');
     ok((await p.textContent('#vet')).trim() === '2.036', `${modo}: nutrologia — TMB em branco volta a Mifflin (VET 2.036)`);
+    // Hipertrofia: caso C (manutenção, GET 2.219) com +10% -> VET 2.441; botão Manutenção desfaz
+    await p.selectOption('#example', '2');
+    await p.click('[data-surplus="10"]');
+    ok((await p.textContent('#vet')).trim() === '2.441' && (await p.textContent('#deficitKcal')).trim() === '+222' && (await p.textContent('#deficitLabel')).includes('Superávit'), `${modo}: nutrologia — hipertrofia +10% dá VET 2.441 (+222 kcal)`);
+    await p.click('[data-deficit="0"]');
+    ok((await p.textContent('#vet')).trim() === '2.219' && (await p.inputValue('#surplus')) === '0', `${modo}: nutrologia — Manutenção zera o superávit (VET 2.219)`);
     await p.click('a:has-text("Voltar à Central Clínica")');
     ok(await p.locator('.cartao').count() === 3, `${modo}: nutrologia — link de retorno`);
 

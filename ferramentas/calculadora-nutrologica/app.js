@@ -2,7 +2,7 @@
 const {DEFAULTS,REFS,ACTIVITY,EXAMPLES,calculate,numberOf,fmt,summary}=self.NutroCalc;
 const $=id=>document.getElementById(id);
 const form=$('calculator'), fields=Object.keys(DEFAULTS);
-const numericFields=['age','height','weight','activity','deficit','targetBMI','adjustedFactor','protein','lipid','water','tmbMeasured'];
+const numericFields=['age','height','weight','activity','deficit','targetBMI','adjustedFactor','protein','lipid','water','tmbMeasured','surplus'];
 let touched=new Set(), current=null;
 const asLocal=value=>String(value).replace('.',',');
 const setText=(id,value)=>{$(id).textContent=value;};
@@ -14,12 +14,16 @@ function setInputs(input={}){
 function syncPresets(){
   const raw=numberOf($('activity').value);
   $('activityPreset').value=Object.hasOwn(ACTIVITY,String(raw))?String(raw):'custom';
+  for(const button of document.querySelectorAll('[data-surplus]')){
+    const active=numberOf($('surplus').value)===Number(button.dataset.surplus)&&numberOf($('deficit').value)===0;
+    button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));
+  }
   for(const button of document.querySelectorAll('[data-bmi]')){
     const active=numberOf($('targetBMI').value)===Number(button.dataset.bmi);
     button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));
   }
   for(const button of document.querySelectorAll('[data-deficit]')){
-    const active=numberOf($('deficit').value)===Number(button.dataset.deficit);
+    const active=numberOf($('deficit').value)===Number(button.dataset.deficit)&&numberOf($('surplus').value)===0;
     button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));
   }
 }
@@ -40,7 +44,8 @@ function showNotice(messages,kind=''){
 function render(){
   const raw=Object.fromEntries(fields.map(key=>[key,$(key).value]));
   current=calculate(raw);clearResults();syncPresets();
-  setText('deficitTag',numberOf(raw.deficit)===0?'Manutenção':'Déficit '+(raw.deficit||'—')+'%');
+  setText('deficitTag',numberOf(raw.surplus)>0?'Hipertrofia · superávit '+raw.surplus+'%':numberOf(raw.deficit)===0?'Manutenção':'Déficit '+(raw.deficit||'—')+'%');
+  setText('deficitLabel',numberOf(raw.surplus)>0?'Superávit sobre o GET':'Déficit do GET');
   for(const field of fields){
     const err=current.errors?.[field]??'';
     const show=!!err&&(touched.has(field)||String(raw[field]).trim()!=='');
@@ -64,7 +69,7 @@ function render(){
   }
   setText('resultStatus','Cálculo atualizado');$('resultStatus').className='status ready';
   showNotice(r.warnings,'warning');
-  setText('vet',fmt(r.vet));setText('vetNote','VET · valor energético total');setText('deficitKcal',fmt(r.energyDeficit));$('energyMeter').style.width=(100-v.deficit)+'%';
+  setText('vet',fmt(r.vet));setText('vetNote','VET · valor energético total');setText('deficitKcal',v.surplus>0?'+'+fmt(r.energySurplus):fmt(r.energyDeficit));$('energyMeter').style.width=(100-v.deficit)+'%';
   setText('proteinValue',fmt(r.protein,1));setText('proteinKcal',fmt(r.proteinKcal));setText('proteinPct',fmt(r.proteinKcal/r.vet*100,1)+'%');setText('proteinNote',fmt(v.protein,1)+' g/kg · '+REFS[data.proteinRef]+' ('+fmt(r.proteinWeight,1)+' kg)');
   setText('lipidValue',fmt(r.lipid,1));setText('lipidKcal',fmt(r.lipidKcal));setText('lipidPct',fmt(v.lipid,1)+'%');setText('lipidNote',fmt(v.lipid,1)+'% do VET');
   setText('carbValue',fmt(r.carb,1));setText('carbKcal',fmt(r.carbKcal));setText('carbPct',fmt(r.carbKcal/r.vet*100,1)+'%');
@@ -77,8 +82,9 @@ function render(){
 form.addEventListener('submit',e=>e.preventDefault());
 form.addEventListener('input',e=>{if(fields.includes(e.target.id)){touched.add(e.target.id);$('example').value='';render();}});
 form.addEventListener('change',e=>{if(e.target.id==='activityPreset'&&e.target.value!=='custom'){$('activity').value=asLocal(e.target.value);touched.add('activity');$('example').value='';render();}else if(e.target.id==='activityPreset'){$('activity').focus();$('activity').select();}});
+document.querySelectorAll('[data-surplus]').forEach(btn=>btn.addEventListener('click',()=>{$('surplus').value=btn.dataset.surplus;$('deficit').value='0';touched.add('surplus');$('example').value='';render();}));
 document.querySelectorAll('[data-bmi]').forEach(btn=>btn.addEventListener('click',()=>{$('targetBMI').value=btn.dataset.bmi;touched.add('targetBMI');$('example').value='';render();}));
-document.querySelectorAll('[data-deficit]').forEach(btn=>btn.addEventListener('click',()=>{$('deficit').value=btn.dataset.deficit;touched.add('deficit');$('example').value='';render();}));
+document.querySelectorAll('[data-deficit]').forEach(btn=>btn.addEventListener('click',()=>{$('deficit').value=btn.dataset.deficit;$('surplus').value='0';touched.add('deficit');$('example').value='';render();}));
 $('example').addEventListener('change',()=>{const selected=$('example').value;if(selected!==''){touched=new Set();setInputs(EXAMPLES[Number(selected)]);render();}});
 $('reset').addEventListener('click',()=>{touched=new Set();$('example').value='';setInputs();$('summary').value='';render();$('age').focus();});
 $('copy').addEventListener('click',async()=>{
