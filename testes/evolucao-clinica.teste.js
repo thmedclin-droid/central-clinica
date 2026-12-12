@@ -44,7 +44,7 @@ test('concordância por sexo nos textos-padrão', () => {
 test('modelos: quantidade de linhas dos textos fornecidos', () => {
   const M = E.MODELOS;
   assert.equal(M.adulto.exame.length, 6);
-  assert.deepEqual([M.puericultura.historia.length, M.puericultura.exame.length, M.puericultura.conduta.length, M.puericultura.grupos.length], [5, 10, 8, 5]);
+  assert.deepEqual([M.puericultura.historia.length, M.puericultura.exame.length, M.puericultura.conduta.length, M.puericultura.grupos.length], [4, 10, 7, 5]);
   assert.deepEqual([M.puerperio.exame.length, M.puerperio.conduta.length], [7, 10]);
   assert.equal(M.mental.exame.length, 13);
   assert.deepEqual([M.prenatal.historia.length, M.prenatal.exame.length], [16, 6]);
@@ -84,7 +84,7 @@ test('sexo masculino: antecedentes gineco-obstétricos não entram', () => {
 
 test('puericultura: conduta, retorno e grupo educativo no formato do modelo', () => {
   const M = E.MODELOS.puericultura;
-  const t = E.montar({ sexo: 'f', historia: M.historia.slice(0, 1), tituloExame: M.tituloExame, exame: [], tituloConduta: M.tituloConduta, conduta: M.conduta.slice(2, 3), retorno: M.retorno, grupo: M.grupos[0] });
+  const t = E.montar({ sexo: 'f', historia: M.historia.slice(0, 1), tituloExame: M.tituloExame, exame: [], tituloConduta: M.tituloConduta, conduta: M.conduta.slice(1, 2), retorno: M.retorno, grupo: M.grupos[0] });
   assert.ok(t.includes('GENITORA COMPARECE COM A CRIANÇA PARA CONSULTA DE PUERICULTURA DE ROTINA. NEGA QUEIXAS NO MOMENTO.'));
   assert.ok(t.endsWith('CONDUTA:\nORIENTADO MANTER VACINAÇÃO CONFORME CALENDÁRIO VIGENTE.\n\nRETORNO:\nCONFORME CRONOGRAMA DE PUERICULTURA DA UNIDADE.\n\nGRUPOS EDUCATIVOS:\n• ATÉ 3 MESES:\nENCAMINHADA PARA GRUPO DE INCENTIVO AO ALEITAMENTO MATERNO E FORTALECIMENTO DO VÍNCULO MÃE-BEBÊ.\nLOCAL: SALA DE REUNIÕES DA UBS SÃO JORGE.\nDATA: 1ª TERÇA-FEIRA DO MÊS.\nHORÁRIO: 10H ÀS 11H.'));
   assert.ok(!t.includes('EXAME FÍSICO'));
@@ -236,4 +236,25 @@ test('puericultura: tipos de aleitamento e introdução alimentar', () => {
   ]);
   assert.deepEqual(Array.from(E.aleitamento({ ia: { status: 'INICIADA', recebe: ['AÇÚCAR', 'SUCOS'], nenhum: true } })), ['INTRODUÇÃO ALIMENTAR: INICIADA. RECEBE: AÇÚCAR, SUCOS.']);
   assert.equal(Array.from(E.aleitamento({ ia: { metodo: ['BLW'] } })).length, 0);
+});
+
+test('puericultura: suplementação selecionável na história e na conduta', () => {
+  const S = s => E.suplementos(s), h = s => Array.from(S(s).historia), c = s => Array.from(S(s).conduta).map(l => l.t);
+  assert.deepEqual(h({ adtil: { st: 'uso', dose: '2 gotas ao dia' } }), ['REFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA.']);
+  assert.deepEqual(h({ adtil: { st: 'uso', dose: '2 gotas ao dia' }, sulfato: { st: 'uso', dose: '12 gotas ao dia' }, soro: { st: 'nao' } }), ['REFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA E SULFATO FERROSO 12 GOTAS AO DIA. NÃO ESTÁ EM USO DE SORO FISIOLÓGICO.']);
+  assert.deepEqual(h({ adtil: { st: 'nao' }, sulfato: { st: 'nao' }, soro: { st: 'nao' } }), ['NÃO ESTÁ EM USO DE AD-TIL®, SULFATO FERROSO E SORO FISIOLÓGICO.']);
+  assert.deepEqual(h({ adtil: { dose: '2 gotas ao dia' }, sulfato: { dose: '12 gotas ao dia' }, soro: {} }), []);
+  assert.deepEqual(c({ adtil: { st: 'uso', dose: '2 gotas ao dia' }, sulfato: { st: 'uso', dose: '12 gotas ao dia' } }), ['ORIENTO MANTER AD-TIL® 2 GOTAS AO DIA.', 'ORIENTO MANTER SULFATO FERROSO 12 GOTAS AO DIA.']);
+  assert.deepEqual(c({ sulfato: { st: 'nao', dose: '12 gotas ao dia', cd: 'iniciar' } }), ['PRESCREVO SULFATO FERROSO 12 GOTAS AO DIA.']);
+  assert.deepEqual(c({ sulfato: { st: 'uso', dose: '12 gotas ao dia', cd: 'suspender' } }), ['SUSPENDO SULFATO FERROSO.']);
+  assert.deepEqual(c({ adtil: { st: 'nao' }, sulfato: {} }), []);
+  assert.ok(!E.MODELOS.puericultura.historia.concat(E.MODELOS.puericultura.conduta).some(l => String(l.t || l).includes('AD-TIL')));
+  assert.ok(E.montar({ historia: ['SONO ADEQUADO.'], supl: { adtil: { st: 'uso', dose: '2 gotas ao dia' } }, aleitamento: { tipo: 'MATERNO' } }).endsWith('SONO ADEQUADO.\nREFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA.\nEM ALEITAMENTO MATERNO.'));
+});
+
+test('puericultura: esquema do sulfato ferroso pela idade (6–9 meses, pausa, 12–15 meses)', () => {
+  const f = m => { const r = E.sulfatoFase(m); return r && r.fase; };
+  assert.deepEqual([0, 5, 6, 8, 9, 11, 12, 14, 15, 24].map(f), ['antes', 'antes', 'ciclo1', 'ciclo1', 'pausa', 'pausa', 'ciclo2', 'ciclo2', 'fim', 'fim']);
+  assert.deepEqual([E.sulfatoFase(7).usar, E.sulfatoFase(10).usar, E.sulfatoFase(13).usar, E.sulfatoFase(16).usar], [true, false, true, false]);
+  assert.equal(E.sulfatoFase(null), null); assert.equal(E.sulfatoFase(undefined), null);
 });

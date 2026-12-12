@@ -13,7 +13,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.goto(url);
   const texto = () => p.inputValue('#texto');
   ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && await p.locator('#exame .lin').count() === 6 && await p.locator('#exame input:checked').count() === 0, 'página em branco: só cabeçalho e META 01; exame do adulto desmarcado');
-  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 5, 'lista da REMUME e fontes carregadas');
+  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 6, 'lista da REMUME e fontes carregadas');
   await p.click('[data-grupo="tipo"] [data-v="demanda"]');
   ok((await texto()).startsWith('#DEMANDA LIVRE#\nREALIZO META 01'), 'demanda livre troca o cabeçalho');
   await p.click('[data-grupo="tipo"] [data-v="consulta"]');
@@ -40,7 +40,15 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok((await texto()).endsWith('HIPÓTESES DIAGNÓSTICAS:\nHAS\n\nCONDUTA:\nMANTENHO MEDICAÇÕES.'), 'hipóteses e conduta ao final');
   if (process.env.CAPTURAS) await p.screenshot({ path: path.join(process.env.CAPTURAS, 'evolucao-clinica.png'), fullPage: true });
   await p.click('[data-grupo="modelo"] [data-v="puericultura"]');
-  ok(await p.locator('#historia .lin').count() === 5 && await p.locator('#exame .lin').count() === 10 && await p.locator('#conduta .lin').count() === 8 && await p.locator('#grupos .chip').count() === 5 && await p.locator('#exame input:checked').count() === 0, 'modelo puericultura: 5 frases de história, 10 de exame, 8 de conduta, 5 grupos, tudo desmarcado');
+  ok(await p.locator('#historia .lin').count() === 4 && await p.locator('#exame .lin').count() === 10 && await p.locator('#conduta .lin').count() === 7 && await p.locator('#grupos .chip').count() === 5 && await p.locator('#exame input:checked').count() === 0, 'modelo puericultura: 4 frases de história, 10 de exame, 7 de conduta, 5 grupos, tudo desmarcado');
+  ok(!(await texto()).includes('AD-TIL') && (await p.inputValue('#sup_adtil_dose')) === '2 gotas ao dia' && (await p.inputValue('#sup_sulfato_dose')) === '12 gotas ao dia', 'suplementação: nada no texto sem clique; doses já sugeridas');
+  await p.click('[data-grupo="sup_adtil"] [data-v="uso"]');
+  ok((await texto()).includes('REFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA.') && !(await texto()).includes('SULFATO') && (await texto()).includes('ORIENTO MANTER AD-TIL® 2 GOTAS AO DIA.'), 'AD-TIL em uso: história e conduta; sulfato não é mencionado');
+  await p.click('[data-grupo="sup_sulfato"] [data-v="uso"]'); await p.click('[data-grupo="sup_soro"] [data-v="nao"]');
+  ok((await texto()).includes('REFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA E SULFATO FERROSO 12 GOTAS AO DIA. NÃO ESTÁ EM USO DE SORO FISIOLÓGICO.') && (await texto()).includes('ORIENTO MANTER SULFATO FERROSO 12 GOTAS AO DIA.'), 'AD-TIL e sulfato em uso, sem soro: frase composta e conduta de manter');
+  await p.click('[data-grupo="sup_sulfato_cd"] [data-v="suspender"]');
+  ok((await texto()).includes('SUSPENDO SULFATO FERROSO.') && !(await texto()).includes('ORIENTO MANTER SULFATO'), 'conduta do sulfato: suspender');
+  await p.click('[data-grupo="sup_sulfato_cd"] [data-v="suspender"]'); await p.click('[data-grupo="sup_sulfato"] [data-v="uso"]'); await p.click('[data-grupo="sup_soro"] [data-v="nao"]');
   ok(await p.locator('#calc_quadro').isVisible() && (await p.getAttribute('#calc_quadro', 'src')).includes('../puericultura/index.html#evolucao') && await p.frameLocator('#calc_quadro').locator('#inserir').count() === 1, 'modelo puericultura abre a calculadora de puericultura sozinho');
   await p.click('[data-grupo="aleit"] [data-v="COMPLEMENTAR"]'); await p.fill('#al_formula', 'fórmula infantil de partida'); await p.fill('#al_qtd', '90'); await p.fill('#al_freq', '3/3 h');
   ok((await texto()).includes('EM ALEITAMENTO COMPLEMENTAR.\nFÓRMULA: FÓRMULA INFANTIL DE PARTIDA, 90 ML, 3/3 H.'), 'puericultura: aleitamento complementar com fórmula, quantidade e frequência');
@@ -53,6 +61,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.waitForFunction(() => document.getElementById('calc_inseridos').textContent.includes('Puericultura'), null, { timeout: 5000 }).catch(() => {});
   await p.click('[data-grupo="ia"] [data-v="INICIADA"]');
   ok((await p.locator('#ia_aviso').innerText()).includes('8 meses') && (await texto()).includes('PUERICULTURA'), 'calculadora de puericultura inserida: idade de 8 meses gera o lembrete da introdução alimentar');
+  ok((await p.locator('#sup_aviso').innerText()).includes('12 gotas ao dia dos 6 aos 9 meses'), 'idade de 8 meses: lembrete do sulfato ferroso (6 a 9 meses)');
   await p.click('[data-calc-remove="0"]');
   await p.click('[data-grupo="aleit"] [data-v="MATERNO"]'); await p.fill('#al_formula', ''); await p.fill('#al_qtd', ''); await p.fill('#al_freq', '');
   ok((await texto()).includes('EM ALEITAMENTO MATERNO.') && !(await texto()).includes('FÓRMULA:'), 'puericultura: aleitamento materno sem linha de fórmula');
