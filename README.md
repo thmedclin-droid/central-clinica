@@ -85,6 +85,8 @@ node --test testes/funcao-renal.teste.js
 node testes/funcao-renal-navegador.teste.js
 node --test testes/puericultura.teste.js
 node testes/puericultura-navegador.teste.js
+node --test testes/evolucao-clinica.teste.js
+node testes/evolucao-clinica-navegador.teste.js
 ```
 
 ## Pendências

@@ -38,6 +38,15 @@ self.FERRAMENTAS = [
     arquivos: ["index.html"]
   },
   {
+    id: "evolucao-clinica",
+    titulo: "Evolução clínica",
+    descricao: "Monta a evolução da APS por cliques: antecedentes, medicações da REMUME, hábitos, carga tabágica e exame físico padrão, com texto pronto para copiar.",
+    especialidade: "UBS",
+    finalidade: "Prontuário",
+    status: "disponivel",
+    arquivos: ["index.html"]
+  },
+  {
     id: "funcao-renal",
     titulo: "Função renal e medicamentos",
     descricao: "TFG estimada (CKD-EPI), categoria da doença renal e as precauções renais dos medicamentos da REMUME no guia da SMS/SP.",
