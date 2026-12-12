@@ -81,6 +81,8 @@ node --test testes/insulinizacao.teste.js
 node testes/insulinizacao-navegador.teste.js
 node --test testes/risco-cardiovascular.teste.js
 node testes/risco-cardiovascular-navegador.teste.js
+node --test testes/funcao-renal.teste.js
+node testes/funcao-renal-navegador.teste.js
 ```
 
 ## Pendências

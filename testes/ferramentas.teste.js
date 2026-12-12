@@ -25,7 +25,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
 
     // Portal -> cada ferramenta pelo cartão, e volta
     await p.goto(base + 'index.html');
-    ok(await p.locator('a.cartao').count() === 8, `${modo}: 8 ferramentas disponíveis no portal`);
+    ok(await p.locator('a.cartao').count() === 9, `${modo}: 9 ferramentas disponíveis no portal`);
     ok(await p.locator('.marca img').evaluate(e => e.complete && e.naturalWidth === 180) && (await p.textContent('.marca')).includes('Dr. Túlio Castro'), `${modo}: ícone TC e nome no cabeçalho`);
 
     // Nutrologia: caso fictício A (valores dos testes originais)
@@ -55,7 +55,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
     ok((await p.textContent('#vet')).trim() === '2.219' && (await p.inputValue('#surplus')) === '0', `${modo}: nutrologia — Manutenção zera o superávit (VET 2.219)`);
     await p.click('a:has-text("Voltar à Central Clínica")');
     await p.waitForSelector('.cartao');
-    ok(await p.locator('.cartao').count() === 8, `${modo}: nutrologia — link de retorno`);
+    ok(await p.locator('.cartao').count() === 9, `${modo}: nutrologia — link de retorno`);
 
     // Pediatria
     await p.click('a.cartao:has-text("Antiparasitários")');
