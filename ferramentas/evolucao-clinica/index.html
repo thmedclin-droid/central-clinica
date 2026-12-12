@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F3EC">
+<title>Evolução clínica | Dr. Túlio Castro</title>
+<link rel="icon" href="../../assets/icone-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icone-180.png">
+<style>
+:root{--fundo:#F7F3EC;--sup:#FFFDF9;--grafite:#2E2E2C;--suave:#6A665F;--laranja:#D9691F;--laranja-escuro:#B5500F;--linha:#E3DACB;--alerta:#9B2C1C;--serifa:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--texto:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--grafite);font:15px/1.5 var(--texto)}
+[hidden]{display:none!important}
+.largura{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;line-height:1.2}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+.topo{border-bottom:1px solid var(--linha)}
+.topo .largura{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marca{display:flex;align-items:center;gap:12px;font:400 20px/1 var(--serifa)}
+.marca img{width:36px;height:36px;border-radius:8px;display:block}
+.voltar{color:var(--laranja-escuro);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.abertura{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 20px}
+.sobre{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja-escuro);margin:0 0 8px}
+h1{font-size:clamp(28px,4vw,40px)}
+.apoio{margin:8px 0 0;color:var(--suave);font-size:14px;max-width:680px}
+.botao{font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:6px;padding:11px 16px;cursor:pointer}
+.botao.claro{background:transparent;color:var(--grafite);border-color:var(--linha)}
+.botao.claro:hover{border-color:var(--laranja)}
+.botao[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:22px;margin-bottom:18px}
+.cartao>h2{font-size:22px;margin-bottom:4px}
+.dica{margin:0 0 16px;color:var(--suave);font-size:13px}
+.campos{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+label small{font-weight:400;color:var(--suave)}
+input,select{width:100%;font:15px/1.3 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:9px 10px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+input:focus,select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 2px rgba(217,105,31,.2)}
+input[aria-invalid="true"]{border-color:var(--alerta)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.sub{font:600 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-escuro);margin:18px 0 10px}
+.sub:first-child{margin-top:0}
+.nota{font-size:13px;margin:0 0 6px;padding-left:14px;position:relative}
+.nota::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--laranja)}
+.opcoes{display:grid;gap:8px}
+.opcao{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--linha);border-radius:8px;padding:10px 12px;cursor:pointer}
+.opcao:hover{border-color:var(--laranja)}
+.opcao[aria-pressed="true"]{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
+.opcao b{display:block;font-weight:600}
+.opcao span{display:block;font-size:13px;color:var(--suave)}
+.selo{display:inline-block;font:600 10px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha);border-radius:999px;padding:3px 7px;margin-left:8px;color:var(--suave);vertical-align:middle}
+.selo.sim{border-color:var(--laranja);color:var(--laranja-escuro)}
+.opcao em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro)}
+.sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.chip{font:600 12px/1 var(--texto);color:var(--grafite);background:transparent;border:1px solid var(--linha);border-radius:999px;padding:6px 10px;cursor:pointer}
+.chip:hover{border-color:var(--laranja);background:#fff}
+.res{border-top:1px solid var(--linha);margin-top:6px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.r span{color:var(--suave)}
+.r strong{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.r.destaque strong{font-size:20px;color:var(--laranja-escuro)}
+.avisos{margin-top:12px;display:grid;gap:8px}
+.aviso{font-size:13px;padding:8px 10px;border-left:3px solid var(--laranja);background:#fff;border-radius:0 6px 6px 0}
+.aviso.alerta{border-left-color:var(--alerta);color:var(--alerta);font-weight:600}
+.receita{margin-top:14px;padding:12px;background:#fff;border:1px dashed var(--linha);border-radius:8px;font-size:14px;white-space:pre-wrap}
+.fonte{font-size:12px;color:var(--suave);margin-top:10px}
+.refs{font-size:13px;color:var(--suave);margin:0;padding-left:0;list-style:none}
+.refs li{margin-bottom:6px}
+.rodape{color:var(--suave);font-size:12px;padding:6px 0 34px}
+.linha-check{display:flex;align-items:center;font-size:13px;margin-top:10px}
+@media (max-width:900px){.duas{grid-template-columns:1fr}}
+.duas>div{min-width:0}.checks{display:grid;gap:6px;margin-top:12px}.checks label{display:flex;align-items:flex-start;font-weight:400;font-size:13px;margin:0}.tab{width:100%;border-collapse:collapse;font-size:14px}.tab th,.tab td{padding:8px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}.tab th{font-size:12px;color:var(--suave);font-weight:600}.tab tr.aplica td{background:#FBEFE4}.tab td.tipo{font-weight:600;white-space:nowrap}.risco{font:400 54px/1 var(--serifa);color:var(--laranja-escuro);margin:4px 0}.faixa{display:inline-block;font:600 12px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 10px;color:#fff;background:var(--grafite)}.faixa.alto{background:var(--alerta)}@media (max-width:640px){.tab.med thead{display:none}.tab.med tr,.tab.med td{display:block}.tab.med td{border:0;padding:2px 0}.tab.med tr{border-bottom:1px solid var(--linha);padding:8px 0}}
+.livre{width:100%;font:15px/1.4 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:9px 10px;resize:vertical}
+.livre:focus,.lin textarea:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 2px rgba(217,105,31,.2)}
+.chip[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.acoes{display:flex;gap:6px;margin:8px 0}
+.linhas{display:grid;gap:6px}
+.lin{display:flex;gap:8px;align-items:flex-start;opacity:.6}.lin.on{opacity:1}
+.lin input{margin-top:9px;flex:none}
+.lin textarea{flex:1;min-width:0;font:13px/1.45 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:7px 9px;resize:vertical}
+.lin.on textarea{border-color:var(--laranja)}
+.med{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px;margin-top:8px}
+.gpca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:640px){.med{grid-template-columns:minmax(0,1fr) auto}.med input:nth-child(1){grid-column:1/-1}.med input:nth-child(2){grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="largura">
+    <div class="marca"><img src="../../assets/icone-180.png" alt=""><span>Dr. Túlio Castro</span></div>
+    <a class="voltar" href="../../index.html" tabindex="-1">‹ Voltar à Central Clínica</a>
+  </div>
+</header>
+
+<main class="largura">
+<form id="form" autocomplete="off" novalidate>
+  <section class="abertura">
+    <div>
+      <p class="sobre">UBS · Prontuário</p>
+      <h1>Evolução clínica</h1>
+      <p class="apoio">Monta a evolução no padrão da APS por cliques e campos curtos. Só entra no texto o que for marcado ou digitado; seções em branco ficam de fora. Nada é salvo nem enviado: ao limpar ou fechar a página, tudo se perde.</p>
+    </div>
+    <button type="button" class="botao claro" id="limpar" tabindex="-1">Limpar tudo</button>
+  </section>
+
+  <section class="cartao">
+    <h2>Atendimento</h2>
+    <div class="campos">
+      <div><label>Tipo</label><div class="seg" data-grupo="tipo"><button type="button" class="chip" data-v="consulta" tabindex="-1">#CONSULTA MÉDICA#</button><button type="button" class="chip" data-v="demanda" tabindex="-1">#DEMANDA LIVRE#</button></div></div>
+      <div><label>Sexo</label><div class="seg" data-grupo="sexo"><button type="button" class="chip" data-v="f" tabindex="-1">Feminino</button><button type="button" class="chip" data-v="m" tabindex="-1">Masculino</button></div></div>
+      <div><label>Modelo</label><div class="seg" data-grupo="modelo"><button type="button" class="chip" data-v="adulto" tabindex="-1">Adulto</button><button type="button" class="chip" data-v="puericultura" tabindex="-1">Puericultura</button><button type="button" class="chip" data-v="puerperio" tabindex="-1">Puerpério</button><button type="button" class="chip" data-v="mental" tabindex="-1">Saúde mental</button></div></div>
+    </div>
+    <p class="dica">“REALIZO META 01” entra sempre (conferência de nome completo e data de nascimento). O sexo ajusta a concordância dos textos-padrão (corada/corado) e exibe os antecedentes gineco-obstétricos.</p>
+  </section>
+
+  <section class="cartao">
+    <h2>Queixa e história</h2>
+    <textarea id="queixa" rows="3" class="livre" placeholder="Queixa e história, em texto livre"></textarea>
+    <div id="bloco_historia" hidden><p class="dica">Frases do modelo: marque as que se aplicam e edite se preciso.</p><div class="acoes"><button type="button" class="chip" data-todas="historia" tabindex="-1">Marcar todas</button><button type="button" class="chip" data-nenhuma="historia" tabindex="-1">Desmarcar</button></div><div class="linhas" id="historia"></div></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Antecedentes</h2>
+    <label>Antecedentes patológicos</label>
+    <div class="sug" id="comorb"></div>
+    <div class="campos" style="margin-top:10px"><div><label for="comorb_outras">Outras</label><input id="comorb_outras" type="text"></div></div>
+
+    <label style="margin-top:16px">Medicações de uso contínuo <span class="fonte">(lista da REMUME São Paulo; aceita texto livre)</span></label>
+    <div class="sug"><button type="button" class="chip" data-nega="meds" tabindex="-1">Nega</button></div>
+    <div id="meds"></div>
+    <p style="margin-top:8px"><button type="button" class="chip" id="add_med" tabindex="-1">+ Adicionar medicação</button></p>
+    <datalist id="remume"></datalist>
+    <datalist id="freqs"><option value="1x/dia"><option value="12/12 h"><option value="8/8 h"><option value="6/6 h"><option value="pela manhã"><option value="à noite"><option value="em jejum"><option value="1x/semana"><option value="se necessário"></datalist>
+
+    <div class="campos" style="margin-top:16px"><div><label for="alergia">Alergia</label><input id="alergia" type="text"><div class="sug"><button type="button" class="chip" data-nega="alergia" tabindex="-1">Nega</button></div></div></div>
+
+    <div id="bloco_go">
+      <label style="margin-top:16px">Antecedentes gineco-obstétricos</label>
+      <div class="campos">
+        <div><label for="go_dum">DUM</label><input id="go_dum" type="text" placeholder="dd/mm/aaaa"></div>
+        <div><label for="go_menarca">Menarca</label><input id="go_menarca" type="text" placeholder="anos"></div>
+        <div><label for="go_sexarca">Sexarca</label><input id="go_sexarca" type="text" placeholder="anos"></div>
+        <div><label for="go_cco">Última colpocitologia oncótica</label><input id="go_cco" type="text" placeholder="data e resultado"></div>
+        <div><label for="go_mac">Método anticonceptivo</label><input id="go_mac" type="text"></div>
+        <div><label>G · P · C · A</label><div class="gpca"><input id="go_g" type="text" inputmode="numeric" placeholder="G"><input id="go_p" type="text" inputmode="numeric" placeholder="P"><input id="go_c" type="text" inputmode="numeric" placeholder="C"><input id="go_a" type="text" inputmode="numeric" placeholder="A"></div></div>
+        <div><label for="go_menopausa">Menopausa</label><input id="go_menopausa" type="text" placeholder="idade ou “não”"></div>
+        <div><label for="go_mamografia">Última mamografia</label><input id="go_mamografia" type="text" placeholder="data e resultado"></div>
+        <div><label for="go_queixas">Queixas vaginais</label><input id="go_queixas" type="text"><div class="sug"><button type="button" class="chip" data-preenche="go_queixas" data-v="Nega" tabindex="-1">Nega</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Hábitos</h2>
+    <div class="campos">
+      <div><label for="atividade">Atividade física</label><input id="atividade" type="text" placeholder="qual atividade"><div class="sug"><button type="button" class="chip" id="sedentario" aria-pressed="false" tabindex="-1">Sedentário</button><button type="button" class="chip" data-preenche="atividade" data-v="Caminhada" tabindex="-1">Caminhada</button><button type="button" class="chip" data-preenche="atividade" data-v="Musculação" tabindex="-1">Musculação</button><button type="button" class="chip" data-preenche="atividade" data-v="Corrida" tabindex="-1">Corrida</button></div></div>
+      <div><label>Intensidade</label><div class="seg" data-grupo="intensidade"><button type="button" class="chip" data-v="leve" tabindex="-1">Leve</button><button type="button" class="chip" data-v="moderada" tabindex="-1">Moderada</button><button type="button" class="chip" data-v="intensa" tabindex="-1">Intensa</button></div></div>
+      <div><label for="freq">Frequência (vezes por semana)</label><input id="freq" type="text" inputmode="decimal"></div>
+      <div><label for="sono">Sono</label><input id="sono" type="text"><div class="sug"><button type="button" class="chip" data-preenche="sono" data-v="Preservado" tabindex="-1">Preservado</button><button type="button" class="chip" data-preenche="sono" data-v="Insônia" tabindex="-1">Insônia</button></div></div>
+      <div><label for="intestino">Intestino</label><input id="intestino" type="text"><div class="sug"><button type="button" class="chip" data-preenche="intestino" data-v="Hábito intestinal regular" tabindex="-1">Regular</button><button type="button" class="chip" data-preenche="intestino" data-v="Constipação" tabindex="-1">Constipação</button></div></div>
+      <div><label for="agua">Ingesta hídrica (L/dia)</label><input id="agua" type="text" inputmode="decimal"></div>
+    </div>
+    <label style="margin-top:16px">Tabagismo</label>
+    <div class="seg" data-grupo="tab"><button type="button" class="chip" data-v="nunca" tabindex="-1">Nega</button><button type="button" class="chip" data-v="atual" tabindex="-1">Tabagista</button><button type="button" class="chip" data-v="ex" tabindex="-1">Ex-tabagista</button></div>
+    <div class="campos" id="bloco_tab" style="margin-top:10px" hidden>
+      <div><label for="cig">Cigarros por dia</label><input id="cig" type="text" inputmode="decimal"></div>
+      <div><label for="anos_tab">Anos de tabagismo</label><input id="anos_tab" type="text" inputmode="decimal"></div>
+      <div id="campo_parou"><label for="parou">Cessou há</label><input id="parou" type="text" placeholder="ex.: 2 anos"></div>
+      <div><label>Carga tabágica</label><div class="res"><div class="r destaque"><span>Maços-ano</span><strong id="carga">—</strong></div></div></div>
+    </div>
+    <div class="campos" style="margin-top:16px">
+      <div><label for="etilismo">Etilismo</label><input id="etilismo" type="text"><div class="sug"><button type="button" class="chip" data-preenche="etilismo" data-v="Nega" tabindex="-1">Nega</button><button type="button" class="chip" data-preenche="etilismo" data-v="Social" tabindex="-1">Social</button></div></div>
+      <div><label for="drogas">Drogas</label><input id="drogas" type="text"><div class="sug"><button type="button" class="chip" data-preenche="drogas" data-v="Nega" tabindex="-1">Nega</button></div></div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Exame físico</h2>
+    <p class="dica" id="dica_exame">Marque apenas o que foi examinado. Cada linha pode ser editada; ao editar, ela é marcada.</p>
+    <div class="acoes"><button type="button" class="chip" data-todas="exame" tabindex="-1">Marcar todas</button><button type="button" class="chip" data-nenhuma="exame" tabindex="-1">Desmarcar</button></div>
+    <div class="linhas" id="exame"></div>
+    <label for="exame_outros" style="margin-top:12px">Outros achados</label>
+    <textarea id="exame_outros" rows="2" class="livre"></textarea>
+  </section>
+
+  <section class="cartao">
+    <h2>Hipóteses e conduta</h2>
+    <label for="hd">Hipóteses diagnósticas</label>
+    <textarea id="hd" rows="2" class="livre"></textarea>
+    <div id="bloco_conduta" hidden><label style="margin-top:14px">Conduta do modelo</label><div class="acoes"><button type="button" class="chip" data-todas="conduta" tabindex="-1">Marcar todas</button><button type="button" class="chip" data-nenhuma="conduta" tabindex="-1">Desmarcar</button></div><div class="linhas" id="conduta"></div></div>
+    <label for="conduta_livre" style="margin-top:14px">Conduta (texto livre)</label>
+    <textarea id="conduta_livre" rows="3" class="livre"></textarea>
+    <div id="bloco_retorno" hidden><label style="margin-top:14px">Retorno</label><div class="linhas" id="retorno"></div>
+      <label style="margin-top:14px">Grupo educativo</label><div class="seg" data-grupo="grupo" id="grupos"></div></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Texto para o prontuário</h2>
+    <p class="dica">Atualiza a cada clique. Pode ser editado antes de copiar; uma nova alteração nos campos acima refaz o texto.</p>
+    <textarea id="texto" rows="24" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical" tabindex="-1"></textarea>
+    <p style="margin-top:10px"><button type="button" class="botao" id="copiar" tabindex="-1">Copiar texto</button> <span class="fonte" id="copiado" role="status"></span></p>
+  </section>
+
+  <section class="cartao">
+    <h2>Fontes</h2>
+    <ol class="refs" id="refs"></ol>
+  </section>
+</form>
+<p class="rodape">Ferramenta de apoio ao registro: o conteúdo do prontuário é de responsabilidade do médico. Nenhum dado é armazenado ou transmitido.</p>
+</main>
+
+<script id="motor">
+/* Motor de montagem do texto — sem acesso à página. Usado também pelos testes automáticos.
+   Os textos-padrão são os fornecidos pelo médico; nada é preenchido sem clique ou digitação. */
+var Evolucao = (function () {
+  "use strict";
+  var FONTES = {
+    A: "Textos-padrão de exame físico, história, conduta e grupos educativos: modelos do próprio médico (UBS São Jorge), transcritos sem alteração de conteúdo.",
+    B: "Secretaria Municipal da Saúde de São Paulo, Área Técnica de Assistência Farmacêutica. Relação Municipal de Medicamentos (REMUME) – itens entregues à população. Atualizada em setembro de 2026. Usada apenas como lista de nomes e apresentações.",
+    C: "Carga tabágica (maços-ano) = (cigarros por dia ÷ 20) × anos de tabagismo. Definição usual; não vem de protocolo específico."
+  };
+  var REMUME = ["abacavir, sulfato (ABC) 20 mg/mL solução oral", "abacavir, sulfato (ABC) 300 mg comprimido", "aciclovir 30 mg/g (3%) pomada oftálmica", "aciclovir 50 mg/g (5%) creme", "aciclovir 200 mg comprimido", "aciclovir 400 mg comprimido", "ácido acetilsalicílico 100 mg comprimido", "ácido fólico 0,2 mg/mL solução oral (gotas)", "ácido fólico 5 mg comprimido", "ácido folínico 5 mg/mL solução oral", "ácido paraminossalicílico 4g sachê granulado revestido", "adapaleno 1 mg/g (0,1%) gel", "albendazol 40 mg/mL suspensão oral", "albendazol 400 mg comprimido mastigável", "alendronato de sódio 70 mg comprimido", "alfapeginterferona 2A 180 mcg seringa preenchida", "algestona acetofenida 150 mg/mL + enantato de estradiol 10 mg/mL solução injetável", "alopurinol 100 mg comprimido", "amiodarona, cloridrato 200 mg comprimido", "amitriptilina, cloridrato 25 mg comprimido", "amoxicilina 50 mg/mL pó para suspensão oral", "amoxicilina 500 mg cápsula", "anlodipino, besilato 5 mg comprimido", "anlodipino, besilato 10 mg comprimido", "atazanavir, sulfato (ATV) 300 mg cápsula", "atenolol 50 mg comprimido", "atorvastatina 10 mg comprimido", "azitromicina 40 mg/mL suspensão oral", "azitromicina 500 mg comprimido", "beclometasona, dipropionato 50 mcg/dose pó, solução inalante ou aerossol oral", "beclometasona, dipropionato 200 mcg/dose aerossol oral", "beclometasona, dipropionato 50 mcg/dose aerossol nasal", "benzilpenicilina benzatina 600.000 UI pó para suspensão injetável fam", "benzilpenicilina benzatina 1.200.000 UI pó para suspensão injetável fam", "benzoilmetronidazol 40 mg/mL (equivalente a 25 mg de metronidazol) suspensão oral ou secnidazol 30 mg/mL suspensão oral", "biperideno, cloridrato 2 mg comprimido", "brimonidina 2 mg/mL (0,2%) solução oftálmica", "bupropiona, cloridrato 150 mg comprimido", "cabergolina 0,5 mg comprimido", "captopril 25 mg comprimido", "carbamazepina 20 mg/mL (2%) suspensão oral", "carbamazepina 200 mg comprimido", "carbonato de cálcio 1.250 mg (equivalente a 500 mg de Ca++) comprimido", "carbonato de cálcio 1.500 mg (equivalente a 600 mg de Ca++) + colecalciferol (vit D3) 400 UI comprimido", "carbonato de lítio 300 mg comprimido", "carvedilol 6,25 mg comprimido", "carvedilol 12,5 mg comprimido", "cefalexina 50 mg/mL suspensão oral", "cefalexina comprimido 500 mg", "cetoconazol 20 mg/g (2%) creme", "cetoconazol 2% shampoo", "cianocobalamina (vit. B12) 2,5 mg/mL (2.500 mcg) solução injetável", "ciprofloxacino, cloridrato 500 mg comprimido", "ciproterona 50 mg comprimido", "claritromicina 50 mg/mL pó para suspensão oral", "claritromicina 500 mg comprimido", "clindamicina, cloridrato 300 mg cápsula", "clofazimina 100 mg comprimido", "clofazimina 100 mg + clofazimina 50 mg + rifampicina 300 mg + dapsona 100 mg (multibacilar) adulto comprimidos em blister", "clofazimina 150 mg + clofazimina 50 mg + rifampicina 300 mg + rifampicina 150 mg + dapsona 50 mg (multibacilar) pediátrico comprimidos em blister", "clomipramina, cloridrato 25 mg comprimido", "clonazepam 2,5 mg/mL (0,25%) solução oral gotas", "clonazepam 0,5 mg comprimido", "clonazepam 2 mg comprimido", "cloranfenicol 5 mg/g + retinol, acetato 10.000 UI/g + aminoácidos 25 mg/g + metionina 5 mg/g pomada oftálmica", "cloreto de sódio 9 mg/mL (0,9 % - 0,154 mEq/mL) solução injetável ampola", "cloreto de sódio 9 mg/mL (0,9%) solução nasal gotas", "clorpromazina, cloridrato 40 mg/mL (4%) solução oral (gotas)", "clorpromazina, cloridrato 25 mg comprimido", "clorpromazina, cloridrato 100 mg comprimido", "colecalciferol (vitamina D3) 1000 UI/gota solução oral", "Cynara scolymus L. (alcachofra) 24 a 48 mg derivados de ácido cafeoilquínico expressos em ácido clorogênico", "daclatasvir 60 mg comprimido", "dapsona 100 mg comprimido", "darunavir (DRV) 75 mg comprimido", "darunavir (DRV) 150 mg comprimido", "darunavir (DRV) 600 mg comprimido", "darunavir (DRV) 800 mg comprimido", "dexametasona 0,1 mg/mL solução oral", "dexametasona 1 mg/g (0,1%) creme", "dexametasona 1 mg/mL (0,1%) suspensão oftálmica", "dexclorfeniramina, maleato 0,4 mg/mL solução oral", "dextrana 1 mg/mL + hipromelose 3 mg/mL (0,3%) solução oftálmica", "diazepam 5 mg comprimido", "diclofenaco 50 mg comprimido", "digoxina 0,25 mg comprimido", "dimenidrinato 25 mg/mL + piridoxina, cloridrato (vit. B6) 5 mg/mL solução oral gotas", "dipirona sódica 500 mg/mL solução oral gotas", "dipirona sódica 500 mg comprimido", "dolutegravir 50 mg (DTG) comprimido", "doxazosina 2 mg comprimido", "doxiciclina, cloridrato 100 mg comprimido", "efavirenz (EFZ) 30 mg/mL solução oral", "efavirenz (EFZ) 200 mg comprimido", "efavirenz (EFZ) 600 mg comprimido", "enalapril, maleato 5 mg comprimido", "enalapril, maleato 20 mg comprimido", "enfuvirtida (T-20) 90 mg/mL pó para solução injetavel", "enoxaparina sódica 20 mg (equivalente a 100 mg/mL) solução injetável seringa 0,2 mL SC", "enoxaparina sódica 40 mg (equivalente a 100 mg/mL) solução injetável seringa 0,4 mL SC", "enoxaparina sódica 60 mg (equivalente a 100 mg/mL) solução injetável seringa 0,6 mL SC", "entecavir 0,5 mg comprimido", "escopolamina 10 mg/mL solução oral gotas ou comprimido 10 mg", "escopolamina 6,67 mg/mL + dipirona sódica 333,4 mg/mL solução oral gotas", "espiramicina 500 mg (equivalente a 1.500.000 UI) comprimido", "espironolactona 25 mg comprimido", "espironolactona 100 mg comprimido", "estradiol, valerato 1mg comprimido", "estradiol, valerato 2mg comprimido", "estriol 1 mg/g (0,1%) creme vaginal", "etambutol, cloridrato 400 mg comprimido", "etionamida 250 mg comprimido", "etonogestrel 68 mg implante subdérmico", "etravirina (ETR) 100 mg comprimido", "etravirina (ETR) 200 mg comprimido", "fenitoína ou fenitoína sódica 100 mg comprimido", "fenobarbital 100 mg comprimido", "fenobarbital 40 mg/mL (4%) solução oral gotas", "fenoterol 5 mg/mL solução inalante gotas", "finasterida 5 mg comprimido", "fluconazol 100 mg cápsula", "fluconazol 150 mg cápsula", "fluoxetina, cloridrato 20 mg cápsula", "folinato de cálcio 15 mg comprimido", "formoterol 6 mcg + budesonida 200 mcg pó em cápsula para inalação", "formoterol 12 mcg + budesonida 400 mcg pó em cápsula para inalação", "furosemida 40 mg comprimido", "gabapentina 300 mg comprimido", "gliclazida 60 mg comprimido de liberação prolongada", "Glycine max(L.) Merril.(isoflavonas de soja) mínimo de 50 mg de isoflavonas totais", "haloperidol 2 mg/mL (0,2%) solução oral gotas", "haloperidol 1 mg comprimido", "haloperidol 5 mg comprimido", "haloperidol, decanoato 70,52 mg/mL (equivalente a 50 mg/mL de haloperidol) solução injetável", "Harpagophytum procumbens(Burch.) DC. (garra do diabo) harpagosídeo 5 mg a 50 mg comprimido", "hidroclorotiazida 25 mg comprimido", "hidrocortisona, acetato 10 mg/g (1%) creme", "hidróxido de alumínio 60 mg/mL a 63 mg/mL suspensão oral", "hipoclorito de sódio 25 mg/mL de cloro ativo (2,5 %) solução", "ibuprofeno 50 mg/mL suspensão oral gotas", "ibuprofeno 300 mg comprimido", "imipramina, cloridrato 25 mg comprimido", "imiquimode 50 mg/g (5%) creme", "imunoglobulina anti Rho (D) 250 mcg a 300 mcg solução injetável fam", "imunoglobulina humana anti-hepatite B 1000 UI/ 5 mL solução injetável", "insulina humana NPH 100 UI/mL suspensão injetável frasco", "insulina humana NPH 100 UI/mL suspensão injetável caneta", "Insulina humana NPH 100 UI/mL suspensão injetável carpule / tubete", "insulina humana regular 100 UI/mL solução injetável frasco", "insulina humana regular 100 UI/mL solução injetável caneta", "insulina humana regular 100 UI/mL solução injetável carpule / tubete", "Insulina análoga glargina 100 UI/mL solução injetável carpule / tubete", "ipratrópio, brometo 0,25 mg/mL (0,025%) solução inalante gotas", "isoniazida 100 mg comprimido", "isoniazida 300 mg comprimido", "isoniazida 150 mg + rifampicina 300 mg comprimido", "isoniazida 75 mg + rifampicina 150 mg comprimido", "isossorbida, dinitrato 5 mg comprimido sublingual ou propatilnitrato 10 mg comprimido", "isossorbida, mononitrato 20 mg comprimido", "itraconazol 100 mg cápsula", "ivermectina 6 mg comprimido", "lamivudina (3TC) 10 mg/mL solução oral", "lamivudina (3TC) 150 mg comprimido", "levodopa 100 mg + benserazida 25 mg cápsula de liberação prolongada (HBS)", "levodopa 100 mg + benserazida 25 mg comprimido", "levodopa 100 mg + benserazida 25 mg comprimido dispersível", "levodopa 200 mg + benserazida 50 mg comprimido", "levodopa 250 mg + carbidopa 25 mg comprimido", "levofloxacino 250 mg comprimido", "levofloxacino 500 mg comprimido", "levonorgestrel 0,75 mg comprimido cartela", "levonorgestrel 0,15 mg + etinilestradiol 0,03 mg comprimido cartela", "levonorgestrel 19,5 mg sistema intrauterino (SIU)", "levonorgestrel 52 mg sistema intrauterino (SIU)", "levotiroxina sódica 12,5 mcg comprimido", "levotiroxina sódica 25 mcg comprimido", "levotiroxina sódica 50 mcg comprimido", "levotiroxina sódica 100 mcg comprimido", "linezolida 600 mg comprimido", "loperamida 2 mg comprimido", "lopinavir (LPV) 80 mg/mL + ritonavir (r) 20 mg/mL solução oral", "lopinavir (LPV) 100 mg + ritonavir (r) 25 mg comprimido", "loratadina 1 mg/mL solução oral", "loratadina 10 mg comprimido", "losartana potássica 50 mg comprimido", "maraviroque (MVQ) 150 mg comprimido", "Maytenus ilicifolia Mart. ex. Reissek. (espinheira santa) taninos totais 13 mg a 20 mg comprimido", "mebendazol 20 mg/mL suspensão oral", "medroxiprogesterona, acetato 10 mg comprimido", "medroxiprogesterona, acetato 25 mg + estradiol cipionato 5 mg suspensão injetável", "medroxiprogesterona, acetato 150 mg/mL suspensão injetável", "metformina, cloridrato 500 mg comprimido", "metformina, cloridrato 850 mg comprimido", "metildopa 250 mg comprimido", "metilfenidato 10 mg comprimido", "metoclopramida, cloridrato 10 mg comprimido", "metronidazol 100 mg/g (10%) creme ou gel vaginal", "metronidazol 250 mg comprimido", "miconazol, nitrato 20 mg/g (2%) creme vaginal", "Mikania glomerata spreng (guaco) solução oral", "morfina, sulfato 30 mg comprimido de liberação modificada", "moxifloxacino 400 mg comprimido", "mupirocina 20 mg/g pomada bisnaga", "naltrexona 50 mg comprimido", "nevirapina (NVP) 10 mg/mL suspensão oral", "nevirapina (NVP) 200 mg comprimido", "nicotina 2 mg goma de mascar", "nicotina 7 mg adesivo transdérmico", "nicotina 14 mg adesivo transdérmico", "nicotina 21 mg adesivo transdérmico", "nifedipino 20 mg comprimido liberação prolongada", "nirmatrelvir + ritonavir comprimidos revestidos", "nistatina 100.000 UI/mL suspensão oral", "nitrofurantoína 100 mg comprimido", "noretisterona 0,35 mg comprimido cartela", "noretisterona, enantato 50 mg/mL + estradiol, valerato 5 mg/mL solução injetável", "norfloxacino 400 mg comprimido", "nortriptilina, cloridrato 25 mg comprimido", "óleo mineral frasco", "omeprazol 20 mg cápsula", "oseltamivir 30 mg cápsula", "oseltamivir 45 mg cápsula", "oseltamivir 75 mg cápsula", "óxido de zinco 150 a 250 mg/g + retinol (vit. A) + colecalciferol pomada", "paracetamol 200 mg/mL solução oral gotas", "paracetamol 500 mg comprimido", "pentoxifilina 400 mg comprimido", "periciazina 40 mg/mL (4%) solução oral gotas", "permetrina 10 mg/mL (1%) loção capilar", "permetrina 50 mg/mL (5%) creme ou loção", "pilocarpina, cloridrato 20 mg/mL (2%) solução oftálmica", "pirazinamida 500 mg comprimido", "pirazinamida 150 mg comprimido dispersível", "piridoxina, cloridrato (vit. B6) 40 mg comprimido", "piridoxina, cloridrato (vit. B6) 50 mg comprimido", "pirimetamina 25 mg comprimido", "pirimetamina 3 mg/mL solução oral", "pravastatina 20 mg comprimido", "praziquantel 600 mg comprimido", "prednisolona, fosfato sódico 4,02 mg/mL (equivalente a 3 mg/mL de prednisolona) solução oral", "prednisona 5 mg comprimido", "prednisona 20 mg comprimido", "primaquina 15 mg comprimido", "progesterona 200 mg cápsula gelatinosa", "prometazina, cloridrato 25 mg comprimido", "propiltiuracila 100 mg comprimido", "propranolol, cloridrato 40 mg comprimido", "raltegravir (RAL) 100 mg comprimido", "raltegravir (RAL) 100 mg granulado sachê", "raltegravir (RAL) 400 mg comprimido", "retinol, acetato (vit. A) 50.000 UI/mL + colecalciferol (vit. D) 10.000 UI/mL solução oral gotas", "rifabutina 150 mg cápsula", "rifampicina 20 mg/mL (2%) suspensão oral", "rifampicina 300 mg cápsula", "rifampicina 150 mg + isoniazida 75 mg + pirazinamida 400 mg + etambutol, cloridrato 275 mg comprimido", "rifampicina 75 mg + isoniazida 50 mg + pirazinamida 150 mg comprimido dispersível", "rifampicina 75 mg + isoniazida 50 mg comprimido dispersível", "rifapentina 150 mg comprimido", "risperidona 2 mg comprimido", "ritonavir 100 mg/mL pó para suspensão oral", "ritonavir (RTV) 100 mg comprimido", "sais para reidratação oral pó para solução oral", "salbutamol, sulfato 100 mcg/dose aerossol oral frasco", "sertralina 50 mg comprimido", "sinvastatina 10 mg comprimido", "sinvastatina 20 mg comprimido", "sinvastatina 40 mg comprimido", "sofosbuvir 400 mg comprimido revestido", "sofosbuvir 400 mg + velpatasvir 100 mg comprimido revestido", "sofosbuvir 400 mg + velpatasvir 100 mg + voxilaprevir 100 mg comprimido revestido", "sofosbuvir 200 mg + velpatasvir 50 mg granulado", "sulfadiazina 500 mg comprimido", "sulfadiazina 150 mg/mL solução oral", "sulfametoxazol 40 mg/mL + trimetoprima 8 mg/mL suspensão oral", "sulfametoxazol 800 mg + trimetoprima 160 mg comprimido", "sulfato ferroso heptahidratado 125 mg/mL (equivalente a 25 mg de Fe++) solução oral gotas", "sulfato ferroso heptahidratado equivalente a 40 mg de Fe++ comprimido", "talidomida 100 mg comprimido", "tenofovir 300 mg comprimido", "tenofovir alafenamida 25 mg comprimido", "tenofovir (TDF) 300 mg + lamivudina (3TC) 300 mg + efavirenz (EFZ) 600 mg comprimido", "tenofovir (TDF) 300 mg + entricitabina (FTC) 200 mg", "tenofovir (TDF) 300 mg + lamivudina (3TC) 300 mg", "teofilina 100 mg cápsula de liberação prolongada", "terbinafina 250 mg comprimido", "terizidona 250 mg comprimido", "testosterona, undecanoato 250 mg/mL solução injetável", "tiamazol 5 mg comprimido", "tiamina, cloridrato (vit. B1) 300 mg comprimido", "timolol, maleato 5 mg/mL (0,5%) solução oftálmica", "tinidazol 500 mg comprimido", "tobramicina 3 mg/mL (0,3%) solução oftálmica", "tramadol 50 mg comprimido", "ureia 100 mg/g (10%) creme", "valaciclovir 500 mg comprimido", "Valeriana officinalis L. (valeriana) sesquiterpenos 0,8 mg a 3,5 mg comprimido", "valproato de sódio 57, 624 mg/mL (equivalente a 50 mg de ácido valpróico) solução oral ou xarope", "valproato de sódio 576 mg (equivalente a 500 mg de ácido valpróico) comprimido revestido ou cápsula", "varfarina sódica 2,5 mg comprimido", "varfarina sódica 5 mg comprimido", "zidovudina (AZT) 10 mg/mL solução injetável", "zidovudina (AZT) 10 mg/mL solução oral", "zidovudina (AZT) 100 mg cápsula", "zidovudina (AZT) 300 mg + lamivudina (3TC) 150 mg comprimido"];
+  var COMORBIDADES = ["HAS", "DM2", "DM2 INSULINO-DEPENDENTE", "HIPOTIREOIDISMO", "DISLIPIDEMIA", "OBESIDADE", "DPOC", "DEPRESSÃO", "ANSIEDADE"];
+  var AR = "AR: MURMÚRIO VESICULAR PRESENTE BILATERALMENTE, SEM RUÍDOS ADVENTÍCIOS.";
+  var ACV = "ACV: BULHAS RÍTMICAS NORMOFONÉTICAS EM DOIS TEMPOS, SEM SOPROS.";
+  // {A}: termina em A no texto original (vira O para sexo masculino). {O}: termina em O no original (vira A para feminino).
+  var MODELOS = {
+    adulto: {
+      nome: "Adulto", tituloExame: "EXAME FÍSICO:", tituloConduta: "CONDUTA:", historia: [], conduta: [], retorno: [], grupos: [],
+      exame: [
+        { t: "BEG, LOTE, CORAD{A}, HIDRATAD{A}, EUPNEIC{A}, AFEBRIL, GLASGOW 15." },
+        { t: "ORL: OROFARINGE SEM ALTERAÇÕES, SEM HIPEREMIA OU EXSUDATOS." },
+        { t: "AR: MURMÚRIO VESICULAR PRESENTE E SIMÉTRICO BILATERALMENTE, SEM RUÍDOS ADVENTÍCIOS." },
+        { t: ACV },
+        { t: "ABD: PLANO, FLÁCIDO, RUÍDOS HIDROAÉREOS PRESENTES E NORMOATIVOS, NORMOTIMPÂNICO À PERCUSSÃO, INDOLOR À PALPAÇÃO SUPERFICIAL E PROFUNDA, SEM VISCEROMEGALIAS PALPÁVEIS." },
+        { t: "EXT: SEM EDEMA, SEM SINAIS CLÍNICOS DE TVP, PERFUSÃO PERIFÉRICA PRESERVADA, TEMPO DE ENCHIMENTO CAPILAR < 3 SEGUNDOS." }
+      ]
+    },
+    puericultura: {
+      nome: "Puericultura", tituloExame: "EXAME FÍSICO:", tituloConduta: "CONDUTA:",
+      historia: [
+        "GENITORA COMPARECE COM A CRIANÇA PARA CONSULTA DE PUERICULTURA DE ROTINA. NEGA QUEIXAS NO MOMENTO.",
+        "REFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA. NÃO ESTÁ EM USO DE SORO FISIOLÓGICO E SULFATO FERROSO.",
+        "VACINAÇÃO EM DIA PARA A FAIXA ETÁRIA.",
+        "NEGA ALTERAÇÕES DOS HÁBITOS FISIOLÓGICOS.",
+        "SONO ADEQUADO.",
+        "EM ALEITAMENTO MATERNO."
+      ],
+      exame: [
+        { t: "BEG, CORAD{O}, HIDRATAD{O}, ATIV{O}, RESPONSIV{O} E EUPNEIC{O}." },
+        { t: "MUCOSAS CORADAS. LINFONODOS NÃO PALPÁVEIS." },
+        { t: "CABEÇA E PESCOÇO: SEM ALTERAÇÕES AO EXAME, BOA HIGIENE." },
+        { t: "OROSCOPIA: SEM ALTERAÇÕES, BOA HIGIENE ORAL." },
+        { t: "OTOSCOPIA: SEM ALTERAÇÕES." },
+        { t: "AP: MURMÚRIO VESICULAR PRESENTE BILATERALMENTE, SEM RUÍDOS ADVENTÍCIOS." },
+        { t: ACV },
+        { t: "ABDOME PLANO, FLÁCIDO, INDOLOR À PALPAÇÃO, RUÍDOS HIDROAÉREOS PRESENTES." },
+        { t: "MMSS E MMII: SEM DEFORMIDADES OU ALTERAÇÕES APARENTES." },
+        { t: "GENITÁLIA: ÍNTEGRA, SEM LESÕES, BOA HIGIENE." }
+      ],
+      conduta: [
+        "ORIENTO MANTER AD-TIL® 2 GOTAS AO DIA.",
+        "REFORÇADAS ORIENTAÇÕES QUANTO À IMPORTÂNCIA DA PERIODICIDADE DAS CONSULTAS DE PUERICULTURA.",
+        "ORIENTADO MANTER VACINAÇÃO CONFORME CALENDÁRIO VIGENTE.",
+        "ORIENTAÇÕES SOBRE PREVENÇÃO DE ACIDENTES DOMÉSTICOS E RISCO DE QUEDAS.",
+        "ORIENTAÇÕES PARA PREVENÇÃO DA MORTE SÚBITA DO LACTENTE: MANTER BEBÊ EM BERÇO PRÓPRIO, EM DECÚBITO DORSAL PARA DORMIR, EVITAR COMPARTILHAMENTO DA CAMA COM OS PAIS, TRAVESSEIROS, ALMOFADAS, PROTETORES DE BERÇO E OBJETOS SOLTOS NO LOCAL DE DORMIR.",
+        "ORIENTADA HIGIENE ADEQUADA DA PELE E REGIÃO DE FRALDAS, BEM COMO MEDIDAS PARA PREVENÇÃO DE DERMATITE DE FRALDAS.",
+        "ORIENTADOS SINAIS DE ALERTA QUE DEMANDAM AVALIAÇÃO MÉDICA IMEDIATA: DIFICULDADE RESPIRATÓRIA, RETRAÇÕES TORÁCICAS, CIANOSE, FEBRE PERSISTENTE, VÔMITOS INCOERCÍVEIS, DIARREIA PERSISTENTE, RECUSA ALIMENTAR IMPORTANTE, SONOLÊNCIA EXCESSIVA OU LETARGIA.",
+        "GENITORA DEMONSTRA COMPREENSÃO DAS ORIENTAÇÕES FORNECIDAS."
+      ],
+      retorno: ["CONFORME CRONOGRAMA DE PUERICULTURA DA UNIDADE."],
+      grupos: [
+        { faixa: "ATÉ 3 MESES", linhas: ["ENCAMINHAD{O} PARA GRUPO DE INCENTIVO AO ALEITAMENTO MATERNO E FORTALECIMENTO DO VÍNCULO MÃE-BEBÊ.", "LOCAL: SALA DE REUNIÕES DA UBS SÃO JORGE.", "DATA: 1ª TERÇA-FEIRA DO MÊS.", "HORÁRIO: 10H ÀS 11H."] },
+        { faixa: "5 A 7 MESES", linhas: ["ENCAMINHAD{O} PARA GRUPO DE ORIENTAÇÕES NUTRICIONAIS E ALIMENTAÇÃO COMPLEMENTAR SAUDÁVEL.", "LOCAL: SALA DE REUNIÕES DA UBS.", "DATA: 3ª TERÇA-FEIRA DO MÊS.", "HORÁRIO: 14H ÀS 15H."] },
+        { faixa: "10 A 24 MESES", linhas: ["ORIENTADO COMPARECIMENTO AO GRUPO DE AVALIAÇÃO DO DESENVOLVIMENTO INFANTIL COM EQUIPE MULTIDISCIPLINAR.", "LOCAL: SALA DE REUNIÕES DA UBS.", "DATA: SEGUNDA SEXTA-FEIRA DO MÊS.", "HORÁRIO: 10H ÀS 12H."] },
+        { faixa: "2 A 6 ANOS", linhas: ["ENCAMINHAD{O} PARA GRUPO DE PREVENÇÃO DA OBESIDADE INFANTIL, SAÚDE MENTAL INFANTOJUVENIL E SAÚDE BUCAL.", "LOCAL: SALA DE REUNIÕES DA UBS.", "DATA: 4ª SEXTA-FEIRA DO MÊS.", "HORÁRIO: 10H ÀS 12H."] },
+        { faixa: "7 A 12 ANOS", linhas: ["ENCAMINHAD{O} PARA GRUPO EDUCATIVO DA FAIXA ETÁRIA ESCOLAR.", "LOCAL: SALA DE REUNIÕES DA UNIDADE.", "DATA: 2ª SEXTA-FEIRA DO MÊS.", "HORÁRIO: 14H ÀS 16H."] }
+      ]
+    },
+    puerperio: {
+      nome: "Puerpério", tituloExame: "EXAME FÍSICO PUERPERAL:", tituloConduta: "CONDUTA E ORIENTAÇÕES:", historia: [], retorno: [], grupos: [],
+      exame: [
+        { t: "BEG, LOTE, CORADA, HIDRATADA, EUPNEICA, AFEBRIL, GLASGOW 15." },
+        { t: "ORL: OROFARINGE SEM ALTERAÇÕES." },
+        { t: "MAMAS: FLÁCIDAS, COM EXPRESSÃO LÁCTEA BILATERAL PRESENTE, SEM SINAIS DE INGURGITAMENTO MAMÁRIO, HIPEREMIA, FISSURAS OU OUTRAS ALTERAÇÕES INFLAMATÓRIAS." },
+        { t: AR }, { t: ACV },
+        { t: "ABD: ABDOME FLÁCIDO, INDOLOR À PALPAÇÃO. ÚTERO CONTRAÍDO, PALPÁVEL ABAIXO DA CICATRIZ UMBILICAL, COMPATÍVEL COM A INVOLUÇÃO PUERPERAL." },
+        { t: "EXTREMIDADES: SEM EDEMA, SEM SINAIS CLÍNICOS DE TROMBOSE VENOSA PROFUNDA. TEMPO DE ENCHIMENTO CAPILAR < 3 SEGUNDOS." }
+      ],
+      conduta: [
+        "ENCAMINHADA AO GRUPO DE PLANEJAMENTO REPRODUTIVO/LARCS.",
+        "ORIENTADA QUANTO AOS SINAIS DE ALERTA PUERPERAIS: FEBRE, DOR ABDOMINAL INTENSA OU PERSISTENTE, SANGRAMENTO VAGINAL EXCESSIVO, ELIMINAÇÃO DE COÁGULOS VOLUMOSOS, CORRIMENTO FÉTIDO OU PURULENTO, CEFALEIA INTENSA, DISPNEIA, DOR TORÁCICA OU EDEMA ASSIMÉTRICO EM MEMBROS INFERIORES, DEVENDO PROCURAR ATENDIMENTO DE URGÊNCIA IMEDIATAMENTE CASO OCORRAM.",
+        "ORIENTADO O USO CORRETO DAS MEDICAÇÕES PRESCRITAS.",
+        "ORIENTADA ABSTINÊNCIA SEXUAL DURANTE O PERÍODO DE RECUPERAÇÃO PUERPERAL, IDEALMENTE ATÉ AVALIAÇÃO DE REVISÃO PUERPERAL (APROXIMADAMENTE 40-45 DIAS).",
+        "REFORÇADAS ORIENTAÇÕES SOBRE TÉCNICA ADEQUADA DE PEGA, LIVRE DEMANDA E BENEFÍCIOS DO ALEITAMENTO MATERNO EXCLUSIVO.",
+        "ORIENTADA ADEQUADA INGESTÃO HÍDRICA (MÍNIMO DE 2 LITROS DE ÁGUA AO DIA, SALVO CONTRAINDICAÇÕES).",
+        "ORIENTADA ALIMENTAÇÃO SAUDÁVEL, RICA EM FRUTAS, VERDURAS, LEGUMES E FIBRAS, VISANDO ADEQUADA RECUPERAÇÃO E PREVENÇÃO DE CONSTIPAÇÃO INTESTINAL.",
+        "INCENTIVADA DEAMBULAÇÃO PRECOCE E PRÁTICA GRADUAL DE ATIVIDADES FÍSICAS LEVES, COMO CAMINHADAS, CONFORME TOLERÂNCIA, PARA REDUÇÃO DO RISCO TROMBOEMBÓLICO E MELHORA DA RECUPERAÇÃO PUERPERAL.",
+        "ORIENTADA QUANTO À IMPORTÂNCIA DO COMPARECIMENTO À CONSULTA DE REVISÃO PUERPERAL E ACOMPANHAMENTO DA CRIANÇA NA PUERICULTURA.",
+        "PACIENTE CIENTE DAS ORIENTAÇÕES, DEMONSTRA COMPREENSÃO E CONCORDÂNCIA COM A CONDUTA PROPOSTA."
+      ]
+    },
+    mental: {
+      nome: "Saúde mental", tituloExame: "EXAME FÍSICO:", tituloConduta: "CONDUTA:", historia: [], conduta: [], retorno: [], grupos: [],
+      exame: [
+        { t: "BEG, LOTE, EUPNEIC{A}, VIGIL, CONSCIENTE, ORIENTAD{A} EM TEMPO, ESPAÇO E PESSOA, GLASGOW 15." },
+        { t: "APRESENTA AUTOCUIDADO PREJUDICADO.", p: "psi" },
+        { t: "HUMOR DEPRIMIDO, CONGRUENTE COM O AFETO.", p: "psi" },
+        { t: "DISCURSO ORGANIZADO, COERENTE E NORMOFLUENTE.", p: "psi" },
+        { t: "CURSO E CONTEÚDO DO PENSAMENTO PRESERVADOS.", p: "psi" },
+        { t: "AUSÊNCIA DE ALTERAÇÕES SENSOPERCEPTIVAS EVIDENTES DURANTE A AVALIAÇÃO.", p: "psi" },
+        { t: "SEM SINAIS DE DELÍRIOS OU FENÔMENOS ALUCINATÓRIOS OBSERVÁVEIS NO MOMENTO.", p: "psi" },
+        { t: "PSICOMOTRICIDADE PRESERVADA.", p: "psi" },
+        { t: "SEM SINAIS DE AUTOMUTILAÇÃO EM ÁREAS DE PELE EXPOSTAS.", p: "psi" },
+        { t: AR }, { t: ACV },
+        { t: "ABD: PLANO, NORMOTIMPÂNICO, RUÍDOS HIDROAÉREOS PRESENTES, INDOLOR À PALPAÇÃO SUPERFICIAL E PROFUNDA." },
+        { t: "EXT: SEM EDEMA OU SINAIS CLÍNICOS DE TROMBOSE VENOSA PROFUNDA. TEMPO DE ENCHIMENTO CAPILAR < 3 SEGUNDOS." }
+      ]
+    }
+  };
+
+  function flex(t, sexo) { return String(t).replace(/\{A\}/g, sexo === "m" ? "O" : "A").replace(/\{O\}/g, sexo === "f" ? "A" : "O"); }
+  function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; var n = Number(s.replace(",", ".")); return isFinite(n) ? n : null; }
+  function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
+  function fmt(n, casas) { if (n === null || n === undefined || !isFinite(n)) return "—"; var c = casas === undefined ? 1 : casas; var r = Math.round(n * Math.pow(10, c)) / Math.pow(10, c); return r.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: c }); }
+  function limpo(v) { return v === null || v === undefined ? "" : String(v).replace(/[ \t]+/g, " ").trim(); }
+  function mai(v) { return limpo(v).toLocaleUpperCase("pt-BR"); }
+  function ponto(s) { return s === "" || /[.!?:;]$/.test(s) ? s : s + "."; }
+
+  function cargaTabagica(cig, anos) { var c = num(cig), a = num(anos); if (c === null || a === null) return null; return c / 20 * a; }
+
+  function tabagismo(t) {
+    if (!t || !t.status) return "";
+    if (t.status === "nunca") return "NEGA.";
+    var p = [t.status === "ex" ? "EX-TABAGISTA" : "TABAGISTA"], c = num(t.cig), a = num(t.anos), ct = cargaTabagica(t.cig, t.anos);
+    if (c !== null) p.push(fmt(c) + " CIGARROS/DIA");
+    if (a !== null) p.push((t.status === "ex" ? "POR " : "HÁ ") + fmt(a) + " ANOS");
+    var s = c !== null && a !== null ? p[0] + ", " + p[1] + " " + p[2] : p.join(", ");
+    if (ct !== null) s += ", CARGA TABÁGICA DE " + fmt(ct) + " MAÇOS-ANO";
+    if (t.status === "ex" && mai(t.parou)) s += ", CESSOU HÁ " + mai(t.parou);
+    return s + ".";
+  }
+
+  function atividade(h) {
+    if (!h) return "";
+    if (h.sedentario) return "SEDENTÁRI{O}.";
+    var p = []; if (mai(h.atividade)) p.push(mai(h.atividade));
+    if (h.intensidade) p.push("INTENSIDADE " + mai(h.intensidade));
+    if (num(h.freq) !== null) p.push(fmt(num(h.freq)) + "X/SEMANA");
+    return p.length ? p.join(", ") + "." : "";
+  }
+
+  function anos(v) { var s = mai(v); return /^\d+$/.test(s) ? s + " ANOS" : s; }
+
+  function gineco(g) {
+    if (!g) return [];
+    var L = [], a = [];
+    if (mai(g.dum)) a.push("DUM: " + mai(g.dum));
+    if (mai(g.menarca)) a.push("MENARCA: " + anos(g.menarca));
+    if (mai(g.sexarca)) a.push("SEXARCA: " + anos(g.sexarca));
+    if (a.length) L.push(a.join(" | "));
+    if (mai(g.cco)) L.push("DATA DA ÚLTIMA COLPOCITOLOGIA ONCÓTICA: " + mai(g.cco));
+    if (mai(g.mac)) L.push("MÉTODO ANTICONCEPTIVO: " + mai(g.mac));
+    var o = [["G", g.g], ["P", g.p], ["C", g.c], ["A", g.a]].filter(function (x) { return mai(x[1]) !== ""; }).map(function (x) { return x[0] + mai(x[1]); });
+    if (o.length) L.push(o.join(" "));
+    if (mai(g.menopausa)) L.push("MENOPAUSA: " + anos(g.menopausa));
+    if (mai(g.mamografia)) L.push("ÚLTIMA MAMOGRAFIA: " + mai(g.mamografia));
+    if (mai(g.queixas)) L.push("QUEIXAS VAGINAIS: " + ponto(mai(g.queixas)));
+    return L;
+  }
+
+  // Junta linhas marcadas; as de mesmo grupo "p" consecutivas formam um parágrafo.
+  function paragrafos(linhas) {
+    var out = [], ult = null;
+    (linhas || []).forEach(function (l) {
+      var t = mai(typeof l === "string" ? l : l.t), p = typeof l === "string" ? null : l.p || null; if (!t) return;
+      if (p && p === ult) out[out.length - 1] += " " + t; else out.push(t);
+      ult = p;
+    });
+    return out;
+  }
+
+  function montar(e) {
+    e = e || {}; var sexo = e.sexo || null, B = [], h = e.hab || {};
+    var cab = [e.tipo === "demanda" ? "#DEMANDA LIVRE#" : "#CONSULTA MÉDICA#", "REALIZO META 01"];
+    var hist = []; if (mai(e.queixa)) hist.push("QUEIXA: " + String(e.queixa).split(/\n+/).map(mai).filter(Boolean).join("\n"));
+    paragrafos(e.historia).forEach(function (t) { hist.push(t); });
+    if (hist.length) B.push(hist);
+
+    var ant = [], cm = (e.comorb || []).map(mai).filter(Boolean); if (mai(e.comorbOutras)) cm.push(mai(e.comorbOutras));
+    if (cm.length) ant.push("ANTECEDENTES PATOLÓGICOS: " + ponto(cm.join(", "))); else if (e.comorbNega) ant.push("ANTECEDENTES PATOLÓGICOS: NEGA.");
+    var ms = (e.meds || []).map(function (m) { return [mai(m.nome), mai(m.dose), mai(m.freq)].filter(Boolean).join(", "); }).filter(Boolean);
+    if (ms.length) { ant.push("MEDICAÇÕES DE USO CONTÍNUO:"); ms.forEach(function (m) { ant.push(m); }); } else if (e.medsNega) ant.push("MEDICAÇÕES DE USO CONTÍNUO: NEGA.");
+    if (mai(e.alergia)) ant.push("ALERGIA: " + ponto(mai(e.alergia))); else if (e.alergiaNega) ant.push("ALERGIA: NEGA.");
+    if (sexo !== "m") { var go = gineco(e.go); if (go.length) { ant.push("ANTECEDENTES GINECO-OBSTÉTRICOS:"); go.forEach(function (x) { ant.push(x); }); } }
+    if (ant.length) B.push(ant);
+
+    var hb = [], at = flex(atividade(h), sexo), tb = tabagismo(h.tab);
+    if (at) hb.push("HÁBITOS: " + at);
+    if (mai(h.sono)) hb.push("SONO: " + ponto(mai(h.sono)));
+    if (mai(h.intestino)) hb.push("INTESTINO: " + ponto(mai(h.intestino)));
+    if (tb) hb.push("TABAGISMO: " + tb);
+    if (mai(h.etilismo)) hb.push("ETILISMO: " + ponto(mai(h.etilismo)));
+    if (mai(h.drogas)) hb.push("DROGAS: " + ponto(mai(h.drogas)));
+    if (num(h.agua) !== null) hb.push("INGESTA HÍDRICA: " + fmt(num(h.agua)) + " L/DIA.");
+    if (hb.length) B.push(hb);
+
+    var ex = paragrafos(e.exame); if (mai(e.exameOutros)) String(e.exameOutros).split(/\n+/).map(mai).filter(Boolean).forEach(function (t) { ex.push(t); });
+    if (ex.length) B.push([mai(e.tituloExame) || "EXAME FÍSICO:"].concat(ex));
+
+    if (mai(e.hd)) B.push(["HIPÓTESES DIAGNÓSTICAS:"].concat(String(e.hd).split(/\n+/).map(mai).filter(Boolean)));
+
+    var cd = paragrafos(e.conduta); if (mai(e.condutaLivre)) String(e.condutaLivre).split(/\n+/).map(mai).filter(Boolean).forEach(function (t) { cd.push(t); });
+    if (cd.length) B.push([mai(e.tituloConduta) || "CONDUTA:"].concat(cd));
+    var rt = paragrafos(e.retorno); if (rt.length) B.push(["RETORNO:"].concat(rt));
+    if (e.grupo && e.grupo.faixa) B.push(["GRUPOS EDUCATIVOS:", "• " + mai(e.grupo.faixa) + ":"].concat((e.grupo.linhas || []).map(function (t) { return mai(flex(t, sexo)); })));
+
+    return cab.join("\n") + (B.length ? "\n\n" + B.map(function (b) { return b.join("\n"); }).join("\n\n") : "");
+  }
+
+  function buscar(q) { var s = limpo(q).toLowerCase(); if (!s) return []; return REMUME.filter(function (n) { return n.toLowerCase().indexOf(s) !== -1; }); }
+
+  return { FONTES: FONTES, REMUME: REMUME, COMORBIDADES: COMORBIDADES, MODELOS: MODELOS, flex: flex, num: num, invalido: invalido, fmt: fmt, cargaTabagica: cargaTabagica, tabagismo: tabagismo, atividade: atividade, gineco: gineco, paragrafos: paragrafos, montar: montar, buscar: buscar };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var E = Evolucao, $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, medsNega: false, alergiaNega: false };
+  $("refs").innerHTML = Object.keys(E.FONTES).map(function (k) { return "<li><strong>[" + k + "]</strong> " + esc(E.FONTES[k]) + "</li>"; }).join("");
+  $("remume").innerHTML = E.REMUME.map(function (n) { return '<option value="' + esc(n) + '">'; }).join("");
+  $("comorb").innerHTML = E.COMORBIDADES.map(function (c) { return '<button type="button" class="chip" data-comorb="' + esc(c) + '" aria-pressed="false" tabindex="-1">' + esc(c) + "</button>"; }).join("") + '<button type="button" class="chip" data-nega="comorb" tabindex="-1">Nega</button>';
+
+  function linhaHtml(l, i) { var t = E.flex(typeof l === "string" ? l : l.t, est.sexo); return '<div class="lin" data-i="' + i + '"' + (l.p ? ' data-p="' + l.p + '"' : "") + '><input type="checkbox" tabindex="-1" aria-label="Incluir linha"><textarea rows="' + Math.max(1, Math.ceil(t.length / 62)) + '" tabindex="-1" spellcheck="false">' + esc(t) + "</textarea></div>"; }
+  function montarLinhas(id, arr) { $(id).innerHTML = (arr || []).map(linhaHtml).join(""); }
+  function lerLinhas(id) { return Array.prototype.filter.call($(id).querySelectorAll(".lin"), function (d) { return d.firstChild.checked; }).map(function (d) { return { t: d.lastChild.value, p: d.dataset.p || null }; }); }
+  function medLinha() { var d = document.createElement("div"); d.className = "med"; d.innerHTML = '<input type="text" list="remume" placeholder="medicação" aria-label="Medicação"><input type="text" placeholder="dose (ex.: 1 cp)" aria-label="Dose"><input type="text" list="freqs" placeholder="de quanto em quanto tempo" aria-label="Frequência"><button type="button" class="chip" data-remove tabindex="-1" aria-label="Remover medicação">×</button>'; $("meds").appendChild(d); return d; }
+
+  function aplicarModelo() {
+    var m = E.MODELOS[est.modelo];
+    montarLinhas("historia", m.historia); $("bloco_historia").hidden = !m.historia.length;
+    montarLinhas("exame", m.exame);
+    montarLinhas("conduta", m.conduta); $("bloco_conduta").hidden = !m.conduta.length;
+    montarLinhas("retorno", m.retorno); $("bloco_retorno").hidden = !m.retorno.length && !m.grupos.length;
+    $("grupos").innerHTML = m.grupos.map(function (g, i) { return '<button type="button" class="chip" data-v="' + i + '" tabindex="-1">' + esc(g.faixa) + "</button>"; }).join("");
+    est.grupo = null;
+    $("dica_exame").textContent = "Marque apenas o que foi examinado. Cada linha pode ser editada; ao editar, ela é marcada." + (est.modelo === "mental" ? " Atenção: o modelo de saúde mental traz achados alterados (autocuidado prejudicado, humor deprimido); ajuste ao caso." : "");
+    if (est.modelo === "puerperio" && !est.sexo) est.sexo = "f";
+  }
+  function trocarSexo(novo) {
+    var antigo = est.sexo, m = E.MODELOS[est.modelo]; est.sexo = novo;
+    [["historia", m.historia], ["exame", m.exame], ["conduta", m.conduta], ["retorno", m.retorno]].forEach(function (par) {
+      Array.prototype.forEach.call($(par[0]).querySelectorAll(".lin"), function (d) { var l = par[1][Number(d.dataset.i)], t = typeof l === "string" ? l : l.t; if (d.lastChild.value === E.flex(t, antigo)) d.lastChild.value = E.flex(t, novo); });
+    });
+  }
+
+  function estado() {
+    var m = E.MODELOS[est.modelo], v = function (id) { return $(id).value; };
+    return {
+      tipo: est.tipo, sexo: est.sexo, queixa: v("queixa"), historia: lerLinhas("historia"),
+      comorb: E.COMORBIDADES.filter(function (c) { return est.comorb[c]; }), comorbOutras: v("comorb_outras"), comorbNega: est.comorbNega,
+      meds: Array.prototype.map.call($("meds").querySelectorAll(".med"), function (d) { var i = d.querySelectorAll("input"); return { nome: i[0].value, dose: i[1].value, freq: i[2].value }; }), medsNega: est.medsNega,
+      alergia: v("alergia"), alergiaNega: est.alergiaNega,
+      go: { dum: v("go_dum"), menarca: v("go_menarca"), sexarca: v("go_sexarca"), cco: v("go_cco"), mac: v("go_mac"), g: v("go_g"), p: v("go_p"), c: v("go_c"), a: v("go_a"), menopausa: v("go_menopausa"), mamografia: v("go_mamografia"), queixas: v("go_queixas") },
+      hab: { sedentario: est.sedentario, atividade: v("atividade"), intensidade: est.intensidade, freq: v("freq"), sono: v("sono"), intestino: v("intestino"), tab: { status: est.tab, cig: v("cig"), anos: v("anos_tab"), parou: v("parou") }, etilismo: v("etilismo"), drogas: v("drogas"), agua: v("agua") },
+      tituloExame: m.tituloExame, exame: lerLinhas("exame"), exameOutros: v("exame_outros"), hd: v("hd"),
+      tituloConduta: m.tituloConduta, conduta: lerLinhas("conduta"), condutaLivre: v("conduta_livre"), retorno: lerLinhas("retorno"),
+      grupo: est.grupo === null ? null : m.grupos[est.grupo]
+    };
+  }
+
+  function desenhar() {
+    ["freq", "agua", "cig", "anos_tab"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(E.invalido($(id).value))); });
+    document.querySelectorAll("[data-grupo]").forEach(function (g) { var k = g.dataset.grupo; g.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-pressed", String(est[k] !== null && String(est[k]) === b.dataset.v)); }); });
+    document.querySelectorAll("[data-comorb]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!est.comorb[b.dataset.comorb])); });
+    document.querySelector('[data-nega="comorb"]').setAttribute("aria-pressed", String(!!est.comorbNega));
+    document.querySelector('[data-nega="meds"]').setAttribute("aria-pressed", String(est.medsNega));
+    document.querySelector('[data-nega="alergia"]').setAttribute("aria-pressed", String(est.alergiaNega));
+    $("sedentario").setAttribute("aria-pressed", String(est.sedentario));
+    $("sedentario").textContent = est.sexo === "f" ? "Sedentária" : "Sedentário";
+    $("bloco_go").hidden = est.sexo === "m";
+    $("bloco_tab").hidden = est.tab !== "atual" && est.tab !== "ex"; $("campo_parou").hidden = est.tab !== "ex";
+    var ct = E.cargaTabagica($("cig").value, $("anos_tab").value); $("carga").textContent = ct === null ? "—" : E.fmt(ct);
+    document.querySelectorAll(".lin").forEach(function (d) { d.classList.toggle("on", d.firstChild.checked); });
+    if (document.activeElement !== $("texto")) $("texto").value = E.montar(estado());
+    $("copiado").textContent = "";
+  }
+
+  $("form").addEventListener("input", function (ev) {
+    var t = ev.target; if (t.id === "texto") return;
+    if (t.tagName === "TEXTAREA" && t.parentNode.classList.contains("lin")) t.parentNode.firstChild.checked = true;
+    if (t.id === "alergia" && t.value.trim()) est.alergiaNega = false;
+    if (t.id === "comorb_outras" && t.value.trim()) est.comorbNega = false;
+    if (t.id === "atividade" && t.value.trim()) est.sedentario = false;
+    if (t.closest && t.closest(".med") && t.value.trim()) est.medsNega = false;
+    desenhar();
+  });
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    var g = b.closest("[data-grupo]");
+    if (g && b.dataset.v !== undefined) {
+      var k = g.dataset.grupo, val = k === "grupo" ? Number(b.dataset.v) : b.dataset.v;
+      if (k === "sexo") trocarSexo(est.sexo === val ? null : val);
+      else if (k === "modelo") { if (est.modelo !== val) { est.modelo = val; aplicarModelo(); } }
+      else if (k === "tipo") est.tipo = val;
+      else est[k] = String(est[k]) === String(val) ? null : val;
+      if (k === "intensidade" && est.intensidade) est.sedentario = false;
+    } else if (b.dataset.comorb) { est.comorb[b.dataset.comorb] = !est.comorb[b.dataset.comorb]; if (est.comorb[b.dataset.comorb]) est.comorbNega = false; }
+    else if (b.dataset.nega === "comorb") { est.comorbNega = !est.comorbNega; if (est.comorbNega) { est.comorb = {}; $("comorb_outras").value = ""; } }
+    else if (b.dataset.nega === "meds") { est.medsNega = !est.medsNega; if (est.medsNega) { $("meds").innerHTML = ""; medLinha(); } }
+    else if (b.dataset.nega === "alergia") { est.alergiaNega = !est.alergiaNega; if (est.alergiaNega) $("alergia").value = ""; }
+    else if (b.dataset.preenche) { $(b.dataset.preenche).value = b.dataset.v; if (b.dataset.preenche === "atividade") est.sedentario = false; }
+    else if (b.id === "sedentario") { est.sedentario = !est.sedentario; if (est.sedentario) { $("atividade").value = ""; $("freq").value = ""; est.intensidade = null; } }
+    else if (b.id === "add_med") { medLinha().querySelector("input").focus(); }
+    else if (b.dataset.remove !== undefined) { b.parentNode.remove(); if (!$("meds").children.length) medLinha(); }
+    else if (b.dataset.todas || b.dataset.nenhuma) { var id = b.dataset.todas || b.dataset.nenhuma; $(id).querySelectorAll("input[type=checkbox]").forEach(function (c) { c.checked = !!b.dataset.todas; }); }
+    else return;
+    desenhar();
+  });
+  $("copiar").addEventListener("click", function () {
+    var t = $("texto"); if (!t.value) { $("copiado").textContent = "Nada para copiar."; return; }
+    var feito = function () { $("copiado").textContent = "Texto copiado."; };
+    var reserva = function () { t.focus(); t.select(); var okc = false; try { okc = document.execCommand("copy"); } catch (x) {} if (okc) feito(); else $("copiado").textContent = "Selecione o texto e copie manualmente."; t.blur(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
+  });
+  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false }; $("meds").innerHTML = ""; medLinha(); aplicarModelo(); desenhar(); }
+  $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); iniciar(); });
+  $("form").addEventListener("submit", function (ev) { ev.preventDefault(); });
+  iniciar();
+})();
+</script>
+</body>
+</html>
