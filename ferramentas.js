@@ -23,7 +23,7 @@ self.FERRAMENTAS = [
     id: "antiparasitarios-pediatricos",
     titulo: "Antiparasitários pediátricos",
     descricao: "Apoio à avaliação de parasitoses, opções terapêuticas e doses por peso.",
-    especialidade: "Pediatria",
+    especialidade: "UBS",
     finalidade: "Calculadora",
     status: "disponivel",
     arquivos: ["index.html", "app.js"]
@@ -32,7 +32,7 @@ self.FERRAMENTAS = [
     id: "terapia-hormonal-menopausa",
     titulo: "Menopausa e terapia hormonal",
     descricao: "Fluxograma de avaliação, elegibilidade, opções de tratamento e acompanhamento.",
-    especialidade: "Saúde da Mulher",
+    especialidade: "UBS",
     finalidade: "Fluxograma",
     status: "disponivel",
     arquivos: ["index.html"]
