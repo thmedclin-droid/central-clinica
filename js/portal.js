@@ -19,7 +19,7 @@
   function cartao(f) {
     var disponivel = f.status === "disponivel";
     var c = el(disponivel ? "a" : "div", "cartao" + (disponivel ? "" : " cartao-inativo"));
-    if (disponivel) c.href = "ferramentas/" + f.id + "/index.html";
+    if (disponivel) { c.href = "ferramentas/" + f.id + "/index.html"; c.target = "_blank"; c.rel = "noopener"; } // nova aba: o que está preenchido em outra ferramenta não se perde
     c.appendChild(el("span", "finalidade", f.finalidade));
     c.appendChild(el("h3", null, f.titulo));
     c.appendChild(el("p", null, f.descricao));
