@@ -28,8 +28,16 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
     ok(await p.locator('a.cartao').count() === 11, `${modo}: 11 ferramentas disponíveis no portal`);
     ok(await p.locator('.marca img').evaluate(e => e.complete && e.naturalWidth === 180) && (await p.textContent('.marca')).includes('Dr. Túlio Castro'), `${modo}: ícone TC e nome no cabeçalho`);
 
+    ok(await p.locator('a.cartao').evaluateAll(a => a.every(c => c.target === '_blank' && c.rel === 'noopener')), `${modo}: cartões abrem em nova aba`);
+    // O cartão abre em nova aba: o clique real é conferido uma vez; depois o teste segue o endereço do cartão na mesma página.
+    const [nova] = await Promise.all([p.context().waitForEvent('page'), p.click('a.cartao:has-text("Evolução clínica")')]);
+    await nova.waitForLoadState();
+    ok(nova.url().endsWith('ferramentas/evolucao-clinica/index.html') && p.url().endsWith('index.html') && await p.locator('.cartao').count() === 11, `${modo}: clique abre a ferramenta em outra aba e o portal continua aberto`);
+    await nova.close();
+    const abrir = async txt => p.goto(await p.locator(`a.cartao:has-text("${txt}")`).evaluate(a => a.href));
+
     // Nutrologia: caso fictício A (valores dos testes originais)
-    await p.click('a.cartao:has-text("Calculadora nutrológica")');
+    await abrir('Calculadora nutrológica');
     ok(await p.locator('.logo-consultorio').evaluate(e => getComputedStyle(e).backgroundImage.includes('logo.png') && e.offsetWidth > 150), `${modo}: nutrologia — logo do consultório no cabeçalho`);
     await p.selectOption('#example', '0');
     ok((await p.textContent('#vet')).trim() === '2.036', `${modo}: nutrologia — caso A, VET 2.036 kcal`);
@@ -58,13 +66,13 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
     ok(await p.locator('.cartao').count() === 11, `${modo}: nutrologia — link de retorno`);
 
     // Pediatria
-    await p.click('a.cartao:has-text("Antiparasitários")');
+    await abrir('Antiparasitários');
     ok(await p.locator('#disease option').count() > 5, `${modo}: pediatria — lista de parasitoses carregada`);
     ok(await p.locator('#refs li').count() >= 20, `${modo}: pediatria — referências listadas`);
     await p.goBack();
 
     // Menopausa
-    await p.click('a.cartao:has-text("Menopausa")');
+    await abrir('Menopausa');
     ok(await p.locator('#fields').evaluate(e => e.children.length > 0), `${modo}: menopausa — formulário montado`);
     ok(await p.locator('a[href*="abccardiol"]').count() === 1, `${modo}: menopausa — referências presentes`);
 
