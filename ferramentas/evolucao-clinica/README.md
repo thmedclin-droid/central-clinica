@@ -123,3 +123,10 @@ As medicações saem em uma linha contínua, separadas por ` | `: `MEDICAÇÕES 
 ## Hábitos
 
 A atividade física aceita mais de uma opção: cada clique acrescenta ou tira a atividade da lista (ex.: `MUSCULAÇÃO E CORRIDA, INTENSIDADE MODERADA, 3X/SEMANA`).
+
+## Pré-natal: vacinas com data, parceiro e encaminhamentos
+
+- **Vacinas aplicadas:** lista com um campo de data por dose (dT 1ª e 2ª, dTpa, hepatite B 1ª a 3ª, influenza, covid-19, as citadas no protocolo da SMS/SP) e uma linha livre para outra vacina. Só o preenchido entra no texto, em `VACINAS APLICADAS: ...`.
+- **Parceiro (pré-natal do homem):** nome, data de nascimento, CPF e cartão SUS, além da situação. Os dados saem na linha `PARCEIRO:` e na guia do pré-natal do parceiro. Como todo o resto da página, não são gravados nem enviados.
+- **Encaminhamentos:** mesma seção da Rotina HAS/DM, com uma guia para cada item presente na conduta: odontologia, nutricionista (obesidade ou perda de peso excessiva), sala de vacina (vacinas pendentes) e pré-natal do parceiro (pendente). A guia do pré-natal de alto risco aparece com "Alto risco" marcado e o campo de acompanhamento PNAR em branco.
+- **Todos juntos:** a primeira caixa da seção reúne o quadro clínico (uma só vez), o retorno e todas as guias em um texto único, com um botão de copiar, para colar em um campo do prontuário e imprimir de uma vez. No pré-natal, só a nutricionista (agenda externa) fica em guia separada, fora do texto único. Na Rotina HAS/DM, o texto único traz todas as guias e as caixas por guia continuam logo abaixo.

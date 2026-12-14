@@ -431,3 +431,44 @@ test('medicações de uso contínuo em linha única, separadas por |', () => {
   const t = E.montar({ go: {}, hab: { tab: {} }, exame: [], meds: [{ nome: 'metformina, cloridrato 850 mg comprimido', dose: '1', freq: '8/8 h' }, { nome: '' }, { nome: 'enalapril, maleato 20 mg comprimido', dose: '1', freq: '12/12 h' }, { nome: 'sinvastatina 20 mg comprimido', dose: '1', freq: 'à noite' }] });
   assert.ok(t.includes('MEDICAÇÕES DE USO CONTÍNUO: METFORMINA 850 MG 1-1-1 | ENALAPRIL 20 MG 1-0-1 | SINVASTATINA 20 MG 0-0-1\n') || t.endsWith('SINVASTATINA 20 MG 0-0-1'));
 });
+
+// ---------- Pré-natal: vacinas com data, parceiro e guias (dados fictícios)
+test('pré-natal: vacinas aplicadas com data e dados do parceiro', () => {
+  assert.equal(E.vacinasAplicadas({ dtpa: '10/11/2026', hb1: '01/09/2026', hb2: '01/10/2026', flu: '05/05/2026' }), 'DTPA: 10/11/2026 | HEPATITE B: 1ª DOSE 01/09/2026, 2ª DOSE 01/10/2026 | INFLUENZA: 05/05/2026');
+  assert.equal(E.vacinasAplicadas({ dt1: '02/08/2026', outra: 'vsr', outraData: '01/12/2026' }), 'DT: 1ª DOSE 02/08/2026 | VSR: 01/12/2026');
+  assert.equal(E.vacinasAplicadas({}), ''); assert.equal(E.vacinasAplicadas(), '');
+  assert.deepEqual(Array.from(E.VACS_PN).map(x => x[0]), ['dt1', 'dt2', 'dtpa', 'hb1', 'hb2', 'hb3', 'flu', 'covid']);
+  const base = { modelo: 'prenatal', tipo: 'prenatal', sexo: 'f', go: {}, hab: { tab: {} }, meds: [], exame: [] };
+  const t = E.montar({ ...base, pn: { ig: '23+4', vacinas: 'PENDENTES PARA IDADE', vacs: { dtpa: '10/11/2026' }, parNome: 'Fulano de Teste', parDn: '01/02/1990', parCpf: '000.000.000-00', parCns: '700000000000000', parceiro: 'Pendente pré natal do homem' } });
+  assert.ok(t.includes('VACINAS: PENDENTES PARA IDADE\nVACINAS APLICADAS: DTPA: 10/11/2026'));
+  assert.ok(t.includes('PARCEIRO: FULANO DE TESTE | DN: 01/02/1990 | CPF: 000.000.000-00 | CNS: 700000000000000 - PENDENTE PRÉ NATAL DO HOMEM'));
+  assert.ok(E.montar({ ...base, pn: { parceiro: 'Pré natal do homem já realizado' } }).includes('PARCEIRO: PRÉ NATAL DO HOMEM JÁ REALIZADO'), 'só a situação: linha como antes');
+});
+test('pré-natal: textos das guias de encaminhamento', () => {
+  const e = { sexo: 'f', go: { g: '2', p: '1', a: '0' }, comorb: [], pn: { ig: '23+4', metodo: 'USG', dpp: '04/04/2027', risco: 'ALTO RISCO', riscoObs: 'hipertensão crônica', altura: '160', pesoPre: '80', peso: '77', perdaPeso: true, vacinasObs: 'hepatite B', vacs: { flu: '05/05/2026' }, parNome: 'Fulano de Teste', parDn: '01/02/1990', parCns: '700000000000000' } };
+  const g = Object.fromEntries(Array.from(E.encaminhamentosPn(e, { pnar: true, odonto: true, nutri: true, vacinas: true, parceiro: true })).map(x => [x.id, x.texto]));
+  assert.equal(g.pnar, 'GESTANTE, G2P1A0, IG 23+4 (USG), DPP 04/04/2027.\nRISCO OBSTÉTRICO: ALTO RISCO (HIPERTENSÃO CRÔNICA).\nSOLICITO AVALIAÇÃO E ACOMPANHAMENTO NO PRÉ-NATAL DE ALTO RISCO.');
+  assert.equal(g.odonto, 'GESTANTE, G2P1A0, IG 23+4 (USG), DPP 04/04/2027.\nRISCO OBSTÉTRICO: ALTO RISCO (HIPERTENSÃO CRÔNICA).\nSOLICITO AVALIAÇÃO ODONTOLÓGICA DE ROTINA DO PRÉ-NATAL.');
+  assert.equal(g.nutri, 'GESTANTE, G2P1A0, IG 23+4 (USG), DPP 04/04/2027.\nIMC PRÉ-GESTACIONAL 31,3 KG/M² | PESO ATUAL 77 KG | PERDA DE 3 KG NA GESTAÇÃO.\nSOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR OBESIDADE E PERDA DE PESO EXCESSIVA.'.replace('31,3', E.fmt(80 / 1.6 ** 2, 1)));
+  assert.equal(g.vacinas, 'GESTANTE, G2P1A0, IG 23+4 (USG), DPP 04/04/2027.\nVACINAS JÁ APLICADAS: INFLUENZA: 05/05/2026.\nSOLICITO ATUALIZAÇÃO DO CALENDÁRIO VACINAL DA GESTANTE (HEPATITE B).');
+  assert.equal(g.parceiro, 'PARCEIRO DE GESTANTE EM ACOMPANHAMENTO PRÉ-NATAL NA UNIDADE (IG 23+4).\nFULANO DE TESTE | DN: 01/02/1990 | CNS: 700000000000000.\nSOLICITO AGENDAMENTO DE CONSULTA MÉDICA PARA O PRÉ-NATAL DO PARCEIRO.');
+  assert.equal(Array.from(E.encaminhamentosPn(e, {})).length, 0);
+  const v = Array.from(E.encaminhamentosPn({}, { odonto: true, parceiro: true, nutri: true }));
+  assert.equal(v[0].texto, 'GESTANTE.\nSOLICITO AVALIAÇÃO ODONTOLÓGICA DE ROTINA DO PRÉ-NATAL.'); assert.ok(!JSON.stringify(v).includes('NaN') && !JSON.stringify(v).includes('undefined'));
+});
+
+test('encaminhamentos: bloco único para colar e imprimir de uma vez', () => {
+  const e = { sexo: 'f', go: { g: '2', p: '1', a: '0' }, comorb: [], pn: { ig: '23+4', metodo: 'USG', dpp: '04/04/2027', risco: 'ALTO RISCO', vacs: { flu: '05/05/2026' }, parNome: 'Fulano de Teste', parDn: '01/02/1990' } };
+  const l = Array.from(E.encaminhamentosPn(e, { odonto: true, vacinas: true, parceiro: true }));
+  assert.equal(E.encaminhamentosJuntos(l, ['Retorno em 30 dias, em consulta de enfermagem.']), [
+    'GESTANTE, G2P1A0, IG 23+4 (USG), DPP 04/04/2027.\nRISCO OBSTÉTRICO: ALTO RISCO.',
+    'RETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.',
+    'ODONTOLOGIA:\nSOLICITO AVALIAÇÃO ODONTOLÓGICA DE ROTINA DO PRÉ-NATAL.',
+    'SALA DE VACINA:\nVACINAS JÁ APLICADAS: INFLUENZA: 05/05/2026.\nSOLICITO ATUALIZAÇÃO DO CALENDÁRIO VACINAL DA GESTANTE.',
+    'PRÉ-NATAL DO PARCEIRO:\nFULANO DE TESTE | DN: 01/02/1990.\nSOLICITO AGENDAMENTO DE CONSULTA MÉDICA PARA O PRÉ-NATAL DO PARCEIRO.'].join('\n\n'));
+  assert.equal(E.encaminhamentosJuntos([], ['retorno em 15 dias, em consulta de enfermagem.']), 'RETORNO EM 15 DIAS, EM CONSULTA DE ENFERMAGEM.');
+  assert.equal(E.encaminhamentosJuntos([], []), ''); assert.equal(E.encaminhamentosJuntos(), '');
+  const r = Array.from(E.encaminhamentos(RT({ rt: { oftalmo: 'NAO' } }), { oftalmo: true, enf: true })), j = E.encaminhamentosJuntos(r, []);
+  assert.equal(j.split('PACIENTE HIPERTENSO').length - 1, 1, 'quadro clínico uma só vez'); assert.ok(j.includes('\n\nOFTALMOLOGIA:\nHBA1C 8,1%') && j.includes('\n\nENFERMAGEM (PÉS E AMPI):\nSOLICITO CONSULTA DE ENFERMAGEM'));
+  assert.ok(r.every(x => x.texto.startsWith('PACIENTE HIPERTENSO')), 'guias individuais continuam completas');
+});

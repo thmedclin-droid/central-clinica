@@ -159,6 +159,25 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'celular (360 px): sem rolagem horizontal');
   ok(erros.length === 0, 'sem erros de script' + (erros.length ? ': ' + erros[0] : ''));
   ok(pedidos.length === 0, 'nenhuma requisição externa');
+  // ---------- Pré-natal: vacinas com data, parceiro e guias (dados fictícios)
+  await p.click('[data-grupo="modelo"] [data-v="prenatal"]');
+  ok(await p.locator('#pn_vacs input').count() === 10 && await p.locator('#pn_par_nome').isVisible() && await p.locator('#pn_par_dn').isVisible() && await p.locator('#pn_par_cpf').isVisible() && await p.locator('#pn_par_cns').isVisible(), 'pré-natal: lista de vacinas com data e campos do parceiro');
+  await p.fill('#pn_ig', '23+4'); await p.fill('#vac_dtpa', '10/11/2026'); await p.fill('#vac_hb1', '01/09/2026'); await p.fill('#vac_hb2', '01/10/2026');
+  await p.fill('#pn_par_nome', 'Fulano de Teste'); await p.fill('#pn_par_dn', '01/02/1990'); await p.fill('#pn_par_cpf', '000.000.000-00'); await p.fill('#pn_par_cns', '700000000000000');
+  await p.click('[data-preenche="pn_parceiro"][data-v="Pendente pré natal do homem"]'); await p.click('[data-grupo="pn_risco"] [data-v="ALTO RISCO"]');
+  let tp = await texto();
+  ok(tp.includes('VACINAS APLICADAS: DTPA: 10/11/2026 | HEPATITE B: 1ª DOSE 01/09/2026, 2ª DOSE 01/10/2026') && tp.includes('PARCEIRO: FULANO DE TESTE | DN: 01/02/1990 | CPF: 000.000.000-00 | CNS: 700000000000000 - PENDENTE PRÉ NATAL DO HOMEM'), 'pré-natal: vacinas aplicadas e dados do parceiro no texto');
+  ok(await p.locator('#bloco_enc').isVisible() && (await p.locator('#encs .enc h3').allInnerTexts()).join('|') === 'Todos juntos (para colar em um campo só e imprimir de uma vez)' && /PRÉ-NATAL DE ALTO RISCO \(PNAR\):\n[\s\S]*\n\nODONTOLOGIA:\n[\s\S]*\n\nPRÉ-NATAL DO PARCEIRO:\nFULANO DE TESTE \| DN: 01\/02\/1990/.test(await p.inputValue('#enc_todos')) && (await p.inputValue('#enc_todos')).startsWith('GESTANTE, IG 23+4') && !tp.includes('SOLICITO AVALIAÇÃO ODONTOLÓGICA'), 'pré-natal: PNAR, odontologia e parceiro em um texto único, fora do texto da evolução');
+  await p.fill('#pn_odonto', '27/11/2026 - odontologia'); await p.fill('#pn_pnar', 'Encaminhada em 13/11'); await p.click('[data-grupo="pn_vacinas"] [data-v="PENDENTES PARA IDADE"]');
+  ok((await p.locator('#encs .enc h3').allInnerTexts()).join('|') === 'Todos juntos (para colar em um campo só e imprimir de uma vez)' && !(await p.inputValue('#enc_todos')).includes('ODONTOLOGIA:') && !(await p.inputValue('#enc_todos')).includes('PNAR') && /^GESTANTE, IG 23\+4[^\n]*\.\n[\s\S]*\n\nRETORNO EM \d+ DIAS, EM CONSULTA DE ENFERMAGEM\.\n\nSALA DE VACINA:\n[\s\S]*\n\nPRÉ-NATAL DO PARCEIRO:\nFULANO DE TESTE/.test(await p.inputValue('#enc_todos')) && (await p.inputValue('#enc_todos')).includes('VACINAS JÁ APLICADAS: DTPA: 10/11/2026'), 'pré-natal: odontologia e PNAR registrados saem do texto único; vacinas pendentes entram');
+  await p.click('#pn_obesa');
+  ok(await p.locator('#enc_nutri').count() === 1 && !(await p.inputValue('#enc_todos')).includes('NUTRICIONISTA:') && (await p.inputValue('#enc_nutri')).startsWith('GESTANTE, IG 23+4') && (await p.inputValue('#enc_nutri')).includes('POR OBESIDADE') && (await p.locator('#encs .sub').innerText()).toLowerCase().includes('guia separada'), 'pré-natal: nutricionista fica em guia separada, fora do texto único');
+  await p.setViewportSize({ width: 360, height: 800 });
+  ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, 'pré-natal: sem rolagem lateral a 360 px com os campos novos');
+  await p.setViewportSize({ width: 1180, height: 900 });
+  if (process.env.CAPTURAS) { await p.locator('#bloco_pn').screenshot({ path: path.join(process.env.CAPTURAS, 'prenatal-dados.png') }); await p.locator('#bloco_enc').screenshot({ path: path.join(process.env.CAPTURAS, 'prenatal-encaminhamentos.png') }); }
+  p.once('dialog', d => d.accept()); await p.click('#limpar');
+  ok(await p.locator('#bloco_enc').isHidden() && (await p.inputValue('#pn_par_nome')) === '' && (await p.inputValue('#vac_dtpa')) === '', 'limpar tudo apaga parceiro, vacinas e guias');
   // ---------- Rotina HAS/DM (dados fictícios)
   await p.click('[data-grupo="modelo"] [data-v="rotina"]'); await p.click('[data-grupo="sexo"] [data-v="m"]'); await p.click('[data-comorb="HAS"]'); await p.click('[data-comorb="DM2"]'); await p.click('[data-todas="exame"]');
   ok(await p.locator('#bloco_rt').isVisible() && await p.locator('#bloco_lab').isVisible() && await p.locator('#labs input').count() === 28 && /^\d\d\/\d\d\/\d{4}$/.test(await p.inputValue('#rt_data')), 'rotina: sinais vitais e 28 campos de exames, data de hoje preenchida');
@@ -184,20 +203,20 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('#calc_botoes [data-calc="funcao-renal"]');
   await fr.locator('#inserir').waitFor();
   ok((await fr.locator('#cr').inputValue()) === '1,1' && (await fr.locator('#idade').inputValue()) === '62', 'função renal abre com creatinina e idade');
-  ok(await p.locator('#encs .enc').count() === 3 && (await p.inputValue('#enc_oftalmo')).startsWith('PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nHBA1C 8,1% (01/12/2026), META < 7,0%.\nAVALIAÇÃO OFTALMOLÓGICA AINDA NÃO REALIZADA.') && (await p.inputValue('#enc_nutri')).includes('POR OBESIDADE, DM2 FORA DA META GLICÊMICA') && (await p.inputValue('#enc_enf')).includes('REALIZAÇÃO DE AMPI (62 ANOS)'), 'encaminhamentos: oftalmologia, nutricionista e enfermagem com texto próprio');
+  ok(await p.locator('#encs .enc').count() === 4 && (await p.inputValue('#enc_todos')).includes('OFTALMOLOGIA:') && (await p.inputValue('#enc_oftalmo')).startsWith('PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nHBA1C 8,1% (01/12/2026), META < 7,0%.\nAVALIAÇÃO OFTALMOLÓGICA AINDA NÃO REALIZADA.') && (await p.inputValue('#enc_nutri')).includes('POR OBESIDADE, DM2 FORA DA META GLICÊMICA') && (await p.inputValue('#enc_enf')).includes('REALIZAÇÃO DE AMPI (62 ANOS)'), 'encaminhamentos: oftalmologia, nutricionista e enfermagem com texto próprio');
   ok(!(await texto()).includes('SOLICITO AVALIAÇÃO DE ROTINA') && !(await texto()).includes('FARMACÊUTICA'), 'textos das guias não entram na evolução; farmacêutica só com motivo');
   await p.check('#rt_f_poli');
-  ok(await p.locator('#encs .enc').count() === 4 && (await p.inputValue('#enc_farm')).includes('SOLICITO CONSULTA FARMACÊUTICA POR POLIFARMÁCIA,') && (await texto()).includes('- ENCAMINHO PARA AGENDAMENTO DE CONSULTA COM A FARMACÊUTICA DA UNIDADE.'), 'polifarmácia marcada: guia da farmacêutica e agendamento');
+  ok(await p.locator('#encs .enc').count() === 5 && (await p.inputValue('#enc_farm')).includes('SOLICITO CONSULTA FARMACÊUTICA POR POLIFARMÁCIA,') && (await texto()).includes('- ENCAMINHO PARA AGENDAMENTO DE CONSULTA COM A FARMACÊUTICA DA UNIDADE.'), 'polifarmácia marcada: guia da farmacêutica e agendamento');
   await p.click('[data-grupo="rt_perfil"] [data-v="comprometido"]'); await p.fill('#lab_hba1c', '7,8');
   ok((await texto()).includes('DM2 COMPENSADO (HBA1C 7,8% EM 01/12/2026; META < 8,0%).') && (await texto()).includes('- HEMOGLOBINA GLICADA (HBA1C): < 8,0%;') && (await p.inputValue('#enc_oftalmo')).startsWith('PACIENTE HIPERTENSO E COM DM2 COMPENSADO'), 'perfil idoso comprometido: meta < 8,0% e DM2 compensado com 7,8%');
   await p.fill('#enc_nutri', 'TEXTO EDITADO'); await p.fill('#queixa', 'Rotina.');
   ok((await p.inputValue('#enc_nutri')) === 'TEXTO EDITADO', 'edição feita à mão na guia é mantida enquanto os dados dela não mudam');
   await p.locator('#conduta .lin', { hasText: 'NUTRICIONISTA' }).locator('input').uncheck();
-  ok(await p.locator('#enc_nutri').count() === 0 && await p.locator('#encs .enc').count() === 3, 'desmarcar a nutricionista na conduta tira a guia');
+  ok(await p.locator('#enc_nutri').count() === 0 && await p.locator('#encs .enc').count() === 4, 'desmarcar a nutricionista na conduta tira a guia');
   await p.locator('#conduta .lin', { hasText: 'NUTRICIONISTA' }).locator('input').check();
   await p.click('[data-enc="oftalmo"]');
-  await p.waitForFunction(() => document.querySelector('#encs .enc span[role="status"]').textContent !== '');
-  ok(/copiado|manualmente/.test(await p.locator('#encs .enc').first().locator('span[role="status"]').innerText()), 'botão de copiar o encaminhamento responde');
+  await p.waitForFunction(() => document.querySelector('#enc_oftalmo').parentNode.querySelector('span[role="status"]').textContent !== '');
+  ok(/copiado|manualmente/.test(await p.locator('#encs .enc:has(#enc_oftalmo)').locator('span[role="status"]').innerText()), 'botão de copiar o encaminhamento responde');
   const nMed = await p.locator('#meds .med').count(), um = p.locator('#meds .med').last().locator('input');
   await um.nth(0).fill('atenolol 50 mg comprimido'); await um.nth(1).fill('1'); await um.nth(2).fill('manhã'); await um.nth(2).press('Tab');
   ok(await p.locator('#meds .med').count() === nMed + 1 && await p.evaluate(() => document.activeElement === document.querySelector('#meds .med:last-child input')) && (await texto()).includes('ATENOLOL 50 MG 1-0-0'), 'Tab no último campo da medicação abre nova linha com o cursor nela');
