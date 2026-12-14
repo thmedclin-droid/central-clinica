@@ -85,3 +85,41 @@ node testes/evolucao-clinica-navegador.teste.js
 
 - Modelos de evolução do próprio médico (UBS São Jorge).
 - Secretaria Municipal da Saúde de São Paulo. Relação Municipal de Medicamentos (REMUME) – itens entregues à população. Setembro de 2026.
+
+## Rotina HAS/DM
+
+Modelo próprio para a consulta de rotina do hipertenso e do diabético, separado da demanda livre.
+
+- **Sinais vitais e medidas:** PA, peso, altura, IMC (calculado) e circunferência abdominal. A tela avisa o que falta quando HAS ou DM2 está marcado.
+- **Avaliação oftalmológica:** regra do médico, anual para hipertensos e diabéticos. "Não passou" ou data há mais de 1 ano incluem o encaminhamento na conduta.
+- **Exames laboratoriais:** campos na ordem do laudo usado na unidade, mais hemoglobina, potássio, sódio e microalbuminúria. Só o preenchido entra no texto; não há interpretação automática.
+- **TFGe:** CKD-EPI 2021, mesma equação da calculadora de função renal (um teste compara as duas).
+- **METS-VF:** `4,466 + 0,011 × (ln METS-IR)³ + 3,239 × (ln RCE)³ + 0,319 × sexo + 0,594 × ln(idade)`, com sexo = 1 para homem e 0 para mulher; `METS-IR = ln(2 × glicemia + triglicerídeos) × IMC ÷ ln(HDL)` (mg/dL, kg/m²); RCE = cintura ÷ altura. Fonte: Bello-Chavolla OY, et al. Clin Nutr. 2020;39(5):1613-21. A equação foi conferida em dois artigos de acesso aberto que a reproduzem (PMC9762045 e PMC10395081); o original não foi lido na íntegra, por isso a tela mostra só o valor, sem ponto de corte.
+- **Calculadoras:** risco cardiovascular e função renal abrem já com os dados digitados (idade, PA, colesterol, HDL, LDL, TFGe, peso, altura, cintura, diabetes, tabagismo; creatinina). Os valores seguem pelo endereço do quadro, dentro da própria página, sem rede e sem armazenamento.
+- **Categoria de risco:** vem da calculadora (escore PREVENT, SBC 2025) ou é marcada à mão. Define a meta de LDL (baixo < 115, intermediário < 100, alto < 70, muito alto < 50 mg/dL, como na calculadora) e o retorno (regra do médico: baixo 6 meses, intermediário 3 meses, alto 1 mês; muito alto também 1 mês).
+- **Conduta:** orientações do médico já marcadas; dieta, perda ponderal, HbA1c, cuidado dos pés e AMPI (≥ 60 anos) entram conforme DM, IMC e idade. O texto sai em quatro blocos: conduta, `#PTI#`, fecho e `#AGENDAMENTOS#`.
+
+## Medicações em forma curta
+
+Em todos os modelos, cada medicação sai em uma linha curta: nome sem sal nem forma farmacêutica, concentração e posologia no esquema manhã-tarde-noite usado pelo médico.
+
+| Intervalo digitado | Saída (dose 1) |
+|---|---|
+| 8/8 h | `1-1-1` |
+| 12/12 h | `1-0-1` |
+| manhã | `1-0-0` |
+| tarde ou almoço | `0-1-0` |
+| noite ou ao deitar | `0-0-1` |
+
+Exemplo: `METFORMINA 850 MG 1-1-1`. O esquema também pode ser digitado direto no campo da dose. Outros intervalos (6/6 h, em jejum, 1x/semana, se necessário) saem por extenso, como `OMEPRAZOL 20 MG 01 CÁPS EM JEJUM`. Insulinas saem como `INSULINA NPH 32-6-18 UI`; fitoterápicos, pelo nome popular.
+
+## Perfil da HbA1c, DM2 compensado ou descompensado e encaminhamentos
+
+- **Meta de HbA1c por perfil** (Quadro 6 do PCDT de DM2, a mesma da calculadora de insulinização): adulto < 7,0%; idoso saudável < 7,5%; idoso comprometido < 8,0%; idoso muito comprometido sem meta numérica. O perfil começa em "Adulto" e define a linha da HbA1c no `#PTI#`.
+- **DM2 compensado ou descompensado:** HbA1c abaixo da meta do perfil = compensado; igual ou acima = descompensado. Sem HbA1c, ou no perfil sem meta numérica, a linha não aparece.
+- **Encaminhamentos:** seção própria no fim da página, com um texto por guia (oftalmologia, nutricionista, enfermagem para pés e AMPI, farmacêutica) e um botão de copiar para cada. Os textos usam os dados já preenchidos, não entram na evolução e podem ser editados.
+- **Farmacêutica:** só quando um motivo é marcado (polifarmácia, dúvidas ou dificuldade no uso); a guia lista as medicações em uso.
+
+## Hábitos
+
+A atividade física aceita mais de uma opção: cada clique acrescenta ou tira a atividade da lista (ex.: `MUSCULAÇÃO E CORRIDA, INTENSIDADE MODERADA, 3X/SEMANA`).

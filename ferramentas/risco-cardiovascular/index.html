@@ -328,6 +328,11 @@ if (typeof module !== "undefined") module.exports = RiscoCV;
   var $ = function (id) { return document.getElementById(id); };
   var st = document.createElement("style"); st.textContent = "header.topo,.rodape{display:none}"; document.head.appendChild(st);
   var m = /sexo=([fm])/.exec(location.hash), bs = m && document.querySelector('[data-sexo="' + m[1] + '"]'); if (bs) bs.click();
+  // Dados já digitados na evolução (só números e marcações previstas) chegam pelo endereço do quadro.
+  var NUM_OK = ["idade", "pas", "pad", "col", "hdl", "ldl", "tfg", "peso", "altura", "cintura"], CHK_OK = ["dm", "fuma"], veio = false;
+  location.hash.split(";").slice(1).forEach(function (par) { var i = par.indexOf("="), k = par.slice(0, i), val = par.slice(i + 1); if (NUM_OK.indexOf(k) !== -1 && /^\d{1,4}([.,]\d{1,2})?$/.test(val) && $(k)) { $(k).value = val; veio = true; } else if (CHK_OK.indexOf(k) !== -1 && val === "1" && $(k)) { $(k).checked = true; veio = true; } });
+  if (veio) $("form").dispatchEvent(new Event("input", { bubbles: true }));
+  window.camposEvolucao = function () { var e = { sexo: (document.querySelector('[data-sexo][aria-pressed="true"]') || { dataset: {} }).dataset.sexo || null }; ["idade", "pas", "pad", "col", "hdl", "ldl", "tfg", "peso", "altura", "cintura"].forEach(function (id) { e[id] = $(id).value; }); ["fuma", "antihas", "estatina", "dm", "dcv", "agravante"].forEach(function (id) { e[id] = $(id).checked; }); var sb = RiscoCV.sbc(e); return { cat: sb.cat, risco: sb.risco }; };
   var c = $("copiar"), b = document.createElement("button");
   b.type = "button"; b.className = "botao"; b.id = "inserir"; b.tabIndex = -1; b.textContent = "Inserir na evolução"; b.style.marginRight = "8px";
   c.parentNode.insertBefore(b, c);
