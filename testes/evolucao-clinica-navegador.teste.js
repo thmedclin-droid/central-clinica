@@ -212,6 +212,17 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.setViewportSize({ width: 360, height: 800 });
   ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360 && !(await p.locator('body').innerText()).includes('NaN'), 'rotina: sem rolagem lateral a 360 px e sem NaN');
   await p.setViewportSize({ width: 1180, height: 900 });
+  // ---------- Voltar ao início e limpar no fim da página
+  await p.setViewportSize({ width: 1180, height: 900 }); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForFunction(() => document.getElementById('topo').hidden);
+  ok(await p.locator('#topo').isHidden(), 'botão de voltar ao início fica oculto no topo');
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForFunction(() => !document.getElementById('topo').hidden);
+  await p.click('#topo'); await p.waitForFunction(() => window.pageYOffset === 0);
+  ok(await p.evaluate(() => window.pageYOffset) === 0 && (await p.inputValue('#queixa')) !== '', 'voltar ao início rola para o topo sem apagar nada');
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  p.once('dialog', d => d.dismiss()); await p.click('#limpar_fim');
+  ok((await p.inputValue('#queixa')) !== '' && await p.evaluate(() => window.pageYOffset) > 0, 'limpar no fim: cancelar a confirmação não apaga nem rola');
+  p.once('dialog', d => d.accept()); await p.click('#limpar_fim'); await p.waitForFunction(() => window.pageYOffset === 0);
+  ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && (await p.inputValue('#queixa')) === '', 'limpar no fim: confirma, limpa tudo e volta ao início');
   await b.close();
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTodos os testes passaram');
   process.exit(falhas ? 1 : 0);

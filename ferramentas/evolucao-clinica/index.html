@@ -86,6 +86,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
 .lin.on textarea{border-color:var(--laranja)}
 .marcas{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:6px}.marcas label{display:flex;align-items:center;gap:6px;font-size:13px;margin:0;font-weight:400;text-transform:none;letter-spacing:0;color:var(--grafite)}
 .enc{border:1px solid var(--linha);border-radius:10px;padding:12px;margin-top:12px;background:#fff}.enc h3{font:600 13px/1.3 var(--texto);margin:0 0 8px}.enc textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--linha);border-radius:8px;color:var(--grafite);resize:vertical}
+.topo-fixo{position:fixed;right:16px;bottom:16px;z-index:20;font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:999px;padding:12px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}.topo-fixo:hover{background:var(--laranja-escuro);border-color:var(--laranja-escuro)}.topo-fixo[hidden]{display:none}
 .labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px;margin-top:12px}.labs label{font-size:12px}
 .med{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px;margin-top:8px}
 .gpca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -343,7 +344,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <h2>Texto para o prontuário</h2>
     <p class="dica">Atualiza a cada clique. Pode ser editado antes de copiar; uma nova alteração nos campos acima refaz o texto.</p>
     <textarea id="texto" rows="24" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical" tabindex="-1"></textarea>
-    <p style="margin-top:10px"><button type="button" class="botao" id="copiar" tabindex="-1">Copiar texto</button> <span class="fonte" id="copiado" role="status"></span></p>
+    <p style="margin-top:10px"><button type="button" class="botao" id="copiar" tabindex="-1">Copiar texto</button> <button type="button" class="botao claro" id="limpar_fim" tabindex="-1">Limpar tudo e voltar ao início</button> <span class="fonte" id="copiado" role="status"></span></p>
   </section>
 
   <section class="cartao" id="bloco_enc" hidden>
@@ -359,6 +360,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
 </form>
 <p class="rodape">Ferramenta de apoio ao registro: o conteúdo do prontuário é de responsabilidade do médico. Nenhum dado é armazenado ou transmitido.</p>
 </main>
+<button type="button" class="topo-fixo" id="topo" tabindex="-1" hidden aria-label="Voltar ao início da página">↑ Início</button>
 
 <script id="motor">
 /* Motor de montagem do texto — sem acesso à página. Usado também pelos testes automáticos.
@@ -1242,7 +1244,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
   });
   function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, rt_oftalmo: null, rt_risco: null, rt_risco_pct: null, rt_perfil: "adulto", pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); $("rt_data").value = $("pn_data").value; aplicarModelo(); desenhar(); }
-  $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); iniciar(); });
+  function limparTudo() { if (!window.confirm("Limpar todos os campos?")) return false; $("form").reset(); iniciar(); return true; }
+  $("limpar").addEventListener("click", limparTudo);
+  // Atalhos para o fim da consulta: limpar já voltando ao início, e um botão fixo de voltar ao início.
+  function aoTopo() { window.scrollTo(0, 0); }
+  $("limpar_fim").addEventListener("click", function () { if (limparTudo()) aoTopo(); });
+  $("topo").addEventListener("click", aoTopo);
+  window.addEventListener("scroll", function () { $("topo").hidden = window.pageYOffset < 600; });
   $("form").addEventListener("submit", function (ev) { ev.preventDefault(); });
   iniciar();
 })();
