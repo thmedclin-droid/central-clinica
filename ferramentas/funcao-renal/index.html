@@ -314,6 +314,10 @@ if (typeof module !== "undefined") module.exports = Renal;
   var $ = function (id) { return document.getElementById(id); };
   var st = document.createElement("style"); st.textContent = "header.topo,.rodape{display:none}"; document.head.appendChild(st);
   var m = /sexo=([fm])/.exec(location.hash), bs = m && document.querySelector('[data-sexo="' + m[1] + '"]'); if (bs) bs.click();
+  // Dados já digitados na evolução (só números e marcações previstas) chegam pelo endereço do quadro.
+  var NUM_OK = ["cr", "idade"], CHK_OK = [], veio = false;
+  location.hash.split(";").slice(1).forEach(function (par) { var i = par.indexOf("="), k = par.slice(0, i), val = par.slice(i + 1); if (NUM_OK.indexOf(k) !== -1 && /^\d{1,4}([.,]\d{1,2})?$/.test(val) && $(k)) { $(k).value = val; veio = true; } else if (CHK_OK.indexOf(k) !== -1 && val === "1" && $(k)) { $(k).checked = true; veio = true; } });
+  if (veio) $("form").dispatchEvent(new Event("input", { bubbles: true }));
   var c = $("copiar"), b = document.createElement("button");
   b.type = "button"; b.className = "botao"; b.id = "inserir"; b.tabIndex = -1; b.textContent = "Inserir na evolução"; b.style.marginRight = "8px";
   c.parentNode.insertBefore(b, c);

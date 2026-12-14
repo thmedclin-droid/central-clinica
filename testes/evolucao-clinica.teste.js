@@ -69,7 +69,7 @@ test('evolução completa: ordem das seções e maiúsculas', () => {
   assert.equal(t, [
     '#CONSULTA MÉDICA#', 'REALIZO META 01', '',
     'QUEIXA: RETORNO DE ROTINA', '',
-    'ANTECEDENTES PATOLÓGICOS: HAS, DM2, ASMA.', 'MEDICAÇÕES DE USO CONTÍNUO:', 'LOSARTANA POTÁSSICA 50 MG COMPRIMIDO, 1 CP, 12/12 H', 'ALERGIA: NEGA.',
+    'ANTECEDENTES PATOLÓGICOS: HAS, DM2, ASMA.', 'MEDICAÇÕES DE USO CONTÍNUO:', 'LOSARTANA POTÁSSICA 50 MG 1-0-1', 'ALERGIA: NEGA.',
     'ANTECEDENTES GINECO-OBSTÉTRICOS:', 'DUM: 01/11/2026 | MENARCA: 12 ANOS', 'G2 P2 C1 A0', 'QUEIXAS VAGINAIS: NEGA.', '',
     'HÁBITOS: CAMINHADA, INTENSIDADE MODERADA, 3X/SEMANA.', 'SONO: PRESERVADO.', 'INTESTINO: HÁBITO INTESTINAL REGULAR.', 'TABAGISMO: NEGA.', 'ETILISMO: SOCIAL.', 'DROGAS: NEGA.', 'INGESTA HÍDRICA: 2 L/DIA.', '',
     'EXAME FÍSICO:', 'BEG, LOTE, CORADA, HIDRATADA, EUPNEICA, AFEBRIL, GLASGOW 15.', 'PA 120X80 MMHG', '',
@@ -306,4 +306,117 @@ test('pré-natal: orientações do médico já marcadas e conduta na ordem defin
   const o = E.ordenar([{ t: 'livre' }, { t: 'fecho', o: 99 }, { t: 'retorno', o: 15 }, { t: 'primeira', o: 10 }, { t: 'livre 2' }]).map(l => l.t);
   assert.deepEqual(o, ['primeira', 'retorno', 'livre', 'livre 2', 'fecho']);
   ['adulto', 'puericultura', 'puerperio', 'mental'].forEach(k => assert.ok(!E.MODELOS[k].conduta.some(l => l.on), k + ': nada pré-marcado'));
+});
+
+// ---------- Medicações em forma curta e Rotina HAS/DM (dados fictícios)
+test('medicações: nome + concentração e posologia no esquema manhã-tarde-noite', () => {
+  const m = (nome, dose, freq) => E.medTexto({ nome, dose, freq });
+  assert.equal(m('metformina, cloridrato 850 mg comprimido', '1', '8/8 h'), 'METFORMINA 850 MG 1-1-1');
+  assert.equal(m('enalapril, maleato 20 mg comprimido', '1', '12/12 h'), 'ENALAPRIL 20 MG 1-0-1');
+  assert.equal(m('gliclazida 60 mg comprimido de liberação prolongada', '1', 'pela manhã'), 'GLICLAZIDA 60 MG 1-0-0');
+  assert.equal(m('sinvastatina 20 mg comprimido', '1 cp', 'à noite'), 'SINVASTATINA 20 MG 0-0-1');
+  assert.equal(m('losartana potássica 50 mg comprimido', '2', '12/12 horas'), 'LOSARTANA POTÁSSICA 50 MG 2-0-2');
+  assert.equal(m('hidroclorotiazida 25 mg comprimido', '1/2', 'manhã'), 'HIDROCLOROTIAZIDA 25 MG 1/2-0-0');
+  assert.equal(m('atenolol 50 mg comprimido', '1-0-1', ''), 'ATENOLOL 50 MG 1-0-1');
+  assert.equal(m('insulina humana NPH 100 UI/mL suspensão injetável caneta', '32 / 6 /18', ''), 'INSULINA NPH 32-6-18 UI');
+  assert.equal(m('insulina humana regular 100 UI/mL solução injetável caneta', '2-6-0', ''), 'INSULINA REGULAR 2-6-0 UI');
+  assert.equal(m('Harpagophytum procumbens(Burch.) DC. (garra do diabo) harpagosídeo 5 mg a 50 mg comprimido', '1', '12/12 h'), 'GARRA DO DIABO 1-0-1');
+  assert.equal(m('levodopa 100 mg + benserazida 25 mg comprimido', '1', '8/8 h'), 'LEVODOPA 100 MG + BENSERAZIDA 25 MG 1-1-1');
+  // fora do esquema: dose e intervalo por extenso
+  assert.equal(m('omeprazol 20 mg cápsula', '1', 'em jejum'), 'OMEPRAZOL 20 MG 01 CÁPS EM JEJUM');
+  assert.equal(m('dipirona 500 mg comprimido', '1', '6/6 h'), 'DIPIRONA 500 MG 01 CP DE 6/6 HORAS');
+  assert.equal(m('losartana 50mg', 'meio cp', 'à noite'), 'LOSARTANA 50MG MEIO CP À NOITE');
+  assert.equal(m('enalapril, maleato 20 mg comprimido', '', '12/12 h'), 'ENALAPRIL 20 MG DE 12/12 HORAS');
+  assert.equal(m('AAS', '', ''), 'AAS'); assert.equal(m('', '1', '8/8 h'), '');
+});
+test('rotina: METS-VF pela equação publicada e TFGe igual à da calculadora de função renal', () => {
+  const x = { sexo: 'm', idade: '50', glicemia: '100', tg: '150', hdl: '45', peso: '85,75', altura: '175', cintura: '96,25' };
+  const imc = 85.75 / 1.75 ** 2, ir = Math.log(2 * 100 + 150) * imc / Math.log(45);
+  const esp = 4.466 + 0.011 * Math.log(ir) ** 3 + 3.239 * Math.log(96.25 / 175) ** 3 + 0.319 + 0.594 * Math.log(50);
+  assert.ok(Math.abs(E.metsVf(x) - esp) < 1e-9); assert.ok(Math.abs(esp - 7.003) < 0.001);
+  assert.ok(Math.abs(E.metsVf({ ...x, sexo: 'f' }) - (esp - 0.319)) < 1e-9, 'mulher: sem o termo de sexo');
+  for (const k of Object.keys(x)) assert.equal(E.metsVf({ ...x, [k]: '' }), null, 'sem ' + k);
+  assert.equal(E.metsVf({ ...x, altura: '1,75' }), null, 'altura em metros não é aceita');
+  const hr = fs.readFileSync(path.join(__dirname, '..', 'ferramentas', 'funcao-renal', 'index.html'), 'utf8'), cr = { module: { exports: {} } };
+  vm.runInNewContext(/<script id="motor">([\s\S]*?)<\/script>/.exec(hr)[1], cr); const R = cr.module.exports;
+  for (const [c, i, s] of [['1,1', '62', 'm'], ['0,8', '45', 'f'], ['2,3', '78', 'f'], ['0,6', '30', 'm']]) assert.ok(Math.abs(E.tfgCkd(c, i, s) - R.ckd2021(R.num ? R.num(c) : parseFloat(c.replace(',', '.')), +i, s)) < 1e-9, c + ' ' + i + ' ' + s);
+  assert.equal(E.tfgCkd('1,1', '', 'm'), null); assert.equal(E.tfgCkd('1,1', '62', null), null);
+});
+const RT = (o = {}) => ({ modelo: 'rotina', sexo: 'm', comorb: ['HAS', 'DM2'], go: {}, hab: { tab: {} }, meds: [], exame: [], ...o, rt: { hoje: '14/12/2026', idade: '62', pas: '148', pad: '92', peso: '92', altura: '172', cintura: '108', oftalmo: 'SIM', oftalmoData: '10/08/2026', risco: 'ALTO', lab: { data: '01/12/2026', itens: { hba1c: '8,1', cr: '1,1', glicemia: '162', ldl: '128', ct: '214', tg: '210', hdl: '38' } }, ...(o.rt || {}) } });
+const ids = r => Array.from(r.linhas).map(l => l.id), lin = (r, id) => Array.from(r.linhas).find(l => l.id === id);
+test('rotina: sinais vitais, exames na ordem do laudo e avisos do que falta', () => {
+  const r = E.rotina(RT());
+  assert.deepEqual(Array.from(r.sv), ['SINAIS VITAIS E MEDIDAS: PA: 148X92 MMHG | PESO: 92 KG | ALTURA: 172 CM | IMC: 31,1 KG/M² | CIRCUNFERÊNCIA ABDOMINAL: 108 CM', 'AVALIAÇÃO OFTALMOLÓGICA: REALIZADA EM 10/08/2026']);
+  assert.deepEqual(Array.from(r.lab), ['EXAMES LABORATORIAIS (01/12/2026):', 'HBA1C: 8,1% | CREATININA: 1,1 | GLICEMIA: 162 | LDL: 128 | COLESTEROL TOTAL: 214 | TRIGLICERÍDEOS: 210 | HDL: 38', 'DM2 DESCOMPENSADO (HBA1C 8,1% EM 01/12/2026; META < 7,0%).', 'TFGE (CKD-EPI 2021): 75,9 ML/MIN/1,73 M²']);
+  assert.equal(Array.from(r.faltam).length, 0);
+  assert.deepEqual(Array.from(E.LAB).map(l => l[0]).slice(0, 24), ['tgo', 'tgp', 'hba1c', 'urico', 'cr', 'fa', 'ferro', 'ggt', 'ist', 'folico', 'psa', 't4l', 'urina', 'ferritina', 'transferrina', 'glicemia', 'ureia', 'vitd', 'b12', 'ldl', 'ct', 'tg', 'hdl', 'tsh']);
+  const v = E.rotina(RT({ rt: { pas: '', peso: '', altura: '', cintura: '', oftalmo: null, lab: { itens: {} } } }));
+  assert.deepEqual(Array.from(v.faltam), ['PA', 'peso', 'altura', 'circunferência abdominal', 'avaliação oftalmológica']);
+  assert.equal(Array.from(v.sv).length, 0); assert.equal(Array.from(v.lab).length, 0); assert.equal(v.mets, null);
+  assert.equal(Array.from(E.rotina(RT({ comorb: [], rt: { pas: '', oftalmo: null } })).faltam).length, 0, 'sem HAS/DM nada é obrigatório');
+});
+test('rotina: oftalmologia anual, metas e retorno pela categoria de risco', () => {
+  assert.ok(!ids(E.rotina(RT())).includes('oftalmo'), 'avaliação há menos de 1 ano: sem encaminhamento');
+  const velho = E.rotina(RT({ rt: { oftalmoData: '10/08/2025' } }));
+  assert.ok(ids(velho).includes('oftalmo') && Array.from(velho.sv)[1].endsWith('(HÁ MAIS DE 1 ANO)'));
+  const nao = E.rotina(RT({ rt: { oftalmo: 'NAO' } })); assert.ok(ids(nao).includes('oftalmo') && Array.from(nao.sv)[1] === 'AVALIAÇÃO OFTALMOLÓGICA: NÃO REALIZADA');
+  for (const [cat, ldl, ret] of [['BAIXO', 115, 'RETORNO EM 6 MESES'], ['INTERMEDIÁRIO', 100, 'RETORNO EM 3 MESES'], ['ALTO', 70, 'RETORNO EM 1 MÊS'], ['MUITO ALTO', 50, 'RETORNO EM 1 MÊS']]) {
+    const r = E.rotina(RT({ rt: { risco: cat } }));
+    assert.equal(lin(r, 'pti_ldl').t, 'LDL-COLESTEROL: < ' + ldl + ' MG/DL'); assert.ok(lin(r, 'retorno').t.startsWith(ret + ' CONSULTA MÉDICA'));
+    assert.equal(lin(r, 'risco').t, 'RISCO CARDIOVASCULAR CLASSIFICADO COMO ' + cat + ' PELO ESCORE PREVENT (SBC 2025), COM BASE NOS EXAMES APRESENTADOS PELO PACIENTE.');
+  }
+  const sem = E.rotina(RT({ rt: { risco: null } }));
+  assert.ok(!ids(sem).includes('retorno') && !ids(sem).includes('risco') && lin(sem, 'pti_ldl').t.includes('< 100') && Array.from(sem.alertas).some(a => a.includes('Risco cardiovascular não informado')));
+  assert.ok(!JSON.stringify(E.rotina(RT())).includes('FRAMINGHAM'));
+});
+test('rotina: orientações mudam com DM, IMC e idade; seções #PTI# e #AGENDAMENTOS#', () => {
+  const dm = E.rotina(RT()), has = E.rotina(RT({ comorb: ['HAS'], rt: { idade: '48', peso: '70' } }));
+  assert.ok(['hba1c', 'pes', 'pti_hba1c', 'peso', 'mets'].every(i => ids(dm).includes(i)));
+  assert.ok(lin(dm, 'dieta').t.includes('HIPOSSÓDICO (INGESTÃO DE SÓDIO < 5G/DIA DE SAL), HIPOCALÓRICO E HIPOGLICÍDICO'));
+  assert.equal(lin(dm, 'enf').t, 'ENCAMINHO PARA AGENDAMENTO DE CONSULTA DE ENFERMAGEM PARA CUIDADOS DOS PÉS E REALIZAÇÃO DE AMPI.');
+  assert.ok(!['hba1c', 'pes', 'pti_hba1c', 'peso', 'enf'].some(i => ids(has).includes(i)), 'só hipertenso, IMC < 25, < 60 anos');
+  assert.ok(lin(has, 'dieta').t.includes('SAUDÁVEL, HIPOSSÓDICO (INGESTÃO DE SÓDIO < 5G/DIA DE SAL), COM REDUÇÃO'));
+  assert.equal(lin(E.rotina(RT({ comorb: ['DM2 INSULINO-DEPENDENTE'], rt: { idade: '48' } })), 'enf').t, 'ENCAMINHO PARA AGENDAMENTO DE CONSULTA DE ENFERMAGEM PARA CUIDADOS DOS PÉS.');
+  const s = E.secoesRotina(Array.from(dm.linhas).concat(Array.from(E.MODELOS.rotina.conduta), [{ t: 'solicito exames' }]));
+  const c = Array.from(s.conduta).map(l => l.t), b = Array.from(s.blocos).map(x => Array.from(x));
+  assert.equal(c[0], '- PRESCRIÇÃO MANTIDA CONFORME PRONTUÁRIO.'); assert.ok(c.includes('- SOLICITO EXAMES') && c.every(t => t.startsWith('- ')));
+  assert.deepEqual(b[0], ['#PTI#', '- PRESSÃO ARTERIAL: PAS < 130 MMHG E PAD < 80 MMHG;', '- HEMOGLOBINA GLICADA (HBA1C): < 7,0%;', '- LDL-COLESTEROL: < 70 MG/DL;', '- COLESTEROL TOTAL: < 190 MG/DL;', '- TRIGLICERÍDEOS: < 150 MG/DL.']);
+  assert.equal(b[1][0], 'ORIENTO A IMPORTÂNCIA DO ACOMPANHAMENTO MULTIPROFISSIONAL E DAS CONSULTAS REGULARES NA UNIDADE DE SAÚDE.');
+  assert.deepEqual(b[2].map(t => t.slice(0, 24)), ['#AGENDAMENTOS#', '- RETORNO EM 1 MÊS CONSUL', '- ENCAMINHO PARA AGENDAME', '- ENCAMINHO PARA AGENDAME', '- ENCAMINHO AO GRUPO GARR'].map(t => t.slice(0, 24)));
+  assert.ok(b[2][2].includes('NUTRICIONISTA') && b[2][3].includes('ENFERMAGEM') && !b[2].join().includes('FARMACÊUTICA'), 'farmacêutica só com motivo marcado');
+  assert.ok(E.MODELOS.rotina.conduta.every(l => l.on) && Array.from(E.MODELOS.rotina.exame).length === 6);
+});
+
+test('rotina: meta de HbA1c por perfil (PCDT) e DM2 compensado ou descompensado', () => {
+  const hi = fs.readFileSync(path.join(__dirname, '..', 'ferramentas', 'insulinizacao-dm2', 'index.html'), 'utf8'), ci = { module: { exports: {} } };
+  vm.runInNewContext(/<script id="motor">([\s\S]*?)<\/script>/.exec(hi)[1], ci);
+  for (const p of Array.from(ci.module.exports.PERFIS)) assert.equal(E.PERFIS_A1C[p.id].a1c, p.a1c, 'mesma meta da calculadora de insulinização: ' + p.id);
+  const st = (perfil, hba1c) => { const r = E.rotina(RT({ rt: { perfil, lab: { data: '01/12/2026', itens: { hba1c } } } })); return [r.dmStatus, lin(r, 'pti_hba1c').t]; };
+  assert.deepEqual(st('adulto', '6,9'), ['COMPENSADO', 'HEMOGLOBINA GLICADA (HbA1c): < 7,0%']);
+  assert.deepEqual(st('adulto', '7,0'), ['DESCOMPENSADO', 'HEMOGLOBINA GLICADA (HbA1c): < 7,0%']);
+  assert.deepEqual(st(undefined, '7,8'), ['DESCOMPENSADO', 'HEMOGLOBINA GLICADA (HbA1c): < 7,0%'], 'sem perfil: adulto');
+  assert.deepEqual(st('idoso', '7,4'), ['COMPENSADO', 'HEMOGLOBINA GLICADA (HbA1c): < 7,5%']);
+  assert.deepEqual(st('comprometido', '7,8'), ['COMPENSADO', 'HEMOGLOBINA GLICADA (HbA1c): < 8,0%']);
+  assert.deepEqual(st('comprometido', '8,1'), ['DESCOMPENSADO', 'HEMOGLOBINA GLICADA (HbA1c): < 8,0%']);
+  assert.deepEqual(st('muito', '9,5'), [null, 'HEMOGLOBINA GLICADA (HbA1c): EVITAR SINTOMAS DE HIPERGLICEMIA OU HIPOGLICEMIA']);
+  const sem = E.rotina(RT({ rt: { lab: { itens: {} } } })); assert.equal(sem.dmStatus, null); assert.ok(Array.from(sem.alertas).some(a => a.includes('HbA1c não preenchida')));
+  assert.equal(E.rotina(RT({ comorb: ['HAS'] })).dmStatus, null, 'sem DM não há status');
+  assert.ok(Array.from(E.rotina(RT({ rt: { lab: { data: '01/12/2026', itens: { hba1c: '6,5' } } } })).lab).includes('DM2 COMPENSADO (HBA1C 6,5% EM 01/12/2026; META < 7,0%).'));
+});
+test('rotina: textos das guias de encaminhamento', () => {
+  const todos = { oftalmo: true, nutri: true, enf: true, farm: true };
+  const e = RT({ meds: [{ nome: 'metformina, cloridrato 850 mg comprimido', dose: '1', freq: '8/8 h' }, { nome: 'enalapril, maleato 20 mg comprimido', dose: '1', freq: '12/12 h' }], rt: { oftalmoData: '10/08/2025', farm: { poli: true, dif: true } } });
+  const g = Object.fromEntries(Array.from(E.encaminhamentos(e, todos)).map(x => [x.id, x.texto]));
+  assert.equal(g.oftalmo, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nHBA1C 8,1% (01/12/2026), META < 7,0%.\nÚLTIMA AVALIAÇÃO OFTALMOLÓGICA EM 10/08/2025.\nSOLICITO AVALIAÇÃO DE ROTINA, COM FUNDOSCOPIA, PARA RASTREAMENTO E MONITORAMENTO DE POSSÍVEIS COMPLICAÇÕES MICROVASCULARES.');
+  assert.equal(g.nutri, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nIMC 31,1 KG/M² | CIRCUNFERÊNCIA ABDOMINAL 108 CM | HBA1C 8,1% | LDL 128 MG/DL | TRIGLICERÍDEOS 210 MG/DL.\nSOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR OBESIDADE, DM2 FORA DA META GLICÊMICA, DISLIPIDEMIA FORA DA META E HAS (ORIENTAÇÃO DE DIETA HIPOSSÓDICA).');
+  assert.equal(g.enf, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nSOLICITO CONSULTA DE ENFERMAGEM PARA AVALIAÇÃO E CUIDADO DOS PÉS, COM PREVENÇÃO DE LESÕES, ÚLCERAS E OUTRAS COMPLICAÇÕES RELACIONADAS AO DIABETES E REALIZAÇÃO DE AMPI (62 ANOS).');
+  assert.equal(g.farm, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nEM USO DE 2 MEDICAÇÕES: METFORMINA 850 MG 1-1-1; ENALAPRIL 20 MG 1-0-1.\nSOLICITO CONSULTA FARMACÊUTICA POR POLIFARMÁCIA E DIFICULDADE NO USO DAS MEDICAÇÕES, PARA REFORÇO DAS ORIENTAÇÕES SOBRE ARMAZENAMENTO, MANUSEIO, HORÁRIOS DE ADMINISTRAÇÃO, ADESÃO E VALIDADE DOS MEDICAMENTOS.');
+  assert.ok(ids(E.rotina(e)).includes('farm') && !ids(E.rotina(RT())).includes('farm'));
+  assert.equal(Array.from(E.encaminhamentos(e, {})).length, 0, 'nada marcado, nada gerado');
+  assert.equal(Array.from(E.encaminhamentos(RT(), todos)).some(x => x.id === 'farm'), false, 'farmacêutica só com motivo');
+  const m = Array.from(E.encaminhamentos(RT({ sexo: 'f', comorb: ['HAS'], rt: { idade: '48', peso: '60', oftalmo: 'NAO', lab: { itens: {} } } }), todos));
+  assert.deepEqual(m.map(x => x.id), ['oftalmo', 'nutri'], 'hipertensa de 48 anos: sem pés nem AMPI');
+  assert.equal(m[0].texto, 'PACIENTE HIPERTENSA, 48 ANOS.\nAVALIAÇÃO OFTALMOLÓGICA AINDA NÃO REALIZADA.\nSOLICITO AVALIAÇÃO DE ROTINA, COM FUNDOSCOPIA, PARA RASTREAMENTO E MONITORAMENTO DE POSSÍVEIS COMPLICAÇÕES MICROVASCULARES.');
+  assert.ok(m[1].texto.endsWith('SOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR HAS (ORIENTAÇÃO DE DIETA HIPOSSÓDICA).'));
+  assert.ok(!JSON.stringify(m).includes('NaN') && !JSON.stringify(Array.from(E.encaminhamentos({}, todos))).includes('NaN'));
 });

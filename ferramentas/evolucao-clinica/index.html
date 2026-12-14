@@ -84,6 +84,9 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
 .lin input{margin-top:9px;flex:none}
 .lin textarea{flex:1;min-width:0;font:13px/1.45 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:7px 9px;resize:vertical}
 .lin.on textarea{border-color:var(--laranja)}
+.marcas{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:6px}.marcas label{display:flex;align-items:center;gap:6px;font-size:13px;margin:0;font-weight:400;text-transform:none;letter-spacing:0;color:var(--grafite)}
+.enc{border:1px solid var(--linha);border-radius:10px;padding:12px;margin-top:12px;background:#fff}.enc h3{font:600 13px/1.3 var(--texto);margin:0 0 8px}.enc textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--linha);border-radius:8px;color:var(--grafite);resize:vertical}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px;margin-top:12px}.labs label{font-size:12px}
 .med{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px;margin-top:8px}
 .gpca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #calc_quadro{width:100%;height:78vh;min-height:520px;border:1px solid var(--laranja);border-radius:10px;margin-top:12px;background:#fff}
@@ -126,7 +129,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <div class="campos">
       <div><label>Tipo</label><div class="seg" data-grupo="tipo"><button type="button" class="chip" data-v="consulta" tabindex="-1">#CONSULTA MÉDICA#</button><button type="button" class="chip" data-v="demanda" tabindex="-1">#DEMANDA LIVRE#</button><button type="button" class="chip" data-v="prenatal" tabindex="-1">#CONSULTA PRÉ NATAL#</button></div></div>
       <div><label>Sexo</label><div class="seg" data-grupo="sexo"><button type="button" class="chip" data-v="f" tabindex="-1">Feminino</button><button type="button" class="chip" data-v="m" tabindex="-1">Masculino</button></div></div>
-      <div><label>Modelo</label><div class="seg" data-grupo="modelo"><button type="button" class="chip" data-v="adulto" tabindex="-1">Adulto</button><button type="button" class="chip" data-v="puericultura" tabindex="-1">Puericultura</button><button type="button" class="chip" data-v="puerperio" tabindex="-1">Puerpério</button><button type="button" class="chip" data-v="prenatal" tabindex="-1">Pré-natal</button><button type="button" class="chip" data-v="mental" tabindex="-1">Saúde mental</button></div></div>
+      <div><label>Modelo</label><div class="seg" data-grupo="modelo"><button type="button" class="chip" data-v="adulto" tabindex="-1">Adulto</button><button type="button" class="chip" data-v="rotina" tabindex="-1">Rotina HAS/DM</button><button type="button" class="chip" data-v="puericultura" tabindex="-1">Puericultura</button><button type="button" class="chip" data-v="puerperio" tabindex="-1">Puerpério</button><button type="button" class="chip" data-v="prenatal" tabindex="-1">Pré-natal</button><button type="button" class="chip" data-v="mental" tabindex="-1">Saúde mental</button></div></div>
     </div>
     <p class="dica">“REALIZO META 01” entra sempre (conferência de nome completo e data de nascimento). O sexo ajusta a concordância dos textos-padrão (corada/corado) e exibe os antecedentes gineco-obstétricos.</p>
   </section>
@@ -241,7 +244,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
   <section class="cartao">
     <h2>Hábitos</h2>
     <div class="campos">
-      <div><label for="atividade">Atividade física</label><input id="atividade" type="text" placeholder="qual atividade"><div class="sug"><button type="button" class="chip" id="sedentario" aria-pressed="false" tabindex="-1">Sedentário</button><button type="button" class="chip" data-preenche="atividade" data-v="Caminhada" tabindex="-1">Caminhada</button><button type="button" class="chip" data-preenche="atividade" data-v="Musculação" tabindex="-1">Musculação</button><button type="button" class="chip" data-preenche="atividade" data-v="Corrida" tabindex="-1">Corrida</button></div></div>
+      <div><label for="atividade">Atividade física <span class="fonte">(pode marcar mais de uma)</span></label><input id="atividade" type="text" placeholder="qual atividade"><div class="sug"><button type="button" class="chip" id="sedentario" aria-pressed="false" tabindex="-1">Sedentário</button><button type="button" class="chip" data-preenche="atividade" data-v="Caminhada" tabindex="-1">Caminhada</button><button type="button" class="chip" data-preenche="atividade" data-v="Musculação" tabindex="-1">Musculação</button><button type="button" class="chip" data-preenche="atividade" data-v="Corrida" tabindex="-1">Corrida</button></div></div>
       <div><label>Intensidade</label><div class="seg" data-grupo="intensidade"><button type="button" class="chip" data-v="leve" tabindex="-1">Leve</button><button type="button" class="chip" data-v="moderada" tabindex="-1">Moderada</button><button type="button" class="chip" data-v="intensa" tabindex="-1">Intensa</button></div></div>
       <div><label for="freq">Frequência (vezes por semana)</label><input id="freq" type="text" inputmode="decimal"></div>
       <div><label for="sono">Sono</label><input id="sono" type="text"><div class="sug"><button type="button" class="chip" data-preenche="sono" data-v="Preservado" tabindex="-1">Preservado</button><button type="button" class="chip" data-preenche="sono" data-v="Insônia" tabindex="-1">Insônia</button></div></div>
@@ -262,6 +265,27 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     </div>
   </section>
 
+  <section class="cartao" id="bloco_rt" hidden>
+    <h2>Sinais vitais e medidas</h2>
+    <p class="dica">Obrigatórios no hipertenso e no diabético: PA, peso, altura, IMC e circunferência abdominal. O que for preenchido aqui e nos exames já segue para a calculadora de risco cardiovascular.</p>
+    <div class="campos">
+      <div><label for="rt_data">Data da consulta</label><input id="rt_data" type="text" placeholder="dd/mm/aaaa"></div>
+      <div><label for="rt_idade">Idade (anos)</label><input id="rt_idade" type="text" inputmode="numeric"></div>
+      <div><label for="rt_pas">PA sistólica (mmHg)</label><input id="rt_pas" type="text" inputmode="numeric"></div>
+      <div><label for="rt_pad">PA diastólica (mmHg)</label><input id="rt_pad" type="text" inputmode="numeric"></div>
+      <div><label for="rt_peso">Peso (kg)</label><input id="rt_peso" type="text" inputmode="decimal"></div>
+      <div><label for="rt_altura">Altura (cm)</label><input id="rt_altura" type="text" inputmode="decimal"></div>
+      <div><label for="rt_cintura">Circunferência abdominal (cm)</label><input id="rt_cintura" type="text" inputmode="decimal"></div>
+      <div><label>IMC e METS-VF</label><div class="res"><div class="r"><span>IMC</span><strong id="rt_imc">—</strong></div><div class="r"><span>METS-VF</span><strong id="rt_mets">—</strong></div></div></div>
+      <div><label for="rt_oft_data">Avaliação oftalmológica <span class="fonte">(anual)</span></label><div class="seg" data-grupo="rt_oftalmo"><button type="button" class="chip" data-v="SIM" tabindex="-1">Já passou</button><button type="button" class="chip" data-v="NAO" tabindex="-1">Não passou</button></div><input id="rt_oft_data" type="text" placeholder="data (dd/mm/aaaa)" style="margin-top:6px"></div>
+      <div><label>Perfil para a meta de HbA1c <span class="fonte">(PCDT de DM2)</span></label><div class="seg" data-grupo="rt_perfil"><button type="button" class="chip" data-v="adulto" tabindex="-1">Adulto</button><button type="button" class="chip" data-v="idoso" tabindex="-1">Idoso saudável</button><button type="button" class="chip" data-v="comprometido" tabindex="-1">Idoso comprometido</button><button type="button" class="chip" data-v="muito" tabindex="-1">Muito comprometido</button></div></div>
+      <div><label>Consulta com a farmacêutica <span class="fonte">(marque o motivo)</span></label><div class="marcas"><label><input type="checkbox" id="rt_f_poli" tabindex="-1"> Polifarmácia</label><label><input type="checkbox" id="rt_f_duv" tabindex="-1"> Dúvidas</label><label><input type="checkbox" id="rt_f_dif" tabindex="-1"> Dificuldade no uso</label></div></div>
+      <div><label>Risco cardiovascular <span class="fonte">(vem da calculadora; pode ser marcado à mão)</span></label><div class="seg" data-grupo="rt_risco"><button type="button" class="chip" data-v="BAIXO" tabindex="-1">Baixo</button><button type="button" class="chip" data-v="INTERMEDIÁRIO" tabindex="-1">Intermediário</button><button type="button" class="chip" data-v="ALTO" tabindex="-1">Alto</button><button type="button" class="chip" data-v="MUITO ALTO" tabindex="-1">Muito alto</button></div></div>
+    </div>
+    <div class="avisos" id="rt_faltam"></div>
+    <div class="avisos" id="rt_alertas"></div>
+  </section>
+
   <section class="cartao">
     <h2>Exame físico</h2>
     <p class="dica" id="dica_exame">Marque apenas o que foi examinado. Cada linha pode ser editada; ao editar, ela é marcada.</p>
@@ -269,6 +293,13 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <div class="linhas" id="exame"></div>
     <label for="exame_outros" style="margin-top:12px">Outros achados</label>
     <textarea id="exame_outros" rows="2" class="livre"></textarea>
+  </section>
+
+  <section class="cartao" id="bloco_lab" hidden>
+    <h2>Exames laboratoriais</h2>
+    <p class="dica">Só o que for preenchido entra no texto. É apenas registro: não há interpretação automática. Colesterol, HDL, LDL e creatinina seguem para as calculadoras.</p>
+    <div class="campos"><div><label for="lab_data">Data dos exames</label><input id="lab_data" type="text" placeholder="dd/mm/aaaa"></div></div>
+    <div class="labs" id="labs"></div>
   </section>
 
   <section class="cartao" id="bloco_ex" hidden>
@@ -315,6 +346,12 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <p style="margin-top:10px"><button type="button" class="botao" id="copiar" tabindex="-1">Copiar texto</button> <span class="fonte" id="copiado" role="status"></span></p>
   </section>
 
+  <section class="cartao" id="bloco_enc" hidden>
+    <h2>Encaminhamentos</h2>
+    <p class="dica">Um texto por encaminhamento, para colar na guia do prontuário eletrônico. Não entra no texto da evolução. Pode ser editado antes de copiar; uma alteração nos campos acima refaz os textos.</p>
+    <div id="encs"></div>
+  </section>
+
   <section class="cartao">
     <h2>Fontes</h2>
     <ol class="refs" id="refs"></ol>
@@ -334,6 +371,8 @@ var Evolucao = (function () {
     C: "Carga tabágica (maços-ano) = (cigarros por dia ÷ 20) × anos de tabagismo. Definição usual; não vem de protocolo específico.",
     E: "Secretaria Municipal da Saúde de São Paulo. Protocolo de Pré-natal com Risco Habitual, edição de 2025: periodicidade das consultas (mensal até a 28ª semana, quinzenal até a 36ª, semanal até a 41ª), vacinas da gestante, exames da rotina por trimestre e encaminhamentos com 40 e 41 semanas. Os encaminhamentos automáticos para odontologia e nutricionista e o retorno alternado com a enfermagem são regras do médico.",
     F: "Sociedade Brasileira de Pediatria. Diretrizes nº 32, 17 de março de 2026: Recomendações para o tratamento e prevenção da deficiência de ferro e anemia ferropriva em lactentes – Atualização 2026. Lactente saudável, a termo e com peso adequado: 10 a 12,5 mg/dia de ferro elementar em dois ciclos de três meses de uso diário, com pausa de três meses, iniciados preferencialmente aos 6 e aos 12 meses (p. 13), como no Programa Nacional de Suplementação de Ferro desde 2022. A dose em gotas é a informada pelo médico.",
+    G: "METS-VF: Bello-Chavolla OY, et al. Metabolic Score for Visceral Fat (METS-VF), a novel estimator of intra-abdominal fat content and cardio-metabolic health. Clin Nutr. 2020;39(5):1613-21. doi:10.1016/j.clnu.2019.07.012. Equação, unidades (mg/dL, kg/m², anos) e codificação de sexo (homem 1, mulher 0) conferidas em dois artigos de acesso aberto que a reproduzem (Front Endocrinol. 2022, PMC9762045; e 2023, PMC10395081); o artigo original não foi lido na íntegra, por isso não há ponto de corte na tela.",
+    H: "Rotina HAS/DM: orientações, #PTI# e #AGENDAMENTOS# são do médico. Regras dele: avaliação oftalmológica anual para hipertensos e diabéticos; retorno em 6 meses (risco baixo), 3 meses (intermediário) e 1 mês (alto ou muito alto); farmacêutica quando há polifarmácia, dúvidas ou dificuldade no uso. Meta de HbA1c por perfil e DM2 compensado ou descompensado: Quadro 6 do PCDT de DM2 do Ministério da Saúde (adulto < 7,0%; idoso saudável < 7,5%; idoso comprometido < 8,0%). Meta de LDL por categoria: Diretriz de Dislipidemias da SBC de 2025, como na calculadora de risco cardiovascular.",
     D: "Calculadoras da Central Clínica (risco cardiovascular, puericultura, pré-natal e função renal): o resultado inserido é o texto gerado pela própria calculadora, com as fontes indicadas em cada uma."
   };
   var REMUME = ["abacavir, sulfato (ABC) 20 mg/mL solução oral", "abacavir, sulfato (ABC) 300 mg comprimido", "aciclovir 30 mg/g (3%) pomada oftálmica", "aciclovir 50 mg/g (5%) creme", "aciclovir 200 mg comprimido", "aciclovir 400 mg comprimido", "ácido acetilsalicílico 100 mg comprimido", "ácido fólico 0,2 mg/mL solução oral (gotas)", "ácido fólico 5 mg comprimido", "ácido folínico 5 mg/mL solução oral", "ácido paraminossalicílico 4g sachê granulado revestido", "adapaleno 1 mg/g (0,1%) gel", "albendazol 40 mg/mL suspensão oral", "albendazol 400 mg comprimido mastigável", "alendronato de sódio 70 mg comprimido", "alfapeginterferona 2A 180 mcg seringa preenchida", "algestona acetofenida 150 mg/mL + enantato de estradiol 10 mg/mL solução injetável", "alopurinol 100 mg comprimido", "amiodarona, cloridrato 200 mg comprimido", "amitriptilina, cloridrato 25 mg comprimido", "amoxicilina 50 mg/mL pó para suspensão oral", "amoxicilina 500 mg cápsula", "anlodipino, besilato 5 mg comprimido", "anlodipino, besilato 10 mg comprimido", "atazanavir, sulfato (ATV) 300 mg cápsula", "atenolol 50 mg comprimido", "atorvastatina 10 mg comprimido", "azitromicina 40 mg/mL suspensão oral", "azitromicina 500 mg comprimido", "beclometasona, dipropionato 50 mcg/dose pó, solução inalante ou aerossol oral", "beclometasona, dipropionato 200 mcg/dose aerossol oral", "beclometasona, dipropionato 50 mcg/dose aerossol nasal", "benzilpenicilina benzatina 600.000 UI pó para suspensão injetável fam", "benzilpenicilina benzatina 1.200.000 UI pó para suspensão injetável fam", "benzoilmetronidazol 40 mg/mL (equivalente a 25 mg de metronidazol) suspensão oral ou secnidazol 30 mg/mL suspensão oral", "biperideno, cloridrato 2 mg comprimido", "brimonidina 2 mg/mL (0,2%) solução oftálmica", "bupropiona, cloridrato 150 mg comprimido", "cabergolina 0,5 mg comprimido", "captopril 25 mg comprimido", "carbamazepina 20 mg/mL (2%) suspensão oral", "carbamazepina 200 mg comprimido", "carbonato de cálcio 1.250 mg (equivalente a 500 mg de Ca++) comprimido", "carbonato de cálcio 1.500 mg (equivalente a 600 mg de Ca++) + colecalciferol (vit D3) 400 UI comprimido", "carbonato de lítio 300 mg comprimido", "carvedilol 6,25 mg comprimido", "carvedilol 12,5 mg comprimido", "cefalexina 50 mg/mL suspensão oral", "cefalexina comprimido 500 mg", "cetoconazol 20 mg/g (2%) creme", "cetoconazol 2% shampoo", "cianocobalamina (vit. B12) 2,5 mg/mL (2.500 mcg) solução injetável", "ciprofloxacino, cloridrato 500 mg comprimido", "ciproterona 50 mg comprimido", "claritromicina 50 mg/mL pó para suspensão oral", "claritromicina 500 mg comprimido", "clindamicina, cloridrato 300 mg cápsula", "clofazimina 100 mg comprimido", "clofazimina 100 mg + clofazimina 50 mg + rifampicina 300 mg + dapsona 100 mg (multibacilar) adulto comprimidos em blister", "clofazimina 150 mg + clofazimina 50 mg + rifampicina 300 mg + rifampicina 150 mg + dapsona 50 mg (multibacilar) pediátrico comprimidos em blister", "clomipramina, cloridrato 25 mg comprimido", "clonazepam 2,5 mg/mL (0,25%) solução oral gotas", "clonazepam 0,5 mg comprimido", "clonazepam 2 mg comprimido", "cloranfenicol 5 mg/g + retinol, acetato 10.000 UI/g + aminoácidos 25 mg/g + metionina 5 mg/g pomada oftálmica", "cloreto de sódio 9 mg/mL (0,9 % - 0,154 mEq/mL) solução injetável ampola", "cloreto de sódio 9 mg/mL (0,9%) solução nasal gotas", "clorpromazina, cloridrato 40 mg/mL (4%) solução oral (gotas)", "clorpromazina, cloridrato 25 mg comprimido", "clorpromazina, cloridrato 100 mg comprimido", "colecalciferol (vitamina D3) 1000 UI/gota solução oral", "Cynara scolymus L. (alcachofra) 24 a 48 mg derivados de ácido cafeoilquínico expressos em ácido clorogênico", "daclatasvir 60 mg comprimido", "dapsona 100 mg comprimido", "darunavir (DRV) 75 mg comprimido", "darunavir (DRV) 150 mg comprimido", "darunavir (DRV) 600 mg comprimido", "darunavir (DRV) 800 mg comprimido", "dexametasona 0,1 mg/mL solução oral", "dexametasona 1 mg/g (0,1%) creme", "dexametasona 1 mg/mL (0,1%) suspensão oftálmica", "dexclorfeniramina, maleato 0,4 mg/mL solução oral", "dextrana 1 mg/mL + hipromelose 3 mg/mL (0,3%) solução oftálmica", "diazepam 5 mg comprimido", "diclofenaco 50 mg comprimido", "digoxina 0,25 mg comprimido", "dimenidrinato 25 mg/mL + piridoxina, cloridrato (vit. B6) 5 mg/mL solução oral gotas", "dipirona sódica 500 mg/mL solução oral gotas", "dipirona sódica 500 mg comprimido", "dolutegravir 50 mg (DTG) comprimido", "doxazosina 2 mg comprimido", "doxiciclina, cloridrato 100 mg comprimido", "efavirenz (EFZ) 30 mg/mL solução oral", "efavirenz (EFZ) 200 mg comprimido", "efavirenz (EFZ) 600 mg comprimido", "enalapril, maleato 5 mg comprimido", "enalapril, maleato 20 mg comprimido", "enfuvirtida (T-20) 90 mg/mL pó para solução injetavel", "enoxaparina sódica 20 mg (equivalente a 100 mg/mL) solução injetável seringa 0,2 mL SC", "enoxaparina sódica 40 mg (equivalente a 100 mg/mL) solução injetável seringa 0,4 mL SC", "enoxaparina sódica 60 mg (equivalente a 100 mg/mL) solução injetável seringa 0,6 mL SC", "entecavir 0,5 mg comprimido", "escopolamina 10 mg/mL solução oral gotas ou comprimido 10 mg", "escopolamina 6,67 mg/mL + dipirona sódica 333,4 mg/mL solução oral gotas", "espiramicina 500 mg (equivalente a 1.500.000 UI) comprimido", "espironolactona 25 mg comprimido", "espironolactona 100 mg comprimido", "estradiol, valerato 1mg comprimido", "estradiol, valerato 2mg comprimido", "estriol 1 mg/g (0,1%) creme vaginal", "etambutol, cloridrato 400 mg comprimido", "etionamida 250 mg comprimido", "etonogestrel 68 mg implante subdérmico", "etravirina (ETR) 100 mg comprimido", "etravirina (ETR) 200 mg comprimido", "fenitoína ou fenitoína sódica 100 mg comprimido", "fenobarbital 100 mg comprimido", "fenobarbital 40 mg/mL (4%) solução oral gotas", "fenoterol 5 mg/mL solução inalante gotas", "finasterida 5 mg comprimido", "fluconazol 100 mg cápsula", "fluconazol 150 mg cápsula", "fluoxetina, cloridrato 20 mg cápsula", "folinato de cálcio 15 mg comprimido", "formoterol 6 mcg + budesonida 200 mcg pó em cápsula para inalação", "formoterol 12 mcg + budesonida 400 mcg pó em cápsula para inalação", "furosemida 40 mg comprimido", "gabapentina 300 mg comprimido", "gliclazida 60 mg comprimido de liberação prolongada", "Glycine max(L.) Merril.(isoflavonas de soja) mínimo de 50 mg de isoflavonas totais", "haloperidol 2 mg/mL (0,2%) solução oral gotas", "haloperidol 1 mg comprimido", "haloperidol 5 mg comprimido", "haloperidol, decanoato 70,52 mg/mL (equivalente a 50 mg/mL de haloperidol) solução injetável", "Harpagophytum procumbens(Burch.) DC. (garra do diabo) harpagosídeo 5 mg a 50 mg comprimido", "hidroclorotiazida 25 mg comprimido", "hidrocortisona, acetato 10 mg/g (1%) creme", "hidróxido de alumínio 60 mg/mL a 63 mg/mL suspensão oral", "hipoclorito de sódio 25 mg/mL de cloro ativo (2,5 %) solução", "ibuprofeno 50 mg/mL suspensão oral gotas", "ibuprofeno 300 mg comprimido", "imipramina, cloridrato 25 mg comprimido", "imiquimode 50 mg/g (5%) creme", "imunoglobulina anti Rho (D) 250 mcg a 300 mcg solução injetável fam", "imunoglobulina humana anti-hepatite B 1000 UI/ 5 mL solução injetável", "insulina humana NPH 100 UI/mL suspensão injetável frasco", "insulina humana NPH 100 UI/mL suspensão injetável caneta", "Insulina humana NPH 100 UI/mL suspensão injetável carpule / tubete", "insulina humana regular 100 UI/mL solução injetável frasco", "insulina humana regular 100 UI/mL solução injetável caneta", "insulina humana regular 100 UI/mL solução injetável carpule / tubete", "Insulina análoga glargina 100 UI/mL solução injetável carpule / tubete", "ipratrópio, brometo 0,25 mg/mL (0,025%) solução inalante gotas", "isoniazida 100 mg comprimido", "isoniazida 300 mg comprimido", "isoniazida 150 mg + rifampicina 300 mg comprimido", "isoniazida 75 mg + rifampicina 150 mg comprimido", "isossorbida, dinitrato 5 mg comprimido sublingual ou propatilnitrato 10 mg comprimido", "isossorbida, mononitrato 20 mg comprimido", "itraconazol 100 mg cápsula", "ivermectina 6 mg comprimido", "lamivudina (3TC) 10 mg/mL solução oral", "lamivudina (3TC) 150 mg comprimido", "levodopa 100 mg + benserazida 25 mg cápsula de liberação prolongada (HBS)", "levodopa 100 mg + benserazida 25 mg comprimido", "levodopa 100 mg + benserazida 25 mg comprimido dispersível", "levodopa 200 mg + benserazida 50 mg comprimido", "levodopa 250 mg + carbidopa 25 mg comprimido", "levofloxacino 250 mg comprimido", "levofloxacino 500 mg comprimido", "levonorgestrel 0,75 mg comprimido cartela", "levonorgestrel 0,15 mg + etinilestradiol 0,03 mg comprimido cartela", "levonorgestrel 19,5 mg sistema intrauterino (SIU)", "levonorgestrel 52 mg sistema intrauterino (SIU)", "levotiroxina sódica 12,5 mcg comprimido", "levotiroxina sódica 25 mcg comprimido", "levotiroxina sódica 50 mcg comprimido", "levotiroxina sódica 100 mcg comprimido", "linezolida 600 mg comprimido", "loperamida 2 mg comprimido", "lopinavir (LPV) 80 mg/mL + ritonavir (r) 20 mg/mL solução oral", "lopinavir (LPV) 100 mg + ritonavir (r) 25 mg comprimido", "loratadina 1 mg/mL solução oral", "loratadina 10 mg comprimido", "losartana potássica 50 mg comprimido", "maraviroque (MVQ) 150 mg comprimido", "Maytenus ilicifolia Mart. ex. Reissek. (espinheira santa) taninos totais 13 mg a 20 mg comprimido", "mebendazol 20 mg/mL suspensão oral", "medroxiprogesterona, acetato 10 mg comprimido", "medroxiprogesterona, acetato 25 mg + estradiol cipionato 5 mg suspensão injetável", "medroxiprogesterona, acetato 150 mg/mL suspensão injetável", "metformina, cloridrato 500 mg comprimido", "metformina, cloridrato 850 mg comprimido", "metildopa 250 mg comprimido", "metilfenidato 10 mg comprimido", "metoclopramida, cloridrato 10 mg comprimido", "metronidazol 100 mg/g (10%) creme ou gel vaginal", "metronidazol 250 mg comprimido", "miconazol, nitrato 20 mg/g (2%) creme vaginal", "Mikania glomerata spreng (guaco) solução oral", "morfina, sulfato 30 mg comprimido de liberação modificada", "moxifloxacino 400 mg comprimido", "mupirocina 20 mg/g pomada bisnaga", "naltrexona 50 mg comprimido", "nevirapina (NVP) 10 mg/mL suspensão oral", "nevirapina (NVP) 200 mg comprimido", "nicotina 2 mg goma de mascar", "nicotina 7 mg adesivo transdérmico", "nicotina 14 mg adesivo transdérmico", "nicotina 21 mg adesivo transdérmico", "nifedipino 20 mg comprimido liberação prolongada", "nirmatrelvir + ritonavir comprimidos revestidos", "nistatina 100.000 UI/mL suspensão oral", "nitrofurantoína 100 mg comprimido", "noretisterona 0,35 mg comprimido cartela", "noretisterona, enantato 50 mg/mL + estradiol, valerato 5 mg/mL solução injetável", "norfloxacino 400 mg comprimido", "nortriptilina, cloridrato 25 mg comprimido", "óleo mineral frasco", "omeprazol 20 mg cápsula", "oseltamivir 30 mg cápsula", "oseltamivir 45 mg cápsula", "oseltamivir 75 mg cápsula", "óxido de zinco 150 a 250 mg/g + retinol (vit. A) + colecalciferol pomada", "paracetamol 200 mg/mL solução oral gotas", "paracetamol 500 mg comprimido", "pentoxifilina 400 mg comprimido", "periciazina 40 mg/mL (4%) solução oral gotas", "permetrina 10 mg/mL (1%) loção capilar", "permetrina 50 mg/mL (5%) creme ou loção", "pilocarpina, cloridrato 20 mg/mL (2%) solução oftálmica", "pirazinamida 500 mg comprimido", "pirazinamida 150 mg comprimido dispersível", "piridoxina, cloridrato (vit. B6) 40 mg comprimido", "piridoxina, cloridrato (vit. B6) 50 mg comprimido", "pirimetamina 25 mg comprimido", "pirimetamina 3 mg/mL solução oral", "pravastatina 20 mg comprimido", "praziquantel 600 mg comprimido", "prednisolona, fosfato sódico 4,02 mg/mL (equivalente a 3 mg/mL de prednisolona) solução oral", "prednisona 5 mg comprimido", "prednisona 20 mg comprimido", "primaquina 15 mg comprimido", "progesterona 200 mg cápsula gelatinosa", "prometazina, cloridrato 25 mg comprimido", "propiltiuracila 100 mg comprimido", "propranolol, cloridrato 40 mg comprimido", "raltegravir (RAL) 100 mg comprimido", "raltegravir (RAL) 100 mg granulado sachê", "raltegravir (RAL) 400 mg comprimido", "retinol, acetato (vit. A) 50.000 UI/mL + colecalciferol (vit. D) 10.000 UI/mL solução oral gotas", "rifabutina 150 mg cápsula", "rifampicina 20 mg/mL (2%) suspensão oral", "rifampicina 300 mg cápsula", "rifampicina 150 mg + isoniazida 75 mg + pirazinamida 400 mg + etambutol, cloridrato 275 mg comprimido", "rifampicina 75 mg + isoniazida 50 mg + pirazinamida 150 mg comprimido dispersível", "rifampicina 75 mg + isoniazida 50 mg comprimido dispersível", "rifapentina 150 mg comprimido", "risperidona 2 mg comprimido", "ritonavir 100 mg/mL pó para suspensão oral", "ritonavir (RTV) 100 mg comprimido", "sais para reidratação oral pó para solução oral", "salbutamol, sulfato 100 mcg/dose aerossol oral frasco", "sertralina 50 mg comprimido", "sinvastatina 10 mg comprimido", "sinvastatina 20 mg comprimido", "sinvastatina 40 mg comprimido", "sofosbuvir 400 mg comprimido revestido", "sofosbuvir 400 mg + velpatasvir 100 mg comprimido revestido", "sofosbuvir 400 mg + velpatasvir 100 mg + voxilaprevir 100 mg comprimido revestido", "sofosbuvir 200 mg + velpatasvir 50 mg granulado", "sulfadiazina 500 mg comprimido", "sulfadiazina 150 mg/mL solução oral", "sulfametoxazol 40 mg/mL + trimetoprima 8 mg/mL suspensão oral", "sulfametoxazol 800 mg + trimetoprima 160 mg comprimido", "sulfato ferroso heptahidratado 125 mg/mL (equivalente a 25 mg de Fe++) solução oral gotas", "sulfato ferroso heptahidratado equivalente a 40 mg de Fe++ comprimido", "talidomida 100 mg comprimido", "tenofovir 300 mg comprimido", "tenofovir alafenamida 25 mg comprimido", "tenofovir (TDF) 300 mg + lamivudina (3TC) 300 mg + efavirenz (EFZ) 600 mg comprimido", "tenofovir (TDF) 300 mg + entricitabina (FTC) 200 mg", "tenofovir (TDF) 300 mg + lamivudina (3TC) 300 mg", "teofilina 100 mg cápsula de liberação prolongada", "terbinafina 250 mg comprimido", "terizidona 250 mg comprimido", "testosterona, undecanoato 250 mg/mL solução injetável", "tiamazol 5 mg comprimido", "tiamina, cloridrato (vit. B1) 300 mg comprimido", "timolol, maleato 5 mg/mL (0,5%) solução oftálmica", "tinidazol 500 mg comprimido", "tobramicina 3 mg/mL (0,3%) solução oftálmica", "tramadol 50 mg comprimido", "ureia 100 mg/g (10%) creme", "valaciclovir 500 mg comprimido", "Valeriana officinalis L. (valeriana) sesquiterpenos 0,8 mg a 3,5 mg comprimido", "valproato de sódio 57, 624 mg/mL (equivalente a 50 mg de ácido valpróico) solução oral ou xarope", "valproato de sódio 576 mg (equivalente a 500 mg de ácido valpróico) comprimido revestido ou cápsula", "varfarina sódica 2,5 mg comprimido", "varfarina sódica 5 mg comprimido", "zidovudina (AZT) 10 mg/mL solução injetável", "zidovudina (AZT) 10 mg/mL solução oral", "zidovudina (AZT) 100 mg cápsula", "zidovudina (AZT) 300 mg + lamivudina (3TC) 150 mg comprimido"];
@@ -457,6 +496,23 @@ var Evolucao = (function () {
         { t: "MMII: SEM EDEMA, SEM SINAIS FLOGÍSTICOS OU ALTERAÇÕES VASCULARES APARENTES." }
       ]
     },
+    rotina: {
+      nome: "Rotina HAS/DM", tituloExame: "EXAME FÍSICO:", tituloConduta: "CONDUTA:", rotina: true, historia: [], retorno: [], grupos: [], exame: null,
+      // Orientações do médico, já marcadas. Posição "o": até 99 conduta, 100–199 #PTI#, 200–299 fecho, 300 em diante #AGENDAMENTOS#.
+      conduta: [
+        { t: "PRESCRIÇÃO MANTIDA CONFORME PRONTUÁRIO.", on: true, o: 10 },
+        { t: "ORIENTO A IMPORTÂNCIA DO CONTROLE GLICÊMICO E PRESSÓRICO REGULAR, COM AFERIÇÕES PERIÓDICAS E REGISTRO DOS VALORES PARA ACOMPANHAMENTO.", on: true, o: 20 },
+        { t: "ORIENTO FRACIONAMENTO ADEQUADO DAS REFEIÇÕES, RESPEITANDO HORÁRIOS REGULARES E EVITANDO LONGOS PERÍODOS DE JEJUM.", on: true, o: 24 },
+        { t: "ORIENTO PRÁTICA REGULAR DE ATIVIDADE FÍSICA, COM META MÍNIMA DE 150 MINUTOS SEMANAIS DE EXERCÍCIOS AERÓBICOS, ASSOCIADOS A EXERCÍCIOS DE FORTALECIMENTO MUSCULAR SEMPRE QUE POSSÍVEL.", on: true, o: 26 },
+        { t: "ORIENTO USO CORRETO E CONTÍNUO DAS MEDICAÇÕES PRESCRITAS, NÃO DEVENDO REALIZAR SUSPENSÃO OU ALTERAÇÃO DAS DOSES POR CONTA PRÓPRIA.", on: true, o: 30 },
+        { t: "ORIENTO SOBRE OS BENEFÍCIOS DAS ATIVIDADES COLETIVAS OFERTADAS PELA ESF.", on: true, o: 34 },
+        { t: "ORIENTO SOBRE ARMAZENAMENTO, MANUSEIO, HORÁRIOS DE ADMINISTRAÇÃO, ADESÃO E VALIDADE DOS MEDICAMENTOS.", on: true, o: 38 },
+        { t: "ORIENTO A IMPORTÂNCIA DO ACOMPANHAMENTO MULTIPROFISSIONAL E DAS CONSULTAS REGULARES NA UNIDADE DE SAÚDE.", on: true, o: 200 },
+        { t: "PACIENTE CIENTE DAS ORIENTAÇÕES E CONDUTAS PROPOSTAS, DEMONSTRA COMPREENSÃO DAS RECOMENDAÇÕES, SEM DÚVIDAS NO MOMENTO.", on: true, o: 210 },
+            { t: "ENCAMINHO PARA AGENDAMENTO DE CONSULTA COM A NUTRICIONISTA DA UNIDADE.", on: true, o: 320 },
+        { t: "ENCAMINHO AO GRUPO GARRA, REALIZADO ÀS 13H00 NA 1ª E 3ª QUARTA-FEIRA DE CADA MÊS.", on: true, o: 340 }
+      ]
+    },
     mental: {
       nome: "Saúde mental", tituloExame: "EXAME FÍSICO:", tituloConduta: "CONDUTA:", historia: [], conduta: [], retorno: [], grupos: [],
       exame: [
@@ -480,6 +536,7 @@ var Evolucao = (function () {
   function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; var n = Number(s.replace(",", ".")); return isFinite(n) ? n : null; }
   function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
   function fmt(n, casas) { if (n === null || n === undefined || !isFinite(n)) return "—"; var c = casas === undefined ? 1 : casas; var r = Math.round(n * Math.pow(10, c)) / Math.pow(10, c); return r.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: c }); }
+  MODELOS.rotina.exame = MODELOS.adulto.exame;
   function limpo(v) { return v === null || v === undefined ? "" : String(v).replace(/[ \t]+/g, " ").trim(); }
   function mai(v) { return limpo(v).toLocaleUpperCase("pt-BR"); }
   function ponto(s) { return s === "" || /[.!?:;]$/.test(s) ? s : s + "."; }
@@ -527,11 +584,142 @@ var Evolucao = (function () {
   }
 
   // Dados obrigatórios do pré-natal, na ordem do modelo do médico.
+  // Medicação em forma curta: nome + concentração, sem sal nem forma farmacêutica; dose e intervalo como o médico escreve.
+  function medCurta(nome) {
+    var s = limpo(nome); if (!s) return "";
+    var ins = /^insulina\s+(?:humana\s+)?(NPH|regular|glargina|asparte|lispro|glulisina|detemir|degludeca)\b/i.exec(s); if (ins) return "INSULINA " + mai(ins[1]);
+    if (/^[A-Z][a-z]+ [a-z]+/.test(s)) { var pop = (s.match(/\(([a-zà-ú][^()\d]*)\)/g) || []).pop(); if (pop) return mai(pop.slice(1, -1)); } // fitoterápico: nome popular
+    return s.split(/\s\+\s/).map(function (c) {
+      var m = /^(.*?)\s?(\d[\d.,]*\s?(?:mg|mcg|g|UI|mEq|mL|%)(?:\/(?:mL|g|gota|dose|kg))?)(?![A-Za-zÀ-ú])/.exec(c), n = m ? m[1] : c.replace(/\s+(comprimidos?|c[áa]psulas?|solu[çc][ãa]o|suspens[ãa]o|creme|pomada|xarope|frasco|p[óo]|gel|lo[çc][ãa]o|ampola)\b.*$/i, "");
+      n = n.replace(/\([^)]*\)/g, " ").replace(/,[^,\d]*$/, "");
+      return mai(n) + (m ? " " + mai(m[2]).replace(/\s+/g, " ") : "");
+    }).filter(Boolean).join(" + ");
+  }
+  // Posologia no esquema do médico, manhã-tarde-noite: 8/8 h = 1-1-1; 12/12 h = 1-0-1; manhã = 1-0-0; tarde = 0-1-0; noite = 0-0-1.
+  // Só quando a dose é um número de unidades e o intervalo é um desses; nos demais casos fica a dose e o intervalo por extenso.
+  function esquema(dose, freq) {
+    var d = limpo(dose), fq = limpo(freq).toLowerCase();
+    if (/^\d+([.,]\d+)?(\s*-\s*\d+([.,]\d+)?){2}$/.test(d) && !fq) return d.replace(/\s+/g, "");
+    var m = /^(\d+(?:[.,]\d+)?|\d+\/\d+)\s*(?:cp|cps|comp\.?|comprimidos?|c[áa]ps\.?|c[áa]psulas?)?$/i.exec(d); if (!m) return "";
+    var n = m[1].replace(".", ","), p = /^8\s*\/\s*8\s*(h|hs|horas)?$/.test(fq) ? [1, 1, 1] : /^12\s*\/\s*12\s*(h|hs|horas)?$/.test(fq) ? [1, 0, 1] : /^((pela|de|à)\s+)?manh[ãa]$/.test(fq) ? [1, 0, 0] : /^((à|a|de)\s+)?tarde$|^(no\s+)?almo[çc]o$/.test(fq) ? [0, 1, 0] : /^((à|a|de)\s+)?noite$|^ao deitar$/.test(fq) ? [0, 0, 1] : null;
+    return p ? p.map(function (x) { return x ? n : "0"; }).join("-") : "";
+  }
+  function medTexto(m) {
+    m = m || {}; var nome = limpo(m.nome), n = medCurta(nome), d = limpo(m.dose), fq = limpo(m.freq); if (!n) return "";
+    var insulina = /^INSULINA /.test(n), un = /comprimido/i.test(nome) ? "CP" : /c[áa]psula/i.test(nome) ? "CÁPS" : "";
+    if (insulina && /^\d+(\s*[\/-]\s*\d+)+$/.test(d)) return [n, d.replace(/\s+/g, "").replace(/\//g, "-") + " UI", mai(fq)].filter(Boolean).join(" ");
+    var es = esquema(d, fq); if (es) return n + " " + es;
+    if (/^\d+$/.test(d)) d = (d.length < 2 ? "0" + d : d) + (un ? " " + un : "");
+    else if (/^(\d+[.,]\d+|\d+\/\d+)$/.test(d) && un) d = d + " " + un;
+    var h = /^(\d{1,2})\s*\/\s*(\d{1,2})\s*(?:h|hs|horas)?$/i.exec(fq); if (h && h[1] === h[2]) fq = "DE " + h[1] + "/" + h[2] + " HORAS";
+    return [n, mai(d), mai(fq)].filter(Boolean).join(" ");
+  }
+
+  // ---------- Rotina HAS/DM
+  // Exames na ordem do laudo usado pelo médico; os quatro últimos foram acrescentados (rotina de hipertenso e diabético).
+  var LAB = [["tgo", "TGO"], ["tgp", "TGP"], ["hba1c", "HbA1c", "%"], ["urico", "Ácido úrico"], ["cr", "Creatinina", "mg/dL"], ["fa", "Fosfatase alcalina"], ["ferro", "Ferro sérico"], ["ggt", "GGT"], ["ist", "Sat. transferrina", "%"], ["folico", "Ácido fólico"], ["psa", "PSA"], ["t4l", "T4 livre"], ["urina", "Urina I"], ["ferritina", "Ferritina"], ["transferrina", "Transferrina"], ["glicemia", "Glicemia", "mg/dL"], ["ureia", "Ureia"], ["vitd", "Vitamina D"], ["b12", "Vitamina B12"], ["ldl", "LDL", "mg/dL"], ["ct", "Colesterol total", "mg/dL"], ["tg", "Triglicerídeos", "mg/dL"], ["hdl", "HDL", "mg/dL"], ["tsh", "TSH"], ["hb", "Hemoglobina"], ["k", "Potássio"], ["na", "Sódio"], ["rac", "Microalbuminúria"]];
+  // Metas de LDL por categoria: as da calculadora de risco cardiovascular (SBC 2025) [D]. Retorno por categoria: regra do médico.
+  var RISCO_RT = { "BAIXO": { ldl: 115, meses: 6 }, "INTERMEDIÁRIO": { ldl: 100, meses: 3 }, "ALTO": { ldl: 70, meses: 1 }, "MUITO ALTO": { ldl: 50, meses: 1 } };
+  // Metas de HbA1c por perfil: Quadro 6 do PCDT de DM2, como na calculadora de insulinização [D] (um teste compara as duas).
+  var PERFIS_A1C = { adulto: { nome: "ADULTO", a1c: 7.0 }, idoso: { nome: "IDOSO SAUDÁVEL", a1c: 7.5 }, comprometido: { nome: "IDOSO COMPROMETIDO", a1c: 8.0 }, muito: { nome: "IDOSO MUITO COMPROMETIDO", a1c: null } };
+  var FARM = [["poli", "POLIFARMÁCIA"], ["duv", "DÚVIDAS"], ["dif", "DIFICULDADE"]];
+  // CKD-EPI 2021 pela creatinina: mesma equação da calculadora de função renal [D] (um teste compara as duas).
+  function tfgCkd(cr, idade, sexo) { var c = num(cr), i = num(idade); if (c === null || i === null || c <= 0 || i < 18 || i > 120 || (sexo !== "f" && sexo !== "m")) return null; var fe = sexo === "f", k = fe ? 0.7 : 0.9, a = fe ? -0.241 : -0.302; return 142 * Math.pow(Math.min(c / k, 1), a) * Math.pow(Math.max(c / k, 1), -1.200) * Math.pow(0.9938, i) * (fe ? 1.012 : 1); }
+  // METS-VF [G] = 4,466 + 0,011 × (ln METS-IR)³ + 3,239 × (ln RCE)³ + 0,319 × sexo + 0,594 × ln(idade); sexo: homem 1, mulher 0;
+  // METS-IR = ln(2 × glicemia + triglicerídeos) × IMC ÷ ln(HDL), em mg/dL e kg/m²; RCE = cintura (cm) ÷ altura (cm).
+  function metsVf(x) {
+    x = x || {}; var g = num(x.glicemia), tg = num(x.tg), hdl = num(x.hdl), p = num(x.peso), a = num(x.altura), c = num(x.cintura), i = num(x.idade);
+    if ([g, tg, hdl, p, a, c, i].some(function (v) { return v === null || v <= 0; }) || hdl <= 1 || a < 100 || a > 230 || i < 18 || (x.sexo !== "f" && x.sexo !== "m")) return null;
+    var imc = p / Math.pow(a / 100, 2), ir = Math.log(2 * g + tg) * imc / Math.log(hdl); if (!(ir > 0)) return null;
+    return 4.466 + 0.011 * Math.pow(Math.log(ir), 3) + 3.239 * Math.pow(Math.log(c / a), 3) + 0.319 * (x.sexo === "m" ? 1 : 0) + 0.594 * Math.log(i);
+  }
+  function rotina(e) {
+    e = e || {}; var r = e.rt || {}, cm = (e.comorb || []).map(mai), has = cm.indexOf("HAS") !== -1, dm = cm.some(function (c) { return /^DM2/.test(c); });
+    var R = { has: has, dm: dm, sv: [], lab: [], linhas: [], alertas: [], faltam: [], imc: null, mets: null, tfg: null, perfil: PERFIS_A1C[r.perfil] ? r.perfil : "adulto", meta: null, a1c: null, dmStatus: null, farm: [] };
+    R.meta = PERFIS_A1C[R.perfil].a1c; R.farm = FARM.filter(function (x) { return r.farm && r.farm[x[0]]; }).map(function (x) { return x[0]; });
+    var pas = num(r.pas), pad = num(r.pad), p = num(r.peso), a = num(r.altura), c = num(r.cintura), idade = num(r.idade), it = (r.lab && r.lab.itens) || {};
+    if (p !== null && a !== null && p > 0 && a >= 100 && a <= 230) R.imc = p / Math.pow(a / 100, 2);
+    var S = []; if (pas !== null && pad !== null) S.push("PA: " + fmt(pas) + "X" + fmt(pad) + " MMHG"); if (p !== null) S.push("PESO: " + fmt(p, 1) + " KG"); if (a !== null) S.push("ALTURA: " + fmt(a) + " CM"); if (R.imc !== null) S.push("IMC: " + fmt(R.imc, 1) + " KG/M²"); if (c !== null) S.push("CIRCUNFERÊNCIA ABDOMINAL: " + fmt(c, 1) + " CM");
+    if (S.length) R.sv.push("SINAIS VITAIS E MEDIDAS: " + S.join(" | "));
+    // Avaliação oftalmológica: anual para hipertensos e diabéticos (regra do médico).
+    var hoje = dataLer(r.hoje), od = dataLer(r.oftalmoData), encOft = false;
+    if (r.oftalmo === "SIM") {
+      if (od === null) { R.sv.push("AVALIAÇÃO OFTALMOLÓGICA: REALIZADA"); R.faltam.push("data da avaliação oftalmológica"); }
+      else if (hoje !== null && hoje - od > 365) { R.sv.push("AVALIAÇÃO OFTALMOLÓGICA: REALIZADA EM " + limpo(r.oftalmoData) + " (HÁ MAIS DE 1 ANO)"); encOft = true; R.alertas.push("Última avaliação oftalmológica há mais de 1 ano: encaminhamento incluído na conduta."); }
+      else R.sv.push("AVALIAÇÃO OFTALMOLÓGICA: REALIZADA EM " + limpo(r.oftalmoData));
+    } else if (r.oftalmo === "NAO") { R.sv.push("AVALIAÇÃO OFTALMOLÓGICA: NÃO REALIZADA"); encOft = true; }
+    else if (has || dm) R.faltam.push("avaliação oftalmológica");
+    if (has || dm) { [["PA", pas !== null && pad !== null], ["peso", p !== null], ["altura", a !== null], ["circunferência abdominal", c !== null]].reverse().forEach(function (x) { if (!x[1]) R.faltam.unshift(x[0]); }); }
+    // Exames
+    var ex = LAB.filter(function (l) { return mai(it[l[0]]) !== ""; }).map(function (l) { return mai(l[1]) + ": " + mai(it[l[0]]) + (l[2] === "%" && /^\d+([.,]\d+)?$/.test(limpo(it[l[0]])) ? "%" : ""); });
+    if (ex.length) { R.lab.push("EXAMES LABORATORIAIS" + (mai(r.lab.data) ? " (" + mai(r.lab.data) + ")" : "") + ":"); R.lab.push(ex.join(" | ")); }
+    // DM2 compensado ou descompensado: HbA1c comparada à meta do perfil (dentro da meta = abaixo dela, como no PCDT).
+    R.a1c = dm ? num(it.hba1c) : null; if (R.a1c !== null && (R.a1c < 3 || R.a1c > 20)) R.a1c = null;
+    if (dm && R.a1c !== null && R.meta !== null) { R.dmStatus = R.a1c < R.meta ? "COMPENSADO" : "DESCOMPENSADO"; R.lab.push("DM2 " + R.dmStatus + " (HBA1C " + fmt(R.a1c, 1) + "%" + (mai(r.lab.data) ? " EM " + mai(r.lab.data) : "") + "; META < " + fmt(R.meta, 1).replace(/^(\d+)$/, "$1,0") + "%)."); }
+    else if (dm && R.a1c === null) R.alertas.push("HbA1c não preenchida: sem ela não há a linha de DM2 compensado ou descompensado.");
+    R.tfg = tfgCkd(it.cr, r.idade, e.sexo); if (R.tfg !== null) R.lab.push("TFGE (CKD-EPI 2021): " + fmt(R.tfg) + " ML/MIN/1,73 M²");
+    R.mets = metsVf({ sexo: e.sexo, idade: r.idade, glicemia: it.glicemia, tg: it.tg, hdl: it.hdl, peso: r.peso, altura: r.altura, cintura: r.cintura });
+    // Conduta gerada pelos campos
+    var L = R.linhas, cat = RISCO_RT[mai(r.risco)] ? mai(r.risco) : null;
+    if (encOft) L.push({ id: "oftalmo", o: 12, t: "ENCAMINHO PARA AVALIAÇÃO OFTALMOLÓGICA, COM SOLICITAÇÃO DE FUNDOSCOPIA PARA RASTREAMENTO E MONITORAMENTO DE POSSÍVEIS COMPLICAÇÕES MICROVASCULARES." });
+    var dieta = ["HIPOSSÓDICO (INGESTÃO DE SÓDIO < 5G/DIA DE SAL)"]; if (R.imc === null || R.imc >= 25) dieta.push("HIPOCALÓRICO"); if (dm) dieta.push("HIPOGLICÍDICO");
+    L.push({ id: "dieta", o: 22, t: "ORIENTO MANUTENÇÃO DE PLANO ALIMENTAR SAUDÁVEL, " + eLista(dieta) + ", COM REDUÇÃO DE AÇÚCARES SIMPLES, BEBIDAS ADOÇADAS E ALIMENTOS ULTRAPROCESSADOS." });
+    if (R.imc !== null && R.imc >= 25) L.push({ id: "peso", o: 28, t: "ORIENTO PERDA PONDERAL GRADUAL E SUSTENTÁVEL, VISANDO REDUÇÃO DO RISCO CARDIOVASCULAR E MELHORA DO CONTROLE METABÓLICO." });
+    if (dm) L.push({ id: "hba1c", o: 32, t: "ORIENTO REALIZAÇÃO DE HEMOGLOBINA GLICADA (HbA1c) A CADA 3 MESES, OU CONFORME NECESSIDADE CLÍNICA." });
+    if (dm) L.push({ id: "pes", o: 36, t: "ORIENTO SOBRE O CUIDADO DOS PÉS, PREVENÇÃO DE LESÕES, ÚLCERAS E OUTRAS COMPLICAÇÕES RELACIONADAS AO DIABETES." });
+    if (cat) L.push({ id: "risco", o: 40, t: "RISCO CARDIOVASCULAR CLASSIFICADO COMO " + cat + " PELO ESCORE PREVENT (SBC 2025), COM BASE NOS EXAMES APRESENTADOS PELO PACIENTE." });
+    else R.alertas.push("Risco cardiovascular não informado: use a calculadora (ou marque a categoria) para definir o retorno e a meta de LDL. Sem categoria, a meta de LDL fica em < 100 mg/dL.");
+    if (R.mets !== null) L.push({ id: "mets", o: 42, t: "METS-VF (METABOLIC SCORE FOR VISCERAL FAT): " + fmt(R.mets, 2) + "." });
+    L.push({ id: "pti_pa", o: 110, t: "PRESSÃO ARTERIAL: PAS < 130 MMHG E PAD < 80 MMHG" });
+    if (dm) L.push({ id: "pti_hba1c", o: 120, t: "HEMOGLOBINA GLICADA (HbA1c): " + (R.meta === null ? "EVITAR SINTOMAS DE HIPERGLICEMIA OU HIPOGLICEMIA" : "< " + fmt(R.meta, 1).replace(/^(\d+)$/, "$1,0") + "%") });
+    L.push({ id: "pti_ldl", o: 130, t: "LDL-COLESTEROL: < " + (cat ? RISCO_RT[cat].ldl : 100) + " MG/DL" });
+    L.push({ id: "pti_ct", o: 140, t: "COLESTEROL TOTAL: < 190 MG/DL" });
+    L.push({ id: "pti_tg", o: 150, t: "TRIGLICERÍDEOS: < 150 MG/DL" });
+    if (cat) { var ms = RISCO_RT[cat].meses; L.push({ id: "retorno", o: 300, t: "RETORNO EM " + ms + (ms === 1 ? " MÊS" : " MESES") + " CONSULTA MÉDICA CONFORME PROTOCOLO INSTITUCIONAL E ESTRATIFICAÇÃO DE RISCO." }); }
+    if (R.farm.length) L.push({ id: "farm", o: 310, t: "ENCAMINHO PARA AGENDAMENTO DE CONSULTA COM A FARMACÊUTICA DA UNIDADE." });
+    var idoso = idade !== null && idade >= 60, enf = [dm ? "CUIDADOS DOS PÉS" : "", idoso ? "REALIZAÇÃO DE AMPI" : ""].filter(Boolean);
+    if (enf.length) L.push({ id: "enf", o: 330, t: "ENCAMINHO PARA AGENDAMENTO DE CONSULTA DE ENFERMAGEM PARA " + enf.join(" E ") + "." });
+    return R;
+  }
+  // Textos das guias de encaminhamento, montados com o que já foi preenchido. "ativos" diz quais foram mantidos na conduta.
+  function encaminhamentos(e, ativos) {
+    e = e || {}; ativos = ativos || {}; var r = e.rt || {}, R = rotina(e), it = (r.lab && r.lab.itens) || {}, fe = e.sexo === "f", idade = num(r.idade), out = [];
+    var q = []; if (R.has) q.push(fe ? "HIPERTENSA" : "HIPERTENSO"); if (R.dm) q.push(R.dmStatus ? "COM DM2 " + R.dmStatus : fe ? "DIABÉTICA (DM2)" : "DIABÉTICO (DM2)");
+    var quadro = "PACIENTE" + (q.length ? " " + q.join(" E ") : "") + (idade !== null ? (q.length ? ", " : " DE ") + fmt(idade) + " ANOS" : "") + ".";
+    var a1c = R.a1c !== null ? "HBA1C " + fmt(R.a1c, 1) + "%" + (mai(r.lab.data) ? " (" + mai(r.lab.data) + ")" : "") + (R.meta !== null ? ", META < " + fmt(R.meta, 1).replace(/^(\d+)$/, "$1,0") + "%" : "") + "." : "";
+    if (ativos.oftalmo) out.push({ id: "oftalmo", titulo: "Oftalmologia", texto: [quadro, a1c, r.oftalmo === "SIM" && dataLer(r.oftalmoData) !== null ? "ÚLTIMA AVALIAÇÃO OFTALMOLÓGICA EM " + limpo(r.oftalmoData) + "." : r.oftalmo === "NAO" ? "AVALIAÇÃO OFTALMOLÓGICA AINDA NÃO REALIZADA." : "", "SOLICITO AVALIAÇÃO DE ROTINA, COM FUNDOSCOPIA, PARA RASTREAMENTO E MONITORAMENTO DE POSSÍVEIS COMPLICAÇÕES MICROVASCULARES."].filter(Boolean).join("\n") });
+    if (ativos.nutri) {
+      var ldl = num(it.ldl), tg = num(it.tg), c = num(r.cintura), cat = RISCO_RT[mai(r.risco)], metaLdl = cat ? cat.ldl : 100, d = [], m = [];
+      if (R.imc !== null) d.push("IMC " + fmt(R.imc, 1) + " KG/M²"); if (c !== null) d.push("CIRCUNFERÊNCIA ABDOMINAL " + fmt(c, 1) + " CM"); if (R.a1c !== null) d.push("HBA1C " + fmt(R.a1c, 1) + "%"); if (ldl !== null) d.push("LDL " + fmt(ldl) + " MG/DL"); if (tg !== null) d.push("TRIGLICERÍDEOS " + fmt(tg) + " MG/DL");
+      if (R.imc !== null && R.imc >= 30) m.push("OBESIDADE"); else if (R.imc !== null && R.imc >= 25) m.push("SOBREPESO");
+      if (R.dmStatus === "DESCOMPENSADO") m.push("DM2 FORA DA META GLICÊMICA"); else if (R.dm) m.push("DM2");
+      if ((ldl !== null && ldl >= metaLdl) || (tg !== null && tg >= 150)) m.push("DISLIPIDEMIA FORA DA META");
+      if (R.has) m.push("HAS (ORIENTAÇÃO DE DIETA HIPOSSÓDICA)");
+      out.push({ id: "nutri", titulo: "Nutricionista", texto: [quadro, d.length ? d.join(" | ") + "." : "", "SOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL" + (m.length ? " POR " + eLista(m) : "") + "."].filter(Boolean).join("\n") });
+    }
+    if (ativos.enf) {
+      var pes = R.dm, ampi = idade !== null && idade >= 60, o = [pes ? "AVALIAÇÃO E CUIDADO DOS PÉS, COM PREVENÇÃO DE LESÕES, ÚLCERAS E OUTRAS COMPLICAÇÕES RELACIONADAS AO DIABETES" : "", ampi ? "REALIZAÇÃO DE AMPI (" + fmt(idade) + " ANOS)" : ""].filter(Boolean);
+      if (o.length) out.push({ id: "enf", titulo: "Enfermagem" + (pes && ampi ? " (pés e AMPI)" : pes ? " (pés)" : " (AMPI)"), texto: [quadro, "SOLICITO CONSULTA DE ENFERMAGEM PARA " + o.join(" E ") + "."].join("\n") });
+    }
+    if (ativos.farm && R.farm.length) {
+      var ms = (e.meds || []).map(medTexto).filter(Boolean), mot = { poli: "POLIFARMÁCIA", duv: "DÚVIDAS QUANTO AO USO DAS MEDICAÇÕES", dif: "DIFICULDADE NO USO DAS MEDICAÇÕES" };
+      out.push({ id: "farm", titulo: "Farmacêutica", texto: [quadro, ms.length ? "EM USO DE " + ms.length + (ms.length === 1 ? " MEDICAÇÃO: " : " MEDICAÇÕES: ") + ms.join("; ") + "." : "", "SOLICITO CONSULTA FARMACÊUTICA POR " + eLista(R.farm.map(function (k) { return mot[k]; })) + ", PARA REFORÇO DAS ORIENTAÇÕES SOBRE ARMAZENAMENTO, MANUSEIO, HORÁRIOS DE ADMINISTRAÇÃO, ADESÃO E VALIDADE DOS MEDICAMENTOS."].filter(Boolean).join("\n") });
+    }
+    return out;
+  }
+  // Monta os blocos finais da rotina a partir das linhas já ordenadas: conduta, #PTI#, fecho e #AGENDAMENTOS#.
+  function secoesRotina(linhas) {
+    var t = function (l) { return mai(l.t); }, de = function (a, b) { return ordenar(linhas).filter(function (l) { var o = typeof l.o === "number" ? l.o : 96; return o >= a && o < b && t(l); }); };
+    var pti = de(100, 200).map(function (l, i, arr) { return "- " + t(l).replace(/[.;]+$/, "") + (i === arr.length - 1 ? "." : ";"); }), ag = de(300, 1e9).map(function (l) { return "- " + t(l); }), B = [];
+    if (pti.length) B.push(["#PTI#"].concat(pti)); if (de(200, 300).length) B.push(de(200, 300).map(t)); if (ag.length) B.push(["#AGENDAMENTOS#"].concat(ag));
+    return { conduta: de(-1e9, 100).map(function (l) { return { t: "- " + t(l) }; }), blocos: B };
+  }
+
   function comObs(v, obs) { var a = mai(v), b = mai(obs); return a && b ? a + " (" + b + ")" : a || b; }
   function gpca(g) { return g ? [["G", g.g], ["P", g.p], ["C", g.c], ["A", g.a]].filter(function (x) { return mai(x[1]) !== ""; }).map(function (x) { return x[0] + mai(x[1]); }).join("") : ""; }
   function prenatal(e) {
     var p = e.pn || {}, L = [], cm = (e.comorb || []).map(mai).filter(Boolean); if (mai(e.comorbOutras)) cm.push(mai(e.comorbOutras));
-    var ms = (e.meds || []).map(function (m) { return [mai(m.nome), mai(m.dose), mai(m.freq)].filter(Boolean).join(", "); }).filter(Boolean);
+    var ms = (e.meds || []).map(medTexto).filter(Boolean);
     if (mai(p.usg)) L.push("1ª USG: " + mai(p.usg));
     if (mai(p.ig)) L.push("IG: " + mai(p.ig) + (p.metodo ? " " + mai(p.metodo) : ""));
     if (mai(p.dum)) L.push("DUM: " + mai(p.dum));
@@ -765,7 +953,7 @@ var Evolucao = (function () {
     var pnL = e.pn ? prenatal(e) : null; if (pnL && pnL.length) B.push(pnL);
     var ant = [], cm = (e.comorb || []).map(mai).filter(Boolean); if (mai(e.comorbOutras)) cm.push(mai(e.comorbOutras));
     if (cm.length) ant.push("ANTECEDENTES PATOLÓGICOS: " + ponto(cm.join(", "))); else if (e.comorbNega) ant.push("ANTECEDENTES PATOLÓGICOS: NEGA.");
-    var ms = (e.meds || []).map(function (m) { return [mai(m.nome), mai(m.dose), mai(m.freq)].filter(Boolean).join(", "); }).filter(Boolean);
+    var ms = (e.meds || []).map(medTexto).filter(Boolean);
     if (ms.length) { ant.push("MEDICAÇÕES DE USO CONTÍNUO:"); ms.forEach(function (m) { ant.push(m); }); } else if (e.medsNega) ant.push("MEDICAÇÕES DE USO CONTÍNUO: NEGA.");
     if (mai(e.alergia)) ant.push("ALERGIA: " + ponto(mai(e.alergia))); else if (e.alergiaNega) ant.push("ALERGIA: NEGA.");
     if (sexo !== "m") { var go = gineco(e.go); if (go.length) { ant.push("ANTECEDENTES GINECO-OBSTÉTRICOS:"); go.forEach(function (x) { ant.push(x); }); } }
@@ -781,10 +969,12 @@ var Evolucao = (function () {
     if (num(h.agua) !== null) hb.push("INGESTA HÍDRICA: " + fmt(num(h.agua)) + " L/DIA.");
     if (hb.length) B.push(hb);
 
+    (e.antesExame || []).forEach(function (b) { if (b && b.length) B.push(b); });
     var ex = paragrafos(e.exame); if (mai(e.exameOutros)) String(e.exameOutros).split(/\n+/).map(mai).filter(Boolean).forEach(function (t) { ex.push(t); });
     if (ex.length) B.push([mai(e.tituloExame) || "EXAME FÍSICO:"].concat(ex));
 
     var exL = e.pn ? examesPrenatal(e.pnExames, e.pnUsgs) : []; if (exL.length) B.push(exL);
+    (e.aposExame || []).forEach(function (b) { if (b && b.length) B.push(b); });
     (e.calculadoras || []).forEach(function (c) { var l = String(c).split(/\n+/).map(mai).filter(Boolean); if (l.length) B.push(l); });
 
     if (mai(e.hd)) B.push(["HIPÓTESES DIAGNÓSTICAS:"].concat(String(e.hd).split(/\n+/).map(mai).filter(Boolean)));
@@ -792,6 +982,7 @@ var Evolucao = (function () {
     var cd = paragrafos(e.conduta); (e.condutaAuto || []).map(mai).filter(Boolean).forEach(function (t) { cd.push(t); }); if (mai(e.condutaLivre)) String(e.condutaLivre).split(/\n+/).map(mai).filter(Boolean).forEach(function (t) { cd.push(t); });
     if (mai(e.retornoAuto)) cd.push(mai(e.retornoAuto));
     if (cd.length) B.push([mai(e.tituloConduta) || "CONDUTA:"].concat(cd));
+    (e.aposConduta || []).forEach(function (b) { if (b && b.length) B.push(b); });
     var rt = paragrafos(e.retorno); if (rt.length) B.push(["RETORNO:"].concat(rt));
     if (e.grupo && e.grupo.faixa) B.push(["GRUPOS EDUCATIVOS:", "• " + mai(e.grupo.faixa) + ":"].concat((e.grupo.linhas || []).map(function (t) { return mai(flex(t, sexo)); })));
 
@@ -800,7 +991,7 @@ var Evolucao = (function () {
 
   function buscar(q) { var s = limpo(q).toLowerCase(); if (!s) return []; return REMUME.filter(function (n) { return n.toLowerCase().indexOf(s) !== -1; }); }
 
-  return { FONTES: FONTES, REMUME: REMUME, COMORBIDADES: COMORBIDADES, MODELOS: MODELOS, flex: flex, num: num, invalido: invalido, fmt: fmt, cargaTabagica: cargaTabagica, tabagismo: tabagismo, atividade: atividade, gineco: gineco, paragrafos: paragrafos, sulfatoFase: sulfatoFase, suplementos: suplementos, aleitamento: aleitamento, prenatal: prenatal, faltamPrenatal: faltamPrenatal, EX: EX, EXAMES_PN: EXAMES_PN, examesPrenatal: examesPrenatal, faltamExames: faltamExames, dataLer: dataLer, datarPrenatal: datarPrenatal, pesoPrenatal: pesoPrenatal, suplGestante: suplGestante, ordenar: ordenar, igDias: igDias, retornoPrenatal: retornoPrenatal, vacinasPrenatal: vacinasPrenatal, condutaPrenatal: condutaPrenatal, montar: montar, buscar: buscar };
+  return { FONTES: FONTES, REMUME: REMUME, COMORBIDADES: COMORBIDADES, MODELOS: MODELOS, flex: flex, num: num, invalido: invalido, fmt: fmt, cargaTabagica: cargaTabagica, tabagismo: tabagismo, atividade: atividade, gineco: gineco, paragrafos: paragrafos, sulfatoFase: sulfatoFase, suplementos: suplementos, aleitamento: aleitamento, prenatal: prenatal, faltamPrenatal: faltamPrenatal, EX: EX, EXAMES_PN: EXAMES_PN, examesPrenatal: examesPrenatal, faltamExames: faltamExames, medCurta: medCurta, medTexto: medTexto, esquema: esquema, LAB: LAB, RISCO_RT: RISCO_RT, tfgCkd: tfgCkd, metsVf: metsVf, rotina: rotina, secoesRotina: secoesRotina, encaminhamentos: encaminhamentos, PERFIS_A1C: PERFIS_A1C, dataLer: dataLer, datarPrenatal: datarPrenatal, pesoPrenatal: pesoPrenatal, suplGestante: suplGestante, ordenar: ordenar, igDias: igDias, retornoPrenatal: retornoPrenatal, vacinasPrenatal: vacinasPrenatal, condutaPrenatal: condutaPrenatal, montar: montar, buscar: buscar };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
 </script>
@@ -821,6 +1012,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       return '<div class="exl"><label for="' + cid + '">' + esc(x.n) + '</label><input id="' + cid + '" type="text" placeholder="' + esc(x.ph || "resultado") + '"><div class="sug">' + (x.s || []).map(function (s) { return '<button type="button" class="chip" data-preenche="' + cid + '" data-v="' + esc(s) + '" tabindex="-1">' + esc(s) + "</button>"; }).join("") + "</div></div>";
     }).join("") + "</div>";
   }).join("");
+  $("labs").innerHTML = E.LAB.map(function (l) { return '<div><label for="lab_' + l[0] + '">' + esc(l[1]) + '</label><input id="lab_' + l[0] + '" type="text" inputmode="decimal"' + (l[2] ? ' placeholder="' + esc(l[2]) + '"' : "") + "></div>"; }).join("");
   function usgLinha() { var d = document.createElement("div"); d.className = "usg"; d.innerHTML = '<input type="text" list="usg_tipos" placeholder="tipo" aria-label="Tipo de USG"><input type="text" placeholder="data" aria-label="Data da USG"><input type="text" placeholder="IG (ex.: 21+2)" aria-label="IG na USG"><input type="text" placeholder="laudo resumido" aria-label="Laudo"><button type="button" class="chip" data-remove-usg tabindex="-1" aria-label="Remover USG">×</button>'; $("usgs").appendChild(d); return d; }
   function linhaHtml(l, i) { var t = E.flex(typeof l === "string" ? l : l.t, est.sexo); return '<div class="lin" data-i="' + i + '"' + (l.p ? ' data-p="' + l.p + '"' : "") + (l.x ? ' data-x="' + l.x + '"' : "") + (typeof l.o === "number" ? ' data-o="' + l.o + '"' : "") + '><input type="checkbox" tabindex="-1" aria-label="Incluir linha"' + (l.on ? " checked" : "") + '><textarea rows="' + Math.max(1, Math.ceil(t.length / 62)) + '" tabindex="-1" spellcheck="false">' + esc(t) + "</textarea></div>"; }
   function montarLinhas(id, arr) { $(id).innerHTML = (arr || []).map(linhaHtml).join(""); }
@@ -862,6 +1054,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       tituloConduta: m.tituloConduta, conduta: lerLinhas("conduta"), condutaLivre: v("conduta_livre"), retorno: lerLinhas("retorno"),
       grupo: est.grupo === null ? null : m.grupos[est.grupo],
       calculadoras: est.calc.map(function (c) { return c.texto; }),
+      rt: m.rotina ? { hoje: v("rt_data"), idade: v("rt_idade"), pas: v("rt_pas"), pad: v("rt_pad"), peso: v("rt_peso"), altura: v("rt_altura"), cintura: v("rt_cintura"), oftalmo: est.rt_oftalmo, oftalmoData: v("rt_oft_data"), risco: est.rt_risco, perfil: est.rt_perfil, farm: { poli: $("rt_f_poli").checked, duv: $("rt_f_duv").checked, dif: $("rt_f_dif").checked }, lab: { data: v("lab_data"), itens: E.LAB.reduce(function (o, l) { o[l[0]] = v("lab_" + l[0]); return o; }, {}) } } : null,
       pnExames: m.prenatal ? [1, 2, 3].reduce(function (o, t) { o[t] = { data: v("ex_" + t + "_data"), itens: E.EXAMES_PN[t].reduce(function (a, id) { a[id] = v("ex_" + t + "_" + id); return a; }, {}) }; return o; }, {}) : null,
       pnUsgs: m.prenatal ? Array.prototype.map.call($("usgs").querySelectorAll(".usg"), function (d) { var i = d.querySelectorAll("input"); return { tipo: i[0].value, data: i[1].value, ig: i[2].value, laudo: i[3].value }; }) : null,
       pn: m.prenatal ? { usg: [v("pn_usg_data").trim(), v("pn_usg_ig").trim() ? "IG " + v("pn_usg_ig").trim() + (/^\d{1,2}\+\d$/.test(v("pn_usg_ig").trim()) ? "s" : "") : ""].filter(Boolean).join(" - "), ig: v("pn_ig"), metodo: est.pn_metodo || est.pn_metodo_auto, dum: v("pn_dum"), dpp: v("pn_dpp"),
@@ -889,11 +1082,22 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     document.querySelector('[data-nega="meds"]').setAttribute("aria-pressed", String(est.medsNega));
     document.querySelector('[data-nega="alergia"]').setAttribute("aria-pressed", String(est.alergiaNega));
     $("sedentario").setAttribute("aria-pressed", String(est.sedentario));
+    var atv = listaAtiv().map(function (x) { return x.toLowerCase(); }); document.querySelectorAll('[data-preenche="atividade"]').forEach(function (c) { c.setAttribute("aria-pressed", String(atv.indexOf(c.dataset.v.toLowerCase()) !== -1)); });
     $("sedentario").textContent = est.sexo === "f" ? "Sedentária" : "Sedentário";
     $("bloco_go").hidden = est.sexo === "m";
     $("bloco_tab").hidden = est.tab !== "atual" && est.tab !== "ex"; $("campo_parou").hidden = est.tab !== "ex";
     var ct = E.cargaTabagica($("cig").value, $("anos_tab").value); $("carga").textContent = ct === null ? "—" : E.fmt(ct);
     var e = estado(), pre = !!E.MODELOS[est.modelo].prenatal, falta = pre ? E.faltamPrenatal(e) : [];
+    var rot = !!E.MODELOS[est.modelo].rotina, rr = rot ? E.rotina(e) : null;
+    $("bloco_rt").hidden = !rot; $("bloco_lab").hidden = !rot;
+    if (rot) {
+      ["rt_idade", "rt_pas", "rt_pad", "rt_peso", "rt_altura", "rt_cintura"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(E.invalido($(id).value))); });
+      ["rt_data", "rt_oft_data", "lab_data"].forEach(function (id) { $(id).setAttribute("aria-invalid", String($(id).value.trim() !== "" && E.dataLer($(id).value) === null)); });
+      $("rt_imc").textContent = rr.imc === null ? "—" : E.fmt(rr.imc, 1) + " kg/m²"; $("rt_mets").textContent = rr.mets === null ? "—" : E.fmt(rr.mets, 2);
+      $("rt_faltam").innerHTML = rr.faltam.length ? '<div class="aviso">Ainda sem registro' + (rr.has || rr.dm ? " (obrigatório no hipertenso e no diabético)" : "") + ": " + esc(rr.faltam.join("; ")) + ".</div>" : "";
+      $("rt_alertas").innerHTML = (!rr.has && !rr.dm ? ['Marque HAS ou DM2 em "Antecedentes" para ajustar as orientações e as metas.'] : []).concat(rr.alertas).map(function (t) { return '<div class="aviso">' + esc(t) + "</div>"; }).join("");
+      e.antesExame = [rr.sv]; e.aposExame = [rr.lab];
+    }
     $("bloco_pn").hidden = !pre; $("bloco_ex").hidden = !pre; $("bloco_aleit").hidden = !E.MODELOS[est.modelo].aleitamento;
     $("ia_campos").hidden = est.ia !== "INICIADA";
     document.querySelectorAll("[data-multi] [data-m]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!est.multi[b.parentNode.dataset.multi + "|" + b.dataset.m])); });
@@ -902,7 +1106,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     $("sup_aviso").innerHTML = fs ? '<div class="aviso">Criança com ' + est.meses + " meses pela calculadora. " + esc(fs.texto) + " Esquema para lactente a termo e com peso adequado [F]; prematuro ou baixo peso ao nascer segue esquema próprio.</div>" : "";
     $("ia_aviso").innerHTML = E.MODELOS[est.modelo].aleitamento && typeof est.meses === "number" && est.meses >= 6 && !est.ia ? '<div class="aviso">Criança com ' + est.meses + " meses pela calculadora: registrar a introdução alimentar.</div>" : "";
     $("ex_faltam").innerHTML = pre ? E.faltamExames(e.pnExames, E.igDias($("pn_ig").value)).map(function (x) { return '<div class="aviso">Exames do ' + x.tri + "º trimestre ainda sem registro: " + esc(x.exames.join("; ")) + ".</div>"; }).join("") : "";
-    var au = pre ? E.condutaPrenatal(e) : { linhas: E.suplementos(e.supl).conduta, alertas: [], vacinas: [] }, autos = au.linhas.concat(au.retorno ? [au.retorno] : []);
+    var au = pre ? E.condutaPrenatal(e) : rot ? { linhas: rr.linhas, alertas: [], vacinas: [] } : { linhas: E.suplementos(e.supl).conduta, alertas: [], vacinas: [] }, autos = au.linhas.concat(au.retorno ? [au.retorno] : []);
     autos = E.ordenar(autos);
     e.condutaAuto = au.linhas.filter(function (l) { return !est.autoOff[l.id]; }).map(function (l) { return l.t; });
     e.retornoAuto = au.retorno && !est.autoOff.retorno ? au.retorno.t : "";
@@ -911,10 +1115,16 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       e.condutaAuto = []; e.retornoAuto = ""; e.condutaLivre = "";
       if (dt.aviso) au.alertas.unshift(dt.aviso);
     }
+    if (rot) { // rotina: conduta, #PTI#, fecho e #AGENDAMENTOS# numa só lista ordenada
+      var sr = E.secoesRotina(e.conduta.concat(autos.filter(function (l) { return !est.autoOff[l.id]; }), String(e.condutaLivre || "").split(/\n+/).filter(function (t) { return t.trim(); }).map(function (t) { return { t: t }; })));
+      var on = function (id) { return rr.linhas.some(function (l) { return l.id === id; }) && !est.autoOff[id]; };
+      var encs = E.encaminhamentos(e, { oftalmo: on("oftalmo"), enf: on("enf"), farm: on("farm"), nutri: e.conduta.some(function (l) { return /NUTRICIONISTA/i.test(l.t); }) });
+      e.conduta = sr.conduta; e.aposConduta = sr.blocos; e.condutaAuto = []; e.retornoAuto = ""; e.condutaLivre = "";
+    }
     $("pn_alertas").innerHTML = au.alertas.map(function (t) { return '<div class="aviso' + (/^(4[01] semanas|Sífilis)/.test(t) ? " alerta" : "") + '">' + esc(t) + "</div>"; }).join("");
     $("pn_vacinas_ig").hidden = !au.vacinas.length; $("pn_vac_lista").innerHTML = au.vacinas.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
     $("bloco_auto").hidden = !autos.length;
-    $("auto").innerHTML = autos.map(function (l) { return '<label class="auto' + (est.autoOff[l.id] ? "" : " on") + '"><input type="checkbox" data-auto="' + l.id + '" tabindex="-1"' + (est.autoOff[l.id] ? "" : " checked") + "><span>" + esc(l.t) + (l.id === "retorno" ? ' <small>consultas: ' + esc(au.regra) + "</small>" : "") + "</span></label>"; }).join("");
+    $("auto").innerHTML = autos.map(function (l) { return '<label class="auto' + (est.autoOff[l.id] ? "" : " on") + '"><input type="checkbox" data-auto="' + l.id + '" tabindex="-1"' + (est.autoOff[l.id] ? "" : " checked") + "><span>" + esc(l.t) + (l.id === "retorno" && au.regra ? ' <small>consultas: ' + esc(au.regra) + "</small>" : "") + "</span></label>"; }).join("");
     $("pn_obesa").setAttribute("aria-pressed", String(!!est.pn_obesa)); $("pn_perda").setAttribute("aria-pressed", String(!!est.pn_perda));
     document.querySelectorAll("#bloco_pn .sif").forEach(function (d) { d.hidden = est.pn_sifilis !== "EM TRATAMENTO"; });
     $("pn_faltam").innerHTML = pre ? (falta.length ? '<div class="aviso">Ainda sem registro: ' + esc(falta.join("; ")) + ".</div>" : '<div class="aviso">Todos os itens obrigatórios do pré-natal foram preenchidos.</div>') : "";
@@ -923,11 +1133,14 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     $("calc_quadro").hidden = !est.calcAberta; $("calc_fechar").hidden = !est.calcAberta;
     document.querySelectorAll(".lin").forEach(function (d) { d.classList.toggle("on", d.firstChild.checked); });
     if (document.activeElement !== $("texto")) $("texto").value = E.montar(e);
+    // Encaminhamentos: as caixas só são refeitas quando o texto gerado muda (preserva a edição feita à mão).
+    var le = rot ? encs : [], sig = JSON.stringify(le); $("bloco_enc").hidden = !le.length;
+    if (sig !== encSig) { encSig = sig; $("encs").innerHTML = le.map(function (x) { return '<div class="enc"><h3>' + esc(x.titulo) + '</h3><textarea class="enc_t" id="enc_' + x.id + '" rows="' + (x.texto.split("\n").length + 2) + '" spellcheck="false">' + esc(x.texto) + '</textarea><p style="margin-top:8px"><button type="button" class="botao claro" data-enc="' + x.id + '" tabindex="-1">Copiar encaminhamento</button> <span class="fonte" role="status"></span></p></div>'; }).join(""); }
     $("copiado").textContent = "";
   }
 
   $("form").addEventListener("input", function (ev) {
-    var t = ev.target; if (t.id === "texto") return;
+    var t = ev.target; if (t.id === "texto" || (t.classList && t.classList.contains("enc_t"))) return;
     if (t.dataset && t.dataset.auto) est.autoOff[t.dataset.auto] = !t.checked;
     if (t.tagName === "TEXTAREA" && t.parentNode.classList.contains("lin")) t.parentNode.firstChild.checked = true;
     // Frases alternativas (mesmo data-x): marcar uma desmarca a outra.
@@ -953,7 +1166,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     else if (b.dataset.nega === "comorb") { est.comorbNega = !est.comorbNega; if (est.comorbNega) { est.comorb = {}; $("comorb_outras").value = ""; } }
     else if (b.dataset.nega === "meds") { est.medsNega = !est.medsNega; if (est.medsNega) { $("meds").innerHTML = ""; medLinha(); } }
     else if (b.dataset.nega === "alergia") { est.alergiaNega = !est.alergiaNega; if (est.alergiaNega) $("alergia").value = ""; }
-    else if (b.dataset.preenche) { $(b.dataset.preenche).value = b.dataset.v; if (b.dataset.preenche === "atividade") est.sedentario = false; }
+    else if (b.dataset.preenche === "atividade") { // mais de uma atividade: cada clique acrescenta ou tira da lista
+      var la = listaAtiv(), ia = la.map(function (x) { return x.toLowerCase(); }).indexOf(b.dataset.v.toLowerCase());
+      if (ia === -1) la.push(la.length ? b.dataset.v.toLowerCase() : b.dataset.v); else la.splice(ia, 1);
+      $("atividade").value = la.length > 1 ? la.slice(0, -1).join(", ") + " e " + la[la.length - 1] : la.join(""); if (la.length) est.sedentario = false;
+    }
+    else if (b.dataset.preenche) { $(b.dataset.preenche).value = b.dataset.v; }
     else if (b.id === "sedentario") { est.sedentario = !est.sedentario; if (est.sedentario) { $("atividade").value = ""; $("freq").value = ""; est.intensidade = null; } }
     else if (b.id === "add_med") { medLinha().querySelector("input").focus(); }
     else if (b.dataset.remove !== undefined) { b.parentNode.remove(); if (!$("meds").children.length) medLinha(); }
@@ -971,7 +1189,15 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     desenhar();
   });
   function fecharCalc() { est.calcAberta = null; $("calc_quadro").removeAttribute("src"); }
-  function abrirCalc(id) { est.calcAberta = id; $("calc_quadro").src = "../" + id + "/index.html#evolucao" + (est.sexo ? ";sexo=" + est.sexo : ""); }
+  function abrirCalc(id) {
+    var q = [], add = function (k, val) { var t = String(val === null || val === undefined ? "" : val).trim(); if (/^\d{1,4}([.,]\d{1,2})?$/.test(t)) q.push(k + "=" + t); };
+    if (E.MODELOS[est.modelo].rotina) { // sinais vitais e exames já digitados seguem para a calculadora
+      var e = estado(), r = e.rt, it = r.lab.itens, rr = E.rotina(e), dm = rr.dm;
+      if (id === "risco-cardiovascular") { add("idade", r.idade); add("pas", r.pas); add("pad", r.pad); add("col", it.ct); add("hdl", it.hdl); add("ldl", it.ldl); add("peso", r.peso); add("altura", r.altura); add("cintura", r.cintura); if (rr.tfg !== null) add("tfg", String(Math.round(rr.tfg))); if (dm) q.push("dm=1"); if (est.tab === "atual") q.push("fuma=1"); }
+      if (id === "funcao-renal") { add("cr", it.cr); add("idade", r.idade); }
+    }
+    est.calcAberta = id; $("calc_quadro").src = "../" + id + "/index.html#evolucao" + (est.sexo ? ";sexo=" + est.sexo : "") + (q.length ? ";" + q.join(";") : "");
+  }
   var CALC_MODELO = { puericultura: "puericultura" }; // no pré-natal, IG, DPP e peso são calculados no próprio bloco de dados
   // Ao escolher o modelo, abre a calculadora correspondente (se ainda não foi inserida); nos demais modelos, fecha.
   function abrirDoModelo() { var id = CALC_MODELO[est.modelo]; if (id && !est.calc.some(function (c) { return c.id === id; })) abrirCalc(id); else fecharCalc(); }
@@ -989,8 +1215,17 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     if (d.campos && d.ferramenta === "pre-natal" && (d.campos.metodo === "USG" || d.campos.metodo === "DUM") && !est.pn_metodo) est.pn_metodo = d.campos.metodo;
     if (d.campos && d.ferramenta === "pre-natal") { if (typeof d.campos.imc === "number" && d.campos.imc >= 30) est.pn_obesa = true; est.pn_ganho = typeof d.campos.ganho === "number" ? d.campos.ganho : null; }
     if (d.campos && d.ferramenta === "puericultura" && typeof d.campos.meses === "number") est.meses = d.campos.meses;
+    if (d.campos && d.ferramenta === "risco-cardiovascular") { var ct = { baixo: "BAIXO", intermediario: "INTERMEDIÁRIO", alto: "ALTO", muitoalto: "MUITO ALTO" }[d.campos.cat]; if (ct) est.rt_risco = ct; }
     fecharCalc(); desenhar();
     $("calc_inseridos").scrollIntoView({ block: "center" });
+  });
+  function listaAtiv() { return $("atividade").value.split(/\s*,\s*|\s+e\s+/i).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var encSig = "";
+  $("encs").addEventListener("click", function (ev) {
+    var bt = ev.target.closest && ev.target.closest("[data-enc]"); if (!bt) return;
+    var t = $("enc_" + bt.dataset.enc), st = bt.parentNode.querySelector("span"), feito = function () { st.textContent = "Encaminhamento copiado."; };
+    var reserva = function () { t.focus(); t.select(); var okc = false; try { okc = document.execCommand("copy"); } catch (x) {} if (okc) feito(); else st.textContent = "Selecione o texto e copie manualmente."; t.blur(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
   });
   $("copiar").addEventListener("click", function () {
     var t = $("texto"); if (!t.value) { $("copiado").textContent = "Nada para copiar."; return; }
@@ -998,7 +1233,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     var reserva = function () { t.focus(); t.select(); var okc = false; try { okc = document.execCommand("copy"); } catch (x) {} if (okc) feito(); else $("copiado").textContent = "Selecione o texto e copie manualmente."; t.blur(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
   });
-  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); aplicarModelo(); desenhar(); }
+  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, rt_oftalmo: null, rt_risco: null, rt_perfil: "adulto", pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); $("rt_data").value = $("pn_data").value; aplicarModelo(); desenhar(); }
   $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); iniciar(); });
   $("form").addEventListener("submit", function (ev) { ev.preventDefault(); });
   iniciar();
