@@ -169,12 +169,18 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
 
   <section class="cartao" id="bloco_pn" hidden>
     <h2>Dados do pré-natal</h2>
-    <p class="dica">Itens conferidos pela comissão de prontuários. A calculadora de pré-natal, mais abaixo, preenche IG, DUM, DPP e 1ª USG ao inserir o resultado.</p>
+    <p class="dica">Itens conferidos pela comissão de prontuários. Com a 1ª USG (data e IG no exame) ou a DUM, a IG de hoje e a DPP são calculadas aqui; o que você digitar por cima prevalece.</p>
     <div class="campos">
-      <div><label for="pn_usg">1ª USG</label><input id="pn_usg" type="text" placeholder="data - IG (ex.: 24/11/2026 - IG 21+2s)"></div>
-      <div><label for="pn_ig">IG atual</label><input id="pn_ig" type="text" placeholder="ex.: 23+4"><div class="seg" data-grupo="pn_metodo" style="margin-top:6px"><button type="button" class="chip" data-v="USG" tabindex="-1">USG</button><button type="button" class="chip" data-v="DUM" tabindex="-1">DUM</button></div></div>
+      <div><label for="pn_data">Data da consulta</label><input id="pn_data" type="text" placeholder="dd/mm/aaaa"></div>
+      <div><label for="pn_usg_data">1ª USG: data</label><input id="pn_usg_data" type="text" placeholder="dd/mm/aaaa"></div>
+      <div><label for="pn_usg_ig">1ª USG: IG no exame</label><input id="pn_usg_ig" type="text" placeholder="semanas+dias (ex.: 21+2)"></div>
+      <div><label for="pn_ig">IG hoje <span class="fonte">(calculada)</span></label><input id="pn_ig" type="text" placeholder="ex.: 23+4"><div class="seg" data-grupo="pn_metodo" style="margin-top:6px"><button type="button" class="chip" data-v="USG" tabindex="-1">USG</button><button type="button" class="chip" data-v="DUM" tabindex="-1">DUM</button></div></div>
       <div><label for="pn_dum">DUM</label><input id="pn_dum" type="text" placeholder="dd/mm/aaaa"></div>
-      <div><label for="pn_dpp">DPP</label><input id="pn_dpp" type="text" placeholder="dd/mm/aaaa"></div>
+      <div><label for="pn_dpp">DPP <span class="fonte">(calculada)</span></label><input id="pn_dpp" type="text" placeholder="dd/mm/aaaa"></div>
+      <div><label for="pn_altura">Altura (cm)</label><input id="pn_altura" type="text" inputmode="decimal"></div>
+      <div><label for="pn_peso_pre">Peso pré-gestacional (kg)</label><input id="pn_peso_pre" type="text" inputmode="decimal"></div>
+      <div><label for="pn_peso">Peso atual (kg)</label><input id="pn_peso" type="text" inputmode="decimal"></div>
+      <div><label>IMC pré-gestacional e ganho</label><div class="res"><div class="r"><span>IMC</span><strong id="pn_imc">—</strong></div><div class="r"><span>Ganho</span><strong id="pn_ganho">—</strong></div></div></div>
       <div><label for="pn_risco_obs">Risco obstétrico</label><div class="seg" data-grupo="pn_risco"><button type="button" class="chip" data-v="RISCO HABITUAL" tabindex="-1">Risco habitual</button><button type="button" class="chip" data-v="ALTO RISCO" tabindex="-1">Alto risco</button></div><input id="pn_risco_obs" type="text" placeholder="motivo, se houver" style="margin-top:6px"></div>
       <div><label for="pn_vac_obs">Vacinas</label><div class="seg" data-grupo="pn_vacinas"><button type="button" class="chip" data-v="EM DIA" tabindex="-1">Em dia</button><button type="button" class="chip" data-v="PENDENTES PARA IDADE" tabindex="-1">Pendentes</button></div><input id="pn_vac_obs" type="text" placeholder="observação" style="margin-top:6px"></div>
       <div><label>Sífilis</label><div class="seg" data-grupo="pn_sifilis"><button type="button" class="chip" data-v="NEGA TRATAMENTO" tabindex="-1">Nega tratamento</button><button type="button" class="chip" data-v="EM TRATAMENTO" tabindex="-1">Em tratamento</button></div></div>
@@ -186,8 +192,16 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
       <div><label for="pn_odonto">Consulta odontologia</label><input id="pn_odonto" type="text" placeholder="data e profissional"><div class="sug"><button type="button" class="chip" data-preenche="pn_odonto" data-v="Pendente" tabindex="-1">Pendente</button></div></div>
       <div><label for="pn_nutri">Consulta nutricionista</label><input id="pn_nutri" type="text"><div class="sug"><button type="button" class="chip" data-preenche="pn_nutri" data-v="Não se aplica" tabindex="-1">Não se aplica</button><button type="button" class="chip" data-preenche="pn_nutri" data-v="Pendente" tabindex="-1">Pendente</button></div></div>
       <div><label>Nutrição</label><div class="sug" style="margin-top:0"><button type="button" class="chip" id="pn_obesa" aria-pressed="false" tabindex="-1">Obesidade (IMC ≥ 30)</button><button type="button" class="chip" id="pn_perda" aria-pressed="false" tabindex="-1">Perda de peso excessiva</button></div></div>
-      <div><label for="pn_parceiro">Parceiro</label><input id="pn_parceiro" type="text" placeholder="nome e situação do pré-natal do homem"><div class="sug"><button type="button" class="chip" data-preenche="pn_parceiro" data-v="Pendente pré natal do homem" tabindex="-1">Pendente pré-natal do homem</button></div></div>
+      <div><label for="pn_parceiro">Parceiro</label><input id="pn_parceiro" type="text" placeholder="nome e situação do pré-natal do homem"><div class="sug"><button type="button" class="chip" data-preenche="pn_parceiro" data-v="Pendente pré natal do homem" tabindex="-1">Pendente pré-natal do homem</button><button type="button" class="chip" data-preenche="pn_parceiro" data-v="Pré natal do homem já realizado" tabindex="-1">Pré-natal do homem já realizado</button></div></div>
+      <div><label for="pn_mater">Maternidade de referência</label><input id="pn_mater" type="text" value="Maternidade Interlagos"></div>
+      <div><label>Plano de parto</label><div class="seg" data-grupo="pn_plano"><button type="button" class="chip" data-v="ORIENTADO" tabindex="-1">Orientado</button><button type="button" class="chip" data-v="ENTREGUE" tabindex="-1">Entregue</button><button type="button" class="chip" data-v="PENDENTE" tabindex="-1">Pendente</button></div></div>
+      <div><label for="pn_mac_obs">Método após o parto</label><div class="seg" data-grupo="pn_mac"><button type="button" class="chip" data-v="DIU" tabindex="-1">DIU</button><button type="button" class="chip" data-v="IMPLANTE" tabindex="-1">Implante</button><button type="button" class="chip" data-v="INJETÁVEL TRIMESTRAL" tabindex="-1">Injetável trimestral</button><button type="button" class="chip" data-v="MINIPÍLULA" tabindex="-1">Minipílula</button><button type="button" class="chip" data-v="LAQUEADURA" tabindex="-1">Laqueadura</button><button type="button" class="chip" data-v="PRESERVATIVO" tabindex="-1">Preservativo</button><button type="button" class="chip" data-v="A DEFINIR" tabindex="-1">A definir</button></div><input id="pn_mac_obs" type="text" placeholder="outro método ou observação" style="margin-top:6px"></div>
     </div>
+    <label style="margin-top:16px">Suplementação e medicações da gestação <span class="fonte">(marque o que está em uso; dose editável)</span></label>
+    <div class="supl"><span>Sulfato ferroso</span><div class="seg" data-grupo="pn_s_fe"><button type="button" class="chip" data-v="uso" tabindex="-1">Em uso</button></div><input id="pn_s_fe_dose" type="text" value="40 mg" aria-label="Dose do sulfato ferroso"></div>
+    <div class="supl"><span>Ácido fólico</span><div class="seg" data-grupo="pn_s_fol"><button type="button" class="chip" data-v="uso" tabindex="-1">Em uso</button></div><input id="pn_s_fol_dose" type="text" value="0,2 mg/mL, 40 gotas" aria-label="Dose do ácido fólico"></div>
+    <div class="supl"><span>Cálcio</span><div class="seg" data-grupo="pn_s_ca"><button type="button" class="chip" data-v="uso" tabindex="-1">Em uso</button></div><input id="pn_s_ca_dose" type="text" value="500 mg, 2 cp" aria-label="Dose do cálcio"></div>
+    <div class="supl"><span>Ácido acetilsalicílico</span><div class="seg" data-grupo="pn_s_aas"><button type="button" class="chip" data-v="uso" tabindex="-1">Em uso</button></div><input id="pn_s_aas_dose" type="text" value="100 mg, 1 cp ao dia" aria-label="Dose do ácido acetilsalicílico"></div>
     <div class="avisos" id="pn_faltam"></div>
     <div class="avisos" id="pn_alertas"></div>
     <div id="pn_vacinas_ig" hidden><p class="sub" style="margin-top:14px">Vacinas nesta idade gestacional</p><ul class="lista" id="pn_vac_lista"></ul></div>
@@ -287,7 +301,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <label for="hd">Hipóteses diagnósticas</label>
     <textarea id="hd" rows="2" class="livre"></textarea>
     <div id="bloco_conduta" hidden><label style="margin-top:14px">Conduta do modelo</label><div class="acoes"><button type="button" class="chip" data-todas="conduta" tabindex="-1">Marcar todas</button><button type="button" class="chip" data-nenhuma="conduta" tabindex="-1">Desmarcar</button></div><div class="linhas" id="conduta"></div></div>
-    <div id="bloco_auto" hidden><label style="margin-top:14px">Conduta automática</label><p class="dica">Entra no texto sem clique; desmarque o que não se aplicar. O retorno fica no fim da conduta.</p><div class="linhas" id="auto"></div></div>
+    <div id="bloco_auto" hidden><label style="margin-top:14px">Conduta automática</label><p class="dica">Entra no texto sem clique; desmarque o que não se aplicar.</p><div class="linhas" id="auto"></div></div>
     <label for="conduta_livre" style="margin-top:14px">Conduta (texto livre)</label>
     <textarea id="conduta_livre" rows="3" class="livre"></textarea>
     <div id="bloco_retorno" hidden><label style="margin-top:14px">Retorno</label><div class="linhas" id="retorno"></div>
@@ -402,7 +416,20 @@ var Evolucao = (function () {
       ]
     },
     prenatal: {
-      nome: "Pré-natal", tituloExame: "EXAME FÍSICO:", tituloConduta: "CONDUTA:", prenatal: true, conduta: [], retorno: [], grupos: [],
+      nome: "Pré-natal", tituloExame: "EXAME FÍSICO:", tituloConduta: "CONDUTA:", prenatal: true, retorno: [], grupos: [],
+      // Orientações do médico, já marcadas ("on"); "o" é a posição na conduta, intercalada com as linhas automáticas.
+      conduta: [
+        { t: "MANTER ACOMPANHAMENTO PRÉ-NATAL CONFORME CRONOGRAMA DA UNIDADE.", on: true, o: 10 },
+        { t: "ORIENTADA QUANTO À REALIZAÇÃO DOS EXAMES SOLICITADOS E À IMPORTÂNCIA DE APRESENTAR OS RESULTADOS NA PRÓXIMA CONSULTA.", on: true, o: 30 },
+        { t: "REFORÇADA A IMPORTÂNCIA DA ADESÃO AO PRÉ-NATAL, COMPARECENDO REGULARMENTE ÀS CONSULTAS MÉDICAS E DE ENFERMAGEM.", on: true, o: 32 },
+        { t: "ORIENTADA SOBRE ALIMENTAÇÃO SAUDÁVEL, ADEQUADA INGESTÃO HÍDRICA E PRÁTICA DE HÁBITOS DE VIDA SAUDÁVEIS.", on: true, o: 34 },
+        { t: "ORIENTO A PRÁTICA DE ATIVIDADE FÍSICA LEVE A MODERADA.", on: true, o: 36 },
+        { t: "INCENTIVADO ACOMPANHAMENTO ODONTOLÓGICO DURANTE TODO O PERÍODO GESTACIONAL.", on: true, o: 38 },
+        { t: "ENCAMINHO AO GRUPO DE GESTANTES.", on: true, o: 76 },
+        { t: "REFORÇO ORIENTAÇÕES SOBRE SINAIS DE ALERTA OBSTÉTRICO: SANGRAMENTO / PERDA DE LÍQUIDO VAGINAL, DIMINUIÇÃO OU AUSÊNCIA DE MOVIMENTOS FETAIS, CONTRAÇÕES REGULARES, DOR ABDOMINAL INTENSA, CEFALEIA PERSISTENTE, ALTERAÇÕES VISUAIS, EPIGASTRALGIA, DISPNEIA, FEBRE OU VÔMITOS INCOERCÍVEIS.", on: true, o: 88 },
+        { t: "ORIENTO A PROCURAR IMEDIATAMENTE A MATERNIDADE DE REFERÊNCIA EM CASO DE QUAISQUER SINAIS DE ALERTA.", on: true, o: 90 },
+        { t: "PACIENTE ESCLARECIDA QUANTO ÀS ORIENTAÇÕES, DEMONSTRANDO COMPREENSÃO E CONCORDÂNCIA COM A CONDUTA PROPOSTA.", on: true, o: 99 }
+      ],
       historia: [
         "GESTANTE EM ACOMPANHAMENTO PRÉ-NATAL DE ROTINA. REFERE BOM ESTADO GERAL.",
         "DESCONHECE ANTECEDENTES DE TROMBOFILIA.",
@@ -509,6 +536,10 @@ var Evolucao = (function () {
     if (mai(p.ig)) L.push("IG: " + mai(p.ig) + (p.metodo ? " " + mai(p.metodo) : ""));
     if (mai(p.dum)) L.push("DUM: " + mai(p.dum));
     if (mai(p.dpp)) L.push("DPP: " + mai(p.dpp));
+    var pw = pesoPrenatal(p), pl = [];
+    if (num(p.pesoPre) !== null) pl.push("PESO PRÉ-GESTACIONAL: " + fmt(num(p.pesoPre), 1) + " KG"); if (num(p.peso) !== null) pl.push("PESO ATUAL: " + fmt(num(p.peso), 1) + " KG");
+    if (pw.ganho !== null) pl.push("GANHO: " + (pw.ganho > 0 ? "+" : "") + fmt(pw.ganho, 1) + " KG"); if (pw.imc !== null) pl.push("IMC PRÉ-GESTACIONAL: " + fmt(pw.imc, 1) + " KG/M²");
+    if (pl.length) L.push(pl.join(" | "));
     if (comObs(p.risco, p.riscoObs)) L.push("RISCO OBSTÉTRICO: " + comObs(p.risco, p.riscoObs));
     if (comObs(p.vacinas, p.vacinasObs)) L.push("VACINAS: " + comObs(p.vacinas, p.vacinasObs));
     if (p.sifilis === "EM TRATAMENTO") {
@@ -527,6 +558,36 @@ var Evolucao = (function () {
     if (mai(p.parceiro)) L.push("PARCEIRO: " + mai(p.parceiro));
     return L;
   }
+  // Datas (dd/mm/aaaa) em dias corridos, para a conta de IG e DPP.
+  var DIA = 86400000;
+  function dataLer(v) { var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(limpo(v)); if (!m) return null; var t = Date.UTC(+m[3], +m[2] - 1, +m[1]), d = new Date(t); return d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[1] ? null : Math.round(t / DIA); }
+  function dataBR(n) { var d = new Date(n * DIA), z = function (x) { return (x < 10 ? "0" : "") + x; }; return z(d.getUTCDate()) + "/" + z(d.getUTCMonth() + 1) + "/" + d.getUTCFullYear(); }
+  // IG de hoje e DPP. Pela USG: IG = IG no exame + dias desde o exame; pela DUM: dias desde a DUM. DPP = início da gestação + 280 dias
+  // (mesma conta da calculadora de pré-natal [D]). Com USG e DUM, vale a USG, salvo escolha do médico em "base".
+  function datarPrenatal(x) {
+    x = x || {}; var h = dataLer(x.hoje), du = dataLer(x.usgData), iu = igDias(x.usgIg), dm = dataLer(x.dum), R = { ig: null, igTexto: "", dpp: "", metodo: null, aviso: null };
+    var zU = du !== null && iu !== null ? du - iu : null, base = x.base === "DUM" && dm !== null ? "DUM" : zU !== null ? "USG" : dm !== null ? "DUM" : null;
+    if (!base) return R;
+    var zero = base === "USG" ? zU : dm; R.metodo = base; R.dpp = dataBR(zero + 280);
+    if (h === null) { R.aviso = "Informe a data da consulta (dd/mm/aaaa) para calcular a IG de hoje."; return R; }
+    var d = h - zero; if (d < 0 || d > 43 * 7 + 6) { R.aviso = "As datas dão uma IG fora de 0 a 43 semanas: confira a data da consulta, da USG e a DUM."; R.dpp = ""; return R; }
+    R.ig = d; R.igTexto = Math.floor(d / 7) + "+" + (d % 7); return R;
+  }
+  // IMC pré-gestacional (peso pré-gestacional ÷ altura²) e ganho (peso atual − peso pré-gestacional).
+  function pesoPrenatal(p) {
+    p = p || {}; var a = num(p.altura), pre = num(p.pesoPre), at = num(p.peso), R = { imc: null, ganho: null };
+    if (a !== null && pre !== null && a >= 100 && a <= 230 && pre > 0) R.imc = pre / Math.pow(a / 100, 2);
+    if (pre !== null && at !== null && pre > 0 && at > 0) R.ganho = at - pre;
+    return R;
+  }
+  // Suplementos e medicações da gestante marcados como em uso: uma linha de conduta. Doses informadas pelo médico.
+  function suplGestante(s) {
+    var it = []; s = s || {};
+    [["SULFATO FERROSO", s.fe], ["ÁCIDO FÓLICO", s.fol], ["CÁLCIO", s.ca], ["ÁCIDO ACETILSALICÍLICO", s.aas]].forEach(function (x) { if (x[1] && x[1].uso) it.push(x[0] + (mai(x[1].dose) ? " " + mai(x[1].dose) : "")); });
+    return it.length ? "MANTER USO REGULAR DE " + eLista(it) + " CONFORME PRESCRIÇÃO." : "";
+  }
+  // Conduta do pré-natal na ordem do médico: cada linha tem uma posição "o"; linhas sem posição ficam antes do fecho.
+  function ordenar(linhas) { return (linhas || []).map(function (l, i) { return { l: l, i: i, o: typeof l.o === "number" ? l.o : 96 }; }).sort(function (a, b) { return a.o - b.o || a.i - b.i; }).map(function (x) { return x.l; }); }
   // Idade gestacional digitada (23+4, 23s4d, 23 4 ou 23) em dias.
   function igDias(v) { var m = /^(\d{1,2})(?:\s*(?:\+|s|sem|semanas|\s)\s*(\d)\s*d?)?\s*s?$/i.exec(limpo(v)); if (!m) return null; var s = Number(m[1]), d = m[2] === undefined ? 0 : Number(m[2]); return s > 43 || d > 6 ? null : s * 7 + d; }
   // Periodicidade das consultas pelo protocolo de pré-natal da SMS/SP [E]; os dias (30, 15, 7) são a tradução de mensal, quinzenal e semanal.
@@ -553,17 +614,23 @@ var Evolucao = (function () {
   // Conduta automática e lembretes do pré-natal. As regras de encaminhamento e de alternância com a enfermagem são do médico.
   function condutaPrenatal(e) {
     var p = e.pn || {}, d = igDias(p.ig), R = { linhas: [], alertas: [], vacinas: vacinasPrenatal(d) }, odo = mai(p.odonto);
-    if (odo === "" || /^PENDENTE/.test(odo)) { R.linhas.push({ id: "odonto", t: "ENCAMINHO PARA ODONTOLOGIA." }); R.alertas.push("Sem consulta de odontologia registrada: encaminhamento incluído na conduta."); }
-    var mot = []; if (p.obesa || (e.comorb || []).map(mai).indexOf("OBESIDADE") !== -1) mot.push("obesidade"); if (p.perdaPeso) mot.push("perda de peso excessiva");
-    if (mot.length) { R.linhas.push({ id: "nutri", t: "ENCAMINHO PARA NUTRICIONISTA." }); R.alertas.push("Encaminhamento à nutricionista incluído na conduta (" + mot.join(" e ") + ")."); }
-    if (typeof p.ganho === "number" && p.ganho < 0 && !p.perdaPeso) R.alertas.push("A calculadora indica perda de " + fmt(-p.ganho, 1) + " kg em relação ao peso pré-gestacional. Se for excessiva, marque “Perda de peso excessiva” para incluir o encaminhamento à nutricionista.");
-    if (mai(p.vacinas) === "PENDENTES PARA IDADE") { R.linhas.push({ id: "vacinas", t: "ENCAMINHO PARA ATUALIZAÇÃO DO CALENDÁRIO VACINAL." }); R.alertas.push("Vacinas pendentes: encaminhamento incluído na conduta."); }
+    var sg = suplGestante(p.supl); if (sg) R.linhas.push({ id: "supl", t: sg, o: 20 });
+    if (odo === "" || /^PENDENTE/.test(odo)) { R.linhas.push({ id: "odonto", t: "ENCAMINHO À AVALIAÇÃO ODONTOLÓGICA.", o: 70 }); R.alertas.push("Sem consulta de odontologia registrada: encaminhamento incluído na conduta."); }
+    var pw = pesoPrenatal(p), ganho = pw.ganho !== null ? pw.ganho : typeof p.ganho === "number" ? p.ganho : null;
+    var mot = []; if (p.obesa || (pw.imc !== null && pw.imc >= 30) || (e.comorb || []).map(mai).indexOf("OBESIDADE") !== -1) mot.push("obesidade"); if (p.perdaPeso) mot.push("perda de peso excessiva");
+    if (mot.length) { R.linhas.push({ id: "nutri", t: "ENCAMINHO PARA NUTRICIONISTA.", o: 72 }); R.alertas.push("Encaminhamento à nutricionista incluído na conduta (" + mot.join(" e ") + ")."); }
+    if (ganho !== null && ganho < 0 && !p.perdaPeso) R.alertas.push("Perda de " + fmt(-ganho, 1) + " kg em relação ao peso pré-gestacional. Se for excessiva, marque “Perda de peso excessiva” para incluir o encaminhamento à nutricionista.");
+    if (mai(p.vacinas) === "PENDENTES PARA IDADE") { R.linhas.push({ id: "vacinas", t: "ENCAMINHO PARA ATUALIZAÇÃO DO CALENDÁRIO VACINAL.", o: 74 }); R.alertas.push("Vacinas pendentes: encaminhamento incluído na conduta."); }
     if (p.sifilis === "EM TRATAMENTO" && mai(p.sifParceiro) === "NÃO") R.alertas.push("Sífilis em tratamento com parceiro não tratado.");
+    if (comObs(p.mac, p.macObs)) R.linhas.push({ id: "mac", t: "PLANEJAMENTO FAMILIAR / MÉTODO APÓS O PARTO: " + comObs(p.mac, p.macObs) + ".", o: 78 });
+    if (/PENDENTE/.test(mai(p.parceiro))) R.linhas.push({ id: "parceiro", t: "PARCEIRO ORIENTADO PARA O PRÉ-NATAL DO PARCEIRO – AGENDAR CONSULTA MÉDICA.", o: 80 });
+    if (mai(p.mater)) R.linhas.push({ id: "mater", t: "MATERNIDADE DE REFERÊNCIA: " + mai(p.mater) + ".", o: 92 });
+    if (mai(p.plano)) R.linhas.push({ id: "plano", t: "PLANO DE PARTO: " + mai(p.plano) + ".", o: 94 });
     if (d === null) { if (mai(p.ig)) R.alertas.push("IG não reconhecida. Use semanas+dias, por exemplo 23+4."); else R.alertas.push("Informe a IG para calcular o retorno e os lembretes de vacinas."); }
     else if (d >= 41 * 7) R.alertas.push("41 semanas ou mais: encaminhar à maternidade de referência para resolução do parto.");
     else {
       if (d >= 40 * 7) R.alertas.push("40 semanas: encaminhar à maternidade de referência para cardiotocografia a cada 2 dias.");
-      var r = retornoPrenatal(d); R.retorno = { id: "retorno", t: "RETORNO EM " + r.dias + " DIAS, EM CONSULTA DE ENFERMAGEM." }; R.regra = r.regra;
+      var r = retornoPrenatal(d); R.retorno = { id: "retorno", t: "RETORNO EM " + r.dias + " DIAS, EM CONSULTA DE ENFERMAGEM.", o: 15 }; R.regra = r.regra;
     }
     return R;
   }
@@ -733,7 +800,7 @@ var Evolucao = (function () {
 
   function buscar(q) { var s = limpo(q).toLowerCase(); if (!s) return []; return REMUME.filter(function (n) { return n.toLowerCase().indexOf(s) !== -1; }); }
 
-  return { FONTES: FONTES, REMUME: REMUME, COMORBIDADES: COMORBIDADES, MODELOS: MODELOS, flex: flex, num: num, invalido: invalido, fmt: fmt, cargaTabagica: cargaTabagica, tabagismo: tabagismo, atividade: atividade, gineco: gineco, paragrafos: paragrafos, sulfatoFase: sulfatoFase, suplementos: suplementos, aleitamento: aleitamento, prenatal: prenatal, faltamPrenatal: faltamPrenatal, EX: EX, EXAMES_PN: EXAMES_PN, examesPrenatal: examesPrenatal, faltamExames: faltamExames, igDias: igDias, retornoPrenatal: retornoPrenatal, vacinasPrenatal: vacinasPrenatal, condutaPrenatal: condutaPrenatal, montar: montar, buscar: buscar };
+  return { FONTES: FONTES, REMUME: REMUME, COMORBIDADES: COMORBIDADES, MODELOS: MODELOS, flex: flex, num: num, invalido: invalido, fmt: fmt, cargaTabagica: cargaTabagica, tabagismo: tabagismo, atividade: atividade, gineco: gineco, paragrafos: paragrafos, sulfatoFase: sulfatoFase, suplementos: suplementos, aleitamento: aleitamento, prenatal: prenatal, faltamPrenatal: faltamPrenatal, EX: EX, EXAMES_PN: EXAMES_PN, examesPrenatal: examesPrenatal, faltamExames: faltamExames, dataLer: dataLer, datarPrenatal: datarPrenatal, pesoPrenatal: pesoPrenatal, suplGestante: suplGestante, ordenar: ordenar, igDias: igDias, retornoPrenatal: retornoPrenatal, vacinasPrenatal: vacinasPrenatal, condutaPrenatal: condutaPrenatal, montar: montar, buscar: buscar };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
 </script>
@@ -755,9 +822,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     }).join("") + "</div>";
   }).join("");
   function usgLinha() { var d = document.createElement("div"); d.className = "usg"; d.innerHTML = '<input type="text" list="usg_tipos" placeholder="tipo" aria-label="Tipo de USG"><input type="text" placeholder="data" aria-label="Data da USG"><input type="text" placeholder="IG (ex.: 21+2)" aria-label="IG na USG"><input type="text" placeholder="laudo resumido" aria-label="Laudo"><button type="button" class="chip" data-remove-usg tabindex="-1" aria-label="Remover USG">×</button>'; $("usgs").appendChild(d); return d; }
-  function linhaHtml(l, i) { var t = E.flex(typeof l === "string" ? l : l.t, est.sexo); return '<div class="lin" data-i="' + i + '"' + (l.p ? ' data-p="' + l.p + '"' : "") + (l.x ? ' data-x="' + l.x + '"' : "") + '><input type="checkbox" tabindex="-1" aria-label="Incluir linha"><textarea rows="' + Math.max(1, Math.ceil(t.length / 62)) + '" tabindex="-1" spellcheck="false">' + esc(t) + "</textarea></div>"; }
+  function linhaHtml(l, i) { var t = E.flex(typeof l === "string" ? l : l.t, est.sexo); return '<div class="lin" data-i="' + i + '"' + (l.p ? ' data-p="' + l.p + '"' : "") + (l.x ? ' data-x="' + l.x + '"' : "") + (typeof l.o === "number" ? ' data-o="' + l.o + '"' : "") + '><input type="checkbox" tabindex="-1" aria-label="Incluir linha"' + (l.on ? " checked" : "") + '><textarea rows="' + Math.max(1, Math.ceil(t.length / 62)) + '" tabindex="-1" spellcheck="false">' + esc(t) + "</textarea></div>"; }
   function montarLinhas(id, arr) { $(id).innerHTML = (arr || []).map(linhaHtml).join(""); }
-  function lerLinhas(id) { return Array.prototype.filter.call($(id).querySelectorAll(".lin"), function (d) { return d.firstChild.checked; }).map(function (d) { return { t: d.lastChild.value, p: d.dataset.p || null }; }); }
+  function lerLinhas(id) { return Array.prototype.filter.call($(id).querySelectorAll(".lin"), function (d) { return d.firstChild.checked; }).map(function (d) { return { t: d.lastChild.value, p: d.dataset.p || null, o: d.dataset.o ? Number(d.dataset.o) : null }; }); }
   function medLinha() { var d = document.createElement("div"); d.className = "med"; d.innerHTML = '<input type="text" list="remume" placeholder="medicação" aria-label="Medicação"><input type="text" placeholder="dose (ex.: 1 cp)" aria-label="Dose"><input type="text" list="freqs" placeholder="de quanto em quanto tempo" aria-label="Frequência"><button type="button" class="chip" data-remove tabindex="-1" aria-label="Remover medicação">×</button>'; $("meds").appendChild(d); return d; }
 
   function aplicarModelo() {
@@ -797,13 +864,26 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       calculadoras: est.calc.map(function (c) { return c.texto; }),
       pnExames: m.prenatal ? [1, 2, 3].reduce(function (o, t) { o[t] = { data: v("ex_" + t + "_data"), itens: E.EXAMES_PN[t].reduce(function (a, id) { a[id] = v("ex_" + t + "_" + id); return a; }, {}) }; return o; }, {}) : null,
       pnUsgs: m.prenatal ? Array.prototype.map.call($("usgs").querySelectorAll(".usg"), function (d) { var i = d.querySelectorAll("input"); return { tipo: i[0].value, data: i[1].value, ig: i[2].value, laudo: i[3].value }; }) : null,
-      pn: m.prenatal ? { usg: v("pn_usg"), ig: v("pn_ig"), metodo: est.pn_metodo, dum: v("pn_dum"), dpp: v("pn_dpp"), risco: est.pn_risco, riscoObs: v("pn_risco_obs"), vacinas: est.pn_vacinas, vacinasObs: v("pn_vac_obs"), sifilis: est.pn_sifilis, sif1: v("pn_sif1"), sif2: v("pn_sif2"), sif3: v("pn_sif3"), sifParceiro: est.pn_sif_parceiro, sifParceiroObs: v("pn_sif_parc_obs"), obesa: est.pn_obesa, perdaPeso: est.pn_perda, ganho: est.pn_ganho, pnar: v("pn_pnar"), odonto: v("pn_odonto"), nutri: v("pn_nutri"), parceiro: v("pn_parceiro") } : null
+      pn: m.prenatal ? { usg: [v("pn_usg_data").trim(), v("pn_usg_ig").trim() ? "IG " + v("pn_usg_ig").trim() + (/^\d{1,2}\+\d$/.test(v("pn_usg_ig").trim()) ? "s" : "") : ""].filter(Boolean).join(" - "), ig: v("pn_ig"), metodo: est.pn_metodo || est.pn_metodo_auto, dum: v("pn_dum"), dpp: v("pn_dpp"),
+        altura: v("pn_altura"), pesoPre: v("pn_peso_pre"), peso: v("pn_peso"), mater: v("pn_mater"), plano: est.pn_plano, mac: est.pn_mac, macObs: v("pn_mac_obs"),
+        supl: { fe: { uso: est.pn_s_fe === "uso", dose: v("pn_s_fe_dose") }, fol: { uso: est.pn_s_fol === "uso", dose: v("pn_s_fol_dose") }, ca: { uso: est.pn_s_ca === "uso", dose: v("pn_s_ca_dose") }, aas: { uso: est.pn_s_aas === "uso", dose: v("pn_s_aas_dose") } }, risco: est.pn_risco, riscoObs: v("pn_risco_obs"), vacinas: est.pn_vacinas, vacinasObs: v("pn_vac_obs"), sifilis: est.pn_sifilis, sif1: v("pn_sif1"), sif2: v("pn_sif2"), sif3: v("pn_sif3"), sifParceiro: est.pn_sif_parceiro, sifParceiroObs: v("pn_sif_parc_obs"), obesa: est.pn_obesa, perdaPeso: est.pn_perda, ganho: est.pn_ganho, pnar: v("pn_pnar"), odonto: v("pn_odonto"), nutri: v("pn_nutri"), parceiro: v("pn_parceiro") } : null
     };
   }
 
   function desenhar() {
-    ["freq", "agua", "cig", "anos_tab"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(E.invalido($(id).value))); });
-    document.querySelectorAll("[data-grupo]").forEach(function (g) { var k = g.dataset.grupo; g.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-pressed", String(est[k] !== null && String(est[k]) === b.dataset.v)); }); });
+    ["freq", "agua", "cig", "anos_tab", "pn_altura", "pn_peso_pre", "pn_peso"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(E.invalido($(id).value))); });
+    // Pré-natal: IG de hoje e DPP calculadas a partir da 1ª USG ou da DUM, enquanto o médico não digitar por cima.
+    var dt = { aviso: null }; est.pn_metodo_auto = null;
+    if (E.MODELOS[est.modelo].prenatal) {
+      dt = E.datarPrenatal({ hoje: $("pn_data").value, usgData: $("pn_usg_data").value, usgIg: $("pn_usg_ig").value, dum: $("pn_dum").value, base: est.pn_metodo });
+      est.pn_metodo_auto = dt.metodo;
+      if (!est.pn_ig_manual) $("pn_ig").value = dt.igTexto; if (!est.pn_dpp_manual) $("pn_dpp").value = dt.dpp;
+      ["pn_data", "pn_usg_data", "pn_dum"].forEach(function (id) { $(id).setAttribute("aria-invalid", String($(id).value.trim() !== "" && E.dataLer($(id).value) === null)); });
+      $("pn_usg_ig").setAttribute("aria-invalid", String($("pn_usg_ig").value.trim() !== "" && E.igDias($("pn_usg_ig").value) === null));
+      var pw = E.pesoPrenatal({ altura: $("pn_altura").value, pesoPre: $("pn_peso_pre").value, peso: $("pn_peso").value });
+      $("pn_imc").textContent = pw.imc === null ? "—" : E.fmt(pw.imc, 1) + " kg/m²"; $("pn_ganho").textContent = pw.ganho === null ? "—" : (pw.ganho > 0 ? "+" : "") + E.fmt(pw.ganho, 1) + " kg";
+    }
+    document.querySelectorAll("[data-grupo]").forEach(function (g) { var k = g.dataset.grupo, val = k === "pn_metodo" ? est.pn_metodo || est.pn_metodo_auto : est[k]; g.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-pressed", String(val !== null && val !== undefined && String(val) === b.dataset.v)); }); });
     document.querySelectorAll("[data-comorb]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!est.comorb[b.dataset.comorb])); });
     document.querySelector('[data-nega="comorb"]').setAttribute("aria-pressed", String(!!est.comorbNega));
     document.querySelector('[data-nega="meds"]').setAttribute("aria-pressed", String(est.medsNega));
@@ -823,8 +903,14 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     $("ia_aviso").innerHTML = E.MODELOS[est.modelo].aleitamento && typeof est.meses === "number" && est.meses >= 6 && !est.ia ? '<div class="aviso">Criança com ' + est.meses + " meses pela calculadora: registrar a introdução alimentar.</div>" : "";
     $("ex_faltam").innerHTML = pre ? E.faltamExames(e.pnExames, E.igDias($("pn_ig").value)).map(function (x) { return '<div class="aviso">Exames do ' + x.tri + "º trimestre ainda sem registro: " + esc(x.exames.join("; ")) + ".</div>"; }).join("") : "";
     var au = pre ? E.condutaPrenatal(e) : { linhas: E.suplementos(e.supl).conduta, alertas: [], vacinas: [] }, autos = au.linhas.concat(au.retorno ? [au.retorno] : []);
+    autos = E.ordenar(autos);
     e.condutaAuto = au.linhas.filter(function (l) { return !est.autoOff[l.id]; }).map(function (l) { return l.t; });
     e.retornoAuto = au.retorno && !est.autoOff.retorno ? au.retorno.t : "";
+    if (pre) { // conduta do pré-natal: linhas do modelo, automáticas e texto livre numa só lista, na ordem do médico
+      e.conduta = E.ordenar(e.conduta.concat(autos.filter(function (l) { return !est.autoOff[l.id]; }), String(e.condutaLivre || "").split(/\n+/).filter(function (t) { return t.trim(); }).map(function (t) { return { t: t }; })));
+      e.condutaAuto = []; e.retornoAuto = ""; e.condutaLivre = "";
+      if (dt.aviso) au.alertas.unshift(dt.aviso);
+    }
     $("pn_alertas").innerHTML = au.alertas.map(function (t) { return '<div class="aviso' + (/^(4[01] semanas|Sífilis)/.test(t) ? " alerta" : "") + '">' + esc(t) + "</div>"; }).join("");
     $("pn_vacinas_ig").hidden = !au.vacinas.length; $("pn_vac_lista").innerHTML = au.vacinas.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
     $("bloco_auto").hidden = !autos.length;
@@ -846,6 +932,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     if (t.tagName === "TEXTAREA" && t.parentNode.classList.contains("lin")) t.parentNode.firstChild.checked = true;
     // Frases alternativas (mesmo data-x): marcar uma desmarca a outra.
     var li = t.parentNode; if (li && li.classList && li.classList.contains("lin") && li.dataset.x && li.firstChild.checked) Array.prototype.forEach.call(li.parentNode.querySelectorAll('.lin[data-x="' + li.dataset.x + '"]'), function (o) { if (o !== li) o.firstChild.checked = false; });
+    if (t.id === "pn_ig") est.pn_ig_manual = t.value.trim() !== ""; if (t.id === "pn_dpp") est.pn_dpp_manual = t.value.trim() !== "";
     if (t.id === "alergia" && t.value.trim()) est.alergiaNega = false;
     if (t.id === "comorb_outras" && t.value.trim()) est.comorbNega = false;
     if (t.id === "atividade" && t.value.trim()) est.sedentario = false;
@@ -885,7 +972,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   });
   function fecharCalc() { est.calcAberta = null; $("calc_quadro").removeAttribute("src"); }
   function abrirCalc(id) { est.calcAberta = id; $("calc_quadro").src = "../" + id + "/index.html#evolucao" + (est.sexo ? ";sexo=" + est.sexo : ""); }
-  var CALC_MODELO = { puericultura: "puericultura", prenatal: "pre-natal" };
+  var CALC_MODELO = { puericultura: "puericultura" }; // no pré-natal, IG, DPP e peso são calculados no próprio bloco de dados
   // Ao escolher o modelo, abre a calculadora correspondente (se ainda não foi inserida); nos demais modelos, fecha.
   function abrirDoModelo() { var id = CALC_MODELO[est.modelo]; if (id && !est.calc.some(function (c) { return c.id === id; })) abrirCalc(id); else fecharCalc(); }
   // Resultado enviado pela calculadora aberta no quadro: só é aceito se vier do próprio quadro.
@@ -894,7 +981,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     if (ev.source !== q.contentWindow || !d || d.tipo !== "central-clinica:texto" || typeof d.texto !== "string" || !CALC[d.ferramenta]) return;
     if (location.protocol !== "file:" && ev.origin !== location.origin) return;
     est.calc = est.calc.filter(function (c) { return c.id !== d.ferramenta; }); est.calc.push({ id: d.ferramenta, texto: d.texto.slice(0, 8000) });
-    if (d.campos && d.ferramenta === "pre-natal") [["pn_ig", "ig"], ["pn_dum", "dum"], ["pn_dpp", "dpp"], ["pn_usg", "usg"]].forEach(function (par) { var c = d.campos[par[1]]; if (typeof c === "string" && c && !$(par[0]).value.trim()) $(par[0]).value = c.slice(0, 80); });
+    if (d.campos && d.ferramenta === "pre-natal") {
+      [["pn_ig", "ig"], ["pn_dum", "dum"], ["pn_dpp", "dpp"]].forEach(function (par) { var c = d.campos[par[1]]; if (typeof c === "string" && c && !$(par[0]).value.trim()) { $(par[0]).value = c.slice(0, 80); if (par[0] === "pn_ig") est.pn_ig_manual = true; if (par[0] === "pn_dpp") est.pn_dpp_manual = true; } });
+      var mu = /^(\d{2}\/\d{2}\/\d{4}) - IG (\d{1,2}\+\d)s?$/.exec(typeof d.campos.usg === "string" ? d.campos.usg : "");
+      if (mu && !$("pn_usg_data").value.trim() && !$("pn_usg_ig").value.trim()) { $("pn_usg_data").value = mu[1]; $("pn_usg_ig").value = mu[2]; }
+    }
     if (d.campos && d.ferramenta === "pre-natal" && (d.campos.metodo === "USG" || d.campos.metodo === "DUM") && !est.pn_metodo) est.pn_metodo = d.campos.metodo;
     if (d.campos && d.ferramenta === "pre-natal") { if (typeof d.campos.imc === "number" && d.campos.imc >= 30) est.pn_obesa = true; est.pn_ganho = typeof d.campos.ganho === "number" ? d.campos.ganho : null; }
     if (d.campos && d.ferramenta === "puericultura" && typeof d.campos.meses === "number") est.meses = d.campos.meses;
@@ -907,7 +998,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     var reserva = function () { t.focus(); t.select(); var okc = false; try { okc = document.execCommand("copy"); } catch (x) {} if (okc) feito(); else $("copiado").textContent = "Selecione o texto e copie manualmente."; t.blur(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
   });
-  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); aplicarModelo(); desenhar(); }
+  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); aplicarModelo(); desenhar(); }
   $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); iniciar(); });
   $("form").addEventListener("submit", function (ev) { ev.preventDefault(); });
   iniciar();
