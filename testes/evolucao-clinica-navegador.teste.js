@@ -24,7 +24,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('#add_med');
   ok(await p.locator('#meds .med').count() === 2, 'adicionar medicação cria nova linha');
   await p.click('[data-nega="alergia"]');
-  ok((await texto()).includes('ANTECEDENTES PATOLÓGICOS: HAS, DM2.\nMEDICAÇÕES DE USO CONTÍNUO:\nLOSARTANA POTÁSSICA 50 MG 1-0-1\nALERGIA: NEGA.'), 'antecedentes, medicação e alergia no texto');
+  ok((await texto()).includes('ANTECEDENTES PATOLÓGICOS: HAS, DM2.\nMEDICAÇÕES DE USO CONTÍNUO: LOSARTANA POTÁSSICA 50 MG 1-0-1\nALERGIA: NEGA.'), 'antecedentes, medicação e alergia no texto');
   await p.click('[data-grupo="tab"] [data-v="atual"]'); await p.fill('#cig', '20'); await p.fill('#anos_tab', '15');
   ok((await p.locator('#carga').innerText()) === '15' && (await texto()).includes('CARGA TABÁGICA DE 15 MAÇOS-ANO'), 'carga tabágica automática: 20 cigarros/dia por 15 anos = 15 maços-ano');
   await p.click('#sedentario'); await p.fill('#agua', '1,5');
@@ -178,9 +178,9 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await fr.locator('#inserir').click();
   const catRt = await p.locator('[data-grupo="rt_risco"] [aria-pressed="true"]').getAttribute('data-v');
   tr = await texto();
-  ok(!!catRt && tr.includes('RISCO CARDIOVASCULAR CLASSIFICADO COMO ' + catRt + ' PELO ESCORE PREVENT (SBC 2025)') && tr.includes('- RETORNO EM ') && !tr.includes('FRAMINGHAM'), 'categoria da calculadora (' + catRt + ') preenche a conduta, a meta de LDL e o retorno');
+  ok(!!catRt && tr.includes('RISCO CARDIOVASCULAR CLASSIFICADO COMO ' + catRt + ' PELO ESCORE PREVENT (SBC 2025): 12,8% EM 10 ANOS, COM BASE') && tr.includes('- RETORNO EM ') && !tr.includes('FRAMINGHAM'), 'categoria da calculadora (' + catRt + ') preenche a conduta, a meta de LDL e o retorno');
   await p.click('[data-grupo="rt_risco"] [data-v="INTERMEDIÁRIO"]');
-  ok((await texto()).includes('- LDL-COLESTEROL: < 100 MG/DL;') && (await texto()).includes('- RETORNO EM 3 MESES CONSULTA MÉDICA'), 'categoria marcada à mão: intermediário → LDL < 100 e retorno em 3 meses');
+  ok((await texto()).includes('- LDL-COLESTEROL: < 100 MG/DL;') && (await texto()).includes('- RETORNO EM 3 MESES CONSULTA MÉDICA') && (await texto()).includes('COMO INTERMEDIÁRIO PELO ESCORE PREVENT (SBC 2025), COM BASE'), 'categoria marcada à mão: intermediário → LDL < 100 e retorno em 3 meses');
   await p.click('#calc_botoes [data-calc="funcao-renal"]');
   await fr.locator('#inserir').waitFor();
   ok((await fr.locator('#cr').inputValue()) === '1,1' && (await fr.locator('#idade').inputValue()) === '62', 'função renal abre com creatinina e idade');

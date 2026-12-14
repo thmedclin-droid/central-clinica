@@ -660,14 +660,14 @@ var Evolucao = (function () {
     R.tfg = tfgCkd(it.cr, r.idade, e.sexo); if (R.tfg !== null) R.lab.push("TFGE (CKD-EPI 2021): " + fmt(R.tfg) + " ML/MIN/1,73 M²");
     R.mets = metsVf({ sexo: e.sexo, idade: r.idade, glicemia: it.glicemia, tg: it.tg, hdl: it.hdl, peso: r.peso, altura: r.altura, cintura: r.cintura });
     // Conduta gerada pelos campos
-    var L = R.linhas, cat = RISCO_RT[mai(r.risco)] ? mai(r.risco) : null;
+    var L = R.linhas, cat = RISCO_RT[mai(r.risco)] ? mai(r.risco) : null, pct = num(r.riscoPct); if (pct !== null && (pct < 0 || pct > 100)) pct = null; // escore vindo da calculadora
     if (encOft) L.push({ id: "oftalmo", o: 12, t: "ENCAMINHO PARA AVALIAÇÃO OFTALMOLÓGICA, COM SOLICITAÇÃO DE FUNDOSCOPIA PARA RASTREAMENTO E MONITORAMENTO DE POSSÍVEIS COMPLICAÇÕES MICROVASCULARES." });
     var dieta = ["HIPOSSÓDICO (INGESTÃO DE SÓDIO < 5G/DIA DE SAL)"]; if (R.imc === null || R.imc >= 25) dieta.push("HIPOCALÓRICO"); if (dm) dieta.push("HIPOGLICÍDICO");
     L.push({ id: "dieta", o: 22, t: "ORIENTO MANUTENÇÃO DE PLANO ALIMENTAR SAUDÁVEL, " + eLista(dieta) + ", COM REDUÇÃO DE AÇÚCARES SIMPLES, BEBIDAS ADOÇADAS E ALIMENTOS ULTRAPROCESSADOS." });
     if (R.imc !== null && R.imc >= 25) L.push({ id: "peso", o: 28, t: "ORIENTO PERDA PONDERAL GRADUAL E SUSTENTÁVEL, VISANDO REDUÇÃO DO RISCO CARDIOVASCULAR E MELHORA DO CONTROLE METABÓLICO." });
     if (dm) L.push({ id: "hba1c", o: 32, t: "ORIENTO REALIZAÇÃO DE HEMOGLOBINA GLICADA (HbA1c) A CADA 3 MESES, OU CONFORME NECESSIDADE CLÍNICA." });
     if (dm) L.push({ id: "pes", o: 36, t: "ORIENTO SOBRE O CUIDADO DOS PÉS, PREVENÇÃO DE LESÕES, ÚLCERAS E OUTRAS COMPLICAÇÕES RELACIONADAS AO DIABETES." });
-    if (cat) L.push({ id: "risco", o: 40, t: "RISCO CARDIOVASCULAR CLASSIFICADO COMO " + cat + " PELO ESCORE PREVENT (SBC 2025), COM BASE NOS EXAMES APRESENTADOS PELO PACIENTE." });
+    if (cat) L.push({ id: "risco", o: 40, t: "RISCO CARDIOVASCULAR CLASSIFICADO COMO " + cat + " PELO ESCORE PREVENT (SBC 2025)" + (pct !== null ? ": " + fmt(pct, 1) + "% EM 10 ANOS" : "") + ", COM BASE NOS EXAMES APRESENTADOS PELO PACIENTE." });
     else R.alertas.push("Risco cardiovascular não informado: use a calculadora (ou marque a categoria) para definir o retorno e a meta de LDL. Sem categoria, a meta de LDL fica em < 100 mg/dL.");
     if (R.mets !== null) L.push({ id: "mets", o: 42, t: "METS-VF (METABOLIC SCORE FOR VISCERAL FAT): " + fmt(R.mets, 2) + "." });
     L.push({ id: "pti_pa", o: 110, t: "PRESSÃO ARTERIAL: PAS < 130 MMHG E PAD < 80 MMHG" });
@@ -703,7 +703,7 @@ var Evolucao = (function () {
     }
     if (ativos.farm && R.farm.length) {
       var ms = (e.meds || []).map(medTexto).filter(Boolean), mot = { poli: "POLIFARMÁCIA", duv: "DÚVIDAS QUANTO AO USO DAS MEDICAÇÕES", dif: "DIFICULDADE NO USO DAS MEDICAÇÕES" };
-      out.push({ id: "farm", titulo: "Farmacêutica", texto: [quadro, ms.length ? "EM USO DE " + ms.length + (ms.length === 1 ? " MEDICAÇÃO: " : " MEDICAÇÕES: ") + ms.join("; ") + "." : "", "SOLICITO CONSULTA FARMACÊUTICA POR " + eLista(R.farm.map(function (k) { return mot[k]; })) + ", PARA REFORÇO DAS ORIENTAÇÕES SOBRE ARMAZENAMENTO, MANUSEIO, HORÁRIOS DE ADMINISTRAÇÃO, ADESÃO E VALIDADE DOS MEDICAMENTOS."].filter(Boolean).join("\n") });
+      out.push({ id: "farm", titulo: "Farmacêutica", texto: [quadro, ms.length ? "EM USO DE " + ms.length + (ms.length === 1 ? " MEDICAÇÃO: " : " MEDICAÇÕES: ") + ms.join(" | ") + "." : "", "SOLICITO CONSULTA FARMACÊUTICA POR " + eLista(R.farm.map(function (k) { return mot[k]; })) + ", PARA REFORÇO DAS ORIENTAÇÕES SOBRE ARMAZENAMENTO, MANUSEIO, HORÁRIOS DE ADMINISTRAÇÃO, ADESÃO E VALIDADE DOS MEDICAMENTOS."].filter(Boolean).join("\n") });
     }
     return out;
   }
@@ -739,7 +739,7 @@ var Evolucao = (function () {
     if (mai(p.pnar)) L.push("ACOMPANHAMENTO PNAR: " + mai(p.pnar));
     if (gpca(e.go)) L.push("ANT. GINECO-OBSTÉTRICOS: " + gpca(e.go));
     if (cm.length) L.push("ANTECEDENTES PATOLÓGICOS PESSOAIS: " + cm.join(", ")); else if (e.comorbNega) L.push("ANTECEDENTES PATOLÓGICOS PESSOAIS: NEGA");
-    if (ms.length) L.push("MEDICAÇÕES DE USO CONTÍNUO: " + ms.join("; ")); else if (e.medsNega) L.push("MEDICAÇÕES DE USO CONTÍNUO: NEGA");
+    if (ms.length) L.push("MEDICAÇÕES DE USO CONTÍNUO: " + ms.join(" | ")); else if (e.medsNega) L.push("MEDICAÇÕES DE USO CONTÍNUO: NEGA");
     if (mai(e.alergia)) L.push("ALERGIA: " + mai(e.alergia)); else if (e.alergiaNega) L.push("ALERGIA: NEGA");
     if (mai(p.odonto)) L.push("CONSULTA ODONTOLOGIA: " + mai(p.odonto));
     if (mai(p.nutri)) L.push("CONSULTA NUTRICIONISTA: " + mai(p.nutri));
@@ -954,7 +954,7 @@ var Evolucao = (function () {
     var ant = [], cm = (e.comorb || []).map(mai).filter(Boolean); if (mai(e.comorbOutras)) cm.push(mai(e.comorbOutras));
     if (cm.length) ant.push("ANTECEDENTES PATOLÓGICOS: " + ponto(cm.join(", "))); else if (e.comorbNega) ant.push("ANTECEDENTES PATOLÓGICOS: NEGA.");
     var ms = (e.meds || []).map(medTexto).filter(Boolean);
-    if (ms.length) { ant.push("MEDICAÇÕES DE USO CONTÍNUO:"); ms.forEach(function (m) { ant.push(m); }); } else if (e.medsNega) ant.push("MEDICAÇÕES DE USO CONTÍNUO: NEGA.");
+    if (ms.length) ant.push("MEDICAÇÕES DE USO CONTÍNUO: " + ms.join(" | ")); else if (e.medsNega) ant.push("MEDICAÇÕES DE USO CONTÍNUO: NEGA.");
     if (mai(e.alergia)) ant.push("ALERGIA: " + ponto(mai(e.alergia))); else if (e.alergiaNega) ant.push("ALERGIA: NEGA.");
     if (sexo !== "m") { var go = gineco(e.go); if (go.length) { ant.push("ANTECEDENTES GINECO-OBSTÉTRICOS:"); go.forEach(function (x) { ant.push(x); }); } }
     if (ant.length && !pnL) B.push(ant);
@@ -1054,7 +1054,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       tituloConduta: m.tituloConduta, conduta: lerLinhas("conduta"), condutaLivre: v("conduta_livre"), retorno: lerLinhas("retorno"),
       grupo: est.grupo === null ? null : m.grupos[est.grupo],
       calculadoras: est.calc.map(function (c) { return c.texto; }),
-      rt: m.rotina ? { hoje: v("rt_data"), idade: v("rt_idade"), pas: v("rt_pas"), pad: v("rt_pad"), peso: v("rt_peso"), altura: v("rt_altura"), cintura: v("rt_cintura"), oftalmo: est.rt_oftalmo, oftalmoData: v("rt_oft_data"), risco: est.rt_risco, perfil: est.rt_perfil, farm: { poli: $("rt_f_poli").checked, duv: $("rt_f_duv").checked, dif: $("rt_f_dif").checked }, lab: { data: v("lab_data"), itens: E.LAB.reduce(function (o, l) { o[l[0]] = v("lab_" + l[0]); return o; }, {}) } } : null,
+      rt: m.rotina ? { hoje: v("rt_data"), idade: v("rt_idade"), pas: v("rt_pas"), pad: v("rt_pad"), peso: v("rt_peso"), altura: v("rt_altura"), cintura: v("rt_cintura"), oftalmo: est.rt_oftalmo, oftalmoData: v("rt_oft_data"), risco: est.rt_risco, riscoPct: est.rt_risco_pct, perfil: est.rt_perfil, farm: { poli: $("rt_f_poli").checked, duv: $("rt_f_duv").checked, dif: $("rt_f_dif").checked }, lab: { data: v("lab_data"), itens: E.LAB.reduce(function (o, l) { o[l[0]] = v("lab_" + l[0]); return o; }, {}) } } : null,
       pnExames: m.prenatal ? [1, 2, 3].reduce(function (o, t) { o[t] = { data: v("ex_" + t + "_data"), itens: E.EXAMES_PN[t].reduce(function (a, id) { a[id] = v("ex_" + t + "_" + id); return a; }, {}) }; return o; }, {}) : null,
       pnUsgs: m.prenatal ? Array.prototype.map.call($("usgs").querySelectorAll(".usg"), function (d) { var i = d.querySelectorAll("input"); return { tipo: i[0].value, data: i[1].value, ig: i[2].value, laudo: i[3].value }; }) : null,
       pn: m.prenatal ? { usg: [v("pn_usg_data").trim(), v("pn_usg_ig").trim() ? "IG " + v("pn_usg_ig").trim() + (/^\d{1,2}\+\d$/.test(v("pn_usg_ig").trim()) ? "s" : "") : ""].filter(Boolean).join(" - "), ig: v("pn_ig"), metodo: est.pn_metodo || est.pn_metodo_auto, dum: v("pn_dum"), dpp: v("pn_dpp"),
@@ -1162,6 +1162,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       else if (k === "tipo") { est.tipo = val; if (val === "prenatal" && est.modelo !== "prenatal") { est.modelo = "prenatal"; aplicarModelo(); abrirDoModelo(); } else if (val !== "prenatal" && est.modelo === "prenatal") { est.modelo = "adulto"; aplicarModelo(); abrirDoModelo(); est.tipo = val; } }
       else est[k] = String(est[k]) === String(val) ? null : val;
       if (k === "intensidade" && est.intensidade) est.sedentario = false;
+      if (k === "rt_risco") est.rt_risco_pct = null; // categoria marcada à mão: o escore da calculadora deixa de valer
     } else if (b.dataset.comorb) { est.comorb[b.dataset.comorb] = !est.comorb[b.dataset.comorb]; if (est.comorb[b.dataset.comorb]) est.comorbNega = false; }
     else if (b.dataset.nega === "comorb") { est.comorbNega = !est.comorbNega; if (est.comorbNega) { est.comorb = {}; $("comorb_outras").value = ""; } }
     else if (b.dataset.nega === "meds") { est.medsNega = !est.medsNega; if (est.medsNega) { $("meds").innerHTML = ""; medLinha(); } }
@@ -1215,7 +1216,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     if (d.campos && d.ferramenta === "pre-natal" && (d.campos.metodo === "USG" || d.campos.metodo === "DUM") && !est.pn_metodo) est.pn_metodo = d.campos.metodo;
     if (d.campos && d.ferramenta === "pre-natal") { if (typeof d.campos.imc === "number" && d.campos.imc >= 30) est.pn_obesa = true; est.pn_ganho = typeof d.campos.ganho === "number" ? d.campos.ganho : null; }
     if (d.campos && d.ferramenta === "puericultura" && typeof d.campos.meses === "number") est.meses = d.campos.meses;
-    if (d.campos && d.ferramenta === "risco-cardiovascular") { var ct = { baixo: "BAIXO", intermediario: "INTERMEDIÁRIO", alto: "ALTO", muitoalto: "MUITO ALTO" }[d.campos.cat]; if (ct) est.rt_risco = ct; }
+    if (d.campos && d.ferramenta === "risco-cardiovascular") { var ct = { baixo: "BAIXO", intermediario: "INTERMEDIÁRIO", alto: "ALTO", muitoalto: "MUITO ALTO" }[d.campos.cat]; if (ct) { est.rt_risco = ct; est.rt_risco_pct = typeof d.campos.risco === "number" && isFinite(d.campos.risco) ? String(Math.round(d.campos.risco * 1000) / 10) : null; } }
     fecharCalc(); desenhar();
     $("calc_inseridos").scrollIntoView({ block: "center" });
   });
@@ -1233,7 +1234,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     var reserva = function () { t.focus(); t.select(); var okc = false; try { okc = document.execCommand("copy"); } catch (x) {} if (okc) feito(); else $("copiado").textContent = "Selecione o texto e copie manualmente."; t.blur(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
   });
-  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, rt_oftalmo: null, rt_risco: null, rt_perfil: "adulto", pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); $("rt_data").value = $("pn_data").value; aplicarModelo(); desenhar(); }
+  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, rt_oftalmo: null, rt_risco: null, rt_risco_pct: null, rt_perfil: "adulto", pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); $("rt_data").value = $("pn_data").value; aplicarModelo(); desenhar(); }
   $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); iniciar(); });
   $("form").addEventListener("submit", function (ev) { ev.preventDefault(); });
   iniciar();

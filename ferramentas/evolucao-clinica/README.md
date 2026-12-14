@@ -111,7 +111,7 @@ Em todos os modelos, cada medicação sai em uma linha curta: nome sem sal nem f
 | tarde ou almoço | `0-1-0` |
 | noite ou ao deitar | `0-0-1` |
 
-Exemplo: `METFORMINA 850 MG 1-1-1`. O esquema também pode ser digitado direto no campo da dose. Outros intervalos (6/6 h, em jejum, 1x/semana, se necessário) saem por extenso, como `OMEPRAZOL 20 MG 01 CÁPS EM JEJUM`. Insulinas saem como `INSULINA NPH 32-6-18 UI`; fitoterápicos, pelo nome popular.
+As medicações saem em uma linha contínua, separadas por ` | `: `MEDICAÇÕES DE USO CONTÍNUO: METFORMINA 850 MG 1-1-1 | ENALAPRIL 20 MG 1-0-1`. O esquema também pode ser digitado direto no campo da dose. Outros intervalos (6/6 h, em jejum, 1x/semana, se necessário) saem por extenso, como `OMEPRAZOL 20 MG 01 CÁPS EM JEJUM`. Insulinas saem como `INSULINA NPH 32-6-18 UI`; fitoterápicos, pelo nome popular.
 
 ## Perfil da HbA1c, DM2 compensado ou descompensado e encaminhamentos
 
