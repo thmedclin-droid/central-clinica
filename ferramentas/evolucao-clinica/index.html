@@ -219,7 +219,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <label style="margin-top:16px">Medicações de uso contínuo <span class="fonte">(lista da REMUME São Paulo; aceita texto livre)</span></label>
     <div class="sug"><button type="button" class="chip" data-nega="meds" tabindex="-1">Nega</button></div>
     <div id="meds"></div>
-    <p style="margin-top:8px"><button type="button" class="chip" id="add_med" tabindex="-1">+ Adicionar medicação</button></p>
+    <p style="margin-top:8px"><button type="button" class="chip" id="add_med" tabindex="-1">+ Adicionar medicação</button> <span class="fonte">ou Tab no último campo</span></p>
     <datalist id="remume"></datalist>
     <datalist id="freqs"><option value="1x/dia"><option value="12/12 h"><option value="8/8 h"><option value="6/6 h"><option value="pela manhã"><option value="à noite"><option value="em jejum"><option value="1x/semana"><option value="se necessário"></datalist>
 
@@ -1221,6 +1221,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     $("calc_inseridos").scrollIntoView({ block: "center" });
   });
   function listaAtiv() { return $("atividade").value.split(/\s*,\s*|\s+e\s+/i).map(function (x) { return x.trim(); }).filter(Boolean); }
+  // Tab no último campo da última medicação preenchida abre uma nova linha (linha vazia: o Tab segue adiante).
+  $("meds").addEventListener("keydown", function (ev) {
+    if (ev.key !== "Tab" || ev.shiftKey || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var li = ev.target.closest && ev.target.closest(".med"); if (!li || li !== $("meds").lastElementChild) return;
+    var ins = li.querySelectorAll("input"); if (ev.target !== ins[ins.length - 1] || !ins[0].value.trim()) return;
+    ev.preventDefault(); medLinha().querySelector("input").focus(); desenhar();
+  });
   var encSig = "";
   $("encs").addEventListener("click", function (ev) {
     var bt = ev.target.closest && ev.target.closest("[data-enc]"); if (!bt) return;

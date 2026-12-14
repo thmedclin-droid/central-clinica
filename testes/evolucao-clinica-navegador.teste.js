@@ -198,6 +198,11 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('[data-enc="oftalmo"]');
   await p.waitForFunction(() => document.querySelector('#encs .enc span[role="status"]').textContent !== '');
   ok(/copiado|manualmente/.test(await p.locator('#encs .enc').first().locator('span[role="status"]').innerText()), 'botão de copiar o encaminhamento responde');
+  const nMed = await p.locator('#meds .med').count(), um = p.locator('#meds .med').last().locator('input');
+  await um.nth(0).fill('atenolol 50 mg comprimido'); await um.nth(1).fill('1'); await um.nth(2).fill('manhã'); await um.nth(2).press('Tab');
+  ok(await p.locator('#meds .med').count() === nMed + 1 && await p.evaluate(() => document.activeElement === document.querySelector('#meds .med:last-child input')) && (await texto()).includes('ATENOLOL 50 MG 1-0-0'), 'Tab no último campo da medicação abre nova linha com o cursor nela');
+  await p.locator('#meds .med').last().locator('input').nth(2).focus(); await p.keyboard.press('Tab');
+  ok(await p.locator('#meds .med').count() === nMed + 1, 'Tab em linha vazia não cria outra linha');
   await p.click('[data-preenche="atividade"][data-v="Musculação"]'); await p.click('[data-preenche="atividade"][data-v="Corrida"]'); await p.click('[data-grupo="intensidade"] [data-v="moderada"]'); await p.fill('#freq', '3');
   ok((await p.inputValue('#atividade')) === 'Musculação e corrida' && (await texto()).includes('HÁBITOS: MUSCULAÇÃO E CORRIDA, INTENSIDADE MODERADA, 3X/SEMANA.') && await p.getAttribute('[data-preenche="atividade"][data-v="Corrida"]', 'aria-pressed') === 'true', 'hábitos: duas atividades marcadas (musculação e corrida)');
   await p.click('[data-preenche="atividade"][data-v="Musculação"]');
