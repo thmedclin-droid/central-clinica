@@ -69,7 +69,7 @@ test('evolução completa: ordem das seções e maiúsculas', () => {
   assert.equal(t, [
     '#CONSULTA MÉDICA#', 'REALIZO META 01', '',
     'QUEIXA: RETORNO DE ROTINA', '',
-    'ANTECEDENTES PATOLÓGICOS: HAS, DM2, ASMA.', 'MEDICAÇÕES DE USO CONTÍNUO:', 'LOSARTANA POTÁSSICA 50 MG 1-0-1', 'ALERGIA: NEGA.',
+    'ANTECEDENTES PATOLÓGICOS: HAS, DM2, ASMA.', 'MEDICAÇÕES DE USO CONTÍNUO: LOSARTANA POTÁSSICA 50 MG 1-0-1', 'ALERGIA: NEGA.',
     'ANTECEDENTES GINECO-OBSTÉTRICOS:', 'DUM: 01/11/2026 | MENARCA: 12 ANOS', 'G2 P2 C1 A0', 'QUEIXAS VAGINAIS: NEGA.', '',
     'HÁBITOS: CAMINHADA, INTENSIDADE MODERADA, 3X/SEMANA.', 'SONO: PRESERVADO.', 'INTESTINO: HÁBITO INTESTINAL REGULAR.', 'TABAGISMO: NEGA.', 'ETILISMO: SOCIAL.', 'DROGAS: NEGA.', 'INGESTA HÍDRICA: 2 L/DIA.', '',
     'EXAME FÍSICO:', 'BEG, LOTE, CORADA, HIDRATADA, EUPNEICA, AFEBRIL, GLASGOW 15.', 'PA 120X80 MMHG', '',
@@ -410,7 +410,7 @@ test('rotina: textos das guias de encaminhamento', () => {
   assert.equal(g.oftalmo, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nHBA1C 8,1% (01/12/2026), META < 7,0%.\nÚLTIMA AVALIAÇÃO OFTALMOLÓGICA EM 10/08/2025.\nSOLICITO AVALIAÇÃO DE ROTINA, COM FUNDOSCOPIA, PARA RASTREAMENTO E MONITORAMENTO DE POSSÍVEIS COMPLICAÇÕES MICROVASCULARES.');
   assert.equal(g.nutri, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nIMC 31,1 KG/M² | CIRCUNFERÊNCIA ABDOMINAL 108 CM | HBA1C 8,1% | LDL 128 MG/DL | TRIGLICERÍDEOS 210 MG/DL.\nSOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR OBESIDADE, DM2 FORA DA META GLICÊMICA, DISLIPIDEMIA FORA DA META E HAS (ORIENTAÇÃO DE DIETA HIPOSSÓDICA).');
   assert.equal(g.enf, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nSOLICITO CONSULTA DE ENFERMAGEM PARA AVALIAÇÃO E CUIDADO DOS PÉS, COM PREVENÇÃO DE LESÕES, ÚLCERAS E OUTRAS COMPLICAÇÕES RELACIONADAS AO DIABETES E REALIZAÇÃO DE AMPI (62 ANOS).');
-  assert.equal(g.farm, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nEM USO DE 2 MEDICAÇÕES: METFORMINA 850 MG 1-1-1; ENALAPRIL 20 MG 1-0-1.\nSOLICITO CONSULTA FARMACÊUTICA POR POLIFARMÁCIA E DIFICULDADE NO USO DAS MEDICAÇÕES, PARA REFORÇO DAS ORIENTAÇÕES SOBRE ARMAZENAMENTO, MANUSEIO, HORÁRIOS DE ADMINISTRAÇÃO, ADESÃO E VALIDADE DOS MEDICAMENTOS.');
+  assert.equal(g.farm, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nEM USO DE 2 MEDICAÇÕES: METFORMINA 850 MG 1-1-1 | ENALAPRIL 20 MG 1-0-1.\nSOLICITO CONSULTA FARMACÊUTICA POR POLIFARMÁCIA E DIFICULDADE NO USO DAS MEDICAÇÕES, PARA REFORÇO DAS ORIENTAÇÕES SOBRE ARMAZENAMENTO, MANUSEIO, HORÁRIOS DE ADMINISTRAÇÃO, ADESÃO E VALIDADE DOS MEDICAMENTOS.');
   assert.ok(ids(E.rotina(e)).includes('farm') && !ids(E.rotina(RT())).includes('farm'));
   assert.equal(Array.from(E.encaminhamentos(e, {})).length, 0, 'nada marcado, nada gerado');
   assert.equal(Array.from(E.encaminhamentos(RT(), todos)).some(x => x.id === 'farm'), false, 'farmacêutica só com motivo');
@@ -419,4 +419,15 @@ test('rotina: textos das guias de encaminhamento', () => {
   assert.equal(m[0].texto, 'PACIENTE HIPERTENSA, 48 ANOS.\nAVALIAÇÃO OFTALMOLÓGICA AINDA NÃO REALIZADA.\nSOLICITO AVALIAÇÃO DE ROTINA, COM FUNDOSCOPIA, PARA RASTREAMENTO E MONITORAMENTO DE POSSÍVEIS COMPLICAÇÕES MICROVASCULARES.');
   assert.ok(m[1].texto.endsWith('SOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR HAS (ORIENTAÇÃO DE DIETA HIPOSSÓDICA).'));
   assert.ok(!JSON.stringify(m).includes('NaN') && !JSON.stringify(Array.from(E.encaminhamentos({}, todos))).includes('NaN'));
+});
+
+test('rotina: escore da calculadora entra na linha de risco da conduta', () => {
+  assert.equal(lin(E.rotina(RT({ rt: { risco: 'ALTO', riscoPct: '12.8' } })), 'risco').t, 'RISCO CARDIOVASCULAR CLASSIFICADO COMO ALTO PELO ESCORE PREVENT (SBC 2025): 12,8% EM 10 ANOS, COM BASE NOS EXAMES APRESENTADOS PELO PACIENTE.');
+  assert.equal(lin(E.rotina(RT({ rt: { risco: 'ALTO', riscoPct: null } })), 'risco').t, 'RISCO CARDIOVASCULAR CLASSIFICADO COMO ALTO PELO ESCORE PREVENT (SBC 2025), COM BASE NOS EXAMES APRESENTADOS PELO PACIENTE.');
+  assert.ok(!lin(E.rotina(RT({ rt: { risco: 'ALTO', riscoPct: 'x' } })), 'risco').t.includes('NaN'));
+});
+
+test('medicações de uso contínuo em linha única, separadas por |', () => {
+  const t = E.montar({ go: {}, hab: { tab: {} }, exame: [], meds: [{ nome: 'metformina, cloridrato 850 mg comprimido', dose: '1', freq: '8/8 h' }, { nome: '' }, { nome: 'enalapril, maleato 20 mg comprimido', dose: '1', freq: '12/12 h' }, { nome: 'sinvastatina 20 mg comprimido', dose: '1', freq: 'à noite' }] });
+  assert.ok(t.includes('MEDICAÇÕES DE USO CONTÍNUO: METFORMINA 850 MG 1-1-1 | ENALAPRIL 20 MG 1-0-1 | SINVASTATINA 20 MG 0-0-1\n') || t.endsWith('SINVASTATINA 20 MG 0-0-1'));
 });

@@ -24,7 +24,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('#add_med');
   ok(await p.locator('#meds .med').count() === 2, 'adicionar medicação cria nova linha');
   await p.click('[data-nega="alergia"]');
-  ok((await texto()).includes('ANTECEDENTES PATOLÓGICOS: HAS, DM2.\nMEDICAÇÕES DE USO CONTÍNUO:\nLOSARTANA POTÁSSICA 50 MG 1-0-1\nALERGIA: NEGA.'), 'antecedentes, medicação e alergia no texto');
+  ok((await texto()).includes('ANTECEDENTES PATOLÓGICOS: HAS, DM2.\nMEDICAÇÕES DE USO CONTÍNUO: LOSARTANA POTÁSSICA 50 MG 1-0-1\nALERGIA: NEGA.'), 'antecedentes, medicação e alergia no texto');
   await p.click('[data-grupo="tab"] [data-v="atual"]'); await p.fill('#cig', '20'); await p.fill('#anos_tab', '15');
   ok((await p.locator('#carga').innerText()) === '15' && (await texto()).includes('CARGA TABÁGICA DE 15 MAÇOS-ANO'), 'carga tabágica automática: 20 cigarros/dia por 15 anos = 15 maços-ano');
   await p.click('#sedentario'); await p.fill('#agua', '1,5');
@@ -178,9 +178,9 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await fr.locator('#inserir').click();
   const catRt = await p.locator('[data-grupo="rt_risco"] [aria-pressed="true"]').getAttribute('data-v');
   tr = await texto();
-  ok(!!catRt && tr.includes('RISCO CARDIOVASCULAR CLASSIFICADO COMO ' + catRt + ' PELO ESCORE PREVENT (SBC 2025)') && tr.includes('- RETORNO EM ') && !tr.includes('FRAMINGHAM'), 'categoria da calculadora (' + catRt + ') preenche a conduta, a meta de LDL e o retorno');
+  ok(!!catRt && tr.includes('RISCO CARDIOVASCULAR CLASSIFICADO COMO ' + catRt + ' PELO ESCORE PREVENT (SBC 2025): 12,8% EM 10 ANOS, COM BASE') && tr.includes('- RETORNO EM ') && !tr.includes('FRAMINGHAM'), 'categoria da calculadora (' + catRt + ') preenche a conduta, a meta de LDL e o retorno');
   await p.click('[data-grupo="rt_risco"] [data-v="INTERMEDIÁRIO"]');
-  ok((await texto()).includes('- LDL-COLESTEROL: < 100 MG/DL;') && (await texto()).includes('- RETORNO EM 3 MESES CONSULTA MÉDICA'), 'categoria marcada à mão: intermediário → LDL < 100 e retorno em 3 meses');
+  ok((await texto()).includes('- LDL-COLESTEROL: < 100 MG/DL;') && (await texto()).includes('- RETORNO EM 3 MESES CONSULTA MÉDICA') && (await texto()).includes('COMO INTERMEDIÁRIO PELO ESCORE PREVENT (SBC 2025), COM BASE'), 'categoria marcada à mão: intermediário → LDL < 100 e retorno em 3 meses');
   await p.click('#calc_botoes [data-calc="funcao-renal"]');
   await fr.locator('#inserir').waitFor();
   ok((await fr.locator('#cr').inputValue()) === '1,1' && (await fr.locator('#idade').inputValue()) === '62', 'função renal abre com creatinina e idade');
@@ -198,6 +198,11 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('[data-enc="oftalmo"]');
   await p.waitForFunction(() => document.querySelector('#encs .enc span[role="status"]').textContent !== '');
   ok(/copiado|manualmente/.test(await p.locator('#encs .enc').first().locator('span[role="status"]').innerText()), 'botão de copiar o encaminhamento responde');
+  const nMed = await p.locator('#meds .med').count(), um = p.locator('#meds .med').last().locator('input');
+  await um.nth(0).fill('atenolol 50 mg comprimido'); await um.nth(1).fill('1'); await um.nth(2).fill('manhã'); await um.nth(2).press('Tab');
+  ok(await p.locator('#meds .med').count() === nMed + 1 && await p.evaluate(() => document.activeElement === document.querySelector('#meds .med:last-child input')) && (await texto()).includes('ATENOLOL 50 MG 1-0-0'), 'Tab no último campo da medicação abre nova linha com o cursor nela');
+  await p.locator('#meds .med').last().locator('input').nth(2).focus(); await p.keyboard.press('Tab');
+  ok(await p.locator('#meds .med').count() === nMed + 1, 'Tab em linha vazia não cria outra linha');
   await p.click('[data-preenche="atividade"][data-v="Musculação"]'); await p.click('[data-preenche="atividade"][data-v="Corrida"]'); await p.click('[data-grupo="intensidade"] [data-v="moderada"]'); await p.fill('#freq', '3');
   ok((await p.inputValue('#atividade')) === 'Musculação e corrida' && (await texto()).includes('HÁBITOS: MUSCULAÇÃO E CORRIDA, INTENSIDADE MODERADA, 3X/SEMANA.') && await p.getAttribute('[data-preenche="atividade"][data-v="Corrida"]', 'aria-pressed') === 'true', 'hábitos: duas atividades marcadas (musculação e corrida)');
   await p.click('[data-preenche="atividade"][data-v="Musculação"]');
@@ -207,6 +212,17 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.setViewportSize({ width: 360, height: 800 });
   ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360 && !(await p.locator('body').innerText()).includes('NaN'), 'rotina: sem rolagem lateral a 360 px e sem NaN');
   await p.setViewportSize({ width: 1180, height: 900 });
+  // ---------- Voltar ao início e limpar no fim da página
+  await p.setViewportSize({ width: 1180, height: 900 }); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForFunction(() => document.getElementById('topo').hidden);
+  ok(await p.locator('#topo').isHidden(), 'botão de voltar ao início fica oculto no topo');
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForFunction(() => !document.getElementById('topo').hidden);
+  await p.click('#topo'); await p.waitForFunction(() => window.pageYOffset === 0);
+  ok(await p.evaluate(() => window.pageYOffset) === 0 && (await p.inputValue('#queixa')) !== '', 'voltar ao início rola para o topo sem apagar nada');
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  p.once('dialog', d => d.dismiss()); await p.click('#limpar_fim');
+  ok((await p.inputValue('#queixa')) !== '' && await p.evaluate(() => window.pageYOffset) > 0, 'limpar no fim: cancelar a confirmação não apaga nem rola');
+  p.once('dialog', d => d.accept()); await p.click('#limpar_fim'); await p.waitForFunction(() => window.pageYOffset === 0);
+  ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && (await p.inputValue('#queixa')) === '', 'limpar no fim: confirma, limpa tudo e volta ao início');
   await b.close();
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTodos os testes passaram');
   process.exit(falhas ? 1 : 0);
