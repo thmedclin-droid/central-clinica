@@ -175,7 +175,7 @@ test('pré-natal: conduta automática (retorno com a enfermagem, odontologia, nu
   r = E.condutaPrenatal({ pn: { ig: '20+0', odonto: 'ok', perdaPeso: true } });
   assert.deepEqual(ids(r), ['nutri']);
   r = E.condutaPrenatal({ pn: { ig: '20+0', odonto: 'ok', ganho: -3 } });
-  assert.deepEqual(ids(r), []); assert.ok(Array.from(r.alertas).some(a => a.includes('perda de 3 kg')));
+  assert.deepEqual(ids(r), []); assert.ok(Array.from(r.alertas).some(a => a.includes('Perda de 3 kg')));
   r = E.condutaPrenatal({ pn: { ig: '41+0', odonto: 'ok' } });
   assert.equal(r.retorno, undefined); assert.ok(Array.from(r.alertas).some(a => a.startsWith('41 semanas')));
   r = E.condutaPrenatal({ pn: { odonto: 'ok' } });
@@ -257,4 +257,53 @@ test('puericultura: esquema do sulfato ferroso pela idade (6–9 meses, pausa, 1
   assert.deepEqual([0, 5, 6, 8, 9, 11, 12, 14, 15, 24].map(f), ['antes', 'antes', 'ciclo1', 'ciclo1', 'pausa', 'pausa', 'ciclo2', 'ciclo2', 'fim', 'fim']);
   assert.deepEqual([E.sulfatoFase(7).usar, E.sulfatoFase(10).usar, E.sulfatoFase(13).usar, E.sulfatoFase(16).usar], [true, false, true, false]);
   assert.equal(E.sulfatoFase(null), null); assert.equal(E.sulfatoFase(undefined), null);
+});
+
+test('pré-natal: IG de hoje e DPP calculadas pela 1ª USG ou pela DUM', () => {
+  const D = x => { const r = E.datarPrenatal(x); return [r.igTexto, r.dpp, r.metodo]; };
+  assert.deepEqual(D({ hoje: '12/12/2026', usgData: '24/11/2026', usgIg: '21+2' }), ['23+6', '04/04/2027', 'USG']);
+  assert.deepEqual(D({ hoje: '12/12/2026', dum: '20/06/2026' }), ['25+0', '27/03/2027', 'DUM']);
+  assert.deepEqual(D({ hoje: '12/12/2026', usgData: '24/11/2026', usgIg: '21+2', dum: '20/06/2026' }), ['23+6', '04/04/2027', 'USG'], 'com as duas, vale a USG');
+  assert.deepEqual(D({ hoje: '12/12/2026', usgData: '24/11/2026', usgIg: '21+2', dum: '20/06/2026', base: 'DUM' }), ['25+0', '27/03/2027', 'DUM'], 'salvo escolha da DUM');
+  assert.deepEqual(D({ hoje: '24/11/2026', usgData: '24/11/2026', usgIg: '21+2' }), ['21+2', '04/04/2027', 'USG'], 'no dia da USG, a IG é a do exame');
+  assert.deepEqual(D({ hoje: '12/12/2026' }), ['', '', null]);
+  assert.deepEqual(D({ hoje: '12/12/2026', usgData: '24/11/2026' }), ['', '', null], 'USG sem IG não calcula');
+  assert.deepEqual(D({ hoje: '', dum: '20/06/2026' }), ['', '27/03/2027', 'DUM'], 'sem data da consulta: só a DPP');
+  assert.ok(E.datarPrenatal({ hoje: '', dum: '20/06/2026' }).aviso.includes('data da consulta'));
+  assert.ok(E.datarPrenatal({ hoje: '12/12/2026', dum: '20/06/2027' }).aviso.includes('fora de 0 a 43 semanas'));
+  assert.ok(E.datarPrenatal({ hoje: '12/12/2028', dum: '20/06/2026' }).aviso.includes('fora de 0 a 43 semanas'));
+  assert.equal(E.dataLer('31/02/2026'), null); assert.equal(E.dataLer('2026-12-12'), null); assert.equal(E.dataLer('1/3/2026'), E.dataLer('01/03/2026'));
+  assert.deepEqual(D({ hoje: '01/03/2028', dum: '29/02/2028' }), ['0+1', '05/12/2028', 'DUM'], 'ano bissexto');
+});
+
+test('pré-natal: peso no bloco de dados (IMC pré-gestacional, ganho e nutricionista)', () => {
+  const p = E.pesoPrenatal({ altura: '160', pesoPre: '80', peso: '78,5' });
+  assert.equal(E.fmt(p.imc, 1), '31,2'); assert.equal(E.fmt(p.ganho, 1), '-1,5');
+  assert.deepEqual([E.pesoPrenatal({}).imc, E.pesoPrenatal({ altura: '1,60', pesoPre: '80' }).imc, E.pesoPrenatal({ pesoPre: '60', peso: '66' }).ganho], [null, null, 6]);
+  assert.ok(E.montar({ tipo: 'prenatal', pn: { altura: '160', pesoPre: '62', peso: '68,5' } }).endsWith('PESO PRÉ-GESTACIONAL: 62 KG | PESO ATUAL: 68,5 KG | GANHO: +6,5 KG | IMC PRÉ-GESTACIONAL: 24,2 KG/M²'));
+  let r = E.condutaPrenatal({ pn: { ig: '20+0', odonto: 'ok', altura: '160', pesoPre: '80', peso: '78,5' } });
+  assert.deepEqual(Array.from(r.linhas).map(l => l.id), ['nutri']); assert.ok(Array.from(r.alertas).some(a => a.includes('Perda de 1,5 kg')));
+  r = E.condutaPrenatal({ pn: { ig: '20+0', odonto: 'ok', altura: '160', pesoPre: '62', peso: '68' } });
+  assert.deepEqual(Array.from(r.linhas).map(l => l.id), []);
+});
+
+test('pré-natal: suplementos, parceiro, método, maternidade e plano de parto na conduta', () => {
+  assert.equal(E.suplGestante({ fe: { uso: true, dose: '40 mg' }, fol: { uso: true, dose: '0,2 mg/mL, 40 gotas' }, ca: { uso: true, dose: '' } }), 'MANTER USO REGULAR DE SULFATO FERROSO 40 MG, ÁCIDO FÓLICO 0,2 MG/ML, 40 GOTAS E CÁLCIO CONFORME PRESCRIÇÃO.');
+  assert.equal(E.suplGestante({ fe: { uso: false, dose: '40 mg' }, fol: { uso: true, dose: '0,2 mg/mL, 40 gotas' } }), 'MANTER USO REGULAR DE ÁCIDO FÓLICO 0,2 MG/ML, 40 GOTAS CONFORME PRESCRIÇÃO.');
+  assert.equal(E.suplGestante({ fe: { uso: false }, fol: { uso: false }, ca: { uso: false } }), '');
+  assert.equal(E.suplGestante({ fe: { uso: true, dose: '40 mg' }, ca: { uso: true, dose: '500 mg, 2 cp' }, aas: { uso: true, dose: '100 mg, 1 cp ao dia' } }), 'MANTER USO REGULAR DE SULFATO FERROSO 40 MG, CÁLCIO 500 MG, 2 CP E ÁCIDO ACETILSALICÍLICO 100 MG, 1 CP AO DIA CONFORME PRESCRIÇÃO.'); assert.equal(E.suplGestante(null), '');
+  const r = E.condutaPrenatal({ pn: { ig: '23+4', odonto: '', vacinas: 'EM DIA', parceiro: 'Fulano – pendente pré natal do homem', mac: 'DIU', macObs: 'de cobre', mater: 'Maternidade Interlagos', plano: 'ORIENTADO', supl: { fe: { uso: true, dose: '40 mg' } } } });
+  const L = E.ordenar(Array.from(r.linhas).concat([r.retorno])).map(l => l.t);
+  assert.deepEqual(L, ['RETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.', 'MANTER USO REGULAR DE SULFATO FERROSO 40 MG CONFORME PRESCRIÇÃO.', 'ENCAMINHO À AVALIAÇÃO ODONTOLÓGICA.', 'PLANEJAMENTO FAMILIAR / MÉTODO APÓS O PARTO: DIU (DE COBRE).', 'PARCEIRO ORIENTADO PARA O PRÉ-NATAL DO PARCEIRO – AGENDAR CONSULTA MÉDICA.', 'MATERNIDADE DE REFERÊNCIA: MATERNIDADE INTERLAGOS.', 'PLANO DE PARTO: ORIENTADO.']);
+  assert.ok(!Array.from(E.condutaPrenatal({ pn: { ig: '23+4', odonto: 'ok', parceiro: 'pré natal do homem já realizado' } }).linhas).some(l => l.id === 'parceiro'));
+});
+
+test('pré-natal: orientações do médico já marcadas e conduta na ordem definida', () => {
+  const C = E.MODELOS.prenatal.conduta;
+  assert.equal(C.length, 10); assert.ok(C.every(l => l.on === true && typeof l.o === 'number'));
+  assert.equal(C[0].t, 'MANTER ACOMPANHAMENTO PRÉ-NATAL CONFORME CRONOGRAMA DA UNIDADE.'); assert.ok(C[C.length - 1].t.startsWith('PACIENTE ESCLARECIDA'));
+  assert.ok(C.some(l => l.t === 'ORIENTO A PRÁTICA DE ATIVIDADE FÍSICA LEVE A MODERADA.') && C.some(l => l.t.includes('PERDA DE LÍQUIDO VAGINAL')));
+  const o = E.ordenar([{ t: 'livre' }, { t: 'fecho', o: 99 }, { t: 'retorno', o: 15 }, { t: 'primeira', o: 10 }, { t: 'livre 2' }]).map(l => l.t);
+  assert.deepEqual(o, ['primeira', 'retorno', 'livre', 'livre 2', 'fecho']);
+  ['adulto', 'puericultura', 'puerperio', 'mental'].forEach(k => assert.ok(!E.MODELOS[k].conduta.some(l => l.on), k + ': nada pré-marcado'));
 });

@@ -28,6 +28,20 @@ Seções sem preenchimento não aparecem no texto.
 
 O modelo de pré-natal segue a evolução fornecida pelo médico, cujos itens são conferidos pela comissão de prontuários: 1ª USG, IG, DUM, DPP, risco obstétrico, vacinas, sífilis (nega tratamento ou em tratamento, com as datas das doses e a situação do parceiro), acompanhamento PNAR, antecedentes gineco-obstétricos (G P C A), antecedentes patológicos pessoais, medicações de uso contínuo, consulta odontologia, consulta nutricionista, parceiro e exame físico. A tela lista os itens ainda sem registro; a lista não entra no texto.
 
+### IG de hoje, DPP e peso (calculados no bloco de dados)
+
+- IG pela 1ª USG = IG no exame + dias entre a data da USG e a data da consulta. IG pela DUM = dias entre a DUM e a data da consulta.
+- DPP = início da gestação + 280 dias (mesma conta da calculadora de pré-natal).
+- Com USG e DUM preenchidas, vale a USG; o botão DUM troca a base. O que o médico digitar em "IG hoje" ou "DPP" prevalece; apagar o campo volta ao valor calculado.
+- A data da consulta vem preenchida com a data do computador e é editável. IG fora de 0 a 43 semanas não é calculada (aviso na tela).
+- IMC pré-gestacional = peso pré-gestacional ÷ altura²; ganho = peso atual − peso pré-gestacional. IMC ≥ 30 inclui o encaminhamento à nutricionista (regra do médico).
+
+### Conduta do pré-natal
+
+- As dez orientações do médico já vêm marcadas; ele desmarca o que não se aplicar. Redação transcrita, com duas correções de português ("ORIENTO A PRÁTICA", "LÍQUIDO").
+- Linhas geradas pelos campos: retorno pela IG com a enfermagem; suplementos marcados como em uso (sulfato ferroso 40 mg e ácido fólico 0,2 mg/mL, apresentações da REMUME, com as 40 gotas informadas pelo médico; cálcio 500 mg 2 cp e ácido acetilsalicílico 100 mg 1 cp ao dia, doses informadas pelo médico, ambos desmarcados por padrão); encaminhamento odontológico quando não há consulta registrada; nutricionista; vacinas; método após o parto; orientação do parceiro quando o pré-natal do homem está pendente; maternidade de referência (padrão informado pelo médico, editável); plano de parto.
+- A ordem do texto é fixa: acompanhamento e retorno, suplementos, orientações, encaminhamentos, sinais de alerta e maternidade, plano de parto, texto livre e fecho.
+
 ### Conduta automática e lembretes
 
 - **Retorno:** pela IG informada, segue a periodicidade do protocolo da SMS/SP (mensal até a 28ª semana, quinzenal até a 36ª, semanal até a 41ª), traduzida em 30, 15 e 7 dias, sempre "EM CONSULTA DE ENFERMAGEM" (consultas intercaladas com o médico). Com 41 semanas ou mais não há retorno: a tela lembra o encaminhamento à maternidade.
@@ -58,7 +72,7 @@ Os botões de risco cardiovascular, puericultura, pré-natal e função renal ab
 - Na puericultura, a frase fixa de aleitamento deu lugar a uma escolha (materno exclusivo, materno predominante, materno, complementar, misto, artificial ou desmamada) e a uma linha de fórmula com tipo, quantidade e frequência.
 - Suplementação na puericultura: AD-TIL®, sulfato ferroso e soro fisiológico nasal são marcados como "em uso" ou "não usa"; a frase da história e as linhas de conduta ("ORIENTO MANTER…", "PRESCREVO…", "SUSPENDO…") são montadas a partir disso. Item sem marcação não é mencionado. O esquema do sulfato ferroso é a regra informada pelo médico: 12 gotas ao dia dos 6 aos 9 meses, pausa dos 9 aos 12, 12 gotas dos 12 aos 15 e suspensão depois; a tela lembra a fase quando a calculadora de puericultura informa a idade. Não há cálculo de dose. O esquema coincide com a atualização de 2026 da SBP (Diretrizes nº 32, 17/03/2026) e com o Programa Nacional de Suplementação de Ferro: 10 a 12,5 mg/dia de ferro elementar em dois ciclos de três meses, aos 6 e aos 12 meses, para lactente a termo e com peso adequado; prematuros e baixo peso ao nascer têm esquema próprio, não automatizado aqui.
 - Introdução alimentar (6 meses ou mais): não iniciada ou iniciada; neste caso, início, método, consistência, grupos oferecidos, refeições por dia, o que recebe (açúcar, sal adicionado, ultraprocessados, sucos, mel, leite de vaca) e observações. É só registro, sem recomendação automática. Se a calculadora de puericultura inserida indicar 6 meses ou mais e o item estiver em branco, a tela lembra.
-- Ao escolher o modelo de puericultura ou de pré-natal, a calculadora correspondente abre sozinha no cartão de calculadoras, que fica depois do exame físico; nos demais modelos as calculadoras ficam nos botões.
+- Ao escolher o modelo de puericultura, a calculadora correspondente abre sozinha no cartão de calculadoras, que fica depois do exame físico; nos demais modelos, inclusive o pré-natal, as calculadoras ficam nos botões (no pré-natal, IG, DPP e peso são calculados no bloco de dados).
 
 ## Testes
 
