@@ -265,6 +265,13 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     </div>
   </section>
 
+  <section class="cartao" id="bloco_lab" hidden>
+    <h2>Exames laboratoriais</h2>
+    <p class="dica">Só o que for preenchido entra no texto. É apenas registro: não há interpretação automática. Colesterol, HDL, LDL e creatinina seguem para as calculadoras.</p>
+    <div class="campos"><div><label for="lab_data">Data dos exames</label><input id="lab_data" type="text" placeholder="dd/mm/aaaa"></div></div>
+    <div class="labs" id="labs"></div>
+  </section>
+
   <section class="cartao" id="bloco_rt" hidden>
     <h2>Sinais vitais e medidas</h2>
     <p class="dica">Obrigatórios no hipertenso e no diabético: PA, peso, altura, IMC e circunferência abdominal. O que for preenchido aqui e nos exames já segue para a calculadora de risco cardiovascular.</p>
@@ -293,13 +300,6 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <div class="linhas" id="exame"></div>
     <label for="exame_outros" style="margin-top:12px">Outros achados</label>
     <textarea id="exame_outros" rows="2" class="livre"></textarea>
-  </section>
-
-  <section class="cartao" id="bloco_lab" hidden>
-    <h2>Exames laboratoriais</h2>
-    <p class="dica">Só o que for preenchido entra no texto. É apenas registro: não há interpretação automática. Colesterol, HDL, LDL e creatinina seguem para as calculadoras.</p>
-    <div class="campos"><div><label for="lab_data">Data dos exames</label><input id="lab_data" type="text" placeholder="dd/mm/aaaa"></div></div>
-    <div class="labs" id="labs"></div>
   </section>
 
   <section class="cartao" id="bloco_ex" hidden>
@@ -1096,7 +1096,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       $("rt_imc").textContent = rr.imc === null ? "—" : E.fmt(rr.imc, 1) + " kg/m²"; $("rt_mets").textContent = rr.mets === null ? "—" : E.fmt(rr.mets, 2);
       $("rt_faltam").innerHTML = rr.faltam.length ? '<div class="aviso">Ainda sem registro' + (rr.has || rr.dm ? " (obrigatório no hipertenso e no diabético)" : "") + ": " + esc(rr.faltam.join("; ")) + ".</div>" : "";
       $("rt_alertas").innerHTML = (!rr.has && !rr.dm ? ['Marque HAS ou DM2 em "Antecedentes" para ajustar as orientações e as metas.'] : []).concat(rr.alertas).map(function (t) { return '<div class="aviso">' + esc(t) + "</div>"; }).join("");
-      e.antesExame = [rr.sv]; e.aposExame = [rr.lab];
+      e.antesExame = [rr.lab, rr.sv]; // exames logo depois dos hábitos, depois sinais vitais e exame físico
     }
     $("bloco_pn").hidden = !pre; $("bloco_ex").hidden = !pre; $("bloco_aleit").hidden = !E.MODELOS[est.modelo].aleitamento;
     $("ia_campos").hidden = est.ia !== "INICIADA";
