@@ -130,12 +130,18 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <p class="dica">Agenda oportuna da Instrução Normativa do Calendário Nacional de Vacinação de 2026. As idades já alcançadas ficam destacadas; confira na caderneta. Atrasos, intervalos mínimos e limites de idade seguem a Instrução Normativa.</p>
     <div style="overflow-x:auto"><table class="tab"><thead><tr><th>Idade</th><th>Vacinas</th><th>Situação pela idade</th></tr></thead><tbody id="vac"></tbody></table></div>
     <div class="campos" style="margin-top:14px"><div><label>Caderneta vacinal</label><div class="seg"><button type="button" class="botao claro" data-vac="dia" tabindex="-1">Em dia</button><button type="button" class="botao claro" data-vac="atraso" tabindex="-1">Em atraso</button></div></div></div>
+    <div id="vac_pend_bloco" hidden style="margin-top:14px"><label>Vacinas pendentes para a idade <span class="fonte">(marque as que faltam na caderneta; só as marcadas entram no texto)</span></label><div id="vac_pend"></div></div>
   </section>
 
   <section class="cartao">
     <h2>Marcos do desenvolvimento</h2>
     <p class="dica" id="marcos_dica">Informe as datas de nascimento e da consulta para ver os marcos da idade.</p>
     <div id="marcos"></div>
+    <div id="dnpm_bloco" hidden style="margin-top:16px">
+      <p style="margin-bottom:10px"><button type="button" class="botao claro" id="marcos_todos" tabindex="-1">Marcar todos como presentes</button></p>
+      <label>Classificação do desenvolvimento <span class="fonte" id="dnpm_auto"></span></label>
+      <div class="seg" style="flex-wrap:wrap"><button type="button" class="botao claro" data-dnpm="ADEQUADO PARA A IDADE" tabindex="-1">Adequado para a idade</button><button type="button" class="botao claro" data-dnpm="ALERTA PARA O DESENVOLVIMENTO" tabindex="-1">Alerta para o desenvolvimento</button><button type="button" class="botao claro" data-dnpm="PROVÁVEL ATRASO" tabindex="-1">Provável atraso</button></div>
+    </div>
   </section>
 
   <section class="cartao">
@@ -297,28 +303,62 @@ var Puericultura = (function (LMS) {
     });
   }
 
+  // Vacinas marcadas como pendentes na caderneta, só das idades já alcançadas. pend: { "meses:posição": true }.
+  function vacCurta(v) { var m = /^([^(]+)\(([^;,)]+)/.exec(v); return m ? m[1].trim() + " (" + m[2].trim() + ")" : v; }
+  function pendentes(pend, i) {
+    if (!i || !pend) return "";
+    return vacinas(i).filter(function (g) { return g.situacao === "alcancada"; }).map(function (g) {
+      var l = g.v.filter(function (x, k) { return pend[g.m + ":" + k]; }).map(vacCurta);
+      return l.length ? g.idade + ": " + l.join(", ") : null;
+    }).filter(Boolean).join(" | ").toUpperCase();
+  }
+
   // Marcos do desenvolvimento por idade — cartilha da SBP [E]. s: social/emocional; l: linguagem/comunicação; c: cognitivo; m: movimento.
-  var AREAS = { s: "Social e emocional", l: "Linguagem e comunicação", c: "Cognitivo", m: "Movimento" };
+  // Marcos do desenvolvimento: roteiro do médico (1 mês a 10 anos), ajustado à cartilha da SBP [E] nas idades que ela cobre
+  // (2, 4, 6, 9, 12, 15 e 18 meses; 2 anos; 2 anos e 6 meses; 3, 4 e 5 anos): marco que a cartilha só lista em idade
+  // mais tardia foi levado para essa idade ou reescrito com a redação dela. sbp: true = idade coberta pela cartilha.
   var MARCOS = [
-    { m: 2, idade: "2 meses", s: ["Acalma-se ao conversar ou pegá-lo no colo", "Olha para seu rosto", "Parece feliz em vê-lo quando você anda até ele", "Sorri quando você fala ou sorri para ele"], l: ["Emite outros sons diferentes de chorar", "Reage a sons altos"], c: ["Observa você enquanto você se move", "Olha para um brinquedo por vários segundos"], mv: ["Mantém a cabeça erguida quando está de bruços", "Move os dois braços e as duas pernas", "Abre as mãos brevemente"] },
-    { m: 4, idade: "4 meses", s: ["Sorri sozinho para chamar sua atenção", "Ri (ainda não uma risada completa) quando você tenta fazê-lo rir", "Olha para você, se move ou faz sons para obter ou manter sua atenção"], l: ["Faz sons como “oooo”, “aahh”", "Faz sons quando você fala com ele", "Vira a cabeça para o som de sua voz"], c: ["Se estiver com fome, abre a boca quando vê a mama ou a mamadeira", "Olha para suas mãos com interesse"], mv: ["Mantém a cabeça firme sem apoio quando você está segurando-o", "Segura um brinquedo quando você coloca na mão dele", "Usa os braços para balançar brinquedos", "Traz as mãos para a boca", "Empurra o tronco para cima apoiado nos cotovelos/antebraços quando deitado de barriga para baixo"] },
-    { m: 6, idade: "6 meses", s: ["Reconhece pessoas familiares", "Gosta de se olhar no espelho", "Dá risadas"], l: ["Se reveza fazendo sons com você", "Sopra “saliva”: coloca a língua para fora e sopra", "Faz barulhos agudos como “gritinhos”"], c: ["Coloca coisas na boca para explorá-las", "Alcança para pegar um brinquedo que ele quer", "Fecha os lábios para mostrar que não quer mais comida"], mv: ["Vira de supino para prono (de barriga para cima para barriga para baixo)", "Empurra o seu corpo com braços esticados quando deitado em prono (barriga para baixo)", "Apoia-se nas mãos para se sustentar quando sentado"] },
-    { m: 9, idade: "9 meses", s: ["É tímido, pegajoso ou temeroso perto de estranhos", "Mostra várias expressões faciais, como feliz, triste, irritado e surpreso", "Olha quando você o chama pelo nome", "Reage quando você sai (olha, estende a mão para você ou chora)", "Sorri ou ri quando você joga “escondeu-achou”"], l: ["Faz sons diferentes como “mamamama” e “babababa”", "Levanta os braços para ser pego"], c: ["Procura objetos quando jogados fora de vista (como sua colher ou brinquedo)", "Bate duas coisas juntas"], mv: ["Chega a uma posição sentada sozinho", "Move as coisas de uma mão para a outra", "Usa os dedos para “angariar” comida para si mesmo", "Senta-se sem suporte"] },
-    { m: 12, idade: "12 meses", s: ["Joga com você, como parceiro de jogo"], l: ["Acena “adeus”, “tchau”", "Chama “mamã” ou “papá” ou outro nome especial", "Entende “não” (faz uma pausa breve ou para quando você diz isso)"], c: ["Coloca algo em um recipiente, como um bloco em um copo", "Procura coisas que ele vê você esconder, como um brinquedo debaixo de um cobertor"], mv: ["Puxa para cima para ficar em pé", "Caminha, segurando nos móveis", "Bebe de um copo sem tampa, enquanto você o segura", "Pega as coisas entre o polegar e o indicador, como pequenos pedaços de comida"] },
-    { m: 15, idade: "15 meses", s: ["Imita outras crianças enquanto brinca, como tirar brinquedos de um recipiente quando outra criança o faz", "Mostra-lhe um objeto que ele gosta", "Bate palmas quando animado", "Abraça a boneca de pelúcia ou outro brinquedo", "Mostra afeto (abraços ou beijos)"], l: ["Tenta dizer uma ou duas palavras além de “mama” ou “dada”, como “bo” para bola ou “auau” para cachorro", "Olha para um objeto familiar quando você o nomeia", "Segue instruções dadas com um gesto e palavras (por exemplo, dá um brinquedo quando você estende a mão e diz: “Dê-me o brinquedo”)", "Aponta para pedir algo ou para obter ajuda"], c: ["Tenta usar as coisas da maneira correta, como um telefone, copo ou livro", "Empilha pelo menos dois pequenos objetos, como blocos"], mv: ["Dá alguns passos por conta própria", "Usa os dedos para se alimentar com um pouco de comida"] },
-    { m: 18, idade: "18 meses", s: ["Afasta-se de você, mas procura ter certeza de que você está por perto", "Aponta para mostrar algo interessante", "Estende as mãos para você lavá-las", "Olha para algumas páginas em um livro com você", "Ajuda você a vesti-lo empurrando o braço através da manga ou levantando o pé"], l: ["Tenta dizer três ou mais palavras além de “mamãe” ou “papá”", "Segue instruções sem gestos, como dar-lhe o brinquedo quando você diz “Dê-me”"], c: ["Copia você fazendo tarefas, como varrer com uma vassoura", "Brinca com brinquedos de uma maneira simples, como empurrar um carro de brinquedo"], mv: ["Caminha sem se segurar em ninguém ou em nada", "Rabisca", "Bebe em um copo sem tampa e pode derramar às vezes", "Alimenta-se com os dedos", "Tenta usar uma colher", "Sobe dentro e fora de um sofá ou cadeira sem ajuda"] },
-    { m: 24, idade: "2 anos", s: ["Nota quando os outros estão magoados ou chateados, como parar ou parecer triste quando alguém está chorando", "Olha para o seu rosto para ver como reagir em uma nova situação"], l: ["Aponta para as coisas em um livro quando você pergunta, como “Onde está o urso?”", "Diz pelo menos duas palavras juntas, como “Mais leite”", "Aponta para pelo menos duas partes do corpo quando você pede a ele para mostrar-lhe", "Usa mais gestos do que apenas acenar e apontar, como mandar um beijo ou acenar sim com a cabeça"], c: ["Segura algo em uma mão enquanto usa a outra mão; por exemplo, segurando um recipiente e tirando a tampa", "Tenta usar interruptores, botões ou botões em um brinquedo", "Brinca com mais de um brinquedo ao mesmo tempo, como colocar comida de brinquedo em um prato de brinquedo"], mv: ["Chuta uma bola", "Corre", "Sobe (não escala) até algumas escadas com ou sem ajuda", "Come com uma colher"] },
-    { m: 30, idade: "30 meses", s: ["Brinca ao lado de outras crianças e às vezes brinca com elas", "Mostra o que ela pode fazer dizendo: “Olhe para mim!”", "Segue rotinas simples quando solicitado, como ajudar a pegar brinquedos quando você diz: “É hora de guardar”"], l: ["Fala cerca de 50 palavras", "Diz duas ou mais palavras, com uma palavra de ação, como “Corre cachorro!”", "Nomeia coisas em um livro quando você aponta e pergunta: “O que é isso?”", "Diz palavras como “eu”, “você” ou “nós”"], c: ["Usa coisas para fingir, como alimentar uma boneca com um bloco como se fosse comida", "Mostra habilidades simples de resolução de problemas, como ficar em pé em um banquinho para alcançar algo", "Segue instruções de duas etapas como “Coloque o brinquedo no chão e feche a porta”", "Mostra que ele sabe pelo menos uma cor, como apontar para um lápis vermelho quando você pergunta: “Qual é vermelho?”"], mv: ["Usa as mãos para torcer coisas, como virar maçanetas ou abrir tampas", "Tira algumas roupas sozinho, como calças soltas ou uma jaqueta aberta", "Pula do chão com os dois pés", "Vira páginas de livros, uma de cada vez, quando você lê para ela"] },
-    { m: 36, idade: "3 anos", s: ["Acalma-se dentro de 10 minutos depois de deixá-lo, como na entrega na creche", "Observa outras crianças e se junta a elas para brincar"], l: ["Conversa com você usando pelo menos duas trocas de turno", "Pergunta “quem”, “o quê”, “onde” ou “por quê”, como “Onde está a mamãe/papai?”", "Diz que ação está acontecendo em uma imagem ou livro quando perguntado, como “correr”, “comer” ou “jogar”", "Diz o primeiro nome, quando perguntado", "Fala bem o suficiente para que os outros entendam, na maioria das vezes"], c: ["Desenha um círculo, quando você mostra a ele como", "Evita tocar objetos quentes, como um fogão, quando você o avisa"], mv: ["Alinhava itens juntos, como contas grandes ou macarrões", "Veste algumas roupas sozinho, como calças soltas ou uma jaqueta", "Usa um garfo"] },
-    { m: 48, idade: "4 anos", s: ["Finge ser um personagem ao brincar (professor, super-herói, cachorro)", "Pede para brincar com crianças se ninguém estiver por perto, como “Posso brincar com Alex?”", "Conforta os outros que estão feridos ou tristes, como abraçar um amigo chorando", "Evita o perigo, como não pular de alturas altas no playground", "Gosta de ser um “ajudante”", "Muda o comportamento baseado em onde ele está (local de culto, biblioteca, playground)"], l: ["Diz frases com quatro ou mais palavras", "Diz algumas palavras de uma canção, história ou rima infantil", "Fala sobre pelo menos uma coisa que aconteceu durante o seu dia, como “Eu joguei futebol”", "Responde perguntas simples como “Para que é um casaco?” ou “Para que é um lápis?”"], c: ["Nomeia algumas cores de objetos", "Conta o que vem a seguir em uma história bem conhecida", "Desenha uma pessoa com três ou mais partes do corpo"], mv: ["Pega uma bola grande na maior parte do tempo", "Serve a si mesmo comida ou água, com supervisão de adultos", "Desabotoa alguns botões", "Segura lápis ou giz entre os dedos e o polegar (não no punho)"] },
-    { m: 60, idade: "5 anos", s: ["Segue regras ou se reveza ao brincar com outras crianças", "Canta, dança ou atua para você", "Faz tarefas simples em casa, como combinar meias ou limpar a mesa depois de comer"], l: ["Conta uma história que ouviu ou inventou com pelo menos dois eventos (por exemplo, um gato ficou preso em uma árvore e um bombeiro o salvou)", "Responde perguntas simples sobre um livro ou história depois de lê-lo ou contá-lo a ele", "Mantém uma conversa com mais de três trocas de ideias/turnos", "Usa ou reconhece rimas simples"], c: ["Conta até 10", "Nomeia alguns números entre 1 e 5 quando você aponta para eles", "Usa palavras sobre o tempo, como “ontem”, “amanhã”, “manhã” ou “noite”", "Presta atenção durante 5 a 10 minutos durante as atividades, como o tempo da história ou artes e artesanato (o tempo de tela não conta)", "Escreve algumas letras do seu nome", "Nomeia algumas letras quando você aponta para elas"], mv: ["Abotoa alguns botões", "Pula em um pé"] }
+    { m: 1, idade: "1 mês", itens: ["Fixa o olhar brevemente", "Reage a sons", "Movimenta os quatro membros", "Leva as mãos próximas à boca", "Mantém postura flexora", "Eleva discretamente a cabeça em decúbito ventral"] },
+    { m: 2, idade: "2 meses", sbp: true, itens: ["Sorriso social", "Acompanha objetos com o olhar", "Emite sons", "Reage à voz", "Melhora o controle cervical", "Eleva a cabeça em decúbito ventral"] },
+    { m: 3, idade: "3 meses", itens: ["Sustenta melhor a cabeça", "Apoia-se nos antebraços em decúbito ventral", "Abre mais as mãos", "Segura objetos por curto período", "Sorri espontaneamente", "Vocaliza"] },
+    { m: 4, idade: "4 meses", sbp: true, itens: ["Controle cervical firme", "Leva as mãos à boca", "Segura e balança objetos", "Acompanha objetos em várias direções", "Ri", "Interage com o cuidador"] },
+    { m: 5, idade: "5 meses", itens: ["Rola de decúbito ventral para dorsal", "Alcança objetos", "Leva objetos à boca", "Reconhece pessoas familiares", "Vocaliza com maior frequência"] },
+    { m: 6, idade: "6 meses", sbp: true, itens: ["Rola", "Senta com apoio", "Sustenta parte do peso nas pernas", "Alcança objetos", "Reveza sons com o cuidador", "Reconhece cuidadores", "Demonstra interesse pelo ambiente"] },
+    { m: 7, idade: "7 meses", itens: ["Senta com pouco apoio", "Alcança objetos à distância", "Manipula objetos com as duas mãos", "Responde ao nome", "Balbucia sílabas"] },
+    { m: 8, idade: "8 meses", itens: ["Senta sem apoio", "Inicia movimentos de arrastar ou engatinhar", "Bate objetos entre si", "Procura objetos", "Estranha pessoas desconhecidas"] },
+    { m: 9, idade: "9 meses", sbp: true, itens: ["Senta sem apoio com estabilidade", "Pode engatinhar", "Transfere objetos entre as mãos", "Usa os dedos para puxar alimentos (pinça inicial)", "Responde ao nome", "Balbucia sequências", "Brinca de esconder"] },
+    { m: 10, idade: "10 meses", itens: ["Puxa-se para ficar em pé", "Desloca-se segurando nos móveis", "Melhora a pinça", "Coloca e retira objetos de recipientes", "Imita gestos", "Compreende comandos simples"] },
+    { m: 11, idade: "11 meses", itens: ["Permanece em pé com apoio", "Pode dar passos com auxílio", "Realiza pinça fina", "Entrega objetos", "Bate palmas", "Dá tchau", "Emite sons com intenção comunicativa"] },
+    { m: 12, idade: "12 meses", sbp: true, itens: ["Puxa-se para ficar em pé", "Anda segurando nos móveis", "Pinça fina bem desenvolvida", "Coloca objetos em recipientes", "Dá tchau", "Chama “mamã” ou “papá” (ou outro nome especial)", "Entende “não”"] },
+    { m: 15, idade: "15 meses", sbp: true, itens: ["Dá alguns passos sozinho", "Ajoelha-se e levanta-se", "Empilha dois cubos", "Usa algumas palavras", "Aponta para pedir ou mostrar", "Imita atividades do cotidiano"] },
+    { m: 18, idade: "18 meses", sbp: true, itens: ["Anda bem, sem apoio", "Sobe e desce de sofá ou cadeira sem ajuda", "Empilha três a quatro cubos", "Tenta usar colher", "Rabisca", "Fala três ou mais palavras além de “mamãe” e “papá”", "Segue comandos simples sem gestos", "Brinca com brinquedos de forma simples"] },
+    { m: 24, idade: "2 anos", sbp: true, itens: ["Corre", "Chuta bola", "Sobe escadas com ou sem ajuda", "Come com colher", "Empilha cerca de seis cubos", "Faz traços", "Forma frases de duas palavras", "Aponta pelo menos duas partes do corpo", "Aponta figuras no livro quando perguntado", "Segue comandos simples"] },
+    { m: 30, idade: "2 anos e 6 meses", sbp: true, itens: ["Pula com os dois pés", "Arremessa bola", "Melhora o uso de talheres", "Vira páginas", "Começa a copiar linhas", "Fala cerca de 50 palavras", "Usa frases com verbo", "Nomeia objetos", "Identifica pelo menos uma cor", "Brinca de faz de conta", "Brinca ao lado de outras crianças"] },
+    { m: 36, idade: "3 anos", sbp: true, itens: ["Corre com boa coordenação", "Sobe escadas alternando os pés", "Pedala triciclo", "Pula", "Copia círculo", "Empilha vários cubos", "Desenha formas simples", "Fala frases de três a quatro palavras", "Faz perguntas", "Realiza brincadeira imaginativa", "Começa a brincar com outras crianças"] },
+    { m: 48, idade: "4 anos", sbp: true, itens: ["Desce escadas alternando os pés", "Arremessa e recebe bola", "Copia cruz", "Desenha pessoa com três ou mais partes do corpo", "Usa tesoura com supervisão", "Fala de forma bem compreensível", "Conta fatos do dia", "Nomeia algumas cores", "Realiza brincadeira cooperativa"] },
+    { m: 60, idade: "5 anos", sbp: true, itens: ["Corre, pula e salta com boa coordenação", "Pula em um pé", "Pode andar em linha", "Copia formas simples", "Desenha pessoa com mais detalhes", "Escreve ou copia algumas letras", "Usa talheres com autonomia", "Linguagem fluente", "Conta histórias", "Conta até 10", "Compreende regras", "Apresenta maior autonomia nas atividades diárias"] },
+    { m: 72, idade: "6 anos", itens: ["Melhora da coordenação motora global e fina", "Corre, salta e realiza atividades com maior precisão", "Escreve letras e números", "Desenha com mais detalhes", "Amplia o vocabulário", "Conta histórias em sequência", "Compreende regras mais complexas", "Maior capacidade de atenção e organização"] },
+    { m: 84, idade: "7 a 10 anos", itens: ["Aprimoramento da coordenação motora fina", "Maior destreza para escrita, desenho e atividades manuais", "Linguagem mais complexa", "Raciocínio lógico progressivo", "Melhora da atenção", "Maior autonomia", "Desenvolvimento de habilidades sociais e de resolução de problemas"] }
   ];
-  // Lista da idade mais recente já alcançada, de 2 meses a 5 anos, 11 meses e 29 dias.
+  // Sinais de alerta do roteiro do médico. m: idade em meses a partir da qual o sinal se aplica.
+  var SINAIS = [
+    { m: 2, t: "Ausência de sorriso social aos 2 meses" }, { m: 4, t: "Ausência de controle cervical aos 4 meses" }, { m: 7, t: "Não senta com apoio por volta de 6 a 7 meses" },
+    { m: 9, t: "Não senta sem apoio aos 9 meses" }, { m: 12, t: "Não balbucia ou não responde ao nome por volta de 9 a 12 meses" }, { m: 12, t: "Não aponta ou não usa gestos aos 12 meses" },
+    { m: 18, t: "Não anda até 18 meses" }, { m: 18, t: "Não fala palavras com significado aos 18 meses" }, { m: 24, t: "Não forma frases de duas palavras aos 2 anos" },
+    { m: 0, t: "Perda de habilidade já adquirida" }
+  ];
   function marcos(i) {
-    if (!i || i.mesesTot < 2 || i.mesesTot >= 72) return null;
+    if (!i || i.mesesTot < 1 || i.mesesTot >= 120) return null;
     var g = null; MARCOS.forEach(function (x) { if (i.mesesTot >= x.m) g = x; });
-    var itens = []; [["s", g.s], ["l", g.l], ["c", g.c], ["m", g.mv]].forEach(function (p) { p[1].forEach(function (t) { itens.push({ area: p[0], texto: t }); }); });
-    return { m: g.m, idade: g.idade, itens: itens };
+    return { m: g.m, idade: g.idade, sbp: !!g.sbp, itens: g.itens.map(function (t) { return { texto: t }; }) };
+  }
+  function sinais(i) { return !i ? [] : SINAIS.filter(function (x) { return i.mesesTot >= x.m; }); }
+  // Classificação sugerida (regra desta ferramenta, sempre substituível pela escolha do médico): sinal de alerta marcado = provável atraso;
+  // algum marco da idade ausente = alerta; todos presentes = adequado. Sem nenhum marco nem sinal marcado, não classifica.
+  function classificarDnpm(presentes, alertas) {
+    var algum = (presentes || []).some(Boolean), al = (alertas || []).some(Boolean);
+    if (al) return "PROVÁVEL ATRASO"; if (!algum) return null;
+    return presentes.every(Boolean) ? "ADEQUADO PARA A IDADE" : "ALERTA PARA O DESENVOLVIMENTO";
   }
 
   // Texto para o prontuário: só dados informados e resultado; campos em branco são omitidos. Sem conduta.
@@ -331,15 +371,18 @@ var Puericultura = (function (LMS) {
     if (a.length) L.push(a.join(" | "));
     var zs = r.linhas.filter(function (x) { return x.z !== null; });
     if (zs.length) { L.push("ESCORES Z (OMS):"); zs.forEach(function (x) { L.push("- " + x.nome.toUpperCase() + ": " + fmtZ(x.z) + (x.classe ? " (" + x.classe.toUpperCase() + ")" : "")); }); }
-    if (e.vac === "dia") L.push("CADERNETA VACINAL: EM DIA PARA A IDADE (PNI 2026)"); else if (e.vac === "atraso") L.push("CADERNETA VACINAL: EM ATRASO (PNI 2026)");
+    if (e.vac === "dia") L.push("CADERNETA VACINAL: EM DIA PARA A IDADE (PNI 2026)"); else if (e.vac === "atraso") { L.push("CADERNETA VACINAL: EM ATRASO (PNI 2026)"); var pt = pendentes(e.pend, i); if (pt) L.push("VACINAS PENDENTES PARA A IDADE: " + pt); }
+    var sa = (e.sinais || []).filter(Boolean);
     if (mk && presentes && presentes.some(Boolean)) {
       var sim = mk.itens.filter(function (x, k) { return presentes[k]; }), nao = mk.itens.filter(function (x, k) { return !presentes[k]; });
-      L.push("MARCOS DO DESENVOLVIMENTO DOS " + mk.idade.toUpperCase() + " (SBP): " + sim.length + " DE " + mk.itens.length + " ASSINALADOS COMO PRESENTES");
-      if (nao.length) { L.push("NÃO ASSINALADOS:"); nao.forEach(function (x) { L.push("- " + x.texto.toUpperCase()); }); }
+      L.push("MARCOS DE DESENVOLVIMENTO (" + mk.idade.toUpperCase() + "): " + sim.map(function (x) { return x.texto.toUpperCase(); }).join("; ") + ".");
+      if (nao.length) L.push("MARCOS AUSENTES: " + nao.map(function (x) { return x.texto.toUpperCase(); }).join("; ") + ".");
     }
+    if (sa.length) L.push("SINAIS DE ALERTA: " + sa.map(function (t) { return String(t).toUpperCase(); }).join("; ") + ".");
+    if (e.dnpm) L.push("DESENVOLVIMENTO NEUROPSICOMOTOR: " + String(e.dnpm).toUpperCase());
     return L.join("\n");
   }
-  return { FONTES: FONTES, VACINAS: VACINAS, MARCOS: MARCOS, AREAS: AREAS, NOMES: NOMES, num: num, invalido: invalido, fmt: fmt, fmtZ: fmtZ, dia: dia, dataBR: dataBR, idade: idade, idadeTexto: idadeTexto, zLMS: zLMS, zAjustado: zAjustado, valorDP: valorDP, zDia: zDia, zMes: zMes, zPE: zPE, classificar: classificar, crescimento: crescimento, vacinas: vacinas, marcos: marcos, texto: texto };
+  return { FONTES: FONTES, VACINAS: VACINAS, vacCurta: vacCurta, pendentes: pendentes, MARCOS: MARCOS, SINAIS: SINAIS, sinais: sinais, classificarDnpm: classificarDnpm, NOMES: NOMES, num: num, invalido: invalido, fmt: fmt, fmtZ: fmtZ, dia: dia, dataBR: dataBR, idade: idade, idadeTexto: idadeTexto, zLMS: zLMS, zAjustado: zAjustado, valorDP: valorDP, zDia: zDia, zMes: zMes, zPE: zPE, classificar: classificar, crescimento: crescimento, vacinas: vacinas, marcos: marcos, texto: texto };
 })(OMS_LMS);
 if (typeof module !== "undefined") module.exports = Puericultura;
 </script>
@@ -347,7 +390,7 @@ if (typeof module !== "undefined") module.exports = Puericultura;
 <script>
 (function () {
   "use strict";
-  var P = Puericultura, $ = function (id) { return document.getElementById(id); }, sexo = null, vac = null, marcoAtual = null;
+  var P = Puericultura, $ = function (id) { return document.getElementById(id); }, sexo = null, vac = null, pend = {}, dnpm = null, marcoAtual = null;
   var NUMS = ["peso", "est", "pc"];
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var linha = function (r, v, d) { return '<div class="r' + (d ? " destaque" : "") + '"><span>' + esc(r) + "</span><strong>" + esc(v) + "</strong></div>"; };
@@ -360,7 +403,7 @@ if (typeof module !== "undefined") module.exports = Puericultura;
     NUMS.forEach(function (id) { $(id).setAttribute("aria-invalid", String(P.invalido($(id).value))); });
     document.querySelectorAll("[data-sexo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.sexo === sexo)); });
     document.querySelectorAll("[data-vac]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.vac === vac)); });
-    var e = { nasc: $("nasc").value, hoje: $("hoje").value, sexo: sexo, peso: $("peso").value, est: $("est").value, pc: $("pc").value, vac: vac };
+    var e = { nasc: $("nasc").value, hoje: $("hoje").value, sexo: sexo, peso: $("peso").value, est: $("est").value, pc: $("pc").value, vac: vac, pend: pend, dnpm: dnpm };
     var r = P.crescimento(e), i = r.idade;
     $("idade").textContent = P.idadeTexto(i);
     $("out").innerHTML = linha("Idade em dias", i ? P.fmt(i.dias) : "—") + linha("Idade em meses completos", i ? P.fmt(i.mesesTot) : "—") + linha("IMC", r.imc === null ? "—" : P.fmt(r.imc, 1) + " kg/m²")
@@ -373,19 +416,29 @@ if (typeof module !== "undefined") module.exports = Puericultura;
       return "<tr><td>" + esc(x.nome) + "</td><td>" + (x.medida === null ? "—" : esc(P.fmt(x.medida, x.casas) + " " + x.unid)) + "</td><td" + (fora ? ' class="sim"' : "") + ">" + esc(P.fmtZ(x.z)) + "</td><td" + (fora ? ' class="sim"' : "") + ">" + esc(x.classe || (x.z === null && x.obs && x.ind !== "pc" ? x.obs : x.ind === "pc" && x.z !== null ? x.obs : "—")) + "</td><td>" + (x.mediana === null ? "—" : esc(P.fmt(x.mediana, x.casas) + " (" + P.fmt(x.menos2, x.casas) + " a " + P.fmt(x.mais2, x.casas) + ") " + x.unid)) + "</td></tr>";
     }).join("") : '<tr><td colspan="5">Informe nascimento, data da consulta e sexo.</td></tr>';
     var ROT = { alcancada: "Idade já alcançada: conferir na caderneta", proxima: "Próxima idade do calendário", futura: "—" };
+    $("vac_pend_bloco").hidden = vac !== "atraso";
+    $("vac_pend").innerHTML = vac !== "atraso" ? "" : !i ? '<p class="dica">Informe o nascimento para listar as vacinas da idade.</p>' : P.vacinas(i).filter(function (g) { return g.situacao === "alcancada"; }).map(function (g) {
+      return '<p class="fonte" style="margin:8px 0 4px">' + esc(g.idade) + '</p><div class="seg" style="flex-wrap:wrap">' + g.v.map(function (x, k) { var c = g.m + ":" + k; return '<button type="button" class="botao claro" data-pend="' + c + '" aria-pressed="' + String(!!pend[c]) + '" tabindex="-1">' + esc(P.vacCurta(x)) + "</button>"; }).join("") + "</div>";
+    }).join("");
+    window.vacinalEvolucao = { vac: vac, pend: vac === "atraso" ? P.pendentes(pend, i) : "", idade: i ? P.idadeTexto(i).toUpperCase() : "" };
     $("vac").innerHTML = P.vacinas(i).map(function (g) { return "<tr><td" + (g.situacao === "alcancada" ? ' class="sim"' : "") + ">" + esc(g.idade) + "</td><td>" + g.v.map(esc).join("<br>") + "</td><td>" + esc(g.situacao ? ROT[g.situacao] : "—") + "</td></tr>"; }).join("");
     var mk = P.marcos(i), chave = mk ? String(mk.m) : null;
     if (chave !== marcoAtual) {
-      marcoAtual = chave;
-      if (!mk) { $("marcos").innerHTML = ""; $("marcos_dica").textContent = !i ? "Informe as datas de nascimento e da consulta para ver os marcos da idade." : i.mesesTot < 2 ? "A cartilha da SBP começa aos 2 meses." : "A cartilha da SBP vai até os 5 anos."; }
+      marcoAtual = chave; dnpm = null; e.dnpm = null;
+      if (!mk) { $("marcos").innerHTML = ""; $("marcos_dica").textContent = !i ? "Informe as datas de nascimento e da consulta para ver os marcos da idade." : i.mesesTot < 1 ? "O roteiro de marcos começa com 1 mês." : "O roteiro de marcos vai até os 10 anos."; }
       else {
-        $("marcos_dica").textContent = "Lista dos " + mk.idade + " (o que a maioria das crianças faz nessa idade), da cartilha da SBP. Marque os marcos presentes; os não marcados aparecem no texto como não assinalados. A lista é de vigilância, não de diagnóstico.";
-        var h = "", area = null;
-        mk.itens.forEach(function (x, k) { if (x.area !== area) { if (area !== null) h += "</div>"; area = x.area; h += '<p class="sub" style="margin-top:14px">' + esc(P.AREAS[x.area]) + '</p><div class="checks">'; } h += '<label><input type="checkbox" data-marco="' + k + '" tabindex="-1">' + esc(x.texto) + "</label>"; });
-        $("marcos").innerHTML = h + "</div>";
+        $("marcos_dica").textContent = "Marcos de " + mk.idade + ": roteiro do médico" + (mk.sbp ? ", ajustado à cartilha da SBP [E]" : " (idade sem lista própria na cartilha da SBP)") + ". Marque os presentes; os não marcados saem no texto como ausentes. Sem nenhum marcado, os marcos não entram no texto.";
+        var sn = P.sinais(i);
+        $("marcos").innerHTML = '<div class="checks">' + mk.itens.map(function (x, k) { return '<label><input type="checkbox" data-marco="' + k + '" tabindex="-1">' + esc(x.texto) + "</label>"; }).join("") + "</div>"
+          + (sn.length ? '<p class="sub" style="margin-top:16px">Sinais de alerta (marque se presente)</p><div class="checks">' + sn.map(function (x, k) { return '<label><input type="checkbox" data-sinal="' + k + '" tabindex="-1">' + esc(x.t) + "</label>"; }).join("") + "</div>" : "");
       }
     }
     var pres = mk ? Array.prototype.map.call(document.querySelectorAll("[data-marco]"), function (c) { return c.checked; }) : null;
+    var sins = mk ? P.sinais(i).filter(function (x, k) { var c = document.querySelector('[data-sinal="' + k + '"]'); return c && c.checked; }).map(function (x) { return x.t; }) : [];
+    var auto = mk ? P.classificarDnpm(pres, sins.map(function () { return true; })) : null;
+    e.sinais = sins; e.dnpm = dnpm || auto;
+    $("dnpm_auto").textContent = !mk ? "" : dnpm ? "Classificação escolhida por você." : auto ? "Classificação sugerida pelos marcos: clique em outra para trocar." : "Marque os marcos para a classificação automática.";
+    $("dnpm_bloco").hidden = !mk; document.querySelectorAll("[data-dnpm]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.dnpm === e.dnpm)); });
     var preenchido = $("nasc").value || sexo || vac || NUMS.some(function (id) { return $(id).value.trim() !== ""; });
     if (document.activeElement !== $("texto")) $("texto").value = preenchido ? P.texto(e, r, mk, pres) : "";
     $("copiado").textContent = "";
@@ -400,16 +453,19 @@ if (typeof module !== "undefined") module.exports = Puericultura;
   });
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-sexo]"); if (b) { sexo = b.dataset.sexo; desenhar(); return; }
-    b = ev.target.closest("[data-vac]"); if (b) { vac = vac === b.dataset.vac ? null : b.dataset.vac; desenhar(); }
+    b = ev.target.closest("[data-vac]"); if (b) { vac = vac === b.dataset.vac ? null : b.dataset.vac; desenhar(); return; }
+    b = ev.target.closest("[data-dnpm]"); if (b) { dnpm = dnpm === b.dataset.dnpm ? null : b.dataset.dnpm; desenhar(); return; }
+    if (ev.target.closest("#marcos_todos")) { document.querySelectorAll("[data-marco]").forEach(function (c) { c.checked = true; }); desenhar(); return; }
+    b = ev.target.closest("[data-pend]"); if (b) { pend[b.dataset.pend] = !pend[b.dataset.pend]; desenhar(); }
   });
-  $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); sexo = null; vac = null; marcoAtual = "x"; $("hoje").value = hojeISO(); desenhar(); });
+  $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); sexo = null; vac = null; pend = {}; dnpm = null; marcoAtual = "x"; $("hoje").value = hojeISO(); desenhar(); });
   $("form").addEventListener("submit", function (ev) { ev.preventDefault(); });
   desenhar();
 })();
 </script>
 <script>
 /* Idade em meses, para a Evolução clínica lembrar a introdução alimentar. */
-window.camposEvolucao = function () { var i = Puericultura.idade(document.getElementById("nasc").value, document.getElementById("hoje").value); return i ? { meses: i.mesesTot } : {}; };
+window.camposEvolucao = function () { var i = Puericultura.idade(document.getElementById("nasc").value, document.getElementById("hoje").value); var c = i ? { meses: i.mesesTot } : {}, v = window.vacinalEvolucao || {}; if (v.vac) { c.vac = v.vac; c.pend = v.pend; c.idade = v.idade; } return c; };
 </script>
 <script id="embutir">
 /* Só age quando a página é aberta dentro da Evolução clínica: envia o texto do resultado à página que a abriu. Nada é salvo. */
@@ -419,11 +475,27 @@ window.camposEvolucao = function () { var i = Puericultura.idade(document.getEle
   var $ = function (id) { return document.getElementById(id); };
   var st = document.createElement("style"); st.textContent = "header.topo,.rodape{display:none}"; document.head.appendChild(st);
   var m = /sexo=([fm])/.exec(location.hash), bs = m && document.querySelector('[data-sexo="' + m[1] + '"]'); if (bs) bs.click();
+  // Medidas digitadas na evolução: só são aceitas se vierem da página que abriu o quadro, e só nos campos e formatos previstos.
+  window.addEventListener("message", function (ev) {
+    var d = ev.data; if (ev.source !== window.parent || !d || d.tipo !== "central-clinica:dados" || !d.campos) return;
+    if (location.protocol !== "file:" && ev.origin !== location.origin) return;
+    var k = d.campos, mudou = false, por = function (id, val, re) { if (typeof val !== "string" || !re.test(val) || $(id).value === val) return; if (val === "" && id === "hoje") return; $(id).value = val; mudou = true; };
+    por("nasc", k.nasc, /^(\d{4}-\d{2}-\d{2})?$/); por("hoje", k.hoje, /^(\d{4}-\d{2}-\d{2})?$/);
+    por("peso", k.peso, /^(\d{1,3}([.,]\d{1,3})?)?$/); por("est", k.est, /^(\d{1,3}([.,]\d{1,2})?)?$/); por("pc", k.pc, /^(\d{1,3}([.,]\d{1,2})?)?$/);
+    if (k.sexo === "f" || k.sexo === "m") { var bs = document.querySelector('[data-sexo="' + k.sexo + '"]'); if (bs && bs.getAttribute("aria-pressed") !== "true") bs.click(); }
+    if (mudou) $("form").dispatchEvent(new Event("input", { bubbles: true }));
+  });
   var c = $("copiar"), b = document.createElement("button");
   b.type = "button"; b.className = "botao"; b.id = "inserir"; b.tabIndex = -1; b.textContent = "Inserir na evolução"; b.style.marginRight = "8px";
   c.parentNode.insertBefore(b, c);
   b.addEventListener("click", function () {
     var t = $("texto").value; if (!t) { $("copiado").textContent = "Nada para inserir."; return; }
+    // Na evolução o cabeçalho (título, data da consulta e sexo) não entra: já consta no prontuário.
+    t = t.split("\n").map(function (l) {
+      if (l === "PUERICULTURA") return null;
+      var p = l.split(" | ").filter(function (x) { return x.indexOf("DATA DA CONSULTA: ") !== 0 && x.indexOf("SEXO: ") !== 0; });
+      return p.length ? p.join(" | ") : null;
+    }).filter(function (l) { return l !== null; }).join("\n");
     var msg = { tipo: "central-clinica:texto", ferramenta: "puericultura", texto: t };
     if (typeof window.camposEvolucao === "function") msg.campos = window.camposEvolucao();
     window.parent.postMessage(msg, location.protocol === "file:" ? "*" : location.origin);

@@ -67,18 +67,40 @@ test('calendário vacinal: agenda oportuna da Instrução Normativa de 2026', ()
   assert.deepEqual(s, ['alcancada', 'alcancada', 'alcancada', 'alcancada', 'alcancada', 'alcancada', 'proxima', 'futura', 'futura', 'futura', 'futura', 'futura']);
   assert.ok(Array.from(P.vacinas(null)).every(g => g.situacao === null));
 });
-test('marcos do desenvolvimento: lista da idade mais recente alcançada (SBP)', () => {
-  assert.deepEqual(Array.from(P.MARCOS).map(g => g.m), [2, 4, 6, 9, 12, 15, 18, 24, 30, 36, 48, 60]);
-  assert.deepEqual(Array.from(P.MARCOS).map(g => g.s.length + g.l.length + g.c.length + g.mv.length), [11, 13, 12, 13, 10, 13, 15, 13, 15, 12, 17, 15]);
+test('marcos do desenvolvimento: roteiro do médico ajustado à SBP, pela idade mais recente alcançada', () => {
+  assert.deepEqual(Array.from(P.MARCOS).map(g => g.m), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 18, 24, 30, 36, 48, 60, 72, 84]);
+  assert.deepEqual(Array.from(P.MARCOS).filter(g => g.sbp).map(g => g.m), [2, 4, 6, 9, 12, 15, 18, 24, 30, 36, 48, 60]);
+  assert.ok(Array.from(P.MARCOS).every(g => g.itens.length >= 5));
   const m = (n, h) => P.marcos(P.idade(n, h));
-  assert.equal(m('2026-11-12', '2026-12-12'), null); assert.equal(m('2026-10-12', '2026-12-12').m, 2); assert.equal(m('2025-06-12', '2026-12-12').m, 18);
-  assert.equal(m('2025-05-12', '2026-12-12').m, 18); assert.equal(m('2021-01-12', '2026-12-12').m, 60); assert.equal(m('2020-12-12', '2026-12-12'), null);
+  assert.equal(m('2026-12-01', '2026-12-12'), null); assert.equal(m('2026-11-12', '2026-12-12').m, 1); assert.equal(m('2026-10-12', '2026-12-12').m, 2); assert.equal(m('2025-06-12', '2026-12-12').m, 18);
+  assert.equal(m('2025-10-12', '2026-12-12').m, 12); // 14 meses: lista dos 12
+  assert.equal(m('2019-12-12', '2026-12-12').m, 84); assert.equal(m('2016-12-12', '2026-12-12'), null);
+  // ajustes à cartilha: andar sozinho só aos 15 meses; rabiscar aos 18; pular com os dois pés aos 2 anos e 6 meses; pular em um pé aos 5 anos
+  const tem = (mes, txt) => Array.from(P.MARCOS).find(g => g.m === mes).itens.includes(txt);
+  assert.ok(tem(15, 'Dá alguns passos sozinho') && !tem(12, 'Pode dar os primeiros passos') && tem(18, 'Rabisca') && !tem(15, 'Rabisca') && tem(30, 'Pula com os dois pés') && !tem(24, 'Pula com os dois pés') && tem(60, 'Pula em um pé') && !tem(48, 'Pula em um pé'));
+});
+test('sinais de alerta por idade e classificação automática do desenvolvimento', () => {
+  const sn = meses => Array.from(P.sinais({ mesesTot: meses })).map(x => x.t);
+  assert.deepEqual(sn(1), ['Perda de habilidade já adquirida']); assert.ok(sn(9).includes('Não senta sem apoio aos 9 meses') && !sn(9).includes('Não anda até 18 meses')); assert.equal(sn(24).length, 10);
+  assert.equal(P.classificarDnpm([true, true], []), 'ADEQUADO PARA A IDADE'); assert.equal(P.classificarDnpm([true, false], []), 'ALERTA PARA O DESENVOLVIMENTO');
+  assert.equal(P.classificarDnpm([true, true], [true]), 'PROVÁVEL ATRASO'); assert.equal(P.classificarDnpm([false, false], []), null); assert.equal(P.classificarDnpm(null, null), null);
 });
 test('texto para o prontuário: maiúsculas, só dados informados, sem conduta', () => {
   const e = { nasc: '2025-06-12', hoje: '2026-12-12', sexo: 'm', peso: '11,2', est: '82', pc: '47,5', vac: 'dia' }, r = P.crescimento(e), mk = P.marcos(r.idade);
   const t = P.texto(e, r, mk, mk.itens.map((x, k) => k !== 3));
   assert.equal(t, t.toUpperCase()); assert.ok(t.startsWith('PUERICULTURA\nDATA DA CONSULTA: 12/12/2026 | NASCIMENTO: 12/06/2025\nIDADE: 1 ANO E 6 MESES | SEXO: MASCULINO'));
   assert.ok(t.includes('PESO: 11,20 KG | COMPRIMENTO: 82,0 CM | IMC: 16,7 KG/M² | PC: 47,5 CM')); assert.ok(t.includes('- PESO PARA A IDADE: +0,21 (PESO ADEQUADO PARA A IDADE)'));
-  assert.ok(t.includes('CADERNETA VACINAL: EM DIA PARA A IDADE (PNI 2026)')); assert.ok(t.includes('MARCOS DO DESENVOLVIMENTO DOS 18 MESES (SBP): 14 DE 15 ASSINALADOS COMO PRESENTES\nNÃO ASSINALADOS:\n- OLHA PARA ALGUMAS PÁGINAS EM UM LIVRO COM VOCÊ'));
+  assert.ok(t.includes('CADERNETA VACINAL: EM DIA PARA A IDADE (PNI 2026)')); assert.ok(t.includes('MARCOS DE DESENVOLVIMENTO (18 MESES): ANDA BEM, SEM APOIO; SOBE E DESCE DE SOFÁ OU CADEIRA SEM AJUDA; EMPILHA TRÊS A QUATRO CUBOS; RABISCA;') && t.includes('\nMARCOS AUSENTES: TENTA USAR COLHER.'));
+  assert.ok(P.texto({ ...e, sinais: ['Não anda até 18 meses'], dnpm: 'PROVÁVEL ATRASO' }, r, mk, mk.itens.map(() => true)).endsWith('SINAIS DE ALERTA: NÃO ANDA ATÉ 18 MESES.\nDESENVOLVIMENTO NEUROPSICOMOTOR: PROVÁVEL ATRASO'));
   const s = P.texto({ ...e, vac: null }, r, mk, mk.itens.map(() => false)); assert.ok(!s.includes('MARCOS') && !s.includes('CADERNETA'));
+});
+
+test('vacinas pendentes e classificação do desenvolvimento no texto', () => {
+  const e = { nasc: '2026-06-15', hoje: '2026-12-15', sexo: 'f', vac: 'atraso', pend: { '4:0': true, '6:1': true, '9:0': true }, dnpm: 'Adequado para a idade' };
+  const r = P.crescimento(e), t = P.texto(e, r, null, null);
+  assert.ok(t.includes('CADERNETA VACINAL: EM ATRASO (PNI 2026)\nVACINAS PENDENTES PARA A IDADE: 4 MESES: PENTA (2ª DOSE) | 6 MESES: VIP (3ª DOSE)\n'));
+  assert.ok(!t.includes('FEBRE AMARELA')); // 9 meses ainda não alcançados
+  assert.ok(t.endsWith('DESENVOLVIMENTO NEUROPSICOMOTOR: ADEQUADO PARA A IDADE'));
+  assert.equal(P.vacCurta('Hepatite B (1 dose; somente até 1 mês de vida)'), 'Hepatite B (1 dose)');
+  assert.ok(!P.texto({ ...e, vac: 'dia', dnpm: null }, r, null, null).includes('PENDENTES'));
 });
