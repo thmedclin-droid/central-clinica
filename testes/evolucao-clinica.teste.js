@@ -86,14 +86,14 @@ test('puericultura: conduta, retorno e grupo educativo no formato do modelo', ()
   const M = E.MODELOS.puericultura;
   const t = E.montar({ sexo: 'f', historia: M.historia.slice(0, 1), tituloExame: M.tituloExame, exame: [], tituloConduta: M.tituloConduta, conduta: M.conduta.slice(1, 2), retorno: M.retorno, grupo: M.grupos[0] });
   assert.ok(t.includes('GENITORA COMPARECE COM A CRIANÇA PARA CONSULTA DE PUERICULTURA DE ROTINA. NEGA QUEIXAS NO MOMENTO.'));
-  assert.ok(t.endsWith('CONDUTA:\nORIENTADO MANTER VACINAÇÃO CONFORME CALENDÁRIO VIGENTE.\n\nRETORNO:\nCONFORME CRONOGRAMA DE PUERICULTURA DA UNIDADE.\n\nGRUPOS EDUCATIVOS:\n• ATÉ 3 MESES:\nENCAMINHADA PARA GRUPO DE INCENTIVO AO ALEITAMENTO MATERNO E FORTALECIMENTO DO VÍNCULO MÃE-BEBÊ.\nLOCAL: SALA DE REUNIÕES DA UBS SÃO JORGE.\nDATA: 1ª TERÇA-FEIRA DO MÊS.\nHORÁRIO: 10H ÀS 11H.'));
+  assert.ok(t.endsWith('CONDUTA:\nORIENTO MANTER VACINAÇÃO CONFORME CALENDÁRIO VIGENTE.\n\nRETORNO:\nCONFORME CRONOGRAMA DE PUERICULTURA DA UNIDADE.\n\nGRUPOS EDUCATIVOS:\n• ATÉ 3 MESES:\nENCAMINHO PARA GRUPO DE INCENTIVO AO ALEITAMENTO MATERNO E FORTALECIMENTO DO VÍNCULO MÃE-BEBÊ.\nLOCAL: SALA DE REUNIÕES DA UBS SÃO JORGE.\nDATA: 1ª TERÇA-FEIRA DO MÊS.\nHORÁRIO: 10H ÀS 11H.'));
   assert.ok(!t.includes('EXAME FÍSICO'));
 });
 
 test('puerpério: títulos próprios', () => {
   const M = E.MODELOS.puerperio;
   const t = E.montar({ sexo: 'f', tituloExame: M.tituloExame, exame: M.exame, tituloConduta: M.tituloConduta, conduta: M.conduta });
-  assert.ok(t.includes('EXAME FÍSICO PUERPERAL:\nBEG, LOTE, CORADA') && t.includes('CONDUTA E ORIENTAÇÕES:\nENCAMINHADA AO GRUPO DE PLANEJAMENTO REPRODUTIVO/LARCS.'));
+  assert.ok(t.includes('EXAME FÍSICO PUERPERAL:\nBEG, LOTE, CORADA') && t.includes('CONDUTA E ORIENTAÇÕES:\nENCAMINHO AO GRUPO DE PLANEJAMENTO REPRODUTIVO/LARCS.'));
 });
 
 test('REMUME: lista de nomes e busca', () => {
@@ -294,7 +294,7 @@ test('pré-natal: suplementos, parceiro, método, maternidade e plano de parto n
   assert.equal(E.suplGestante({ fe: { uso: true, dose: '40 mg' }, ca: { uso: true, dose: '500 mg, 2 cp' }, aas: { uso: true, dose: '100 mg, 1 cp ao dia' } }), 'MANTER USO REGULAR DE SULFATO FERROSO 40 MG, CÁLCIO 500 MG, 2 CP E ÁCIDO ACETILSALICÍLICO 100 MG, 1 CP AO DIA CONFORME PRESCRIÇÃO.'); assert.equal(E.suplGestante(null), '');
   const r = E.condutaPrenatal({ pn: { ig: '23+4', odonto: '', vacinas: 'EM DIA', parceiro: 'Fulano – pendente pré natal do homem', mac: 'DIU', macObs: 'de cobre', mater: 'Maternidade Interlagos', plano: 'ORIENTADO', supl: { fe: { uso: true, dose: '40 mg' } } } });
   const L = E.ordenar(Array.from(r.linhas).concat([r.retorno])).map(l => l.t);
-  assert.deepEqual(L, ['RETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.', 'MANTER USO REGULAR DE SULFATO FERROSO 40 MG CONFORME PRESCRIÇÃO.', 'ENCAMINHO À AVALIAÇÃO ODONTOLÓGICA.', 'PLANEJAMENTO FAMILIAR / MÉTODO APÓS O PARTO: DIU (DE COBRE).', 'PARCEIRO ORIENTADO PARA O PRÉ-NATAL DO PARCEIRO – AGENDAR CONSULTA MÉDICA.', 'MATERNIDADE DE REFERÊNCIA: MATERNIDADE INTERLAGOS.', 'PLANO DE PARTO: ORIENTADO.']);
+  assert.deepEqual(L, ['RETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.', 'MANTER USO REGULAR DE SULFATO FERROSO 40 MG CONFORME PRESCRIÇÃO.', 'ENCAMINHO À AVALIAÇÃO ODONTOLÓGICA.', 'PLANEJAMENTO FAMILIAR / MÉTODO APÓS O PARTO: DIU (DE COBRE).', 'ORIENTO O PARCEIRO PARA O PRÉ-NATAL DO PARCEIRO – AGENDAR CONSULTA MÉDICA.', 'MATERNIDADE DE REFERÊNCIA: MATERNIDADE INTERLAGOS.', 'PLANO DE PARTO: ORIENTADO.']);
   assert.ok(!Array.from(E.condutaPrenatal({ pn: { ig: '23+4', odonto: 'ok', parceiro: 'pré natal do homem já realizado' } }).linhas).some(l => l.id === 'parceiro'));
 });
 
@@ -471,4 +471,33 @@ test('encaminhamentos: bloco único para colar e imprimir de uma vez', () => {
   const r = Array.from(E.encaminhamentos(RT({ rt: { oftalmo: 'NAO' } }), { oftalmo: true, enf: true })), j = E.encaminhamentosJuntos(r, []);
   assert.equal(j.split('PACIENTE HIPERTENSO').length - 1, 1, 'quadro clínico uma só vez'); assert.ok(j.includes('\n\nOFTALMOLOGIA:\nHBA1C 8,1%') && j.includes('\n\nENFERMAGEM (PÉS E AMPI):\nSOLICITO CONSULTA DE ENFERMAGEM'));
   assert.ok(r.every(x => x.texto.startsWith('PACIENTE HIPERTENSO')), 'guias individuais continuam completas');
+});
+
+test('texto em partes: evolução e conduta separadas, e juntas dão o texto inteiro', () => {
+  const e = { queixa: 'Retorno de rotina.', go: {}, hab: { sedentario: true, tab: {} }, meds: [], exame: [{ t: 'BEG.' }], hd: 'HAS', conduta: [{ t: '- Prescrição mantida.' }], aposConduta: [['#PTI#', '- PA < 130/80.'], ['#AGENDAMENTOS#', '- RETORNO EM 3 MESES.']] };
+  const todo = E.montar({ ...e }), cl = E.montar({ ...e, parte: 'clinica' }), cd = E.montar({ ...e, parte: 'conduta' });
+  assert.equal(cl + '\n\n' + cd, todo);
+  assert.ok(cl.startsWith('#CONSULTA MÉDICA#\nREALIZO META 01') && cl.endsWith('HIPÓTESES DIAGNÓSTICAS:\nHAS') && !cl.includes('CONDUTA:'));
+  assert.equal(cd, 'CONDUTA:\n- PRESCRIÇÃO MANTIDA.\n\n#PTI#\n- PA < 130/80.\n\n#AGENDAMENTOS#\n- RETORNO EM 3 MESES.');
+  assert.equal(E.montar({ go: {}, hab: { tab: {} }, meds: [], exame: [], parte: 'conduta' }), '');
+});
+
+test('puericultura: linha de medidas e data para a calculadora', () => {
+  assert.equal(E.medidasPueri({ peso: '7,85', est: '68', pc: '43,5' }), 'MEDIDAS: PESO: 7,85 KG | COMPRIMENTO/ESTATURA: 68 CM | PERÍMETRO CEFÁLICO: 43,5 CM');
+  assert.equal(E.medidasPueri({ peso: '7,85' }), 'MEDIDAS: PESO: 7,85 KG'); assert.equal(E.medidasPueri({}), ''); assert.equal(E.medidasPueri({ peso: 'x' }), '');
+  assert.equal(E.dataISO('05/06/2026'), '2026-06-05'); assert.equal(E.dataISO('31/02/2026'), ''); assert.equal(E.dataISO(''), '');
+});
+
+test('puericultura: caderneta em atraso gera conduta e guia da sala de vacina', () => {
+  assert.equal(E.vacinaPueri(null, ''), null); assert.equal(E.vacinaPueri({ vac: 'dia' }, ''), null);
+  const v = E.vacinaPueri({ vac: 'atraso', idade: '6 meses', pend: '4 MESES: PENTA (2ª DOSE)' }, '15/06/2026');
+  assert.equal(v.linha.t, 'ENCAMINHO À SALA DE VACINA PARA ATUALIZAÇÃO DO CALENDÁRIO VACINAL.');
+  assert.equal(v.enc.texto, 'CRIANÇA COM 6 MESES (NASCIMENTO: 15/06/2026). CADERNETA VACINAL EM ATRASO PARA A IDADE.\nVACINAS PENDENTES PARA A IDADE: 4 MESES: PENTA (2ª DOSE).\nSOLICITO ATUALIZAÇÃO DO CALENDÁRIO VACINAL CONFORME O PNI.');
+  assert.ok(!E.vacinaPueri({ vac: 'atraso' }, '').enc.texto.includes('PENDENTES'));
+});
+
+test('rotina: linha de risco identifica o escore usado (PREVENT ou OMS sem laboratório)', () => {
+  const l = x => Array.from(E.rotina({ comorb: ['HAS'], rt: { risco: 'ALTO', riscoPct: '11,6', ...x } }).linhas).find(y => y.id === 'risco').t;
+  assert.equal(l({ riscoEscore: 'oms' }), 'RISCO CARDIOVASCULAR CLASSIFICADO COMO ALTO PELO ESCORE DA OMS/HEARTS SEM LABORATÓRIO: 11,6% EM 10 ANOS, COM BASE NOS DADOS CLÍNICOS (SEM EXAMES LABORATORIAIS).');
+  assert.ok(l({ riscoEscore: 'prevent' }).includes('PELO ESCORE PREVENT (SBC 2025): 11,6% EM 10 ANOS, COM BASE NOS EXAMES'));
 });

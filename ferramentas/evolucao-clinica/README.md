@@ -10,7 +10,7 @@ Monta a evolução de consulta da APS por cliques e campos curtos e entrega o te
 4. Antecedentes patológicos, medicações de uso contínuo, alergia e antecedentes gineco-obstétricos
 5. Hábitos, sono, intestino, tabagismo, etilismo, drogas e ingesta hídrica
 6. Exame físico e, em seguida, os resultados inseridos pelas calculadoras
-7. Hipóteses diagnósticas
+7. Hipóteses diagnósticas: não entram na página (são preenchidas direto no prontuário eletrônico)
 8. Conduta; na puericultura, também retorno e grupo educativo
 
 Seções sem preenchimento não aparecem no texto.
@@ -130,3 +130,23 @@ A atividade física aceita mais de uma opção: cada clique acrescenta ou tira a
 - **Parceiro (pré-natal do homem):** nome, data de nascimento, CPF e cartão SUS, além da situação. Os dados saem na linha `PARCEIRO:` e na guia do pré-natal do parceiro. Como todo o resto da página, não são gravados nem enviados.
 - **Encaminhamentos:** mesma seção da Rotina HAS/DM, com uma guia para cada item presente na conduta: odontologia, nutricionista (obesidade ou perda de peso excessiva), sala de vacina (vacinas pendentes) e pré-natal do parceiro (pendente). A guia do pré-natal de alto risco aparece com "Alto risco" marcado e o campo de acompanhamento PNAR em branco.
 - **Todos juntos:** a primeira caixa da seção reúne o quadro clínico (uma só vez), o retorno e todas as guias em um texto único, com um botão de copiar, para colar em um campo do prontuário e imprimir de uma vez. No pré-natal, só a nutricionista (agenda externa) fica em guia separada, fora do texto único. Na Rotina HAS/DM, o texto único traz todas as guias e as caixas por guia continuam logo abaixo.
+
+## Rotina HAS/DM: texto em partes
+
+Na Rotina HAS/DM o texto sai em campos separados, cada um com o seu botão de copiar: **evolução** (cabeçalho, queixa, antecedentes, hábitos, exames, sinais vitais, exame físico e calculadoras), **conduta** (conduta, `#PTI#`, fecho e `#AGENDAMENTOS#`) e **encaminhamentos**. Nos outros modelos o texto continua único.
+
+## Puericultura: medidas e calculadora
+
+- O modelo de puericultura não mostra nem escreve os blocos de antecedentes e hábitos usados na clínica de adultos.
+- O bloco "Sinais vitais e medidas" (data de nascimento, data da consulta, peso, comprimento ou estatura, perímetro cefálico) envia os valores para a calculadora de puericultura aberta na própria página, que calcula os escores z e mostra as vacinas e os marcos do desenvolvimento da idade. A troca é feita dentro do navegador, sem rede e sem armazenamento.
+- Enquanto o resultado da calculadora não é inserido, o texto traz só a linha `MEDIDAS: ...`; depois de "Inserir na evolução", vale o texto da calculadora.
+
+## Puericultura: sala de vacina
+
+Quando a calculadora de puericultura é inserida com a caderneta "Em atraso", a evolução acrescenta a linha de conduta "ENCAMINHO À SALA DE VACINA PARA ATUALIZAÇÃO DO CALENDÁRIO VACINAL." e mostra, na seção de encaminhamentos, a guia "Sala de vacina" com a idade, o nascimento e as vacinas marcadas como pendentes. Desmarcar a linha na conduta retira também a guia.
+
+## Rotina HAS/DM: resultado do risco cardiovascular
+
+O texto inserido pela calculadora de risco fica no campo da conduta, logo acima do #PTI#, e não no campo da evolução. A linha de risco das orientações cita o escore usado: PREVENT (com exames) ou OMS/HEARTS sem laboratório (sem exames).
+
+As orientações do puerpério, do pré-natal e da puericultura estão em primeira pessoa (oriento, reforço, encaminho, incentivo).

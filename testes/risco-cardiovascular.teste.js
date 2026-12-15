@@ -70,8 +70,8 @@ test('antropometria: IMC e relação cintura-estatura são só as contas, sem cl
   const a = R.antropometria({ peso: '88', altura: '174', cintura: '104' }); assert.equal(+a.imc.toFixed(1), 29.1); assert.equal(+a.rce.toFixed(2), 0.6);
   const b = R.antropometria({}); assert.equal(b.imc, null); assert.equal(b.rce, null);
 });
-test('a página não contém mais os escores da OMS nem a via HEARTS', () => {
-  assert.ok(!/OMS|HEARTS|WHORisk|Kaptoge/.test(html)); assert.deepEqual(Object.keys(R.FONTES), ['D', 'E', 'F']);
+test('fontes: OMS de 2019 e HEARTS (escore sem laboratório) ao lado da SBC e do PREVENT', () => {
+  assert.deepEqual(Object.keys(R.FONTES), ['A', 'B', 'C', 'D', 'E', 'F']); assert.ok(/Kaptoge/.test(R.FONTES.A) && /HEARTS/.test(R.FONTES.C));
 });
 test('circunferência abdominal: pontos de corte fixos por sexo (PCDT de Sobrepeso e Obesidade, Quadro 3)', () => {
   assert.deepEqual({ ...R.CINTURA.f }, { elev: 80, sig: 88 }); assert.deepEqual({ ...R.CINTURA.m }, { elev: 94, sig: 102 });
@@ -81,4 +81,34 @@ test('circunferência abdominal: pontos de corte fixos por sexo (PCDT de Sobrepe
   assert.equal(n(undefined, '100'), null); assert.equal(n('m', ''), null); assert.equal(n('m', 'abc'), null);
   assert.equal(R.cintura({ sexo: 'f', cintura: '90' }).rotulo, 'risco cardiovascular significativamente elevado (≥ 88 cm)');
   assert.equal(R.cintura({ sexo: 'f' }).ref, '< 80 cm'); assert.ok(!html.includes('etnia'));
+});
+
+// ---- Escore da OMS de 2019 sem laboratório, usado quando faltam os exames do PREVENT
+const casosOms = JSON.parse(fs.readFileSync(path.join(__dirname, 'dados', 'oms-referencia.json'), 'utf8'));
+test('OMS: reproduz os 200 casos de referência do programa dos autores (com e sem laboratório)', () => {
+  assert.equal(casosOms.length, 200);
+  for (const c of casosOms) {
+    const cal = { lab: { chd: [c.cal[0], c.cal[1]], stroke: [c.cal[2], c.cal[3]] }, nonlab: { chd: [c.cal[4], c.cal[5]], stroke: [c.cal[6], c.cal[7]] } };
+    assert.ok(Math.abs(R.riscoOMS({ modelo: 'lab', sexo: c.sexo, idade: c.idade, pas: c.pas, colMmol: c.colMmol, fuma: c.fuma, dm: c.dm }, cal) - c.lab) < 1e-9);
+    assert.ok(Math.abs(R.riscoOMS({ modelo: 'nonlab', sexo: c.sexo, idade: c.idade, pas: c.pas, imc: c.imc, fuma: c.fuma }, cal) - c.nonlab) < 1e-9);
+  }
+  assert.equal(R.CAL.m.lab.chd[0], -0.8861995935440063); assert.equal(R.CAL.f.nonlab.stroke[1], 0.524005651473999);
+});
+test('escolha automática do escore: sem exames usa a OMS sem laboratório; com exames, o PREVENT', () => {
+  const base = { idade: '55', sexo: 'm', pas: '150', peso: '85', altura: '172', fuma: true };
+  const a = R.sbc(base);
+  assert.equal(a.escore, 'oms'); assert.equal(+(a.riscoOms * 100).toFixed(1), 10.0); assert.equal(a.risco, null); assert.equal(a.cat, 'intermediario'); // 9,98%: abaixo de 10%
+  assert.equal(R.sbc({ ...base, pas: '170' }).cat, 'alto');
+  const ta = R.texto(base, a);
+  assert.ok(ta.startsWith('ESTRATIFICAÇÃO DE RISCO CARDIOVASCULAR (OMS/HEARTS, SEM LABORATÓRIO)') && ta.includes('ESCORE DA OMS SEM LABORATÓRIO (EVENTO CARDIOVASCULAR EM 10 ANOS): 10,0%') && !ta.includes('METAS: LDL-C') && ta.includes('REFAZER COM O PREVENT'));
+  const b = R.sbc({ ...base, col: '228', hdl: '38', tfg: '82' });
+  assert.equal(b.escore, 'prevent'); assert.equal(b.riscoOms, null); assert.ok(b.risco > 0); assert.ok(R.texto({ ...base, col: '228', hdl: '38', tfg: '82' }, b).includes('ESCORE PREVENT'));
+  // exames incompletos (falta TFGe): ainda OMS
+  assert.equal(R.sbc({ ...base, col: '228', hdl: '38' }).escore, 'oms');
+  // sem peso e altura, ou fora de 40 a 80 anos: nenhum escore
+  const c = R.sbc({ idade: '55', sexo: 'm', pas: '150' }); assert.equal(c.escore, null); assert.equal(c.cat, null);
+  assert.equal(R.sbc({ ...base, idade: '35' }).escore, null);
+  // faixas: < 5% baixo; 5 a < 10% intermediário
+  const d = R.sbc({ idade: '45', sexo: 'f', pas: '118', peso: '60', altura: '165' }); assert.equal(d.escore, 'oms'); assert.ok(d.riscoOms < 0.05); assert.equal(d.cat, 'baixo');
+  assert.ok(!R.texto({}, R.sbc({})).includes('NaN'));
 });

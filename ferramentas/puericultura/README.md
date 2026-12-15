@@ -64,3 +64,26 @@ O primeiro confere que as colunas de −4 a +4 DP das tabelas expandidas da OMS 
 ## Uso dentro da Evolução clínica
 
 Quando a página é aberta pela Evolução clínica (`#evolucao` no endereço), aparece o botão "Inserir na evolução", que envia o texto do resultado à página que a abriu. Nada é gravado nem transmitido pela rede.
+
+## Vacinas pendentes e classificação do desenvolvimento
+
+- **Vacinas pendentes:** com a caderneta marcada "Em atraso", a tela lista as vacinas das idades já alcançadas (agenda da Instrução Normativa de 2026) para marcar as que faltam. Só as marcadas entram no texto, na linha "VACINAS PENDENTES PARA A IDADE". A calculadora não decide o que está em atraso: quem marca é o médico, conferindo a caderneta.
+- **Classificação do desenvolvimento:** escolha manual (adequado para a idade, alerta para o desenvolvimento, provável atraso), registrada como "DESENVOLVIMENTO NEUROPSICOMOTOR: …". Não há regra automática; "Marcar todos como presentes" sugere "adequado para a idade", que pode ser trocado.
+
+## Marcos do desenvolvimento: roteiro do médico ajustado à SBP
+
+A lista de marcos passou a ser o roteiro do Dr. Túlio (1 mês a 10 anos, mês a mês no primeiro ano), no lugar da transcrição da cartilha da SBP. Nas idades que a cartilha cobre (2, 4, 6, 9, 12, 15 e 18 meses; 2 anos; 2 anos e 6 meses; 3, 4 e 5 anos), o roteiro foi ajustado a ela: marco que a cartilha só lista em idade mais tardia foi levado para essa idade ou reescrito com a redação dela. Principais ajustes:
+
+- 6 meses: "rola nos dois sentidos" virou "rola"; "transfere objetos entre as mãos" foi para os 9 meses; "balbucia" virou "reveza sons com o cuidador".
+- 9 meses: saiu "fica em pé com apoio" (cartilha: 12 meses); pinça inicial descrita como "usa os dedos para puxar alimentos".
+- 12 meses: "fica em pé sozinho" e "primeiros passos" viraram "puxa-se para ficar em pé" e "anda segurando nos móveis"; "aponta" ficou só aos 15 meses; fala descrita como "chama mamã ou papá".
+- 15 meses: "anda sozinho" virou "dá alguns passos sozinho"; "rabisca" ficou só aos 18 meses.
+- 18 meses: saíram "corre" (2 anos) e "aponta partes do corpo" (2 anos); "usa colher" virou "tenta usar colher"; "sobe degraus com ajuda" virou "sobe e desce de sofá ou cadeira sem ajuda".
+- 2 anos: "pula com os dois pés", "vira páginas", "nomeia objetos" e "brincadeira paralela" foram para 2 anos e 6 meses.
+- 3 e 4 anos: "conta fatos" foi para os 4 anos; "pula em um pé", "conta histórias" e "entende regras" ficaram só aos 5 anos.
+
+As idades de 1, 3, 5, 7, 8, 10 e 11 meses, 6 anos e 7 a 10 anos não têm lista na cartilha: valem como roteiro do médico. Idade sem lista própria (por exemplo 13 ou 20 meses) usa a lista anterior mais próxima.
+
+- **Texto:** "MARCOS DE DESENVOLVIMENTO (IDADE): …" com os presentes, "MARCOS AUSENTES: …" com os não marcados e "SINAIS DE ALERTA: …" com os sinais marcados. Sem nenhum marco marcado, nada disso entra.
+- **Sinais de alerta:** lista do médico, mostrada a partir da idade de cada sinal.
+- **Classificação automática** (regra desta ferramenta, não de diretriz; a escolha manual prevalece): sinal de alerta marcado = provável atraso; algum marco da idade ausente = alerta para o desenvolvimento; todos presentes = adequado para a idade.

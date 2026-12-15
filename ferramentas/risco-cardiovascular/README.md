@@ -52,3 +52,10 @@ O primeiro reproduz o exemplo publicado do PREVENT nos cinco desfechos (`testes/
 ## Uso dentro da Evolução clínica
 
 Quando a página é aberta pela Evolução clínica (`#evolucao` no endereço), aparece o botão "Inserir na evolução", que envia o texto do resultado à página que a abriu. Nada é gravado nem transmitido pela rede.
+
+## Escolha automática do escore
+
+- **Com exames** (colesterol total, HDL-c e TFGe): escore PREVENT, categorias e metas da SBC de 2025.
+- **Sem exames** (falta qualquer um dos três): escore da OMS de 2019 sem laboratório (idade, sexo, tabagismo, PA sistólica e IMC), para 40 a 80 anos, com os coeficientes e a recalibração da região América Latina Tropical. Os dois modelos da OMS são conferidos contra 200 casos de referência do programa dos autores.
+- **Faixas usadas com o escore da OMS:** < 5% baixo, 5 a < 10% intermediário, ≥ 10% alto. O corte de 10% é o de alto risco da via HEARTS; a separação em 5% é desta ferramenta, para a regra de retorno do médico.
+- **Limites:** o escore sem laboratório não inclui o diabetes e não gera metas de LDL-c; o texto pede refazer com o PREVENT quando houver exames.

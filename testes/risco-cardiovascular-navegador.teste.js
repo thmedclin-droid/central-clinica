@@ -12,8 +12,13 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   p.on('request', r => { if (!r.url().startsWith('file://')) pedidos.push(r.url()); });
   await p.goto(url);
   const txt = async s => (await p.locator(s).innerText());
-  ok(!(await txt('body')).includes('NaN') && (await txt('#risco_sbc')) === '—' && await p.locator('#faixa_sbc').isHidden() && await p.locator('#refs li').count() === 3 && await p.locator('#refs_tab tr').count() === 5 && (await p.inputValue('#texto')) === '', 'página vazia: sem NaN, sem resultado, 3 fontes, 5 referências');
-  ok(!/OMS|HEARTS/.test(await txt('body')), 'a tela não cita OMS nem HEARTS');
+  ok(!(await txt('body')).includes('NaN') && (await txt('#risco_sbc')) === '—' && await p.locator('#faixa_sbc').isHidden() && await p.locator('#refs li').count() === 6 && await p.locator('#refs_tab tr').count() === 5 && (await p.inputValue('#texto')) === '', 'página vazia: sem NaN, sem resultado, 6 fontes, 5 referências');
+  await p.click('[data-sexo="m"]'); for (const [k, v] of Object.entries({ idade: '55', pas: '170', peso: '85', altura: '172' })) await p.fill('#' + k, v);
+  await p.check('#fuma');
+  ok((await txt('#qual_escore')).includes('OMS sem laboratório') && (await txt('#risco_sbc')).includes('%') && (await p.inputValue('#texto')).includes('ESCORE DA OMS SEM LABORATÓRIO') && (await txt('#faixa_sbc')).toLowerCase() === 'risco alto', 'sem exames: escore da OMS sem laboratório escolhido automaticamente');
+  for (const [k, v] of Object.entries({ col: '228', hdl: '38', tfg: '82' })) await p.fill('#' + k, v);
+  ok((await txt('#qual_escore')).includes('PREVENT') && (await p.inputValue('#texto')).includes('ESCORE PREVENT') && !(await p.inputValue('#texto')).includes('OMS'), 'com exames: o PREVENT substitui o escore da OMS');
+  await p.reload();
   await p.fill('#idade', '58'); await p.click('[data-sexo="m"]'); await p.fill('#pas', '152'); await p.fill('#pad', '94'); await p.fill('#col', '228');
   ok((await txt('#av_sbc')).includes('HDL-c; TFGe'), 'dados parciais: informa que faltam HDL-c e TFGe');
   await p.fill('#hdl', '38'); await p.fill('#tfg', '82'); await p.check('#fuma'); await p.fill('#ldl', '150');
