@@ -54,7 +54,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok(await p.locator('#calc_quadro').isVisible() && (await p.getAttribute('#calc_quadro', 'src')).includes('../puericultura/index.html#evolucao') && await p.frameLocator('#calc_quadro').locator('#inserir').count() === 1, 'modelo puericultura abre a calculadora de puericultura sozinho');
   await p.click('[data-grupo="aleit"] [data-v="COMPLEMENTAR"]'); await p.fill('#al_formula', 'fórmula infantil de partida'); await p.fill('#al_qtd', '90'); await p.fill('#al_freq', '3/3 h');
   ok((await texto()).includes('EM ALEITAMENTO COMPLEMENTAR.\nFÓRMULA: FÓRMULA INFANTIL DE PARTIDA, 90 ML, 3/3 H.'), 'puericultura: aleitamento complementar com fórmula, quantidade e frequência');
-  ok(await p.locator('[data-grupo="aleit"] .chip').count() === 7 && await p.locator('#ia_campos').isHidden() && await p.evaluate(() => { const a = document.getElementById('exame').closest('section'), c = document.getElementById('calc_quadro').closest('section'), h = document.getElementById('conduta_livre').closest('section'); return !!(a.compareDocumentPosition(c) & 4) && c.nextElementSibling === h; }), 'sete tipos de aleitamento; introdução alimentar recolhida; calculadoras logo depois do exame físico');
+  ok(await p.locator('[data-grupo="aleit"] .chip').count() === 7 && await p.locator('#ia_campos').isHidden() && await p.evaluate(() => { const a = document.getElementById('exame').closest('section'), c = document.getElementById('calc_quadro').closest('section'), h = document.getElementById('conduta_livre').closest('section'); return c.nextElementSibling === a && document.getElementById('titulo_calc').textContent === 'Sinais vitais e medidas' && !document.getElementById('bloco_pu'); }), 'sete tipos de aleitamento; introdução alimentar recolhida; calculadora no lugar de sinais vitais e medidas, antes do exame físico, sem bloco duplicado');
   await p.click('[data-grupo="ia"] [data-v="INICIADA"]'); await p.fill('#ia_inicio', 'aos 6 meses'); await p.click('[data-multi="ia_consist"] [data-m="AMASSADA"]'); await p.click('[data-multi="ia_grupos"] [data-m="FRUTAS"]'); await p.click('[data-multi="ia_grupos"] [data-m="CARNES"]'); await p.click('#ia_nenhum');
   ok((await texto()).includes('INTRODUÇÃO ALIMENTAR: INICIADA AOS 6 MESES. CONSISTÊNCIA: AMASSADA. GRUPOS OFERECIDOS: FRUTAS, CARNES. NÃO RECEBE AÇÚCAR'), 'introdução alimentar iniciada: início, consistência, grupos e itens não recebidos');
   await p.click('[data-multi="ia_recebe"] [data-m="SUCOS"]');
@@ -68,7 +68,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
     await p.waitForFunction(() => !!document.getElementById('enc_vacinas'), null, { timeout: 5000 }).catch(() => {});
     const tv = await texto(), gv = await p.locator('#enc_vacinas').inputValue().catch(() => '');
     ok(tv.includes('VACINAS PENDENTES PARA A IDADE: 4 MESES: PENTA (2ª DOSE)') && tv.includes('DESENVOLVIMENTO NEUROPSICOMOTOR: ADEQUADO PARA A IDADE') && tv.includes('ENCAMINHO À SALA DE VACINA'), 'puericultura: vacinas pendentes, classificação do desenvolvimento e encaminhamento à sala de vacina no texto');
-    ok(gv.includes('CADERNETA VACINAL EM ATRASO') && gv.includes('PENTA (2ª DOSE)') && gv.includes('SOLICITO ATUALIZAÇÃO DO CALENDÁRIO VACINAL'), 'puericultura: guia da sala de vacina com as vacinas pendentes'); }
+    ok(gv.includes('(NASCIMENTO: 10/04/2026). CADERNETA VACINAL EM ATRASO') && gv.includes('PENTA (2ª DOSE)') && gv.includes('SOLICITO ATUALIZAÇÃO DO CALENDÁRIO VACINAL'), 'puericultura: guia da sala de vacina com a data de nascimento vinda da calculadora e as vacinas pendentes'); }
   ok((await p.locator('#sup_aviso').innerText()).includes('12 gotas ao dia dos 6 aos 9 meses'), 'idade de 8 meses: lembrete do sulfato ferroso (6 a 9 meses)');
   await p.click('[data-calc-remove="0"]');
   await p.click('[data-grupo="aleit"] [data-v="MATERNO"]'); await p.fill('#al_formula', ''); await p.fill('#al_qtd', ''); await p.fill('#al_freq', '');
@@ -166,22 +166,22 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'celular (360 px): sem rolagem horizontal');
   ok(erros.length === 0, 'sem erros de script' + (erros.length ? ': ' + erros[0] : ''));
   ok(pedidos.length === 0, 'nenhuma requisição externa');
-  // ---------- Puericultura: sem antecedentes e hábitos; medidas alimentam a calculadora (dados fictícios)
+  // ---------- Puericultura: sem antecedentes e hábitos; medidas preenchidas direto na calculadora (dados fictícios)
   await p.click('[data-grupo="modelo"] [data-v="puericultura"]'); await p.click('[data-grupo="sexo"] [data-v="f"]');
-  ok(await p.locator('#bloco_ant').isHidden() && await p.locator('#bloco_hab').isHidden() && await p.locator('#bloco_pu').isVisible() && /^\d\d\/\d\d\/\d{4}$/.test(await p.inputValue('#pu_data')), 'puericultura: sem antecedentes e hábitos; bloco de medidas com a data de hoje');
+  ok(await p.locator('#bloco_ant').isHidden() && await p.locator('#bloco_hab').isHidden() && await p.locator('#bloco_pu').count() === 0, 'puericultura: sem antecedentes e hábitos; sem bloco de medidas duplicado');
   const fp = p.frameLocator('#calc_quadro'); await fp.locator('#inserir').waitFor();
-  await p.fill('#pu_data', '15/12/2026'); await p.fill('#pu_nasc', '15/06/2026'); await p.fill('#pu_peso', '7,5'); await p.fill('#pu_est', '66'); await p.fill('#pu_pc', '42,5');
-  for (let i = 0; i < 100 && (await fp.locator('#pc').inputValue()) !== '42,5'; i++) await p.waitForTimeout(100);
-  ok((await fp.locator('#nasc').inputValue()) === '2026-06-15' && (await fp.locator('#hoje').inputValue()) === '2026-12-15' && (await fp.locator('#peso').inputValue()) === '7,5' && (await fp.locator('#est').inputValue()) === '66' && await fp.locator('[data-sexo="f"][aria-pressed="true"]').count() === 1 && await fp.locator('#marcos input, #marcos li, #marcos label').count() > 0, 'puericultura: datas, medidas e sexo chegam à calculadora, que já mostra os marcos da idade');
-  ok((await texto()).includes('MEDIDAS: PESO: 7,5 KG | COMPRIMENTO/ESTATURA: 66 CM | PERÍMETRO CEFÁLICO: 42,5 CM') && (await p.locator('#pu_avisos').innerText()).includes('Inserir na evolução'), 'puericultura: medidas no texto enquanto a calculadora não é inserida, com aviso');
+  for (let i = 0; i < 50 && await fp.locator('[data-sexo="f"][aria-pressed="true"]').count() === 0; i++) await p.waitForTimeout(100);
+  ok(await fp.locator('[data-sexo="f"][aria-pressed="true"]').count() === 1, 'puericultura: sexo marcado na evolução chega à calculadora');
+  await fp.locator('#nasc').fill('2026-06-15'); await fp.locator('#hoje').fill('2026-12-15'); await fp.locator('#peso').fill('7,5'); await fp.locator('#est').fill('66'); await fp.locator('#pc').fill('42,5');
+  ok(!(await texto()).includes('MEDIDAS:'), 'puericultura: nada de medidas no texto antes de inserir o resultado');
   await fp.locator('#inserir').click();
-  await p.waitForFunction(() => !document.getElementById('texto').value.includes('MEDIDAS: PESO'));
-  ok((await texto()).includes('7,5') && (await p.locator('#pu_avisos').innerText()) === '' && !(await texto()).includes('ANTECEDENTES') && !(await texto()).includes('HÁBITOS'), 'puericultura: resultado da calculadora substitui a linha de medidas; sem antecedentes nem hábitos no texto');
+  await p.waitForFunction(() => document.getElementById('texto').value.includes('7,5'), null, { timeout: 5000 }).catch(() => {});
+  { const t = await texto(); ok(t.includes('7,5') && t.includes('42,5') && !t.includes('ANTECEDENTES') && !t.includes('HÁBITOS'), 'puericultura: resultado da calculadora no texto; sem antecedentes nem hábitos'); }
   await p.setViewportSize({ width: 360, height: 800 });
   ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, 'puericultura: sem rolagem lateral a 360 px');
   await p.setViewportSize({ width: 1180, height: 900 });
   await p.click('[data-grupo="modelo"] [data-v="adulto"]');
-  ok(await p.locator('#bloco_ant').isVisible() && await p.locator('#bloco_hab').isVisible() && await p.locator('#bloco_pu').isHidden(), 'outros modelos: antecedentes e hábitos de volta');
+  ok(await p.locator('#bloco_ant').isVisible() && await p.locator('#bloco_hab').isVisible() && await p.evaluate(() => { const c = document.getElementById('bloco_calc'); return c.previousElementSibling === document.getElementById('bloco_ex') && document.getElementById('titulo_calc').textContent === 'Calculadoras'; }), 'outros modelos: antecedentes e hábitos de volta; calculadoras depois dos exames');
   p.once('dialog', d => d.accept()); await p.click('#limpar');
   // ---------- Pré-natal: vacinas com data, parceiro e guias (dados fictícios)
   await p.click('[data-grupo="modelo"] [data-v="prenatal"]');
@@ -260,7 +260,16 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360 && !(await p.locator('body').innerText()).includes('NaN'), 'rotina: sem rolagem lateral a 360 px e sem NaN');
   await p.setViewportSize({ width: 1180, height: 900 });
   await p.click('[data-grupo="modelo"] [data-v="adulto"]');
-  ok(await p.locator('#parte_cd').isHidden() && (await p.locator('#copiar').innerText()) === 'Copiar texto' && (await p.locator('#titulo_texto').innerText()).trim().toLowerCase() === 'texto para o prontuário', 'outros modelos: texto único, sem o campo separado da conduta');
+  await p.fill('#conduta_livre', 'oriento retorno se piora');
+  { const ev = await p.inputValue('#texto'), cd = await p.inputValue('#texto_cd');
+    ok(await p.locator('#parte_cd').isVisible() && (await p.locator('#copiar').innerText()) === 'Copiar evolução' && /orientações e agendamentos/i.test(await p.locator('#titulo_cd').innerText()) && ev.startsWith('#CONSULTA MÉDICA#') && !ev.includes('CONDUTA:') && cd.startsWith('CONDUTA:'), 'outros modelos: evolução e conduta também em campos separados'); }
+  for (const m of ['puericultura', 'prenatal', 'puerperio', 'mental']) {
+    const b = p.locator('[data-grupo="modelo"] [data-v="' + m + '"]'); if (!(await b.count())) continue; await b.click();
+    await p.click('#conduta .lin input[type="checkbox"] >> nth=0').catch(() => {});
+    const ev = await p.inputValue('#texto'), cd = await p.inputValue('#texto_cd');
+    ok(await p.locator('#parte_cd').isVisible() && !/^CONDUTA:/m.test(ev) && !/^RETORNO:/m.test(ev) && (cd === '' || /^(CONDUTA|ORIENTAÇÕES|RETORNO)/.test(cd)), 'modelo ' + m + ': conduta, orientações e retorno fora da evolução');
+  }
+  await p.click('[data-grupo="modelo"] [data-v="adulto"]');
   // ---------- Voltar ao início e limpar no fim da página
   await p.setViewportSize({ width: 1180, height: 900 }); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForFunction(() => document.getElementById('topo').hidden);
   ok(await p.locator('#topo').isHidden(), 'botão de voltar ao início fica oculto no topo');

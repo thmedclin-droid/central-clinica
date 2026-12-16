@@ -465,7 +465,7 @@ if (typeof module !== "undefined") module.exports = Puericultura;
 </script>
 <script>
 /* Idade em meses, para a Evolução clínica lembrar a introdução alimentar. */
-window.camposEvolucao = function () { var i = Puericultura.idade(document.getElementById("nasc").value, document.getElementById("hoje").value); var c = i ? { meses: i.mesesTot } : {}, v = window.vacinalEvolucao || {}; if (v.vac) { c.vac = v.vac; c.pend = v.pend; c.idade = v.idade; } return c; };
+window.camposEvolucao = function () { var i = Puericultura.idade(document.getElementById("nasc").value, document.getElementById("hoje").value); var c = i ? { meses: i.mesesTot } : {}, v = window.vacinalEvolucao || {}, n = /^(\d{4})-(\d{2})-(\d{2})$/.exec(document.getElementById("nasc").value); if (n) c.nasc = n[3] + "/" + n[2] + "/" + n[1]; if (v.vac) { c.vac = v.vac; c.pend = v.pend; c.idade = v.idade; } return c; };
 </script>
 <script id="embutir">
 /* Só age quando a página é aberta dentro da Evolução clínica: envia o texto do resultado à página que a abriu. Nada é salvo. */
