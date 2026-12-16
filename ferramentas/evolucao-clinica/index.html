@@ -297,19 +297,6 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <div class="avisos" id="rt_alertas"></div>
   </section>
 
-  <section class="cartao" id="bloco_pu" hidden>
-    <h2>Sinais vitais e medidas</h2>
-    <p class="dica">O que for preenchido aqui segue direto para a calculadora de puericultura, logo abaixo do exame físico, que já mostra os escores z, as vacinas e os marcos do desenvolvimento da idade. Use “Inserir na evolução” na calculadora para levar o resultado ao texto.</p>
-    <div class="campos">
-      <div><label for="pu_nasc">Data de nascimento</label><input id="pu_nasc" type="text" placeholder="dd/mm/aaaa"></div>
-      <div><label for="pu_data">Data da consulta</label><input id="pu_data" type="text" placeholder="dd/mm/aaaa"></div>
-      <div><label for="pu_peso">Peso (kg)</label><input id="pu_peso" type="text" inputmode="decimal"></div>
-      <div><label for="pu_est">Comprimento ou estatura (cm)</label><input id="pu_est" type="text" inputmode="decimal"></div>
-      <div><label for="pu_pc">Perímetro cefálico (cm)</label><input id="pu_pc" type="text" inputmode="decimal"></div>
-    </div>
-    <div class="avisos" id="pu_avisos"></div>
-  </section>
-
   <section class="cartao">
     <h2>Exame físico</h2>
     <p class="dica" id="dica_exame">Marque apenas o que foi examinado. Cada linha pode ser editada; ao editar, ela é marcada.</p>
@@ -330,9 +317,9 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <datalist id="usg_tipos"><option value="obstétrica"><option value="transvaginal"><option value="morfológica de 1º trimestre"><option value="morfológica de 2º trimestre"><option value="com Doppler"></datalist>
   </section>
 
-  <section class="cartao">
-    <h2>Calculadoras</h2>
-    <p class="dica">Nos modelos de puericultura e de pré-natal, a calculadora correspondente já fica aberta aqui, depois do exame físico. Preencha e use “Inserir na evolução”: o resultado entra no texto depois do exame físico. Nada é salvo.</p>
+  <section class="cartao" id="bloco_calc">
+    <h2 id="titulo_calc">Calculadoras</h2>
+    <p class="dica" id="dica_calc">Preencha a calculadora e use “Inserir na evolução”: o resultado entra no texto depois do exame físico. Nada é salvo.</p>
     <div class="sug" id="calc_botoes">
       <button type="button" class="chip" data-calc="risco-cardiovascular" tabindex="-1">Risco cardiovascular</button>
       <button type="button" class="chip" data-calc="puericultura" tabindex="-1">Puericultura</button>
@@ -360,7 +347,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <textarea id="texto" rows="24" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical" tabindex="-1"></textarea>
     <p style="margin-top:10px"><button type="button" class="botao" id="copiar" tabindex="-1">Copiar texto</button> <span class="fonte" id="copiado" role="status"></span></p>
     <div id="parte_cd" hidden>
-      <h2 style="margin-top:22px">Conduta, PTI e agendamentos</h2>
+      <h2 style="margin-top:22px" id="titulo_cd">Conduta, orientações e agendamentos</h2>
       <p class="dica">Campo separado, para colar na parte de conduta do prontuário. Os encaminhamentos ficam na seção logo abaixo.</p>
       <textarea id="texto_cd" rows="18" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical"></textarea>
       <p style="margin-top:10px"><button type="button" class="botao" id="copiar_cd" tabindex="-1">Copiar conduta</button> <span class="fonte" id="copiado_cd" role="status"></span></p>
@@ -1097,8 +1084,17 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   function lerLinhas(id) { return Array.prototype.filter.call($(id).querySelectorAll(".lin"), function (d) { return d.firstChild.checked; }).map(function (d) { return { t: d.lastChild.value, p: d.dataset.p || null, o: d.dataset.o ? Number(d.dataset.o) : null }; }); }
   function medLinha() { var d = document.createElement("div"); d.className = "med"; d.innerHTML = '<input type="text" list="remume" placeholder="medicação" aria-label="Medicação"><input type="text" placeholder="dose (ex.: 1 cp)" aria-label="Dose"><input type="text" list="freqs" placeholder="de quanto em quanto tempo" aria-label="Frequência"><button type="button" class="chip" data-remove tabindex="-1" aria-label="Remover medicação">×</button>'; $("meds").appendChild(d); return d; }
 
+  // Na puericultura, a calculadora ocupa o lugar de "Sinais vitais e medidas" (antes do exame físico); nos demais modelos, fica depois dos exames.
+  // Só move quando a posição muda, para não recarregar o quadro à toa.
+  function posicionarCalc() {
+    var sc = $("bloco_calc"), pu = est.modelo === "puericultura", ref = pu ? $("exame").closest("section") : $("bloco_ex").nextElementSibling;
+    if (ref !== sc && sc.nextElementSibling !== ref) ref.parentNode.insertBefore(sc, ref);
+    $("titulo_calc").textContent = pu ? "Sinais vitais e medidas" : "Calculadoras";
+    $("dica_calc").textContent = pu ? "Preencha datas, peso, comprimento e perímetro cefálico na calculadora de puericultura, que mostra os escores z, as vacinas e os marcos da idade. Use “Inserir na evolução” para levar o resultado ao texto. Nada é salvo." : "Preencha a calculadora e use “Inserir na evolução”: o resultado entra no texto depois do exame físico. Nada é salvo.";
+  }
   function aplicarModelo() {
     var m = E.MODELOS[est.modelo];
+    posicionarCalc();
     montarLinhas("historia", m.historia); $("bloco_historia").hidden = !m.historia.length;
     montarLinhas("exame", m.exame);
     montarLinhas("conduta", m.conduta); $("bloco_conduta").hidden = !m.conduta.length;
@@ -1168,15 +1164,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     var ct = E.cargaTabagica($("cig").value, $("anos_tab").value); $("carga").textContent = ct === null ? "—" : E.fmt(ct);
     var e = estado(), pre = !!E.MODELOS[est.modelo].prenatal, falta = pre ? E.faltamPrenatal(e) : [];
     var rot = !!E.MODELOS[est.modelo].rotina, rr = rot ? E.rotina(e) : null, pu = est.modelo === "puericultura";
-    // Puericultura: sem antecedentes e hábitos de clínica; medidas próprias, que alimentam a calculadora.
-    $("bloco_ant").hidden = pu; $("bloco_hab").hidden = pu; $("bloco_pu").hidden = !pu;
+    // Puericultura: sem antecedentes e hábitos de clínica; medidas preenchidas direto na calculadora.
+    $("bloco_ant").hidden = pu; $("bloco_hab").hidden = pu;
     if (pu) {
       e.comorb = []; e.comorbOutras = ""; e.comorbNega = false; e.meds = []; e.medsNega = false; e.alergia = ""; e.alergiaNega = false; e.go = {}; e.hab = { tab: {} };
-      ["pu_peso", "pu_est", "pu_pc"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(E.invalido($(id).value))); });
-      ["pu_nasc", "pu_data"].forEach(function (id) { $(id).setAttribute("aria-invalid", String($(id).value.trim() !== "" && E.dataLer($(id).value) === null)); });
-      var md = E.medidasPueri({ peso: $("pu_peso").value, est: $("pu_est").value, pc: $("pu_pc").value }), inserida = est.calc.some(function (c) { return c.id === "puericultura"; });
-      if (md && !inserida) e.antesExame = [[md]];
-      $("pu_avisos").innerHTML = md && !inserida ? '<div class="aviso">Medidas ainda sem o resultado da calculadora no texto: confira os marcos e use “Inserir na evolução” na calculadora abaixo.</div>' : "";
       enviarPueri();
     }
     $("bloco_rt").hidden = !rot; $("bloco_lab").hidden = !rot;
@@ -1196,7 +1187,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     $("sup_aviso").innerHTML = fs ? '<div class="aviso">Criança com ' + est.meses + " meses pela calculadora. " + esc(fs.texto) + " Esquema para lactente a termo e com peso adequado [F]; prematuro ou baixo peso ao nascer segue esquema próprio.</div>" : "";
     $("ia_aviso").innerHTML = E.MODELOS[est.modelo].aleitamento && typeof est.meses === "number" && est.meses >= 6 && !est.ia ? '<div class="aviso">Criança com ' + est.meses + " meses pela calculadora: registrar a introdução alimentar.</div>" : "";
     $("ex_faltam").innerHTML = pre ? E.faltamExames(e.pnExames, E.igDias($("pn_ig").value)).map(function (x) { return '<div class="aviso">Exames do ' + x.tri + "º trimestre ainda sem registro: " + esc(x.exames.join("; ")) + ".</div>"; }).join("") : "";
-    var au = pre ? E.condutaPrenatal(e) : rot ? { linhas: rr.linhas, alertas: [], vacinas: [] } : { linhas: E.suplementos(e.supl).conduta, alertas: [], vacinas: [] }, vp = pu ? E.vacinaPueri(est.pu_vac, $("pu_nasc").value) : null, autos = au.linhas.concat(au.retorno ? [au.retorno] : []);
+    var au = pre ? E.condutaPrenatal(e) : rot ? { linhas: rr.linhas, alertas: [], vacinas: [] } : { linhas: E.suplementos(e.supl).conduta, alertas: [], vacinas: [] }, vp = pu ? E.vacinaPueri(est.pu_vac, est.pu_vac ? est.pu_vac.nasc : "") : null, autos = au.linhas.concat(au.retorno ? [au.retorno] : []);
     if (vp) { au.linhas = au.linhas.concat([vp.linha]); autos = autos.concat([vp.linha]); }
     autos = E.ordenar(autos);
     e.condutaAuto = au.linhas.filter(function (l) { return !est.autoOff[l.id]; }).map(function (l) { return l.t; });
@@ -1225,10 +1216,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     document.querySelectorAll("[data-calc]").forEach(function (b) { b.setAttribute("aria-pressed", String(est.calcAberta === b.dataset.calc)); });
     $("calc_quadro").hidden = !est.calcAberta; $("calc_fechar").hidden = !est.calcAberta;
     document.querySelectorAll(".lin").forEach(function (d) { d.classList.toggle("on", d.firstChild.checked); });
-    // Rotina HAS/DM: evolução e conduta em campos separados, cada um com o seu botão de copiar.
-    e.parte = rot ? "conduta" : null; var txCd = rot ? E.montar(e) : ""; e.parte = rot ? "clinica" : null;
+    // Todos os modelos: evolução e conduta (orientações, retorno, agendamentos) em campos separados, cada um com o seu botão de copiar.
+    e.parte = "conduta"; var txCd = E.montar(e); e.parte = "clinica";
     if (document.activeElement !== $("texto")) $("texto").value = E.montar(e);
-    $("parte_cd").hidden = !rot; $("titulo_texto").textContent = rot ? "Texto para o prontuário: evolução" : "Texto para o prontuário"; $("copiar").textContent = rot ? "Copiar evolução" : "Copiar texto";
+    $("parte_cd").hidden = false; $("titulo_texto").textContent = "Texto para o prontuário: evolução"; $("copiar").textContent = "Copiar evolução";
+    $("titulo_cd").textContent = rot ? "Conduta, PTI e agendamentos" : "Conduta, orientações e agendamentos";
     if (document.activeElement !== $("texto_cd")) $("texto_cd").value = txCd;
     // Encaminhamentos: as caixas só são refeitas quando o texto gerado muda (preserva a edição feita à mão).
     if (pre) { var onp = function (id) { return au.linhas.some(function (l) { return l.id === id; }) && !est.autoOff[id]; }; encs = E.encaminhamentosPn(e, { odonto: onp("odonto"), nutri: onp("nutri"), vacinas: onp("vacinas"), parceiro: onp("parceiro"), pnar: est.pn_risco === "ALTO RISCO" && !$("pn_pnar").value.trim() }); }
@@ -1290,12 +1282,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     else return;
     desenhar();
   });
-  // Medidas da puericultura seguem para a calculadora aberta no quadro (mesma página; nada sai do navegador).
+  // O sexo marcado na evolução segue para a calculadora de puericultura aberta no quadro (mesma página; nada sai do navegador).
   var pueriPronta = false, pueriUlt = "";
   $("calc_quadro").addEventListener("load", function () { pueriPronta = est.calcAberta === "puericultura"; pueriUlt = ""; if (pueriPronta && est.modelo === "puericultura") enviarPueri(); });
   function enviarPueri() {
     if (!pueriPronta || est.calcAberta !== "puericultura") return;
-    var c = { nasc: E.dataISO($("pu_nasc").value), hoje: E.dataISO($("pu_data").value), peso: $("pu_peso").value.trim(), est: $("pu_est").value.trim(), pc: $("pu_pc").value.trim(), sexo: est.sexo || "" }, sig = JSON.stringify(c);
+    var c = { sexo: est.sexo || "" }, sig = JSON.stringify(c);
     if (sig === pueriUlt) return; pueriUlt = sig;
     $("calc_quadro").contentWindow.postMessage({ tipo: "central-clinica:dados", campos: c }, location.protocol === "file:" ? "*" : location.origin);
   }
@@ -1326,7 +1318,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     if (d.campos && d.ferramenta === "pre-natal" && (d.campos.metodo === "USG" || d.campos.metodo === "DUM") && !est.pn_metodo) est.pn_metodo = d.campos.metodo;
     if (d.campos && d.ferramenta === "pre-natal") { if (typeof d.campos.imc === "number" && d.campos.imc >= 30) est.pn_obesa = true; est.pn_ganho = typeof d.campos.ganho === "number" ? d.campos.ganho : null; }
     if (d.campos && d.ferramenta === "puericultura" && typeof d.campos.meses === "number") est.meses = d.campos.meses;
-    if (d.ferramenta === "puericultura") { var lp = function (x) { return typeof x === "string" ? x.slice(0, 900) : ""; }; est.pu_vac = d.campos && d.campos.vac === "atraso" ? { vac: "atraso", pend: lp(d.campos.pend), idade: lp(d.campos.idade).slice(0, 40) } : null; }
+    if (d.ferramenta === "puericultura") { var lp = function (x) { return typeof x === "string" ? x.slice(0, 900) : ""; }; est.pu_vac = d.campos && d.campos.vac === "atraso" ? { vac: "atraso", pend: lp(d.campos.pend), idade: lp(d.campos.idade).slice(0, 40), nasc: /^\d{2}\/\d{2}\/\d{4}$/.test(d.campos.nasc || "") ? d.campos.nasc : "" } : null; }
     if (d.campos && d.ferramenta === "risco-cardiovascular") { var ct = { baixo: "BAIXO", intermediario: "INTERMEDIÁRIO", alto: "ALTO", muitoalto: "MUITO ALTO" }[d.campos.cat]; if (ct) { est.rt_risco = ct; est.rt_risco_escore = d.campos.escore === "oms" ? "oms" : "prevent"; est.rt_risco_pct = typeof d.campos.risco === "number" && isFinite(d.campos.risco) ? String(Math.round(d.campos.risco * 1000) / 10) : null; } }
     fecharCalc(); desenhar();
     $("calc_inseridos").scrollIntoView({ block: "center" });
@@ -1355,7 +1347,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     });
   }
   ligarCopia("copiar", "texto", "copiado"); ligarCopia("copiar_cd", "texto_cd", "copiado_cd");
-  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, rt_oftalmo: null, rt_risco: null, rt_risco_pct: null, rt_perfil: "adulto", pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); $("rt_data").value = $("pn_data").value; $("pu_data").value = $("pn_data").value; aplicarModelo(); desenhar(); }
+  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, rt_oftalmo: null, rt_risco: null, rt_risco_pct: null, rt_perfil: "adulto", pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); $("rt_data").value = $("pn_data").value; aplicarModelo(); desenhar(); }
   function limparTudo() { if (!window.confirm("Limpar todos os campos?")) return false; $("form").reset(); iniciar(); return true; }
   $("limpar").addEventListener("click", limparTudo);
   // Atalhos para o fim da consulta: limpar já voltando ao início, e um botão fixo de voltar ao início.

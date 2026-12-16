@@ -133,13 +133,13 @@ A atividade física aceita mais de uma opção: cada clique acrescenta ou tira a
 
 ## Rotina HAS/DM: texto em partes
 
-Na Rotina HAS/DM o texto sai em campos separados, cada um com o seu botão de copiar: **evolução** (cabeçalho, queixa, antecedentes, hábitos, exames, sinais vitais, exame físico e calculadoras), **conduta** (conduta, `#PTI#`, fecho e `#AGENDAMENTOS#`) e **encaminhamentos**. Nos outros modelos o texto continua único.
+Em todos os modelos o texto sai em dois campos separados, cada um com o seu botão de copiar: **evolução** (do cabeçalho até exame físico, exames e calculadoras) e **conduta, orientações e agendamentos** (conduta, orientações, retorno e grupos educativos). Na Rotina HAS/DM o texto sai em campos separados, cada um com o seu botão de copiar: **evolução** (cabeçalho, queixa, antecedentes, hábitos, exames, sinais vitais, exame físico e calculadoras), **conduta** (conduta, `#PTI#`, fecho e `#AGENDAMENTOS#`) e **encaminhamentos**. Nos outros modelos o texto continua único.
 
 ## Puericultura: medidas e calculadora
 
 - O modelo de puericultura não mostra nem escreve os blocos de antecedentes e hábitos usados na clínica de adultos.
-- O bloco "Sinais vitais e medidas" (data de nascimento, data da consulta, peso, comprimento ou estatura, perímetro cefálico) envia os valores para a calculadora de puericultura aberta na própria página, que calcula os escores z e mostra as vacinas e os marcos do desenvolvimento da idade. A troca é feita dentro do navegador, sem rede e sem armazenamento.
-- Enquanto o resultado da calculadora não é inserido, o texto traz só a linha `MEDIDAS: ...`; depois de "Inserir na evolução", vale o texto da calculadora.
+- A calculadora de puericultura ocupa o lugar de "Sinais vitais e medidas", antes do exame físico: datas, peso, comprimento ou estatura e perímetro cefálico são preenchidos direto nela, que calcula os escores z e mostra as vacinas e os marcos da idade. Não há mais um bloco de medidas separado na evolução.
+- O sexo marcado na evolução segue para a calculadora. O texto recebe as medidas quando se usa "Inserir na evolução"; a data de nascimento usada na guia da sala de vacina também vem da calculadora.
 
 ## Puericultura: sala de vacina
 
