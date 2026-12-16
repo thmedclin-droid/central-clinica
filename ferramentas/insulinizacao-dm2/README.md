@@ -62,3 +62,7 @@ node testes/insulinizacao-navegador.teste.js
 ```
 
 Todos os exemplos usam dados fictícios.
+
+## Dentro da Evolução clínica
+
+Aberta pela Evolução clínica, a calculadora esconde o cabeçalho, recebe idade e peso e ganha o botão "Inserir na evolução", que envia um texto em maiúsculas com o perfil e as metas, a HbA1c e a glicemia de jejum informadas, a dose inicial de NPH (quando não há NPH em uso) ou a titulação da NPH noturna e da manhã com a nova dose, e a insulina regular diária. Nada é salvo.

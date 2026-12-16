@@ -530,3 +530,22 @@ test('hábitos: escala de Bristol e ingesta hídrica por clique; gineco-obstétr
   assert.ok(E.montar({ sexo: 'f', go, hab: { tab: {} } }).includes('ANTECEDENTES GINECO-OBSTÉTRICOS'));
   assert.ok(!E.montar({ sexo: null, go, hab: { tab: {} } }).includes('GINECO') && !E.montar({ sexo: 'm', go, hab: { tab: {} } }).includes('GINECO'));
 });
+
+test('exame físico: achados alterados trocam só o trecho normal', () => {
+  const ar = 'AR: MURMÚRIO VESICULAR PRESENTE E SIMÉTRICO BILATERALMENTE, SEM RUÍDOS ADVENTÍCIOS.';
+  assert.equal(E.alterarExame(ar, [], 'f'), ar);
+  assert.equal(E.alterarExame(ar, ['Sibilos', 'Roncos'], 'f'), 'AR: MURMÚRIO VESICULAR PRESENTE E SIMÉTRICO BILATERALMENTE, COM SIBILOS DIFUSOS E RONCOS DIFUSOS.');
+  assert.equal(E.alterarExame(ar, ['MV diminuído'], 'f'), 'AR: MURMÚRIO VESICULAR DIMINUÍDO EM ___, SEM RUÍDOS ADVENTÍCIOS.');
+  assert.equal(E.alterarExame('BEG, LOTE, CORADO, HIDRATADO, EUPNEICO, AFEBRIL, GLASGOW 15.', ['Descorad{A}', 'Febril'], 'm'), 'BEG, LOTE, DESCORADO +/4+, HIDRATADO, EUPNEICO, FEBRIL, GLASGOW 15.');
+  assert.equal(E.alterarExame('BEG, CORADO, HIDRATADO, ATIVO, RESPONSIVO E EUPNEICO.', ['Febril'], 'm'), 'BEG, CORADO, HIDRATADO, ATIVO, RESPONSIVO E EUPNEICO, FEBRIL.');
+  assert.equal(E.alterarExame('ACV: BULHAS RÍTMICAS NORMOFONÉTICAS EM DOIS TEMPOS, SEM SOPROS.', ['Arritmia', 'Taquicardia'], 'm'), 'ACV: BULHAS ARRÍTMICAS NORMOFONÉTICAS EM DOIS TEMPOS, SEM SOPROS, TAQUICÁRDICO.');
+  assert.equal(E.alterarExame('MMII: SEM EDEMA, SEM SINAIS FLOGÍSTICOS OU ALTERAÇÕES VASCULARES APARENTES.', ['Edema'], 'f'), 'MMII: EDEMA +/4+ BILATERAL, CACIFO POSITIVO, SEM SINAIS FLOGÍSTICOS OU ALTERAÇÕES VASCULARES APARENTES.');
+  assert.equal(E.alterarExame('OTOSCOPIA: SEM ALTERAÇÕES.', ['Otoscopia alterada'], 'm'), 'OTOSCOPIA: MEMBRANA TIMPÂNICA HIPEREMIADA E ABAULADA À ___.');
+  assert.equal(E.sistemaExame('MAMAS: FLÁCIDAS.'), null);
+});
+
+test('gineco-obstétricos: fase da menopausa e queixas climatéricas', () => {
+  assert.deepEqual(Array.from(E.gineco({ fase: 'PÓS-MENOPAUSA', menopausa: '50', clim: 'Fogachos e ressecamento vaginal' })), ['MENOPAUSA: PÓS-MENOPAUSA (MENOPAUSA AOS 50 ANOS)', 'QUEIXAS CLIMATÉRICAS: FOGACHOS E RESSECAMENTO VAGINAL.']);
+  assert.deepEqual(Array.from(E.gineco({ fase: 'NÃO', menopausa: '' })), ['MENOPAUSA: NÃO']);
+  assert.deepEqual(Array.from(E.gineco({ menopausa: '48' })), ['MENOPAUSA: 48 ANOS']);
+});

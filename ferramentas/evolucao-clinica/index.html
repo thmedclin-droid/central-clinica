@@ -32,6 +32,7 @@ h1{font-size:clamp(28px,4vw,40px)}
 .botao.claro:hover{border-color:var(--laranja)}
 .botao[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
 .cartao{background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:22px;margin-bottom:18px}
+.cartao .cartao{border:0;border-top:1px solid var(--linha);border-radius:0;padding:18px 0 0;margin:18px 0 0}
 .cartao>h2{font-size:22px;margin-bottom:4px}
 .dica{margin:0 0 16px;color:var(--suave);font-size:13px}
 .campos{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -85,6 +86,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
 .lin input{margin-top:9px;flex:none}
 .lin textarea{flex:1;min-width:0;font:13px/1.45 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:7px 9px;resize:vertical}
 .lin.on textarea{border-color:var(--laranja)}
+.sug.alt{margin:4px 0 10px 24px}.sug.alt .chip{font-size:12px;padding:3px 9px}
 .marcas{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:6px}.marcas label{display:flex;align-items:center;gap:6px;font-size:13px;margin:0;font-weight:400;text-transform:none;letter-spacing:0;color:var(--grafite)}
 .enc{border:1px solid var(--linha);border-radius:10px;padding:12px;margin-top:12px;background:#fff}.enc h3{font:600 13px/1.3 var(--texto);margin:0 0 8px}.enc textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--linha);border-radius:8px;color:var(--grafite);resize:vertical}
 .topo-fixo{position:fixed;right:16px;bottom:16px;z-index:20;font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:999px;padding:12px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}.topo-fixo:hover{background:var(--laranja-escuro);border-color:var(--laranja-escuro)}.topo-fixo[hidden]{display:none}
@@ -141,6 +143,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
   <section class="cartao">
     <h2>Queixa e história</h2>
     <textarea id="queixa" rows="3" class="livre" placeholder="Queixa e história, em texto livre"></textarea>
+    <div class="sug" id="queixas_rapidas"><span class="fonte" style="margin:0">Motivo rápido (pode marcar mais de um):</span><button type="button" class="chip" data-queixa="Retorna em consulta para resultados de exames" aria-pressed="false" tabindex="-1">Retorna em consulta para resultados de exames</button><button type="button" class="chip" data-queixa="Comparece para renovação de receitas" aria-pressed="false" tabindex="-1">Comparece para renovação de receitas</button><button type="button" class="chip" data-queixa="Comparece para solicitação de exames de rotina" aria-pressed="false" tabindex="-1">Comparece para solicitação de exames de rotina</button><button type="button" class="chip" data-queixa="Retorna com contrarreferência de especialista" aria-pressed="false" tabindex="-1">Retorna com contrarreferência de especialista</button><button type="button" class="chip" data-queixa="Comparece para solicitação de relatório médico" aria-pressed="false" tabindex="-1">Comparece para solicitação de relatório médico</button><button type="button" class="chip" data-queixa="Comparece para acompanhamento de doença crônica" aria-pressed="false" tabindex="-1">Comparece para acompanhamento de doença crônica</button><button type="button" class="chip" data-queixa="Nega queixas no momento" aria-pressed="false" tabindex="-1">Nega queixas no momento</button></div>
     <div id="bloco_historia" hidden><p class="dica">Frases do modelo: marque as que se aplicam e edite se preciso.</p><div class="acoes"><button type="button" class="chip" data-todas="historia" tabindex="-1">Marcar todas</button><button type="button" class="chip" data-nenhuma="historia" tabindex="-1">Desmarcar</button></div><div class="linhas" id="historia"></div></div>
     <div id="bloco_aleit" hidden>
       <label style="margin-top:14px">Suplementação</label>
@@ -228,7 +231,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <datalist id="remume"></datalist>
     <datalist id="freqs"><option value="1x/dia"><option value="12/12 h"><option value="8/8 h"><option value="6/6 h"><option value="pela manhã"><option value="à noite"><option value="em jejum"><option value="1x/semana"><option value="se necessário"></datalist>
 
-    <div class="campos" style="margin-top:16px"><div><label for="alergia">Alergia</label><input id="alergia" type="text"><div class="sug"><button type="button" class="chip" data-nega="alergia" tabindex="-1">Nega</button></div></div></div>
+    <div class="campos" style="margin-top:16px"><div><label for="alergia">Alergia <span class="fonte">(pode marcar mais de uma)</span></label><input id="alergia" type="text"><div class="sug"><button type="button" class="chip" data-nega="alergia" tabindex="-1">Nega</button><button type="button" class="chip" data-preenche="alergia" data-v="Dipirona" tabindex="-1">Dipirona</button><button type="button" class="chip" data-preenche="alergia" data-v="AAS" tabindex="-1">AAS</button><button type="button" class="chip" data-preenche="alergia" data-v="Penicilina/amoxicilina" tabindex="-1">Penicilina/amoxicilina</button><button type="button" class="chip" data-preenche="alergia" data-v="Sulfa" tabindex="-1">Sulfa</button><button type="button" class="chip" data-preenche="alergia" data-v="AINE" tabindex="-1">AINE</button><button type="button" class="chip" data-preenche="alergia" data-v="Iodo/contraste" tabindex="-1">Iodo/contraste</button><button type="button" class="chip" data-preenche="alergia" data-v="Látex" tabindex="-1">Látex</button></div></div></div>
 
     <div id="bloco_go">
       <label style="margin-top:16px">Antecedentes gineco-obstétricos</label>
@@ -239,8 +242,9 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
         <div><label for="go_cco">Última colpocitologia oncótica</label><input id="go_cco" type="text" placeholder="data e resultado"></div>
         <div><label for="go_mac">Método anticonceptivo</label><input id="go_mac" type="text"></div>
         <div><label>G · P · C · A</label><div class="gpca"><input id="go_g" type="text" inputmode="numeric" placeholder="G"><input id="go_p" type="text" inputmode="numeric" placeholder="P"><input id="go_c" type="text" inputmode="numeric" placeholder="C"><input id="go_a" type="text" inputmode="numeric" placeholder="A"></div></div>
-        <div><label for="go_menopausa">Menopausa</label><input id="go_menopausa" type="text" placeholder="idade ou “não”"></div>
+        <div style="grid-column:1/-1"><label for="go_menopausa">Menopausa</label><div class="seg" data-grupo="go_fase"><button type="button" class="chip" data-v="NÃO" tabindex="-1">Não</button><button type="button" class="chip" data-v="PERIMENOPAUSA" tabindex="-1">Perimenopausa</button><button type="button" class="chip" data-v="PÓS-MENOPAUSA" tabindex="-1">Pós-menopausa</button></div><input id="go_menopausa" type="text" placeholder="idade da menopausa (anos)" style="margin-top:6px;max-width:240px"></div>
         <div><label for="go_mamografia">Última mamografia</label><input id="go_mamografia" type="text" placeholder="data e resultado"></div>
+        <div style="grid-column:1/-1"><label for="go_clim">Queixas climatéricas <span class="fonte">(pode marcar mais de uma)</span></label><input id="go_clim" type="text"><div class="sug"><button type="button" class="chip" data-preenche="go_clim" data-v="Nega" tabindex="-1">Nega</button><button type="button" class="chip" data-preenche="go_clim" data-v="Fogachos" tabindex="-1">Fogachos</button><button type="button" class="chip" data-preenche="go_clim" data-v="Ressecamento vaginal" tabindex="-1">Ressecamento vaginal</button><button type="button" class="chip" data-preenche="go_clim" data-v="Dispareunia" tabindex="-1">Dispareunia</button><button type="button" class="chip" data-preenche="go_clim" data-v="Insônia" tabindex="-1">Insônia</button><button type="button" class="chip" data-preenche="go_clim" data-v="Alteração de humor" tabindex="-1">Alteração de humor</button></div></div>
         <div><label for="go_queixas">Queixas vaginais</label><input id="go_queixas" type="text"><div class="sug"><button type="button" class="chip" data-preenche="go_queixas" data-v="Nega" tabindex="-1">Nega</button></div></div>
       </div>
     </div>
@@ -301,7 +305,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
 
   <section class="cartao">
     <h2>Exame físico</h2>
-    <p class="dica" id="dica_exame">Marque apenas o que foi examinado. Cada linha pode ser editada; ao editar, ela é marcada.</p>
+    <p class="dica" id="dica_exame">Marque apenas o que foi examinado. “Marcar todas” traz o exame normal; os botões “Alterado” trocam só o trecho alterado da linha (“___” é para completar). Cada linha pode ser editada; ao editar, ela é marcada.</p>
     <div class="acoes"><button type="button" class="chip" data-todas="exame" tabindex="-1">Marcar todas</button><button type="button" class="chip" data-nenhuma="exame" tabindex="-1">Desmarcar</button></div>
     <div class="linhas" id="exame"></div>
     <label for="exame_outros" style="margin-top:12px">Outros achados</label>
@@ -327,6 +331,8 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
       <button type="button" class="chip" data-calc="puericultura" tabindex="-1">Puericultura</button>
       <button type="button" class="chip" data-calc="pre-natal" tabindex="-1">Pré-natal</button>
       <button type="button" class="chip" data-calc="funcao-renal" tabindex="-1">Função renal</button>
+      <button type="button" class="chip" data-calc="insulinizacao-dm2" tabindex="-1">Insulinização DM2</button>
+      <button type="button" class="chip" data-calc="terapia-hormonal-menopausa" tabindex="-1">Terapia hormonal na menopausa</button>
       <button type="button" class="chip" id="calc_fechar" tabindex="-1" hidden>Fechar calculadora</button>
     </div>
     <iframe id="calc_quadro" title="Calculadora" tabindex="-1" hidden></iframe>
@@ -353,6 +359,12 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
       <p class="dica">Campo separado, para colar na parte de conduta do prontuário. Os encaminhamentos ficam na seção logo abaixo.</p>
       <textarea id="texto_cd" rows="18" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical"></textarea>
       <p style="margin-top:10px"><button type="button" class="botao" id="copiar_cd" tabindex="-1">Copiar conduta</button> <span class="fonte" id="copiado_cd" role="status"></span></p>
+    </div>
+    <div id="parte_rcv" hidden>
+      <h2 style="margin-top:22px">Risco cardiovascular</h2>
+      <p class="dica">Resultado da calculadora, separado do restante, para colar à parte. Só traz o que foi preenchido.</p>
+      <textarea id="texto_rcv" rows="8" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical"></textarea>
+      <p style="margin-top:10px"><button type="button" class="botao" id="copiar_rcv" tabindex="-1">Copiar risco cardiovascular</button> <span class="fonte" id="copiado_rcv" role="status"></span></p>
     </div>
     <p style="margin-top:14px"><button type="button" class="botao claro" id="limpar_fim" tabindex="-1">Limpar tudo e voltar ao início</button></p>
   </section>
@@ -546,6 +558,60 @@ var Evolucao = (function () {
     }
   };
 
+
+  // Achados alterados do exame físico: cada botão troca só o trecho normal da linha do modelo.
+  // troca: [expressão, texto]; add: texto acrescentado quando o trecho normal não existe na linha;
+  // g: entra no lugar do trecho "normal" do sistema (vários se juntam); extra: frase acrescentada ao fim.
+  // "___" fica para o médico completar (lado, foco, intensidade): nada é presumido.
+  var ALTERACOES = [
+    { id: "geral", linha: /^(BEG|REG)\b/, f: [
+      { b: "Regular estado geral", troca: [[/^BEG\b/, "REG"]] },
+      { b: "Descorad{A}", troca: [[/\bCORAD([AO])\b/, "DESCORAD$1 +/4+"]], add: "DESCORAD{A} +/4+" },
+      { b: "Desidratad{A}", troca: [[/\bHIDRATAD([AO])\b/, "DESIDRATAD$1 +/4+"]], add: "DESIDRATAD{A} +/4+" },
+      { b: "Febril", troca: [[/\bAFEBRIL\b/, "FEBRIL"]], add: "FEBRIL" },
+      { b: "Taquipneic{A}", troca: [[/\bEUPNEIC([AO])\b/, "TAQUIPNEIC$1"]], add: "TAQUIPNEIC{A}" }] },
+    { id: "orl", linha: /^ORL:/, normal: /SEM ALTERAÇÕES(, SEM HIPEREMIA OU EXSUDATOS)?/, f: [
+      { b: "Hiperemia de orofaringe", g: "HIPEREMIADA" }, { b: "Exsudato", g: "COM EXSUDATO AMIGDALIANO" }, { b: "Hipertrofia amigdaliana", g: "COM HIPERTROFIA AMIGDALIANA" },
+      { b: "Otoscopia alterada", extra: "OTOSCOPIA: MEMBRANA TIMPÂNICA HIPEREMIADA E ABAULADA À ___." }] },
+    { id: "oroscopia", linha: /^OROSCOPIA:/, normal: /SEM ALTERAÇÕES/, f: [
+      { b: "Hiperemia de orofaringe", g: "OROFARINGE HIPEREMIADA" }, { b: "Exsudato", g: "EXSUDATO AMIGDALIANO" }, { b: "Hipertrofia amigdaliana", g: "HIPERTROFIA AMIGDALIANA" }] },
+    { id: "otoscopia", linha: /^OTOSCOPIA:/, normal: /SEM ALTERAÇÕES/, f: [
+      { b: "Otoscopia alterada", g: "MEMBRANA TIMPÂNICA HIPEREMIADA E ABAULADA À ___" }] },
+    { id: "ar", linha: /^(AR|AP):/, normal: /SEM RUÍDOS ADVENTÍCIOS/, pre: "COM ", f: [
+      { b: "Sibilos", g: "SIBILOS DIFUSOS" }, { b: "Roncos", g: "RONCOS DIFUSOS" }, { b: "Crepitações", g: "CREPITAÇÕES EM BASE ___" },
+      { b: "MV diminuído", troca: [[/MURMÚRIO VESICULAR PRESENTE( E SIMÉTRICO)? BILATERALMENTE/, "MURMÚRIO VESICULAR DIMINUÍDO EM ___"]], add: "MURMÚRIO VESICULAR DIMINUÍDO EM ___" }] },
+    { id: "acv", linha: /^ACV:/, f: [
+      { b: "Sopro", troca: [[/SEM SOPROS/, "SOPRO SISTÓLICO ___/6+ EM FOCO ___"]], add: "SOPRO SISTÓLICO ___/6+ EM FOCO ___" },
+      { b: "Taquicardia", add: "TAQUICÁRDIC{A}" },
+      { b: "Arritmia", troca: [[/BULHAS RÍTMICAS/, "BULHAS ARRÍTMICAS"], [/RITMO CARDÍACO REGULAR/, "RITMO CARDÍACO IRREGULAR"]], add: "RITMO IRREGULAR" }] },
+    { id: "abd", linha: /^(ABD:|ABDOME)/, f: [
+      { b: "Dor à palpação", troca: [[/INDOLOR À PALPAÇÃO( SUPERFICIAL E PROFUNDA)?/, "DOLOROSO À PALPAÇÃO EM ___"]], add: "DOLOROSO À PALPAÇÃO EM ___" },
+      { b: "Globoso", troca: [[/\bPLANO\b/, "GLOBOSO"]], add: "GLOBOSO" },
+      { b: "Descompressão brusca +", add: "DESCOMPRESSÃO BRUSCA POSITIVA" },
+      { b: "Giordano +", add: "GIORDANO POSITIVO À ___" }] },
+    { id: "mmii", linha: /^(MMII:|EXT:|EXTREMIDADES:|MMSS E MMII:)/, f: [
+      { b: "Edema", troca: [[/SEM EDEMA/, "EDEMA +/4+ BILATERAL, CACIFO POSITIVO"]], add: "EDEMA +/4+ BILATERAL, CACIFO POSITIVO" },
+      { b: "Varizes", add: "VARIZES" },
+      { b: "Empastamento", troca: [[/SEM SINAIS CLÍNICOS DE (TVP|TROMBOSE VENOSA PROFUNDA)/, "EMPASTAMENTO DE PANTURRILHA À ___"]], add: "EMPASTAMENTO DE PANTURRILHA À ___" }] }
+  ];
+  function sistemaExame(linha) { for (var i = 0; i < ALTERACOES.length; i++) if (ALTERACOES[i].linha.test(linha)) return ALTERACOES[i]; return null; }
+  function juntar(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " E " + a[a.length - 1] : a.join(""); }
+  // base: linha do modelo já flexionada; sel: rótulos dos achados marcados.
+  function alterarExame(base, sel, sexo) {
+    var sis = sistemaExame(base); if (!sis || !sel || !sel.length) return base;
+    var s = base, grp = [], adds = [], extras = [];
+    sis.f.forEach(function (f) {
+      if (sel.indexOf(f.b) === -1) return;
+      if (f.g) { grp.push(f.g); return; }
+      if (f.extra) { extras.push(f.extra); return; }
+      var feito = false; (f.troca || []).forEach(function (tr) { if (tr[0].test(s)) { s = s.replace(tr[0], tr[1]); feito = true; } });
+      if (!feito && f.add) adds.push(f.add);
+    });
+    if (grp.length) { var gt = (sis.pre || "") + juntar(grp); if (sis.normal && sis.normal.test(s)) s = s.replace(sis.normal, gt); else adds.push(gt); }
+    if (adds.length) s = s.replace(/\.?\s*$/, "") + ", " + adds.join(", ") + ".";
+    if (extras.length) s += " " + extras.join(" ");
+    return flex(s, sexo);
+  }
   function flex(t, sexo) { return String(t).replace(/\{A\}/g, sexo === "m" ? "O" : "A").replace(/\{O\}/g, sexo === "f" ? "A" : "O"); }
   function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; var n = Number(s.replace(",", ".")); return isFinite(n) ? n : null; }
   function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
@@ -591,7 +657,10 @@ var Evolucao = (function () {
     if (mai(g.mac)) L.push("MÉTODO ANTICONCEPTIVO: " + mai(g.mac));
     var o = [["G", g.g], ["P", g.p], ["C", g.c], ["A", g.a]].filter(function (x) { return mai(x[1]) !== ""; }).map(function (x) { return x[0] + mai(x[1]); });
     if (o.length) L.push(o.join(" "));
-    if (mai(g.menopausa)) L.push("MENOPAUSA: " + anos(g.menopausa));
+    if (g.fase === "NÃO") L.push("MENOPAUSA: NÃO");
+    else if (g.fase) L.push("MENOPAUSA: " + g.fase + (mai(g.menopausa) ? " (MENOPAUSA AOS " + anos(g.menopausa) + ")" : ""));
+    else if (mai(g.menopausa)) L.push("MENOPAUSA: " + anos(g.menopausa));
+    if (mai(g.clim)) L.push("QUEIXAS CLIMATÉRICAS: " + ponto(mai(g.clim)));
     if (mai(g.mamografia)) L.push("ÚLTIMA MAMOGRAFIA: " + mai(g.mamografia));
     if (mai(g.queixas)) L.push("QUEIXAS VAGINAIS: " + ponto(mai(g.queixas)));
     return L;
@@ -1073,7 +1142,7 @@ var Evolucao = (function () {
 
   function buscar(q) { var s = limpo(q).toLowerCase(); if (!s) return []; return REMUME.filter(function (n) { return n.toLowerCase().indexOf(s) !== -1; }); }
 
-  return { classeImc: classeImc, riscoCintura: riscoCintura, FONTES: FONTES, REMUME: REMUME, COMORBIDADES: COMORBIDADES, MODELOS: MODELOS, flex: flex, num: num, invalido: invalido, fmt: fmt, cargaTabagica: cargaTabagica, tabagismo: tabagismo, atividade: atividade, gineco: gineco, paragrafos: paragrafos, sulfatoFase: sulfatoFase, suplementos: suplementos, aleitamento: aleitamento, prenatal: prenatal, faltamPrenatal: faltamPrenatal, EX: EX, EXAMES_PN: EXAMES_PN, examesPrenatal: examesPrenatal, faltamExames: faltamExames, medCurta: medCurta, medTexto: medTexto, esquema: esquema, LAB: LAB, RISCO_RT: RISCO_RT, tfgCkd: tfgCkd, metsVf: metsVf, rotina: rotina, secoesRotina: secoesRotina, encaminhamentos: encaminhamentos, encaminhamentosPn: encaminhamentosPn, vacinaPueri: vacinaPueri, encaminhamentosJuntos: encaminhamentosJuntos, medidasPueri: medidasPueri, dataISO: dataISO, VACS_PN: VACS_PN, vacinasAplicadas: vacinasAplicadas, parceiroDados: parceiroDados, PERFIS_A1C: PERFIS_A1C, dataLer: dataLer, datarPrenatal: datarPrenatal, pesoPrenatal: pesoPrenatal, suplGestante: suplGestante, ordenar: ordenar, igDias: igDias, retornoPrenatal: retornoPrenatal, vacinasPrenatal: vacinasPrenatal, condutaPrenatal: condutaPrenatal, montar: montar, buscar: buscar };
+  return { ALTERACOES: ALTERACOES, sistemaExame: sistemaExame, alterarExame: alterarExame, classeImc: classeImc, riscoCintura: riscoCintura, FONTES: FONTES, REMUME: REMUME, COMORBIDADES: COMORBIDADES, MODELOS: MODELOS, flex: flex, num: num, invalido: invalido, fmt: fmt, cargaTabagica: cargaTabagica, tabagismo: tabagismo, atividade: atividade, gineco: gineco, paragrafos: paragrafos, sulfatoFase: sulfatoFase, suplementos: suplementos, aleitamento: aleitamento, prenatal: prenatal, faltamPrenatal: faltamPrenatal, EX: EX, EXAMES_PN: EXAMES_PN, examesPrenatal: examesPrenatal, faltamExames: faltamExames, medCurta: medCurta, medTexto: medTexto, esquema: esquema, LAB: LAB, RISCO_RT: RISCO_RT, tfgCkd: tfgCkd, metsVf: metsVf, rotina: rotina, secoesRotina: secoesRotina, encaminhamentos: encaminhamentos, encaminhamentosPn: encaminhamentosPn, vacinaPueri: vacinaPueri, encaminhamentosJuntos: encaminhamentosJuntos, medidasPueri: medidasPueri, dataISO: dataISO, VACS_PN: VACS_PN, vacinasAplicadas: vacinasAplicadas, parceiroDados: parceiroDados, PERFIS_A1C: PERFIS_A1C, dataLer: dataLer, datarPrenatal: datarPrenatal, pesoPrenatal: pesoPrenatal, suplGestante: suplGestante, ordenar: ordenar, igDias: igDias, retornoPrenatal: retornoPrenatal, vacinasPrenatal: vacinasPrenatal, condutaPrenatal: condutaPrenatal, montar: montar, buscar: buscar };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
 </script>
@@ -1083,7 +1152,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   "use strict";
   var E = Evolucao, $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var est = {}, CALC = { "risco-cardiovascular": "Risco cardiovascular", "puericultura": "Puericultura", "pre-natal": "Pré-natal", "funcao-renal": "Função renal" };
+  var est = {}, CALC = { "risco-cardiovascular": "Risco cardiovascular", "puericultura": "Puericultura", "pre-natal": "Pré-natal", "funcao-renal": "Função renal", "insulinizacao-dm2": "Insulinização DM2", "terapia-hormonal-menopausa": "Terapia hormonal na menopausa" };
   $("refs").innerHTML = Object.keys(E.FONTES).map(function (k) { return "<li><strong>[" + k + "]</strong> " + esc(E.FONTES[k]) + "</li>"; }).join("");
   $("remume").innerHTML = E.REMUME.map(function (n) { return '<option value="' + esc(n) + '">'; }).join("");
   $("comorb").innerHTML = E.COMORBIDADES.map(function (c) { return '<button type="button" class="chip" data-comorb="' + esc(c) + '" aria-pressed="false" tabindex="-1">' + esc(c) + "</button>"; }).join("") + '<button type="button" class="chip" data-nega="comorb" tabindex="-1">Nega</button>';
@@ -1098,6 +1167,17 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   $("pn_vacs").innerHTML = E.VACS_PN.map(function (x) { return '<div><label for="vac_' + x[0] + '">' + esc(x[1]) + '</label><input id="vac_' + x[0] + '" type="text" placeholder="dd/mm/aaaa"></div>'; }).join("") + '<div><label for="vac_outra">Outra vacina</label><input id="vac_outra" type="text" placeholder="nome"></div><div><label for="vac_outra_data">Data da outra</label><input id="vac_outra_data" type="text" placeholder="dd/mm/aaaa"></div>';
   function usgLinha() { var d = document.createElement("div"); d.className = "usg"; d.innerHTML = '<input type="text" list="usg_tipos" placeholder="tipo" aria-label="Tipo de USG"><input type="text" placeholder="data" aria-label="Data da USG"><input type="text" placeholder="IG (ex.: 21+2)" aria-label="IG na USG"><input type="text" placeholder="laudo resumido" aria-label="Laudo"><button type="button" class="chip" data-remove-usg tabindex="-1" aria-label="Remover USG">×</button>'; $("usgs").appendChild(d); return d; }
   function linhaHtml(l, i) { var t = E.flex(typeof l === "string" ? l : l.t, est.sexo); return '<div class="lin" data-i="' + i + '"' + (l.p ? ' data-p="' + l.p + '"' : "") + (l.x ? ' data-x="' + l.x + '"' : "") + (typeof l.o === "number" ? ' data-o="' + l.o + '"' : "") + '><input type="checkbox" tabindex="-1" aria-label="Incluir linha"' + (l.on ? " checked" : "") + '><textarea rows="' + Math.max(1, Math.ceil(t.length / 62)) + '" tabindex="-1" spellcheck="false">' + esc(t) + "</textarea></div>"; }
+  function linhaModelo(i) { var l = E.MODELOS[est.modelo].exame[i]; return E.flex(typeof l === "string" ? l : l.t, est.sexo); }
+  function rotuloAlt(r, sexo) { return r.replace(/\{A\}/g, sexo === "m" ? "o" : "a"); }
+  function botoesExame() {
+    Array.prototype.forEach.call($("exame").querySelectorAll(".lin"), function (d) {
+      var sis = E.sistemaExame(linhaModelo(Number(d.dataset.i))); if (!sis) return;
+      var c = document.createElement("div"); c.className = "sug alt"; c.dataset.li = d.dataset.i;
+      c.innerHTML = '<span class="fonte" style="margin:0">Alterado:</span>' + sis.f.map(function (f) { return '<button type="button" class="chip" data-alt="' + esc(f.b) + '" aria-pressed="false" tabindex="-1">' + esc(rotuloAlt(f.b, est.sexo)) + "</button>"; }).join("");
+      d.parentNode.insertBefore(c, d.nextSibling);
+    });
+  }
+  function aplicarAlt(i) { var d = $("exame").querySelector('.lin[data-i="' + i + '"]'); if (!d) return; d.lastChild.value = E.alterarExame(linhaModelo(i), est.alt[i] || [], est.sexo); d.firstChild.checked = true; }
   function montarLinhas(id, arr) { $(id).innerHTML = (arr || []).map(linhaHtml).join(""); }
   function lerLinhas(id) { return Array.prototype.filter.call($(id).querySelectorAll(".lin"), function (d) { return d.firstChild.checked; }).map(function (d) { return { t: d.lastChild.value, p: d.dataset.p || null, o: d.dataset.o ? Number(d.dataset.o) : null }; }); }
   function medLinha() { var d = document.createElement("div"); d.className = "med"; d.innerHTML = '<input type="text" list="remume" placeholder="medicação" aria-label="Medicação"><input type="text" placeholder="dose (ex.: 1 cp)" aria-label="Dose"><input type="text" list="freqs" placeholder="de quanto em quanto tempo" aria-label="Frequência"><button type="button" class="chip" data-remove tabindex="-1" aria-label="Remover medicação">×</button>'; $("meds").appendChild(d); return d; }
@@ -1105,16 +1185,18 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   // Na puericultura, a calculadora ocupa o lugar de "Sinais vitais e medidas" (antes do exame físico); nos demais modelos, fica depois dos exames.
   // Só move quando a posição muda, para não recarregar o quadro à toa.
   function posicionarCalc() {
-    var sc = $("bloco_calc"), pu = est.modelo === "puericultura", ref = pu ? $("exame").closest("section") : $("bloco_ex").nextElementSibling;
-    if (ref !== sc && sc.nextElementSibling !== ref) ref.parentNode.insertBefore(sc, ref);
+    var sc = $("bloco_calc"), pu = est.modelo === "puericultura", rt = !!E.MODELOS[est.modelo].rotina;
+    if (rt) { if (sc.parentNode !== $("bloco_rt")) $("bloco_rt").appendChild(sc); } // Rotina HAS/DM: a calculadora fica dentro de "Sinais vitais e medidas"
+    else { var ref = pu ? $("exame").closest("section") : $("bloco_ex").nextElementSibling; if (ref !== sc && sc.nextElementSibling !== ref) ref.parentNode.insertBefore(sc, ref); }
     $("titulo_calc").textContent = pu ? "Sinais vitais e medidas" : "Calculadoras";
     $("dica_calc").textContent = pu ? "Preencha datas, peso, comprimento e perímetro cefálico na calculadora de puericultura, que mostra os escores z, as vacinas e os marcos da idade. Use “Inserir na evolução” para levar o resultado ao texto. Nada é salvo." : "Preencha a calculadora e use “Inserir na evolução”: o resultado entra no texto depois do exame físico. Nada é salvo.";
+    if (rt) $("dica_calc").textContent = "O risco cardiovascular abre sozinho: o que for digitado nos sinais vitais e nos exames segue para ele, e o resultado vai direto para a caixa “Risco cardiovascular”, no fim da página. As outras calculadoras usam “Inserir na evolução”. Nada é salvo.";
   }
   function aplicarModelo() {
     var m = E.MODELOS[est.modelo];
     posicionarCalc();
     montarLinhas("historia", m.historia); $("bloco_historia").hidden = !m.historia.length;
-    montarLinhas("exame", m.exame);
+    montarLinhas("exame", m.exame); est.alt = {}; botoesExame();
     montarLinhas("conduta", m.conduta); $("bloco_conduta").hidden = !m.conduta.length;
     montarLinhas("retorno", m.retorno); $("bloco_retorno").hidden = !m.retorno.length && !m.grupos.length;
     $("grupos").innerHTML = m.grupos.map(function (g, i) { return '<button type="button" class="chip" data-v="' + i + '" tabindex="-1">' + esc(g.faixa) + "</button>"; }).join("");
@@ -1128,6 +1210,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     [["historia", m.historia], ["exame", m.exame], ["conduta", m.conduta], ["retorno", m.retorno]].forEach(function (par) {
       Array.prototype.forEach.call($(par[0]).querySelectorAll(".lin"), function (d) { var l = par[1][Number(d.dataset.i)], t = typeof l === "string" ? l : l.t; if (d.lastChild.value === E.flex(t, antigo)) d.lastChild.value = E.flex(t, novo); });
     });
+    Object.keys(est.alt || {}).forEach(function (i) { if ((est.alt[i] || []).length) aplicarAlt(i); });
+    $("exame").querySelectorAll("[data-alt]").forEach(function (b) { b.textContent = rotuloAlt(b.dataset.alt, novo); });
   }
 
   function multi(k) { return Array.prototype.filter.call(document.querySelectorAll('[data-multi="' + k + '"] [data-m]'), function (b) { return est.multi[k + "|" + b.dataset.m]; }).map(function (b) { return b.dataset.m; }); }
@@ -1140,12 +1224,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       comorb: E.COMORBIDADES.filter(function (c) { return est.comorb[c]; }), comorbOutras: v("comorb_outras"), comorbNega: est.comorbNega,
       meds: Array.prototype.map.call($("meds").querySelectorAll(".med"), function (d) { var i = d.querySelectorAll("input"); return { nome: i[0].value, dose: i[1].value, freq: i[2].value }; }), medsNega: est.medsNega,
       alergia: v("alergia"), alergiaNega: est.alergiaNega,
-      go: { dum: v("go_dum"), menarca: v("go_menarca"), sexarca: v("go_sexarca"), cco: v("go_cco"), mac: v("go_mac"), g: v("go_g"), p: v("go_p"), c: v("go_c"), a: v("go_a"), menopausa: v("go_menopausa"), mamografia: v("go_mamografia"), queixas: v("go_queixas") },
+      go: { dum: v("go_dum"), menarca: v("go_menarca"), sexarca: v("go_sexarca"), cco: v("go_cco"), mac: v("go_mac"), g: v("go_g"), p: v("go_p"), c: v("go_c"), a: v("go_a"), menopausa: v("go_menopausa"), fase: est.go_fase, clim: v("go_clim"), mamografia: v("go_mamografia"), queixas: v("go_queixas") },
       hab: { sedentario: est.sedentario, atividade: v("atividade"), intensidade: est.intensidade, freq: v("freq"), sono: v("sono"), intestino: v("intestino"), tab: { status: est.tab, cig: v("cig"), anos: v("anos_tab"), parou: v("parou") }, etilismo: v("etilismo"), drogas: v("drogas"), agua: v("agua"), aguaQ: est.agua_q, bristol: est.bristol },
       tituloExame: m.tituloExame, exame: lerLinhas("exame"), exameOutros: v("exame_outros"), hd: "", // hipóteses diagnósticas: preenchidas direto no prontuário eletrônico
       tituloConduta: m.tituloConduta, conduta: lerLinhas("conduta"), condutaLivre: v("conduta_livre"), retorno: lerLinhas("retorno"),
       grupo: est.grupo === null ? null : m.grupos[est.grupo],
-      calculadoras: est.calc.map(function (c) { return c.texto; }),
+      calculadoras: est.calc.filter(function (c) { return c.id !== "risco-cardiovascular"; }).map(function (c) { return c.texto; }), // o risco cardiovascular vai para a caixa própria
       rt: m.rotina ? { hoje: v("rt_data"), idade: v("rt_idade"), pas: v("rt_pas"), pad: v("rt_pad"), peso: v("rt_peso"), altura: v("rt_altura"), cintura: v("rt_cintura"), oftalmo: est.rt_oftalmo, oftalmoData: v("rt_oft_data"), risco: est.rt_risco, riscoPct: est.rt_risco_pct, riscoEscore: est.rt_risco_escore, perfil: est.rt_perfil, farm: { poli: $("rt_f_poli").checked, duv: $("rt_f_duv").checked, dif: $("rt_f_dif").checked }, lab: { data: v("lab_data"), itens: E.LAB.reduce(function (o, l) { o[l[0]] = v("lab_" + l[0]); return o; }, {}) } } : null,
       pnExames: m.prenatal ? [1, 2, 3].reduce(function (o, t) { o[t] = { data: v("ex_" + t + "_data"), itens: E.EXAMES_PN[t].reduce(function (a, id) { a[id] = v("ex_" + t + "_" + id); return a; }, {}) }; return o; }, {}) : null,
       pnUsgs: m.prenatal ? Array.prototype.map.call($("usgs").querySelectorAll(".usg"), function (d) { var i = d.querySelectorAll("input"); return { tipo: i[0].value, data: i[1].value, ig: i[2].value, laudo: i[3].value }; }) : null,
@@ -1157,6 +1241,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   }
 
   function desenhar() {
+    checarTrh(); enviarTrh(); enviarRcv();
     ["freq", "agua", "cig", "anos_tab", "pn_altura", "pn_peso_pre", "pn_peso"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(E.invalido($(id).value))); });
     // Pré-natal: IG de hoje e DPP calculadas a partir da 1ª USG ou da DUM, enquanto o médico não digitar por cima.
     var dt = { aviso: null }; est.pn_metodo_auto = null;
@@ -1175,6 +1260,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     document.querySelector('[data-nega="meds"]').setAttribute("aria-pressed", String(est.medsNega));
     document.querySelector('[data-nega="alergia"]').setAttribute("aria-pressed", String(est.alergiaNega));
     $("sedentario").setAttribute("aria-pressed", String(est.sedentario));
+    var qls = $("queixa").value.split("\n").map(function (x) { return x.trim().replace(/\.$/, "").toLowerCase(); });
+    document.querySelectorAll("[data-queixa]").forEach(function (b) { b.setAttribute("aria-pressed", String(qls.indexOf(b.dataset.queixa.toLowerCase()) !== -1)); });
+    $("exame").querySelectorAll("[data-alt]").forEach(function (b) { b.setAttribute("aria-pressed", String(((est.alt || {})[b.parentNode.dataset.li] || []).indexOf(b.dataset.alt) !== -1)); });
     document.querySelectorAll("[data-preenche]").forEach(function (c) { var cp = c.dataset.preenche, alvo = $(cp); if (!alvo) return; var vv = c.dataset.v.toLowerCase(), on = MULTI_CAMPO[cp] ? lista(cp).map(function (x) { return x.toLowerCase(); }).indexOf(vv) !== -1 : alvo.value.trim().toLowerCase() === vv; c.setAttribute("aria-pressed", String(on)); });
     $("sedentario").textContent = est.sexo === "f" ? "Sedentária" : "Sedentário";
     $("bloco_go").hidden = est.sexo !== "f"; // antecedentes gineco-obstétricos só aparecem com sexo feminino marcado
@@ -1221,8 +1309,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       var sr = E.secoesRotina(e.conduta.concat(autos.filter(function (l) { return !est.autoOff[l.id]; }), String(e.condutaLivre || "").split(/\n+/).filter(function (t) { return t.trim(); }).map(function (t) { return { t: t }; })));
       var on = function (id) { return rr.linhas.some(function (l) { return l.id === id; }) && !est.autoOff[id]; };
       var encs = E.encaminhamentos(e, { oftalmo: on("oftalmo"), enf: on("enf"), farm: on("farm"), nutri: e.conduta.some(function (l) { return /NUTRICIONISTA/i.test(l.t); }) });
-      var rc = est.calc.filter(function (c) { return c.id === "risco-cardiovascular"; })[0];
-      if (rc) { e.calculadoras = est.calc.filter(function (c) { return c.id !== "risco-cardiovascular"; }).map(function (c) { return c.texto; }); sr.blocos.unshift(rc.texto.split(/\n+/).map(function (l) { return l.toUpperCase(); }).filter(Boolean)); }
+      // o bloco da calculadora de risco cardiovascular fica na caixa própria, fora da conduta
       e.conduta = sr.conduta; e.aposConduta = sr.blocos; e.condutaAuto = []; e.retornoAuto = ""; e.condutaLivre = "";
     }
     $("pn_alertas").innerHTML = au.alertas.map(function (t) { return '<div class="aviso' + (/^(4[01] semanas|Sífilis)/.test(t) ? " alerta" : "") + '">' + esc(t) + "</div>"; }).join("");
@@ -1242,6 +1329,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     $("parte_cd").hidden = false; $("titulo_texto").textContent = "Texto para o prontuário: evolução"; $("copiar").textContent = "Copiar evolução";
     $("titulo_cd").textContent = rot ? "Conduta, PTI e agendamentos" : "Conduta, orientações e agendamentos";
     if (document.activeElement !== $("texto_cd")) $("texto_cd").value = txCd;
+    var rcv = est.calc.filter(function (c) { return c.id === "risco-cardiovascular"; })[0], txRcv = rcv ? rcv.texto.split(/\n+/).map(function (l) { return l.trim().toUpperCase(); }).filter(Boolean).join("\n") : "";
+    $("parte_rcv").hidden = !txRcv; if (document.activeElement !== $("texto_rcv")) $("texto_rcv").value = txRcv;
     // Encaminhamentos: as caixas só são refeitas quando o texto gerado muda (preserva a edição feita à mão).
     if (pre) { var onp = function (id) { return au.linhas.some(function (l) { return l.id === id; }) && !est.autoOff[id]; }; encs = E.encaminhamentosPn(e, { odonto: onp("odonto"), nutri: onp("nutri"), vacinas: onp("vacinas"), parceiro: onp("parceiro"), pnar: est.pn_risco === "ALTO RISCO" && !$("pn_pnar").value.trim() }); }
     var le = rot || pre ? encs : vp && !est.autoOff.vacinas ? [vp.enc] : [], avulsas = pre ? (e.retornoPn ? [e.retornoPn] : []) : rot ? rr.linhas.filter(function (l) { return l.id === "retorno" && !est.autoOff.retorno; }).map(function (l) { return l.t; }) : [];
@@ -1253,7 +1342,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   }
 
   $("form").addEventListener("input", function (ev) {
-    var t = ev.target; if (t.id === "texto" || t.id === "texto_cd" || (t.classList && t.classList.contains("enc_t"))) return;
+    var t = ev.target; if (t.id === "texto" || t.id === "texto_cd" || t.id === "texto_rcv" || (t.classList && t.classList.contains("enc_t"))) return;
     if (t.dataset && t.dataset.auto) est.autoOff[t.dataset.auto] = !t.checked;
     if (t.tagName === "TEXTAREA" && t.parentNode.classList.contains("lin")) t.parentNode.firstChild.checked = true;
     // Frases alternativas (mesmo data-x): marcar uma desmarca a outra.
@@ -1276,13 +1365,20 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       else est[k] = String(est[k]) === String(val) ? null : val;
       if (k === "intensidade" && est.intensidade) est.sedentario = false;
       if (k === "rt_risco") { est.rt_risco_pct = null; est.rt_risco_escore = null; } // categoria marcada à mão: o escore da calculadora deixa de valer
-    } else if (b.dataset.comorb) { est.comorb[b.dataset.comorb] = !est.comorb[b.dataset.comorb]; if (est.comorb[b.dataset.comorb]) est.comorbNega = false; }
+    } else if (b.dataset.comorb) { est.comorb[b.dataset.comorb] = !est.comorb[b.dataset.comorb]; if (est.comorb[b.dataset.comorb]) est.comorbNega = false; if (b.dataset.comorb === "DM2 INSULINO-DEPENDENTE" && est.comorb[b.dataset.comorb] && !inserida("insulinizacao-dm2")) abrirCalc("insulinizacao-dm2"); }
     else if (b.dataset.nega === "comorb") { est.comorbNega = !est.comorbNega; if (est.comorbNega) { est.comorb = {}; $("comorb_outras").value = ""; } }
     else if (b.dataset.nega === "meds") { est.medsNega = !est.medsNega; if (est.medsNega) { $("meds").innerHTML = ""; medLinha(); } }
     else if (b.dataset.nega === "alergia") { est.alergiaNega = !est.alergiaNega; if (est.alergiaNega) $("alergia").value = ""; }
+    else if (b.dataset.queixa) { // motivo rápido: cada clique põe ou tira a frase, numa linha própria da queixa
+      var ql = $("queixa").value.split("\n"), qv = b.dataset.queixa.toLowerCase(), qi = ql.map(function (x) { return x.trim().replace(/\.$/, "").toLowerCase(); }).indexOf(qv);
+      if (qi !== -1) ql.splice(qi, 1); else ql.push(b.dataset.queixa + ".");
+      $("queixa").value = ql.filter(function (x) { return x.trim(); }).join("\n");
+    }
+    else if (b.dataset.alt) { var li = b.parentNode.dataset.li, sl = est.alt[li] = est.alt[li] || [], ix = sl.indexOf(b.dataset.alt); if (ix === -1) sl.push(b.dataset.alt); else sl.splice(ix, 1); aplicarAlt(li); }
     else if (MULTI_CAMPO[b.dataset.preenche]) { // mais de uma opção: cada clique acrescenta ou tira da lista
-      var cp = b.dataset.preenche, vv = b.dataset.v.toLowerCase(), la = lista(cp).filter(function (x) { var xl = x.toLowerCase(); return xl !== (EXCLUI[vv] || "") && !(cp === "drogas" && (vv === "nega") !== (xl === "nega")); }), ia = la.map(function (x) { return x.toLowerCase(); }).indexOf(vv);
-      if (ia === -1) la.push(la.length ? vv : b.dataset.v); else la.splice(ia, 1);
+      var cp = b.dataset.preenche, vv = b.dataset.v.toLowerCase(), la = lista(cp).filter(function (x) { var xl = x.toLowerCase(); return xl !== (EXCLUI[vv] || "") && !((cp === "drogas" || cp === "go_clim") && (vv === "nega") !== (xl === "nega")); }), ia = la.map(function (x) { return x.toLowerCase(); }).indexOf(vv);
+      if (ia === -1) la.push(la.length && cp !== "alergia" ? vv : b.dataset.v); else la.splice(ia, 1);
+      if (cp === "alergia") est.alergiaNega = false;
       if (la.length) la[0] = la[0].charAt(0).toUpperCase() + la[0].slice(1);
       $(cp).value = la.length > 1 ? la.slice(0, -1).join(", ") + " e " + la[la.length - 1] : la.join(""); if (cp === "atividade" && la.length) est.sedentario = false;
     }
@@ -1312,17 +1408,56 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     if (sig === pueriUlt) return; pueriUlt = sig;
     $("calc_quadro").contentWindow.postMessage({ tipo: "central-clinica:dados", campos: c }, location.protocol === "file:" ? "*" : location.origin);
   }
+  // Fase, indicação (fogachos e/ou sintomas vaginais) e anos desde a menopausa, já marcados na evolução, para o fluxograma de TRH.
+  var trhUlt = "";
+  function dadosTrh() {
+    var d = {}, cl = lista("go_clim").map(function (x) { return x.toLowerCase(); }), fog = cl.indexOf("fogachos") !== -1, vag = cl.indexOf("ressecamento vaginal") !== -1 || cl.indexOf("dispareunia") !== -1;
+    if (est.go_fase === "PERIMENOPAUSA") d.stage = "1"; else if (est.go_fase === "PÓS-MENOPAUSA") d.stage = "2";
+    if (fog || vag) d.sym = String(fog && vag ? 3 : fog ? 1 : 2);
+    var ida = E.num($("rt_idade").value), mn = E.num($("go_menopausa").value);
+    if (E.MODELOS[est.modelo].rotina && ida !== null && mn !== null && mn <= ida && ida % 1 === 0 && mn % 1 === 0) d.years = String(ida - mn);
+    return d;
+  }
+  // Com o fluxograma aberto, mudanças na evolução seguem para ele.
+  function enviarTrh() {
+    if (est.calcAberta !== "terapia-hormonal-menopausa") return;
+    var d = dadosTrh(), sig = JSON.stringify(d); if (sig === trhUlt) return; trhUlt = sig;
+    $("calc_quadro").contentWindow.postMessage({ tipo: "central-clinica:dados", campos: d }, location.protocol === "file:" ? "*" : location.origin);
+  }
+  function inserida(id) { return est.calc.some(function (c) { return c.id === id; }); }
+  // Menopausa (peri ou pós) com queixa climatérica, em paciente do sexo feminino: abre o fluxograma de TRH uma vez.
+  function checarTrh() {
+    var q = lista("go_clim").filter(function (x) { return x.toLowerCase() !== "nega"; }), cond = est.sexo === "f" && (est.go_fase === "PERIMENOPAUSA" || est.go_fase === "PÓS-MENOPAUSA") && q.length > 0;
+    if (cond && !est.trhAuto) { est.trhAuto = true; if (!inserida("terapia-hormonal-menopausa")) abrirCalc("terapia-hormonal-menopausa"); }
+    if (!cond) est.trhAuto = false;
+  }
   function fecharCalc() { est.calcAberta = null; pueriPronta = false; $("calc_quadro").removeAttribute("src"); }
+  // Dados da Rotina HAS/DM que alimentam a calculadora de risco cardiovascular (o que estiver em branco vai vazio).
+  var rcvUlt = "";
+  function dadosRcv() {
+    var e = estado(), r = e.rt, it = r.lab.itens, rr = E.rotina(e), s = function (x) { return String(x === null || x === undefined ? "" : x).trim(); };
+    return { sexo: est.sexo || "", idade: s(r.idade), pas: s(r.pas), pad: s(r.pad), col: s(it.ct), hdl: s(it.hdl), ldl: s(it.ldl), peso: s(r.peso), altura: s(r.altura), cintura: s(r.cintura), tfg: rr.tfg !== null ? String(Math.round(rr.tfg)) : "", dm: !!rr.dm, fuma: est.tab === "atual" };
+  }
+  // Com a calculadora de risco aberta na rotina, o que for digitado nos sinais vitais e exames segue para ela.
+  function enviarRcv() {
+    if (est.calcAberta !== "risco-cardiovascular" || !E.MODELOS[est.modelo].rotina) return;
+    var d = dadosRcv(), sig = JSON.stringify(d); if (sig === rcvUlt) return; rcvUlt = sig;
+    $("calc_quadro").contentWindow.postMessage({ tipo: "central-clinica:dados", campos: d }, location.protocol === "file:" ? "*" : location.origin);
+  }
   function abrirCalc(id) {
     var q = [], add = function (k, val) { var t = String(val === null || val === undefined ? "" : val).trim(); if (/^\d{1,4}([.,]\d{1,2})?$/.test(t)) q.push(k + "=" + t); };
     if (E.MODELOS[est.modelo].rotina) { // sinais vitais e exames já digitados seguem para a calculadora
       var e = estado(), r = e.rt, it = r.lab.itens, rr = E.rotina(e), dm = rr.dm;
-      if (id === "risco-cardiovascular") { add("idade", r.idade); add("pas", r.pas); add("pad", r.pad); add("col", it.ct); add("hdl", it.hdl); add("ldl", it.ldl); add("peso", r.peso); add("altura", r.altura); add("cintura", r.cintura); if (rr.tfg !== null) add("tfg", String(Math.round(rr.tfg))); if (dm) q.push("dm=1"); if (est.tab === "atual") q.push("fuma=1"); }
+      if (id === "risco-cardiovascular") { rcvUlt = JSON.stringify(dadosRcv()); add("idade", r.idade); add("pas", r.pas); add("pad", r.pad); add("col", it.ct); add("hdl", it.hdl); add("ldl", it.ldl); add("peso", r.peso); add("altura", r.altura); add("cintura", r.cintura); if (rr.tfg !== null) add("tfg", String(Math.round(rr.tfg))); if (dm) q.push("dm=1"); if (est.tab === "atual") q.push("fuma=1"); }
       if (id === "funcao-renal") { add("cr", it.cr); add("idade", r.idade); }
+      if (id === "insulinizacao-dm2") { add("idade", r.idade); add("peso", r.peso); }
+      if (id === "terapia-hormonal-menopausa") add("age", r.idade);
     }
+    if (id === "terapia-hormonal-menopausa") { var dt = dadosTrh(); Object.keys(dt).forEach(function (k) { q.push(k + "=" + dt[k]); }); trhUlt = JSON.stringify(dt); }
+    if (id === "risco-cardiovascular" && E.MODELOS[est.modelo].rotina) q.push("auto=1");
     est.calcAberta = id; $("calc_quadro").src = "../" + id + "/index.html#evolucao" + (est.sexo ? ";sexo=" + est.sexo : "") + (q.length ? ";" + q.join(";") : "");
   }
-  var CALC_MODELO = { puericultura: "puericultura" }; // no pré-natal, IG, DPP e peso são calculados no próprio bloco de dados
+  var CALC_MODELO = { puericultura: "puericultura", rotina: "risco-cardiovascular" }; // no pré-natal, IG, DPP e peso são calculados no próprio bloco de dados
   // Ao escolher o modelo, abre a calculadora correspondente (se ainda não foi inserida); nos demais modelos, fecha.
   function abrirDoModelo() { var id = CALC_MODELO[est.modelo]; if (id && !est.calc.some(function (c) { return c.id === id; })) abrirCalc(id); else fecharCalc(); }
   // Resultado enviado pela calculadora aberta no quadro: só é aceito se vier do próprio quadro.
@@ -1330,7 +1465,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     var q = $("calc_quadro"), d = ev.data;
     if (ev.source !== q.contentWindow || !d || d.tipo !== "central-clinica:texto" || typeof d.texto !== "string" || !CALC[d.ferramenta]) return;
     if (location.protocol !== "file:" && ev.origin !== location.origin) return;
-    est.calc = est.calc.filter(function (c) { return c.id !== d.ferramenta; }); est.calc.push({ id: d.ferramenta, texto: d.texto.slice(0, 8000) });
+    est.calc = est.calc.filter(function (c) { return c.id !== d.ferramenta; }); if (d.texto.trim()) est.calc.push({ id: d.ferramenta, texto: d.texto.slice(0, 8000) });
     if (d.campos && d.ferramenta === "pre-natal") {
       [["pn_ig", "ig"], ["pn_dum", "dum"], ["pn_dpp", "dpp"]].forEach(function (par) { var c = d.campos[par[1]]; if (typeof c === "string" && c && !$(par[0]).value.trim()) { $(par[0]).value = c.slice(0, 80); if (par[0] === "pn_ig") est.pn_ig_manual = true; if (par[0] === "pn_dpp") est.pn_dpp_manual = true; } });
       var mu = /^(\d{2}\/\d{2}\/\d{4}) - IG (\d{1,2}\+\d)s?$/.exec(typeof d.campos.usg === "string" ? d.campos.usg : "");
@@ -1340,11 +1475,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     if (d.campos && d.ferramenta === "pre-natal") { if (typeof d.campos.imc === "number" && d.campos.imc >= 30) est.pn_obesa = true; est.pn_ganho = typeof d.campos.ganho === "number" ? d.campos.ganho : null; }
     if (d.campos && d.ferramenta === "puericultura" && typeof d.campos.meses === "number") est.meses = d.campos.meses;
     if (d.ferramenta === "puericultura") { var lp = function (x) { return typeof x === "string" ? x.slice(0, 900) : ""; }; est.pu_vac = d.campos && d.campos.vac === "atraso" ? { vac: "atraso", pend: lp(d.campos.pend), idade: lp(d.campos.idade).slice(0, 40), nasc: /^\d{2}\/\d{2}\/\d{4}$/.test(d.campos.nasc || "") ? d.campos.nasc : "" } : null; }
+    if (d.auto === true && d.ferramenta === "risco-cardiovascular" && !d.texto.trim() && est.rt_risco_pct !== null && est.rt_risco_pct !== undefined) { est.rt_risco = null; est.rt_risco_escore = null; est.rt_risco_pct = null; } // resultado automático desfeito: a categoria vinda dele também sai
     if (d.campos && d.ferramenta === "risco-cardiovascular") { var ct = { baixo: "BAIXO", intermediario: "INTERMEDIÁRIO", alto: "ALTO", muitoalto: "MUITO ALTO" }[d.campos.cat]; if (ct) { est.rt_risco = ct; est.rt_risco_escore = d.campos.escore === "oms" ? "oms" : "prevent"; est.rt_risco_pct = typeof d.campos.risco === "number" && isFinite(d.campos.risco) ? String(Math.round(d.campos.risco * 1000) / 10) : null; } }
+    if (d.auto === true) { desenhar(); return; } // envio automático da rotina: a calculadora continua aberta e a tela não rola
     fecharCalc(); desenhar();
     $("calc_inseridos").scrollIntoView({ block: "center" });
   });
-  var MULTI_CAMPO = { atividade: 1, sono: 1, drogas: 1 };
+  var MULTI_CAMPO = { atividade: 1, sono: 1, drogas: 1, alergia: 1, go_clim: 1 };
   var EXCLUI = { "preservado": "insônia", "insônia": "preservado", "reparador": "não reparador", "não reparador": "reparador" };
   function lista(id) { return $(id).value.split(/\s*,\s*|\s+e\s+/i).map(function (x) { return x.trim(); }).filter(Boolean); }
   function listaAtiv() { return lista("atividade"); }
@@ -1370,7 +1507,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
     });
   }
-  ligarCopia("copiar", "texto", "copiado"); ligarCopia("copiar_cd", "texto_cd", "copiado_cd");
+  ligarCopia("copiar", "texto", "copiado"); ligarCopia("copiar_cd", "texto_cd", "copiado_cd"); ligarCopia("copiar_rcv", "texto_rcv", "copiado_rcv");
   function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, rt_oftalmo: null, rt_risco: null, rt_risco_pct: null, rt_perfil: "adulto", pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); $("rt_data").value = $("pn_data").value; aplicarModelo(); desenhar(); }
   function limparTudo() { if (!window.confirm("Limpar todos os campos?")) return false; $("form").reset(); iniciar(); return true; }
   $("limpar").addEventListener("click", limparTudo);
