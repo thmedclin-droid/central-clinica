@@ -20,6 +20,15 @@ self.FERRAMENTAS = [
     arquivos: ["index.html", "style.css", "calculator.js", "app.js"]
   },
   {
+    id: "evolucao-metabolica",
+    titulo: "Evolução – Saúde metabólica",
+    descricao: "Monta a consulta e o retorno do consultório por cliques: anamnese, hábitos, recordatório, composição corporal, exames, necessidades nutricionais e condutas, com texto pronto para copiar.",
+    especialidade: "Nutrologia",
+    finalidade: "Prontuário",
+    status: "disponivel",
+    arquivos: ["index.html"]
+  },
+  {
     id: "antiparasitarios-pediatricos",
     titulo: "Antiparasitários pediátricos",
     descricao: "Apoio à avaliação de parasitoses, opções terapêuticas e doses por peso.",

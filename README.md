@@ -87,6 +87,8 @@ node --test testes/puericultura.teste.js
 node testes/puericultura-navegador.teste.js
 node --test testes/evolucao-clinica.teste.js
 node testes/evolucao-clinica-navegador.teste.js
+node --test testes/evolucao-metabolica.teste.js
+node testes/evolucao-metabolica-navegador.teste.js
 ```
 
 ## Pendências

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; frame-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F3EC">
+<title>Evolução – Saúde metabólica | Dr. Túlio Castro</title>
+<link rel="icon" href="../../assets/logo/icone-consultorio-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/logo/icone-consultorio-180.png">
+<style>
+:root{--fundo:#F7F3EC;--sup:#FFFDF9;--grafite:#2E2E2C;--suave:#6A665F;--laranja:#D9691F;--laranja-escuro:#B5500F;--linha:#E3DACB;--alerta:#9B2C1C;--serifa:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--texto:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--grafite);font:15px/1.5 var(--texto)}
+[hidden]{display:none!important}
+.largura{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;line-height:1.2}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+.topo{border-bottom:1px solid var(--linha)}
+.topo .largura{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marca{display:flex;align-items:center;gap:12px;font:400 20px/1 var(--serifa)}
+.marca img{width:36px;height:36px;border-radius:8px;display:block}
+.voltar{color:var(--laranja-escuro);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.abertura{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 20px}
+.sobre{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja-escuro);margin:0 0 8px}
+h1{font-size:clamp(28px,4vw,40px)}
+.apoio{margin:8px 0 0;color:var(--suave);font-size:14px;max-width:680px}
+.botao{font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:6px;padding:11px 16px;cursor:pointer}
+.botao.claro{background:transparent;color:var(--grafite);border-color:var(--linha)}
+.botao.claro:hover{border-color:var(--laranja)}
+.botao[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:22px;margin-bottom:18px}
+.cartao>h2{font-size:22px;margin-bottom:4px}
+.dica{margin:0 0 16px;color:var(--suave);font-size:13px}
+.campos{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+label small{font-weight:400;color:var(--suave)}
+input,select{width:100%;font:15px/1.3 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:9px 10px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+input:focus,select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 2px rgba(217,105,31,.2)}
+input[aria-invalid="true"]{border-color:var(--alerta)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.sub{font:600 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-escuro);margin:18px 0 10px}
+.sub:first-child{margin-top:0}
+.nota{font-size:13px;margin:0 0 6px;padding-left:14px;position:relative}
+.nota::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--laranja)}
+.opcoes{display:grid;gap:8px}
+.opcao{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--linha);border-radius:8px;padding:10px 12px;cursor:pointer}
+.opcao:hover{border-color:var(--laranja)}
+.opcao[aria-pressed="true"]{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
+.opcao b{display:block;font-weight:600}
+.opcao span{display:block;font-size:13px;color:var(--suave)}
+.selo{display:inline-block;font:600 10px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha);border-radius:999px;padding:3px 7px;margin-left:8px;color:var(--suave);vertical-align:middle}
+.selo.sim{border-color:var(--laranja);color:var(--laranja-escuro)}
+.opcao em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro)}
+.sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.chip{font:600 12px/1 var(--texto);color:var(--grafite);background:transparent;border:1px solid var(--linha);border-radius:999px;padding:6px 10px;cursor:pointer}
+.chip:hover{border-color:var(--laranja);background:#fff}
+.res{border-top:1px solid var(--linha);margin-top:6px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.r span{color:var(--suave)}
+.r strong{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.r.destaque strong{font-size:20px;color:var(--laranja-escuro)}
+.avisos{margin-top:12px;display:grid;gap:8px}
+.aviso{font-size:13px;padding:8px 10px;border-left:3px solid var(--laranja);background:#fff;border-radius:0 6px 6px 0}
+.aviso.alerta{border-left-color:var(--alerta);color:var(--alerta);font-weight:600}
+.receita{margin-top:14px;padding:12px;background:#fff;border:1px dashed var(--linha);border-radius:8px;font-size:14px;white-space:pre-wrap}
+.fonte{font-size:12px;color:var(--suave);margin-top:10px}
+.refs{font-size:13px;color:var(--suave);margin:0;padding-left:0;list-style:none}
+.refs li{margin-bottom:6px}
+.rodape{color:var(--suave);font-size:12px;padding:6px 0 34px}
+.linha-check{display:flex;align-items:center;font-size:13px;margin-top:10px}
+@media (max-width:900px){.duas{grid-template-columns:1fr}}
+.duas>div{min-width:0}.checks{display:grid;gap:6px;margin-top:12px}.checks label{display:flex;align-items:flex-start;font-weight:400;font-size:13px;margin:0}.tab{width:100%;border-collapse:collapse;font-size:14px}.tab th,.tab td{padding:8px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}.tab th{font-size:12px;color:var(--suave);font-weight:600}.tab tr.aplica td{background:#FBEFE4}.tab td.tipo{font-weight:600;white-space:nowrap}.risco{font:400 54px/1 var(--serifa);color:var(--laranja-escuro);margin:4px 0}.faixa{display:inline-block;font:600 12px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 10px;color:#fff;background:var(--grafite)}.faixa.alto{background:var(--alerta)}@media (max-width:640px){.tab.med thead{display:none}.tab.med tr,.tab.med td{display:block}.tab.med td{border:0;padding:2px 0}.tab.med tr{border-bottom:1px solid var(--linha);padding:8px 0}}
+.livre{width:100%;font:15px/1.4 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:9px 10px;resize:vertical}
+.livre:focus,.lin textarea:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 2px rgba(217,105,31,.2)}
+.chip[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.acoes{display:flex;gap:6px;margin:8px 0}
+.linhas{display:grid;gap:6px}
+.lin{display:flex;gap:8px;align-items:flex-start;opacity:.6}.lin.on{opacity:1}
+.lin input{margin-top:9px;flex:none}
+.lin textarea{flex:1;min-width:0;font:13px/1.45 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:7px 9px;resize:vertical}
+.lin.on textarea{border-color:var(--laranja)}
+.marcas{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:6px}.marcas label{display:flex;align-items:center;gap:6px;font-size:13px;margin:0;font-weight:400;text-transform:none;letter-spacing:0;color:var(--grafite)}
+.enc{border:1px solid var(--linha);border-radius:10px;padding:12px;margin-top:12px;background:#fff}.enc h3{font:600 13px/1.3 var(--texto);margin:0 0 8px}.enc textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--linha);border-radius:8px;color:var(--grafite);resize:vertical}
+.topo-fixo{position:fixed;right:16px;bottom:16px;z-index:20;font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:999px;padding:12px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}.topo-fixo:hover{background:var(--laranja-escuro);border-color:var(--laranja-escuro)}.topo-fixo[hidden]{display:none}
+.par{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}@media(max-width:520px){.par{grid-template-columns:1fr}}
+.vacs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px 12px}.vacs label{font-size:12px}.campos .larga{grid-column:1/-1}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px;margin-top:12px}.labs label{font-size:12px}
+.med{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px;margin-top:8px}
+.gpca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#calc_quadro{width:100%;height:78vh;min-height:520px;border:1px solid var(--laranja);border-radius:10px;margin-top:12px;background:#fff}
+.auto{display:flex;align-items:flex-start;gap:8px;font-weight:400;font-size:13px;margin:0;padding:7px 9px;border:1px solid var(--linha);border-radius:6px;background:#fff;opacity:.6}.auto.on{opacity:1;border-color:var(--laranja)}
+.auto input{margin-top:2px;flex:none}.auto small{color:var(--suave);margin-left:6px}
+.lista{margin:6px 0 0 18px;font-size:13px}
+.tri{border:1px solid var(--linha);border-radius:10px;padding:12px 14px;margin-top:12px;background:#fff}
+.tri-topo{display:flex;gap:12px;align-items:center;margin-bottom:8px}.tri-topo strong{flex:none;font-size:14px}.tri-topo input{max-width:260px}
+.exl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.5fr);gap:8px;align-items:center;padding:4px 0}
+.exl label{margin:0;font-weight:400;font-size:13px}.exl .sug{margin-top:0}
+.usg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,2.2fr) auto;gap:6px;margin-top:8px}
+@media (max-width:640px){.exl{grid-template-columns:1fr;gap:4px;padding:8px 0;border-top:1px solid var(--linha)}.usg{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.usg input:nth-child(4){grid-column:1/-1;grid-row:2}.tri-topo{flex-wrap:wrap}}
+.supl{display:grid;grid-template-columns:170px minmax(0,auto) minmax(0,1fr);gap:10px;align-items:center;margin-top:8px;font-size:13px}.supl input{max-width:220px}
+@media (max-width:640px){.supl{grid-template-columns:1fr;gap:4px}}
+.inserido{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border:1px solid var(--linha);border-radius:8px;font-size:13px;background:#fff}
+@media (max-width:640px){.med{grid-template-columns:minmax(0,1fr) auto}.med input:nth-child(1){grid-column:1/-1}.med input:nth-child(2){grid-column:1/-1}}
+.valor{font:600 15px/1.4 var(--texto);margin:9px 0 0}.topico{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--linha)}.topico>span{font-weight:600;font-size:13px}
+.exame{margin-top:10px}.exame-l{display:grid;grid-template-columns:120px 1fr;gap:6px}.tab input{width:100%;min-width:80px}
+.resultado .r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}.resultado .r.destaque strong{color:var(--laranja-escuro)}
+@media (max-width:640px){.topico{grid-template-columns:1fr}.exame-l{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="largura">
+    <div class="marca"><img src="../../assets/logo/icone-consultorio-180.png" alt=""><span>Dr. Túlio Castro</span></div>
+    <a class="voltar" href="../../index.html" tabindex="-1">‹ Voltar à Central Clínica</a>
+  </div>
+</header>
+
+<main class="largura">
+<form id="form" autocomplete="off" novalidate>
+  <section class="abertura">
+    <div>
+      <p class="sobre">Consultório · Saúde metabólica</p>
+      <h1>Evolução – Saúde metabólica</h1>
+      <p class="apoio">Monta a evolução no padrão do consultório por cliques e campos curtos, com os cálculos de necessidades nutricionais. Só entra no texto o que for preenchido; seções em branco ficam de fora. Nada é salvo nem enviado: ao limpar ou fechar a página, tudo se perde.</p>
+    </div>
+    <button type="button" class="botao claro" id="limpar" tabindex="-1">Limpar tudo</button>
+  </section>
+
+  <section class="cartao">
+    <h2>Atendimento</h2>
+    <div class="campos">
+      <div><label>Modelo</label><div class="seg" data-grupo="modelo"><button type="button" class="chip" data-v="consulta" tabindex="-1">Consulta</button><button type="button" class="chip" data-v="retorno" tabindex="-1">Retorno</button></div></div>
+      <div><label for="data">Data da consulta</label><input id="data" type="text" placeholder="dd/mm/aaaa"></div>
+      <div class="so-c"><label for="nome">Nome</label><input id="nome" type="text"></div>
+      <div class="so-c"><label for="nasc">Data de nascimento</label><input id="nasc" type="text" placeholder="dd/mm/aaaa"></div>
+      <div><label>Sexo</label><div class="seg" data-grupo="sexo"><button type="button" class="chip" data-v="f" tabindex="-1">Feminino</button><button type="button" class="chip" data-v="m" tabindex="-1">Masculino</button></div></div>
+      <div class="so-c"><label for="altura">Altura (cm)</label><input id="altura" type="text" inputmode="decimal"></div>
+      <div class="so-c"><label for="peso">Peso (kg)</label><input id="peso" type="text" inputmode="decimal"></div>
+      <div class="so-c"><label>Idade</label><p class="valor" id="idade_out">—</p></div>
+    </div>
+  </section>
+
+  <div id="m_consulta">
+  <section class="cartao">
+    <h2>Queixa principal e anamnese</h2>
+    <label for="queixa">Queixa principal <span class="fonte">(uma frase: motivo e objetivo, com a meta de peso se houver)</span></label>
+    <input id="queixa" type="text">
+    <div class="sug"><button type="button" class="chip" data-para="queixa" data-txt="DESEJA PERDER PESO" tabindex="-1">Perder peso</button><button type="button" class="chip" data-para="queixa" data-txt="DESEJA MELHORAR A COMPOSIÇÃO CORPORAL" tabindex="-1">Composição corporal</button><button type="button" class="chip" data-para="queixa" data-txt="DESEJA GANHAR MASSA MUSCULAR" tabindex="-1">Ganhar massa muscular</button><button type="button" class="chip" data-para="queixa" data-txt="DESEJA ACOMPANHAMENTO METABÓLICO" tabindex="-1">Acompanhamento metabólico</button></div>
+    <label for="historia" style="margin-top:14px">História <span class="fonte">(uma informação por linha: peso máximo e mínimo, ganho ponderal, fatores associados, tentativas prévias, uso prévio de injetáveis, tratamentos prévios com dose, resposta e efeito adverso)</span></label>
+    <textarea id="historia" class="livre" rows="5"></textarea>
+    <div class="sug"><button type="button" class="chip" data-linha="historia" data-txt="PESO MÁXIMO: " tabindex="-1">Peso máximo</button><button type="button" class="chip" data-linha="historia" data-txt="PESO MÍNIMO NA VIDA ADULTA: " tabindex="-1">Peso mínimo</button><button type="button" class="chip" data-linha="historia" data-txt="GANHO PONDERAL: " tabindex="-1">Ganho ponderal</button><button type="button" class="chip" data-linha="historia" data-txt="FATORES ASSOCIADOS: " tabindex="-1">Fatores associados</button><button type="button" class="chip" data-linha="historia" data-txt="TENTATIVAS PRÉVIAS DE EMAGRECIMENTO: " tabindex="-1">Tentativas prévias</button><button type="button" class="chip" data-linha="historia" data-txt="NUNCA USOU MEDICAÇÕES INJETÁVEIS PARA EMAGRECIMENTO." tabindex="-1">Nunca usou injetáveis</button><button type="button" class="chip" data-linha="historia" data-txt="USO PRÉVIO DE INJETÁVEL: " tabindex="-1">Uso prévio de injetável</button></div>
+    <div class="campos" style="margin-top:14px">
+      <div class="larga"><label for="antLinha">Ant. patológicos na anamnese <span class="fonte">(doenças referidas e tratamentos prévios relevantes)</span></label><input id="antLinha" type="text"></div>
+      <div class="larga"><label for="queixasAssoc">Queixas associadas</label><input id="queixasAssoc" type="text"></div>
+    </div>
+    <div class="campos so-f" style="margin-top:12px">
+      <div><label for="go_ciclo">Ciclo</label><input id="go_ciclo" type="text"><div class="sug"><button type="button" class="chip" data-para="go_ciclo" data-txt="REGULAR" tabindex="-1">Regular</button><button type="button" class="chip" data-para="go_ciclo" data-txt="IRREGULAR" tabindex="-1">Irregular</button><button type="button" class="chip" data-para="go_ciclo" data-txt="MENOPAUSA" tabindex="-1">Menopausa</button></div></div>
+      <div><label for="go_fluxo">Fluxo</label><input id="go_fluxo" type="text"></div>
+      <div><label for="go_dum">DUM</label><input id="go_dum" type="text" placeholder="dd/mm/aaaa"></div>
+    </div>
+    <p class="sub">Medicações em uso</p>
+    <div id="meds"></div>
+    <p style="margin-top:8px"><button type="button" class="chip" id="add_med" tabindex="-1">+ Medicação</button> <button type="button" class="chip" id="meds_nega" tabindex="-1">Não faz uso contínuo</button></p>
+    <p class="sub">Exame físico <span class="fonte">(peso e altura vêm do bloco Atendimento)</span></p>
+    <div class="campos">
+      <div><label for="ef_pa">PA (mmHg)</label><input id="ef_pa" type="text" placeholder="120/80"></div>
+      <div><label for="ef_fc">FC (bpm)</label><input id="ef_fc" type="text" inputmode="numeric"></div>
+      <div><label for="ef_cintura">Circunferência abdominal (cm)</label><input id="ef_cintura" type="text" inputmode="decimal"></div>
+      <div><label for="ef_dinamo">Dinamometria</label><input id="ef_dinamo" type="text"></div>
+      <div class="larga"><label for="ef_outras">Outras medidas <span class="fonte">(uma por linha)</span></label><textarea id="ef_outras" class="livre" rows="2"></textarea></div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Antecedentes, hábitos e alergias</h2>
+    <p class="sub">Antecedentes patológicos</p>
+    <div class="seg" id="ant_chips"></div>
+    <p class="sub">Negativas de segurança</p>
+    <div class="seg" id="neg_chips"></div>
+    <div class="campos" style="margin-top:12px">
+      <div class="larga"><label for="antOutros">Outros antecedentes <span class="fonte">(um por linha)</span></label><textarea id="antOutros" class="livre" rows="2"></textarea></div>
+      <div class="larga"><label for="familiares">Antecedentes familiares <span class="fonte">(só os relevantes, um por linha)</span></label><textarea id="familiares" class="livre" rows="2"></textarea></div>
+    </div>
+    <p class="sub">Hábitos</p>
+    <div class="campos" id="habitos"></div>
+    <p class="sub">Suplementação <span class="fonte">(suplemento, dose, frequência, adesão)</span></p>
+    <div id="supl"></div>
+    <p style="margin-top:8px"><button type="button" class="chip" id="add_supl" tabindex="-1">+ Suplemento</button></p>
+    <div class="campos" style="margin-top:14px"><div><label for="alergia">Alergias</label><input id="alergia" type="text"><div class="sug"><button type="button" class="chip" id="alergia_nega" tabindex="-1">Nega</button></div></div></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Recordatório e padrão alimentar</h2>
+    <p class="dica">Uma refeição por linha; horários e quantidades entre parênteses.</p>
+    <div class="campos" id="refeicoes"></div>
+    <p class="sub">Finais de semana</p>
+    <div class="campos" id="fds"></div>
+    <div class="campos" style="margin-top:12px">
+      <div class="larga"><label for="rec_beliscos">Bebidas, doces e beliscos</label><input id="rec_beliscos" type="text"></div>
+      <div class="larga"><label for="padrao">Padrão alimentar <span class="fonte">(1 a 2 linhas, sem repetir o recordatório)</span></label><textarea id="padrao" class="livre" rows="2"></textarea></div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Composição corporal e exames</h2>
+    <div class="campos"><div><label for="comp_data">Data da avaliação</label><input id="comp_data" type="text" placeholder="dd/mm/aaaa"></div></div>
+    <div class="campos" id="comp" style="margin-top:12px"></div>
+    <div class="campos" style="margin-top:12px">
+      <div class="larga"><label for="comp_segmentar">Análise segmentar</label><input id="comp_segmentar" type="text"></div>
+      <div class="larga"><label for="comp_dinamo">Dinamometria</label><input id="comp_dinamo" type="text"></div>
+    </div>
+    <p class="sub">Exames complementares <span class="fonte">(nome, valor e unidade; separe os exames por ponto e vírgula, que vira ||| no texto)</span></p>
+    <div id="exames"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Hipóteses e avaliação</h2>
+    <p class="sub">Hipótese diagnóstica (CID-10)</p>
+    <div class="seg" id="hd_chips"></div>
+    <div class="campos" style="margin-top:12px"><div class="larga"><label for="hdOutras">Outras hipóteses <span class="fonte">(uma por linha, com o CID-10)</span></label><textarea id="hdOutras" class="livre" rows="2"></textarea></div>
+      <div class="larga"><label for="avaliacao">Avaliação nutrometabólica <span class="fonte">(1 a 3 linhas, só o que muda a conduta)</span></label><textarea id="avaliacao" class="livre" rows="2"></textarea></div></div>
+    <p class="sub">Hipóteses nutrometabólicas</p>
+    <div class="seg" id="hnm_chips"></div>
+    <div class="campos" style="margin-top:12px"><div class="larga"><label for="hnmOutras">Outras</label><input id="hnmOutras" type="text"></div></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Necessidades nutricionais</h2>
+    <p class="dica">Calculadas com o peso e a altura do bloco Atendimento e o BMR da composição corporal, pelas regras do seu padrão. Os cálculos passo a passo ficam abaixo e não entram no texto.</p>
+    <div class="campos">
+      <div><label>Objetivo</label><div class="seg" data-grupo="objetivo"><button type="button" class="chip" data-v="perda" tabindex="-1">Perda de peso (IMC 25)</button><button type="button" class="chip" data-v="hipertrofia" tabindex="-1">Hipertrofia (IMC 18–20)</button></div></div>
+      <div id="campo_alvo" hidden><label for="nec_alvo">IMC-alvo (18 a 20)</label><input id="nec_alvo" type="text" inputmode="decimal" placeholder="20"></div>
+      <div><label>Peso ajustado (IMC &gt; 30)</label><div class="seg" data-grupo="ajuste"><button type="button" class="chip" data-v="0,25" tabindex="-1">0,25</button><button type="button" class="chip" data-v="0,33" tabindex="-1">0,33</button></div></div>
+      <div><label for="nec_cal">Calorimetria indireta (kcal)</label><input id="nec_cal" type="text" inputmode="decimal"></div>
+      <div><label for="nec_fator">Fator de atividade</label><input id="nec_fator" type="text" inputmode="decimal"><div class="sug"><button type="button" class="chip" data-para="nec_fator" data-txt="1,6" tabindex="-1">1,6 esporádica</button><button type="button" class="chip" data-para="nec_fator" data-txt="1,8" tabindex="-1">1,8 regular</button><button type="button" class="chip" data-para="nec_fator" data-txt="2,0" tabindex="-1">2,0 regular</button></div></div>
+      <div id="campo_deficit"><label>Déficit</label><div class="seg" data-grupo="deficit"><button type="button" class="chip" data-v="15" tabindex="-1">15% do GET</button><button type="button" class="chip" data-v="300" tabindex="-1">300 kcal</button><button type="button" class="chip" data-v="400" tabindex="-1">400 kcal</button><button type="button" class="chip" data-v="500" tabindex="-1">500 kcal</button><button type="button" class="chip" data-v="0" tabindex="-1">Sem déficit</button></div></div>
+      <div><label for="nec_prot">Proteína (g/kg)</label><input id="nec_prot" type="text" inputmode="decimal" placeholder="1,8"><div class="sug"><button type="button" class="chip" data-para="nec_prot" data-txt="1,6" tabindex="-1">1,6</button><button type="button" class="chip" data-para="nec_prot" data-txt="1,8" tabindex="-1">1,8</button><button type="button" class="chip" data-para="nec_prot" data-txt="2,0" tabindex="-1">2,0</button></div></div>
+      <div><label for="nec_lip">Lipídios (% da meta)</label><input id="nec_lip" type="text" inputmode="decimal" placeholder="25"><div class="sug"><button type="button" class="chip" data-para="nec_lip" data-txt="20" tabindex="-1">20%</button><button type="button" class="chip" data-para="nec_lip" data-txt="25" tabindex="-1">25%</button></div></div>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px"><input type="checkbox" id="nec_on" checked tabindex="-1">Incluir a seção NECESSIDADES NUTRICIONAIS no texto</label>
+    <div class="resultado" id="nec_out" style="margin-top:14px"></div>
+    <div class="avisos" id="nec_avisos"></div>
+    <p class="sub">Cálculos (fora do texto)</p>
+    <ul class="lista" id="nec_passos"></ul>
+  </section>
+  </div>
+
+  <div id="m_retorno" hidden>
+  <section class="cartao">
+    <h2>Evolução comparativa</h2>
+    <label for="r_evolucao">Texto livre <span class="fonte">(evolução desde a última consulta)</span></label>
+    <textarea id="r_evolucao" class="livre" rows="3"></textarea>
+    <p class="dica" style="margin-top:14px">Clique no que se aplica; cada marcação vira uma frase depois do texto livre.</p>
+    <div id="topicos"></div>
+    <p class="sub">Medicações em uso</p>
+    <div id="r_meds"></div>
+    <p style="margin-top:8px"><button type="button" class="chip" id="add_rmed" tabindex="-1">+ Medicação</button></p>
+  </section>
+  <section class="cartao">
+    <h2>Bioimpedância e comparação</h2>
+    <p class="dica">Digite a avaliação de hoje e a anterior: as diferenças são calculadas. Só o preenchido entra no texto.</p>
+    <div style="overflow-x:auto"><table class="tab"><thead><tr><th>Parâmetro</th><th>Hoje</th><th>Anterior</th><th>Diferença</th></tr></thead><tbody id="bio"></tbody></table></div>
+    <div class="campos" style="margin-top:12px"><div class="larga"><label for="bio_ressalva">Ressalva <span class="fonte">(por exemplo, erro de aferição: valor original e valor corrigido)</span></label><input id="bio_ressalva" type="text"></div></div>
+  </section>
+  <section class="cartao">
+    <h2>Síntese</h2>
+    <textarea id="r_sintese" class="livre" rows="3"></textarea>
+    <p style="margin-top:8px"><button type="button" class="chip" id="sintese_fatos" tabindex="-1">Inserir as diferenças calculadas</button> <span class="fonte">só os números, sem interpretação</span></p>
+  </section>
+  </div>
+
+  <section class="cartao">
+    <h2>Condutas</h2>
+    <p class="dica">Uma conduta por linha, na primeira pessoa. Os atalhos acrescentam uma linha para completar. <span id="cd_conta"></span></p>
+    <textarea id="condutas" class="livre" rows="7"></textarea>
+    <div class="sug" id="cd_chips"></div>
+    <div class="campos" style="margin-top:14px"><div class="larga"><label for="pontos">Pontos para consideração do médico <span class="fonte">(um por linha; os automáticos aparecem no texto)</span></label><textarea id="pontos" class="livre" rows="2"></textarea></div></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Texto para o prontuário</h2>
+    <p class="dica">Atualiza a cada alteração. Pode ser editado antes de copiar; uma nova alteração nos campos acima refaz o texto.</p>
+    <textarea id="texto" rows="22" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical" tabindex="-1"></textarea>
+    <p style="margin-top:10px"><button type="button" class="botao" id="copiar" tabindex="-1">Copiar texto</button> <span class="fonte" id="copiado" role="status"></span></p>
+    <p style="margin-top:14px"><button type="button" class="botao claro" id="limpar_fim" tabindex="-1">Limpar tudo e voltar ao início</button></p>
+  </section>
+
+  <section class="cartao">
+    <h2>Fontes</h2>
+    <ol class="refs" id="refs"></ol>
+  </section>
+</form>
+<p class="rodape">Ferramenta de apoio profissional: não substitui o julgamento clínico. Nenhum dado é armazenado ou transmitido.</p>
+</main>
+<button type="button" id="topo" class="topo-fixo" hidden tabindex="-1" aria-label="Voltar ao início da página">↑ Início</button>
+
+<script id="motor">
+/* Motor — sem acesso à página. Usado também pelos testes automáticos.
+   Formato do texto e regras de cálculo: padrão de consulta do Dr. Túlio Castro (FONTES.A). Mifflin-St Jeor: FONTES.B. Classificação do IMC: FONTES.C. */
+var Metab = (function () {
+  "use strict";
+  var FONTES = {
+    A: "Padrão de consulta de saúde metabólica e longevidade do Dr. Túlio Castro: seções, ordem, formato do texto e regras de cálculo (peso de referência, peso utilizado, TMB, GET, déficit, macronutrientes e água).",
+    B: "Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO. A new predictive equation for resting energy expenditure in healthy individuals. Am J Clin Nutr. 1990;51(2):241-247.",
+    C: "Organização Mundial da Saúde. Obesity: preventing and managing the global epidemic. WHO Technical Report Series 894, 2000 (classificação do IMC em adultos)."
+  };
+  function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; return parseFloat(s.replace(",", ".")); }
+  function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
+  function fmt(n, casas) { if (n === null || n === undefined || !isFinite(n)) return "—"; return n.toLocaleString("pt-BR", { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 }); }
+  function mai(s) { return String(s === null || s === undefined ? "" : s).trim().toUpperCase(); }
+  function dataLer(s) { var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(s || "").trim()); if (!m) return null; var d = new Date(+m[3], +m[2] - 1, +m[1]); return d.getFullYear() === +m[3] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[1] ? d : null; }
+  function idadeAnos(nasc, hoje) { var n = dataLer(nasc), h = dataLer(hoje); if (!n || !h || h < n) return null; var a = h.getFullYear() - n.getFullYear(); if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) a--; return a; }
+
+  function imc(peso, alturaCm) { var p = num(peso), a = num(alturaCm); return p !== null && a !== null && p > 0 && a > 0 ? p / Math.pow(a / 100, 2) : null; }
+  function classeImc(v) { if (v === null) return null; return v < 18.5 ? "BAIXO PESO" : v < 25 ? "EUTROFIA" : v < 30 ? "SOBREPESO" : v < 35 ? "OBESIDADE GRAU I" : v < 40 ? "OBESIDADE GRAU II" : "OBESIDADE GRAU III"; }
+
+  // Necessidades nutricionais, pelas regras do padrão do médico [A].
+  // e: { peso, altura (cm), idade, sexo, objetivo ("perda"|"hipertrofia"), imcAlvo, fatorAjuste ("0,25"|"0,33"), calorimetria, bmr, fator,
+  //      deficit ("15"|"300"|"400"|"500"|"0"), proteina (g/kg), lipidios (%) }
+  function necessidades(e) {
+    e = e || {};
+    var r = { imc: null, classe: null, alvo: null, ref: null, ajustado: null, usado: null, usadoQual: null, tmb: null, tmbFonte: null, fator: null, get: null, deficit: null, deficitRotulo: null, vet: null, prot: null, protGkg: null, lip: null, lipPct: null, carb: null, agua: null, fecha: null, notas: [], passos: [] };
+    var p = num(e.peso), a = num(e.altura), idade = num(e.idade), h = a !== null ? a / 100 : null;
+    r.imc = imc(e.peso, e.altura); r.classe = classeImc(r.imc);
+    if (r.imc === null) return r;
+    var hip = e.objetivo === "hipertrofia"; r.alvo = hip ? (num(e.imcAlvo) !== null ? num(e.imcAlvo) : 20) : 25;
+    if (hip && (r.alvo < 18 || r.alvo > 20)) r.notas.push("IMC-alvo para hipertrofia fora de 18 a 20: conferir.");
+    r.ref = r.alvo * h * h; r.passos.push("Peso de referência = IMC-alvo " + fmt(r.alvo, 1) + " × " + fmt(h, 2) + "² = " + fmt(r.ref, 1) + " kg");
+    if (r.imc > 30) {
+      var k = num(e.fatorAjuste) === 0.33 ? 0.33 : 0.25; r.ajustado = r.ref + k * (p - r.ref); r.usado = r.ajustado; r.usadoQual = "ajustado";
+      r.passos.push("IMC > 30: peso ajustado = " + fmt(r.ref, 1) + " + " + fmt(k, 2) + " × (" + fmt(p, 1) + " − " + fmt(r.ref, 1) + ") = " + fmt(r.ajustado, 1) + " kg");
+    } else if (p < r.ref) { r.usado = p; r.usadoQual = "atual"; r.passos.push("Peso atual menor que o de referência: usado o peso atual (" + fmt(p, 1) + " kg)"); }
+    else { r.usado = r.ref; r.usadoQual = "referência"; r.passos.push("IMC até 30: usado o peso de referência (" + fmt(r.ref, 1) + " kg)"); }
+    var cal = num(e.calorimetria), bmr = num(e.bmr);
+    if (cal !== null) { r.tmb = cal; r.tmbFonte = "calorimetria indireta"; }
+    else if (bmr !== null) { r.tmb = bmr; r.tmbFonte = "BMR da bioimpedância"; }
+    else if (idade !== null && (e.sexo === "f" || e.sexo === "m")) {
+      r.tmb = 10 * r.usado + 6.25 * a - 5 * idade + (e.sexo === "m" ? 5 : -161); r.tmbFonte = "Mifflin-St Jeor";
+      r.passos.push("TMB (Mifflin-St Jeor) = 10 × " + fmt(r.usado, 1) + " + 6,25 × " + fmt(a) + " − 5 × " + fmt(idade) + (e.sexo === "m" ? " + 5" : " − 161") + " = " + fmt(r.tmb) + " kcal");
+    } else r.notas.push("Para a TMB, informe idade e sexo, o BMR da bioimpedância ou a calorimetria.");
+    if (r.tmb !== null && r.tmbFonte !== "Mifflin-St Jeor") r.passos.push("TMB = " + fmt(r.tmb) + " kcal (" + r.tmbFonte + ")");
+    r.agua = 35 * r.usado; r.passos.push("Água = 35 mL × " + fmt(r.usado, 1) + " kg = " + fmt(r.agua) + " mL");
+    r.protGkg = num(e.proteina) !== null ? num(e.proteina) : 1.8; r.prot = Math.round(r.protGkg * r.usado);
+    r.passos.push("Proteína = " + fmt(r.protGkg, 1) + " g/kg × " + fmt(r.usado, 1) + " kg = " + fmt(r.prot) + " g");
+    r.fator = num(e.fator);
+    if (r.tmb === null) return r;
+    if (r.fator === null) { r.notas.push("Informe o fator de atividade para calcular o GET e a meta calórica."); return r; }
+    r.get = r.tmb * r.fator; r.passos.push("GET = " + fmt(r.tmb) + " × " + fmt(r.fator, 2) + " = " + fmt(r.get) + " kcal");
+    var d = hip ? "0" : (e.deficit === undefined || e.deficit === null || e.deficit === "" ? "15" : String(e.deficit));
+    if (d === "0") { r.deficit = 0; r.vet = r.get; r.passos.push("Sem déficit: meta calórica = GET"); }
+    else if (d === "15") { r.deficit = 0.15 * r.get; r.deficitRotulo = "15% do GET"; r.vet = r.get - r.deficit; }
+    else {
+      var kc = num(d); r.deficit = kc; r.deficitRotulo = fmt(kc) + " kcal/dia"; r.vet = r.get - kc;
+      if (r.vet < r.tmb) { r.deficit = 0.15 * r.get; r.deficitRotulo = "15% do GET"; r.vet = r.get - r.deficit; r.notas.push("Déficit de " + fmt(kc) + " kcal deixaria a meta abaixo da TMB: usado 15% do GET."); }
+    }
+    if (r.deficit) r.passos.push("Déficit = " + r.deficitRotulo + " = " + fmt(r.deficit) + " kcal; meta calórica = " + fmt(r.get) + " − " + fmt(r.deficit) + " = " + fmt(r.vet) + " kcal");
+    if (r.vet < r.tmb) r.notas.push("Meta calórica abaixo da TMB: rever o déficit.");
+    // Arredonda GET e déficit antes de subtrair, para a conta do texto fechar (GET − déficit = meta).
+    r.deficit = Math.round(r.deficit || 0); r.vet = Math.round(r.get) - r.deficit;
+    r.lipPct = num(e.lipidios) !== null ? num(e.lipidios) : 25; r.lip = Math.round(r.vet * r.lipPct / 100 / 9);
+    r.carb = Math.round((r.vet - r.prot * 4 - r.lip * 9) / 4);
+    r.passos.push("Lipídios = " + fmt(r.lipPct) + "% × " + fmt(r.vet) + " ÷ 9 = " + fmt(r.lip) + " g; carboidratos = (" + fmt(r.vet) + " − " + fmt(r.prot * 4) + " − " + fmt(r.lip * 9) + ") ÷ 4 = " + fmt(r.carb) + " g");
+    if (r.carb < 0) { r.notas.push("Proteína e lipídios excedem a meta calórica: rever as metas."); r.carb = null; }
+    else { r.fecha = r.prot * 4 + r.carb * 4 + r.lip * 9; r.passos.push("Conferência: " + fmt(r.prot) + "×4 + " + fmt(r.carb) + "×4 + " + fmt(r.lip) + "×9 = " + fmt(r.fecha) + " kcal (meta " + fmt(r.vet) + ")"); }
+    return r;
+  }
+
+  // Esquema dos campos de composição corporal e dos segmentos de exames (ordem do padrão).
+  var COMP = [["peso", "PESO", "KG"], ["agua", "ÁGUA CORPORAL", "L"], ["proteica", "MASSA PROTEICA", "KG"], ["minerais", "MINERAIS", "KG"], ["mlg", "MASSA LIVRE DE GORDURA", "KG"], ["muscular", "MASSA MUSCULAR", "KG"],
+    ["gorda", "MASSA GORDA", "KG"], ["pgordura", "% DE GORDURA", "%"], ["subcutanea", "GORDURA SUBCUTÂNEA", "%"], ["visceral", "GORDURA VISCERAL", ""], ["idadecorp", "IDADE CORPORAL", "ANOS"], ["bmr", "BMR", "KCAL"]];
+  var SEGMENTOS = [["hemograma", "HEMOGRAMA"], ["renal", "FUNÇÃO RENAL/ELETRÓLITOS"], ["glicemico", "PERFIL GLICÊMICO"], ["lipidico", "PERFIL LIPÍDICO"], ["hepatica", "FUNÇÃO HEPÁTICA"], ["tireoide", "FUNÇÃO TIREOIDIANA"],
+    ["hormonal", "PERFIL HORMONAL"], ["vitaminas", "VITAMINAS/MINERAIS"], ["imagem", "IMAGEM"]];
+  var REFEICOES = [["cafe", "CAFÉ DA MANHÃ"], ["lanchem", "LANCHE DA MANHÃ"], ["almoco", "ALMOÇO"], ["lanchet", "LANCHE DA TARDE/PRÉ-TREINO"], ["pos", "PÓS-TREINO"], ["jantar", "JANTAR"], ["ceia", "CEIA"]];
+  var FDS = [["sexta", "SEXTA"], ["sabado", "SÁBADO"], ["domingo", "DOMINGO"]];
+  var HABITOS = [["sono", "SONO"], ["hidratacao", "HIDRATAÇÃO"], ["intestino", "INTESTINO"], ["tabalcool", "TABAGISMO/ÁLCOOL"], ["emocional", "EMOCIONAL"], ["atividade", "ATIVIDADE FÍSICA"]];
+  var BIO_RET = [["peso", "PESO", "KG", 1], ["imc", "IMC", "KG/M²", 1], ["pgordura", "% GORDURA", "%", 1], ["gordura", "MASSA DE GORDURA", "KG", 1], ["mme", "MASSA MUSCULAR ESQUELÉTICA", "KG", 1], ["mlg", "MASSA LIVRE DE GORDURA", "KG", 1], ["agua", "ÁGUA CORPORAL", "L", 1], ["visceral", "GORDURA VISCERAL", "", 0], ["tmb", "TMB", "KCAL", 0]];
+
+  function linhas(t) { return String(t || "").split(/\n+/).map(mai).filter(Boolean); }
+  function valor(v, un, casas) { var n = num(v); if (n === null) return mai(v); var s = String(v).trim().replace(".", ","); return (casas === undefined ? s : fmt(n, casas)) + (un ? (un === "%" ? "%" : " " + un) : ""); }
+  function medLinha(m) { return [mai(m.nome), mai(m.dose), mai(m.via), mai(m.freq)].filter(Boolean).join(" "); }
+  function exameLinha(t) { return String(t || "").split(/\s*(?:\|\|\||;|\n)\s*/).map(mai).filter(Boolean).join(" ||| "); }
+  var GLP = /TIRZEPATIDA|SEMAGLUTIDA|LIRAGLUTIDA|DULAGLUTIDA|RETATRUTIDA/;
+
+  // Pontos automáticos para consideração do médico (só segurança e coerência), no máximo 5 com os digitados.
+  function pontos(e) {
+    var P = [], cd = linhas(e.condutas), meds = (e.meds || []).map(medLinha).join(" ");
+    if ((cd.some(function (l) { return GLP.test(l); }) || GLP.test(meds)) && !e.men2) P.push("HISTÓRIA DE CÂNCER MEDULAR DE TIREOIDE/MEN 2 NÃO REGISTRADA.");
+    if (cd.some(function (l) { return /^REALIZO /.test(l) && !(/LOTE\s+\S/.test(l) && /VALIDADE\s+\d/.test(l)); })) P.push("INJETÁVEL APLICADO SEM LOTE OU VALIDADE REGISTRADOS.");
+    if (cd.length > 15) P.push("CONDUTAS COM MAIS DE 15 LINHAS.");
+    return P.concat(linhas(e.pontos)).slice(0, 5);
+  }
+
+  // Texto da consulta: títulos sem numeração, um dado por linha, uma linha em branco entre seções; seção vazia é omitida.
+  function texto(e) {
+    e = e || {}; var B = [], sec = function (t, L) { L = (L || []).filter(Boolean); if (L.length) B.push([t].concat(L)); }, par = function (r, v) { return mai(v) ? r + ": " + mai(v) : ""; };
+    var idade = idadeAnos(e.nasc, e.data), alt = num(e.altura), nec = necessidades(Object.assign({}, e.nec || {}, { peso: e.peso, altura: e.altura, idade: idade, sexo: e.sexo, bmr: (e.nec || {}).bmr || (e.comp || {}).bmr }));
+    var cab = [par("NOME", e.nome), par("DATA DE NASCIMENTO", e.nasc), idade !== null ? "IDADE: " + idade + " ANOS" : "", e.sexo === "f" ? "SEXO: FEMININO" : e.sexo === "m" ? "SEXO: MASCULINO" : "", alt !== null ? "ALTURA: " + fmt(alt / 100, 2) + " M" : "", par("DATA DA CONSULTA", e.data)].filter(Boolean);
+    if (cab.length) B.push(cab);
+    sec("QUEIXA PRINCIPAL", [mai(e.queixa)]);
+    var an = linhas(e.historia), go = e.go || {}, ef = e.ef || {};
+    if (mai(e.antLinha)) an.push("ANT. PATOLÓGICOS: " + mai(e.antLinha));
+    an = an.concat(linhas(e.queixasAssoc));
+    var g = [par("CICLO", go.ciclo), par("FLUXO", go.fluxo), par("DUM", go.dum)].filter(Boolean).join(" | "); if (e.sexo !== "m" && g) an.push("ANT. GINECOLÓGICOS: " + g);
+    var ms = (e.meds || []).map(medLinha).filter(Boolean);
+    if (ms.length) { an.push("MEDICAÇÕES EM USO:"); an = an.concat(ms); } else if (e.medsNega) an.push("MEDICAÇÕES EM USO: NÃO FAZ USO CONTÍNUO DE MEDICAÇÕES");
+    var x = [];
+    if (mai(ef.pa)) x.push("PA: " + mai(ef.pa) + " MMHG"); if (mai(ef.fc)) x.push("FC: " + mai(ef.fc) + " BPM"); if (mai(ef.cintura)) x.push("CIRCUNFERÊNCIA ABDOMINAL: " + valor(ef.cintura, "CM")); linhas(ef.outras).forEach(function (l) { x.push(l); }); if (mai(ef.dinamo)) x.push("DINAMOMETRIA: " + mai(ef.dinamo));
+    // Peso e altura só entram no exame físico junto de outro item; sozinhos, já constam no cálculo do IMC.
+    if (x.length) { var pa2 = []; if (num(e.peso) !== null) pa2.push("PESO: " + valor(e.peso, "KG")); if (alt !== null) pa2.push("ALTURA: " + fmt(alt / 100, 2) + " M"); an.push("EXAME FÍSICO:"); an = an.concat(x.slice(0, (mai(ef.pa) ? 1 : 0) + (mai(ef.fc) ? 1 : 0)), pa2, x.slice((mai(ef.pa) ? 1 : 0) + (mai(ef.fc) ? 1 : 0))); }
+    sec("ANAMNESE / EXAME FÍSICO", an);
+    sec("ANTECEDENTES PATOLÓGICOS", (e.antecedentes || []).map(mai).concat(linhas(e.antOutros)));
+    sec("ANTECEDENTES FAMILIARES", linhas(e.familiares));
+    sec("HÁBITOS", HABITOS.map(function (hb) { return par(hb[1], (e.hab || {})[hb[0]]); }));
+    sec("SUPLEMENTAÇÃO", (e.supl || []).map(medLinha));
+    sec("ALERGIAS", [e.alergiaNega && !mai(e.alergia) ? "NEGA ALERGIAS" : mai(e.alergia)]);
+    var rc = e.rec || {}, R = REFEICOES.map(function (q) { return par(q[1], rc[q[0]]); }).filter(Boolean), fd = FDS.map(function (q) { return par(q[1], rc[q[0]]); }).filter(Boolean);
+    if (fd.length) R = R.concat(["FINAIS DE SEMANA:"], fd); if (mai(rc.beliscos)) R.push("BEBIDAS/DOCES/BELISCOS: " + mai(rc.beliscos));
+    sec("RECORDATÓRIO ALIMENTAR", R);
+    sec("PADRÃO ALIMENTAR", linhas(e.padrao));
+    if (nec.imc !== null) sec("CÁLCULO DO IMC", ["PESO: " + valor(e.peso, "KG"), "ALTURA: " + fmt(alt / 100, 2) + " M", "FÓRMULA: PESO ÷ ALTURA²", "RESULTADO: " + fmt(nec.imc, 1) + " KG/M²", "CLASSIFICAÇÃO: " + nec.classe]);
+    var c = e.comp || {}, C = COMP.map(function (q) { return mai(c[q[0]]) ? q[1] + ": " + valor(c[q[0]], q[2]) : ""; }).filter(Boolean);
+    if (mai(c.segmentar)) C.push("ANÁLISE SEGMENTAR: " + mai(c.segmentar)); if (mai(c.dinamo)) C.push("DINAMOMETRIA: " + mai(c.dinamo));
+    if (C.length && mai(c.data)) C.unshift("DATA: " + mai(c.data));
+    sec("COMPOSIÇÃO CORPORAL", C);
+    var ex = e.exames || {};
+    sec("EXAMES COMPLEMENTARES", SEGMENTOS.map(function (s) { var l = exameLinha((ex[s[0]] || {}).t); return l ? s[1] + (mai((ex[s[0]] || {}).data) ? " (" + mai(ex[s[0]].data) + ")" : "") + ": " + l : ""; }));
+    sec("HIPÓTESE DIAGNÓSTICA", (e.hd || []).map(mai).concat(linhas(e.hdOutras)));
+    sec("AVALIAÇÃO NUTROMETABÓLICA", linhas(e.avaliacao));
+    sec("HIPÓTESES NUTROMETABÓLICAS", (e.hnm || []).map(mai).concat(linhas(e.hnmOutras)));
+    if (e.necOn !== false && nec.usado !== null) {
+      var N = ["PESO ATUAL: " + valor(e.peso, "KG"), "PESO DE REFERÊNCIA: " + fmt(nec.ref, 1) + " KG"];
+      if (nec.ajustado !== null) N.push("PESO AJUSTADO: " + fmt(nec.ajustado, 1) + " KG");
+      N.push("PESO UTILIZADO: " + fmt(nec.usado, 1) + " KG");
+      if (nec.tmb !== null) N.push("TMB: " + fmt(nec.tmb) + " KCAL/DIA");
+      if (nec.get !== null) { N.push("FATOR DE ATIVIDADE: " + fmt(nec.fator, 2).replace(/0$/, "")); N.push("GET: " + fmt(nec.get) + " KCAL/DIA"); if (nec.deficit) N.push("DÉFICIT: " + fmt(nec.deficit) + " KCAL/DIA"); N.push("META CALÓRICA: " + fmt(nec.vet) + " KCAL/DIA"); }
+      N.push("META PROTEICA: " + fmt(nec.prot) + " G/DIA");
+      if (nec.carb !== null) { N.push("META DE CARBOIDRATOS: " + fmt(nec.carb) + " G/DIA"); N.push("META DE LIPÍDIOS: " + fmt(nec.lip) + " G/DIA"); }
+      N.push("META HÍDRICA: " + fmt(nec.agua) + " ML/DIA");
+      sec("NECESSIDADES NUTRICIONAIS", N);
+    }
+    sec("CONDUTAS", linhas(e.condutas));
+    sec("PONTOS PARA CONSIDERAÇÃO DO MÉDICO", pontos(e));
+    if (B.length === 1 && cab.length === 1 && mai(e.data) && B[0] === cab) return ""; // só a data: nada a registrar
+    return B.map(function (b) { return b.join("\n"); }).join("\n\n");
+  }
+
+  // Retorno: evolução comparativa, bioimpedância, comparação com a anterior, síntese e conduta.
+  function comparar(atual, anterior) {
+    atual = atual || {}; anterior = anterior || {};
+    return BIO_RET.map(function (q) {
+      var a = num(anterior[q[0]]), b = num(atual[q[0]]); if (a === null || b === null) return null;
+      var d = b - a, casas = q[3], sinal = d > 0 ? "+" : d < 0 ? "−" : "", un = q[2] === "%" ? " P.P." : q[2] ? " " + q[2] : "";
+      return { id: q[0], dif: d, t: q[1] + ": " + fmt(a, casas) + " → " + fmt(b, casas) + (q[2] === "%" ? "%" : "") + " (" + (d === 0 ? "SEM VARIAÇÃO" : sinal + fmt(Math.abs(d), casas) + un) + ")" };
+    }).filter(Boolean);
+  }
+  function textoRetorno(e) {
+    e = e || {}; var B = [], sec = function (t, L) { L = (L || []).filter(Boolean); if (L.length) B.push([t].concat(L)); };
+    B.push(["RETORNO" + (mai(e.data) ? " – " + mai(e.data) : "")]);
+    var ev = (e.topicos || []).map(mai).filter(Boolean).map(function (t) { return t.replace(/\.?$/, "."); }).join(" "), livre = linhas(e.evolucao).map(function (t) { return t.replace(/\.?$/, "."); }).join(" ");
+    sec("EVOLUÇÃO COMPARATIVA", [[livre, ev].filter(Boolean).join(" ")]);
+    var ms = (e.meds || []).map(medLinha).filter(Boolean); sec("MEDICAÇÕES EM USO", ms);
+    var b = e.bio || {}, L = BIO_RET.map(function (q) { return mai(b[q[0]]) ? q[1] + ": " + valor(b[q[0]], q[2]) : ""; }).filter(Boolean);
+    if (L.length) { B.push(["BIOIMPEDÂNCIA" + (mai(b.data) ? " – " + mai(b.data) : "")].concat(L)); if (mai(b.ressalva)) B[B.length - 1].push("RESSALVA: " + mai(b.ressalva)); }
+    var cp = comparar(b, e.ant); if (cp.length) B.push(["COMPARAÇÃO COM A ANTERIOR" + (mai((e.ant || {}).data) ? " (" + mai(e.ant.data) + ")" : "")].concat(cp.map(function (c) { return c.t; })));
+    sec("SÍNTESE", linhas(e.sintese)); sec("CONDUTA", linhas(e.condutas));
+    sec("PONTOS PARA CONSIDERAÇÃO DO MÉDICO", pontos(Object.assign({}, e, { men2: true }))); // no retorno, a pergunta de MEN 2 já foi feita na primeira consulta
+    if (B.length === 1) return ""; // só o título do retorno
+    return B.map(function (x) { return x.join("\n"); }).join("\n\n");
+  }
+  return { FONTES: FONTES, COMP: COMP, SEGMENTOS: SEGMENTOS, REFEICOES: REFEICOES, FDS: FDS, HABITOS: HABITOS, BIO_RET: BIO_RET, num: num, invalido: invalido, fmt: fmt, mai: mai, dataLer: dataLer, idadeAnos: idadeAnos, imc: imc, classeImc: classeImc, necessidades: necessidades, exameLinha: exameLinha, pontos: pontos, texto: texto, comparar: comparar, textoRetorno: textoRetorno };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Metab;
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var M = Metab, $ = function (id) { return document.getElementById(id); }, est;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var v = function (id) { return $(id) ? $(id).value : ""; };
+  // Opções de clique (redação editável no texto final)
+  var ANT = ["HIPERTENSÃO ARTERIAL", "DIABETES MELLITUS TIPO 2", "PRÉ-DIABETES", "DISLIPIDEMIA", "ESTEATOSE HEPÁTICA", "HIPOTIREOIDISMO", "SÍNDROME DOS OVÁRIOS POLICÍSTICOS", "APNEIA DO SONO", "DEPRESSÃO", "ANSIEDADE", "NEGA COMORBIDADES"];
+  var NEG = ["NEGA PANCREATITE", "NEGA DOENÇA DA VESÍCULA BILIAR", "NEGA GASTROPARESIA", "NEGA CIRURGIA BARIÁTRICA", "NEGA GESTAÇÃO OU AMAMENTAÇÃO", "NEGA HISTÓRIA PESSOAL OU FAMILIAR DE CÂNCER MEDULAR DE TIREOIDE/MEN 2"];
+  var HD = ["OBESIDADE (CID-10 E66.9)", "DIABETES MELLITUS TIPO 2 (CID-10 E11.9)", "HIPERTENSÃO ARTERIAL (CID-10 I10)", "HIPERCOLESTEROLEMIA (CID-10 E78.0)", "HIPERTRIGLICERIDEMIA (CID-10 E78.1)", "HIPERLIPIDEMIA MISTA (CID-10 E78.2)", "ESTEATOSE HEPÁTICA (CID-10 K76.0)", "HIPOTIREOIDISMO (CID-10 E03.9)", "SÍNDROME DOS OVÁRIOS POLICÍSTICOS (CID-10 E28.2)", "DEFICIÊNCIA DE VITAMINA D (CID-10 E55.9)"];
+  var HNM = ["ADIPOSIDADE AUMENTADA", "RISCO DE PERDA MUSCULAR", "INGESTÃO PROTEICA INSUFICIENTE", "BAIXA DISPONIBILIDADE ENERGÉTICA", "HIDRATAÇÃO INSUFICIENTE", "SONO INADEQUADO", "PADRÃO ALIMENTAR DESORGANIZADO", "CONSTIPAÇÃO", "SINTOMAS DISPÉPTICOS", "DEFICIÊNCIA DE MICRONUTRIENTES", "ALTERAÇÕES METABÓLICAS/HORMONAIS"];
+  var HAB_SUG = { sono: ["REPARADOR", "NÃO REPARADOR", "INSÔNIA"], hidratacao: ["1 L/DIA", "2 L/DIA", "3 L/DIA"], intestino: ["DIÁRIO", "CONSTIPAÇÃO"], tabalcool: ["NEGA TABAGISMO E ETILISMO", "ETILISMO SOCIAL"], emocional: ["ESTÁVEL", "ANSIEDADE", "ALIMENTAÇÃO EMOCIONAL"], atividade: ["SEDENTÁRIO", "MUSCULAÇÃO", "CAMINHADA", "CORRIDA"] };
+  var CD = { consulta: ["PRESCREVO TIRZEPATIDA 2,5 MG SC 1X/SEMANA POR 4 SEMANAS", "PRESCREVO ", "MANTENHO ", "SUSPENDO ", "NÃO INDICO ", "REALIZO  IM (LOTE , VALIDADE )", "ORIENTO ALIMENTAÇÃO CONFORME AS METAS CALCULADAS", "ORIENTO TREINO RESISTIDO", "ORIENTO HIGIENE DO SONO", "SOLICITO EXAMES LABORATORIAIS", "RETORNO EM 30 DIAS", "METAS: "] };
+  CD.retorno = CD.consulta;
+  var TOP = [["Fome", ["FOME REDUZIDA", "FOME CONTROLADA", "FOME AUMENTADA"]], ["Saciedade", ["SACIEDADE PRECOCE", "SACIEDADE ADEQUADA", "SACIEDADE REDUZIDA"]], ["Food noise", ["FOOD NOISE AUSENTE", "FOOD NOISE REDUZIDO", "FOOD NOISE PRESENTE"]],
+    ["Compulsão", ["NEGA EPISÓDIOS DE COMPULSÃO ALIMENTAR", "REFERE EPISÓDIOS DE COMPULSÃO ALIMENTAR"]], ["Adesão alimentar", ["BOA ADESÃO ALIMENTAR", "ADESÃO ALIMENTAR PARCIAL", "BAIXA ADESÃO ALIMENTAR"]], ["Proteína", ["INGESTÃO PROTEICA ADEQUADA", "INGESTÃO PROTEICA ABAIXO DA META"]],
+    ["Treino", ["MANTÉM TREINO RESISTIDO REGULAR", "TREINO IRREGULAR", "SEM ATIVIDADE FÍSICA NO PERÍODO"]], ["Sono", ["SONO REPARADOR", "SONO NÃO REPARADOR"]], ["Hidratação", ["HIDRATAÇÃO ADEQUADA", "HIDRATAÇÃO ABAIXO DA META"]],
+    ["Intestino", ["HÁBITO INTESTINAL REGULAR", "CONSTIPAÇÃO"]], ["Efeitos adversos", ["NEGA EFEITOS ADVERSOS", "REFERE NÁUSEAS", "REFERE CONSTIPAÇÃO", "REFERE REFLUXO"]]];
+
+  function chips(id, lista, grupo) { $(id).innerHTML = lista.map(function (t, i) { return '<button type="button" class="chip" data-multi="' + grupo + '" data-i="' + i + '" tabindex="-1">' + esc(t.charAt(0) + t.slice(1).toLowerCase().replace(/cid-10 ([a-z])/, function (m, c) { return "CID-10 " + c.toUpperCase(); }).replace(/men 2/, "MEN 2")) + "</button>"; }).join(""); }
+  function campo(id, rotulo, extra) { return '<div><label for="' + id + '">' + esc(rotulo) + '</label><input id="' + id + '" type="text"' + (extra || "") + "></div>"; }
+  function medLinha(alvo, ph) { var d = document.createElement("div"); d.className = "med"; d.innerHTML = '<input type="text" placeholder="' + ph[0] + '" aria-label="' + ph[0] + '"><input type="text" placeholder="' + ph[1] + '" aria-label="' + ph[1] + '"><input type="text" placeholder="' + ph[2] + '" aria-label="' + ph[2] + '"><span style="display:flex;gap:6px"><input type="text" placeholder="' + ph[3] + '" aria-label="' + ph[3] + '" style="min-width:0"><button type="button" class="chip" data-tira tabindex="-1" aria-label="Remover">×</button></span>'; $(alvo).appendChild(d); return d; }
+  var PH_MED = ["medicação", "dose", "via", "frequência"], PH_SUP = ["suplemento", "dose", "frequência", "adesão"];
+  function lerLinhas(alvo, chaves) { return Array.prototype.map.call($(alvo).querySelectorAll(".med"), function (d) { var i = d.querySelectorAll("input"), o = {}; chaves.forEach(function (k, n) { o[k] = i[n].value; }); return o; }); }
+
+  function montarTela() {
+    chips("ant_chips", ANT, "ant"); chips("neg_chips", NEG, "neg"); chips("hd_chips", HD, "hd"); chips("hnm_chips", HNM, "hnm");
+    $("habitos").innerHTML = M.HABITOS.map(function (h) { return '<div><label for="hab_' + h[0] + '">' + esc(h[1].charAt(0) + h[1].slice(1).toLowerCase()) + '</label><input id="hab_' + h[0] + '" type="text"><div class="sug">' + HAB_SUG[h[0]].map(function (t) { return '<button type="button" class="chip" data-para="hab_' + h[0] + '" data-txt="' + esc(t) + '" data-soma="1" tabindex="-1">' + esc(t.charAt(0) + t.slice(1).toLowerCase()) + "</button>"; }).join("") + "</div></div>"; }).join("");
+    $("refeicoes").innerHTML = M.REFEICOES.map(function (r) { return '<div class="larga">' + campo("rec_" + r[0], r[1].charAt(0) + r[1].slice(1).toLowerCase()).slice(5); }).join("");
+    $("fds").innerHTML = M.FDS.map(function (r) { return campo("rec_" + r[0], r[1].charAt(0) + r[1].slice(1).toLowerCase()); }).join("");
+    $("comp").innerHTML = M.COMP.map(function (c) { return campo("comp_" + c[0], (/^(IMC|TMB|BMR)$/.test(c[1]) ? c[1] : c[1].charAt(0) + c[1].slice(1).toLowerCase()) + (c[2] ? " (" + c[2].toLowerCase() + ")" : ""), ' inputmode="decimal"'); }).join("");
+    $("exames").innerHTML = M.SEGMENTOS.map(function (s) { return '<div class="exame"><label for="ex_' + s[0] + '">' + esc(s[1].charAt(0) + s[1].slice(1).toLowerCase()) + '</label><div class="exame-l"><input id="exd_' + s[0] + '" type="text" placeholder="data" aria-label="Data"><input id="ex_' + s[0] + '" type="text" placeholder="' + (s[0] === "imagem" ? "laudo resumido" : "exame valor unidade; exame valor unidade") + '"></div></div>'; }).join("");
+    $("topicos").innerHTML = TOP.map(function (t, n) { return '<div class="topico"><span>' + esc(t[0]) + '</span><div class="seg">' + t[1].map(function (o, k) { return '<button type="button" class="chip" data-top="' + n + '" data-k="' + k + '" tabindex="-1">' + esc(o.charAt(0) + o.slice(1).toLowerCase()) + "</button>"; }).join("") + "</div></div>"; }).join("");
+    $("bio").innerHTML = M.BIO_RET.map(function (b) { return "<tr><td>" + esc((/^(IMC|TMB|BMR)$/.test(b[1]) ? b[1] : b[1].charAt(0) + b[1].slice(1).toLowerCase()) + (b[2] ? " (" + b[2].toLowerCase() + ")" : "")) + '</td><td><input id="bio_' + b[0] + '" type="text" inputmode="decimal" aria-label="' + esc(b[1]) + ' hoje"></td><td><input id="ant_' + b[0] + '" type="text" inputmode="decimal" aria-label="' + esc(b[1]) + ' anterior"></td><td id="dif_' + b[0] + '">—</td></tr>'; }).join("")
+      + '<tr><td>Data</td><td><input id="bio_data" type="text" placeholder="dd/mm/aaaa" aria-label="Data de hoje"></td><td><input id="ant_data" type="text" placeholder="dd/mm/aaaa" aria-label="Data anterior"></td><td></td></tr>';
+    $("refs").innerHTML = Object.keys(M.FONTES).map(function (k) { return "<li><strong>[" + k + "]</strong> " + esc(M.FONTES[k]) + "</li>"; }).join("");
+  }
+  function hoje() { var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; }; return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear(); }
+  function iniciar() {
+    est = { modelo: "consulta", sexo: null, objetivo: "perda", ajuste: "0,25", deficit: "15", ant: {}, neg: {}, hd: {}, hnm: {}, top: {}, medsNega: false, alergiaNega: false };
+    ["meds", "supl", "r_meds"].forEach(function (a) { $(a).innerHTML = ""; }); medLinha("meds", PH_MED); medLinha("supl", PH_SUP); medLinha("r_meds", PH_MED);
+    $("data").value = hoje(); $("nec_on").checked = true;
+  }
+  function sel(lista, mapa) { return lista.filter(function (t, i) { return mapa[i]; }); }
+  function estado() {
+    var o = function (ids, pre) { var r = {}; ids.forEach(function (q) { r[q[0]] = v(pre + q[0]); }); return r; }, comp = o(M.COMP, "comp_"), rec = o(M.REFEICOES.concat(M.FDS), "rec_"), ex = {};
+    comp.data = v("comp_data"); comp.segmentar = v("comp_segmentar"); comp.dinamo = v("comp_dinamo"); rec.beliscos = v("rec_beliscos");
+    M.SEGMENTOS.forEach(function (s) { ex[s[0]] = { data: v("exd_" + s[0]), t: v("ex_" + s[0]) }; });
+    var bio = o(M.BIO_RET, "bio_"), ant = o(M.BIO_RET, "ant_"); bio.data = v("bio_data"); bio.ressalva = v("bio_ressalva"); ant.data = v("ant_data");
+    return { modelo: est.modelo, nome: v("nome"), nasc: v("nasc"), data: v("data"), sexo: est.sexo, altura: v("altura"), peso: v("peso"), queixa: v("queixa"), historia: v("historia"), antLinha: v("antLinha"), queixasAssoc: v("queixasAssoc"),
+      go: { ciclo: v("go_ciclo"), fluxo: v("go_fluxo"), dum: v("go_dum") }, meds: lerLinhas(est.modelo === "retorno" ? "r_meds" : "meds", ["nome", "dose", "via", "freq"]), medsNega: est.medsNega,
+      ef: { pa: v("ef_pa"), fc: v("ef_fc"), cintura: v("ef_cintura"), dinamo: v("ef_dinamo"), outras: v("ef_outras") }, antecedentes: sel(ANT, est.ant).concat(sel(NEG, est.neg)), men2: !!est.neg[5], antOutros: v("antOutros"), familiares: v("familiares"),
+      hab: o(M.HABITOS, "hab_"), supl: lerLinhas("supl", ["nome", "dose", "via", "freq"]), alergia: v("alergia"), alergiaNega: est.alergiaNega, rec: rec, padrao: v("padrao"), comp: comp, exames: ex,
+      hd: sel(HD, est.hd), hdOutras: v("hdOutras"), avaliacao: v("avaliacao"), hnm: sel(HNM, est.hnm), hnmOutras: v("hnmOutras"),
+      nec: { objetivo: est.objetivo, imcAlvo: v("nec_alvo"), fatorAjuste: est.ajuste, calorimetria: v("nec_cal"), bmr: v("comp_bmr"), fator: v("nec_fator"), deficit: est.deficit, proteina: v("nec_prot"), lipidios: v("nec_lip") }, necOn: $("nec_on").checked,
+      condutas: v("condutas"), pontos: v("pontos"), evolucao: v("r_evolucao"), topicos: TOP.map(function (t, n) { return est.top[n] === undefined ? "" : t[1][est.top[n]]; }), bio: bio, ant: ant, sintese: v("r_sintese") };
+  }
+  var NUMS = ["altura", "peso", "ef_fc", "ef_cintura", "nec_alvo", "nec_cal", "nec_fator", "nec_prot", "nec_lip"].concat(M.COMP.map(function (c) { return "comp_" + c[0]; }), M.BIO_RET.map(function (b) { return "bio_" + b[0]; }), M.BIO_RET.map(function (b) { return "ant_" + b[0]; }));
+  var DATAS = ["data", "nasc", "comp_data", "bio_data", "ant_data"];
+  var lin = function (r, val, d) { return '<div class="r' + (d ? " destaque" : "") + '"><span>' + esc(r) + "</span><strong>" + esc(val) + "</strong></div>"; };
+  function desenhar() {
+    var ret = est.modelo === "retorno"; $("m_consulta").hidden = ret; $("m_retorno").hidden = !ret;
+    document.querySelectorAll(".so-c").forEach(function (x) { x.hidden = ret; }); document.querySelectorAll(".so-f").forEach(function (x) { x.hidden = est.sexo === "m"; });
+    document.querySelectorAll("[data-grupo]").forEach(function (g) { g.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", String(est[g.dataset.grupo] === b.dataset.v)); }); });
+    document.querySelectorAll("[data-multi]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!est[b.dataset.multi][b.dataset.i])); });
+    document.querySelectorAll("[data-top]").forEach(function (b) { b.setAttribute("aria-pressed", String(est.top[b.dataset.top] === Number(b.dataset.k))); });
+    $("meds_nega").setAttribute("aria-pressed", String(est.medsNega)); $("alergia_nega").setAttribute("aria-pressed", String(est.alergiaNega));
+    NUMS.forEach(function (id) { $(id).setAttribute("aria-invalid", String(M.invalido($(id).value))); });
+    DATAS.forEach(function (id) { $(id).setAttribute("aria-invalid", String($(id).value.trim() !== "" && M.dataLer($(id).value) === null)); });
+    $("campo_alvo").hidden = est.objetivo !== "hipertrofia"; $("campo_deficit").hidden = est.objetivo === "hipertrofia";
+    var e = estado(), idade = M.idadeAnos(e.nasc, e.data); $("idade_out").textContent = idade === null ? "—" : idade + " anos";
+    var n = M.necessidades(Object.assign({}, e.nec, { peso: e.peso, altura: e.altura, idade: idade, sexo: e.sexo })), f = M.fmt;
+    $("nec_out").innerHTML = lin("IMC", n.imc === null ? "—" : f(n.imc, 1) + " kg/m² · " + n.classe.toLowerCase()) + lin("Peso de referência", n.ref === null ? "—" : f(n.ref, 1) + " kg") + lin("Peso utilizado", n.usado === null ? "—" : f(n.usado, 1) + " kg (" + n.usadoQual + ")", true)
+      + lin("TMB", n.tmb === null ? "—" : f(n.tmb) + " kcal · " + n.tmbFonte) + lin("GET", n.get === null ? "—" : f(n.get) + " kcal") + lin("Meta calórica", n.vet === null ? "—" : f(n.vet) + " kcal" + (n.deficit ? " (déficit de " + f(n.deficit) + " kcal)" : ""), true)
+      + lin("Proteína · carboidratos · lipídios", n.prot === null ? "—" : f(n.prot) + " g · " + (n.carb === null ? "—" : f(n.carb) + " g") + " · " + (n.lip === null ? "—" : f(n.lip) + " g")) + lin("Água", n.agua === null ? "—" : f(n.agua) + " mL/dia");
+    $("nec_avisos").innerHTML = (n.imc === null ? [] : n.notas).map(function (t) { return '<div class="aviso">' + esc(t) + "</div>"; }).join("");
+    $("nec_passos").innerHTML = n.passos.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    var cp = M.comparar(e.bio, e.ant), mapa = {}; cp.forEach(function (c) { mapa[c.id] = c; });
+    M.BIO_RET.forEach(function (b) { var c = mapa[b[0]]; $("dif_" + b[0]).textContent = c ? c.t.slice(c.t.lastIndexOf("(") + 1, -1).toLowerCase() : "—"; });
+    var nl = String(e.condutas).split(/\n+/).filter(function (t) { return t.trim(); }).length; $("cd_conta").textContent = nl ? nl + " de 15 linhas." : ""; $("cd_conta").style.color = nl > 15 ? "var(--alerta)" : "";
+    $("cd_chips").innerHTML = CD[est.modelo].map(function (t) { return '<button type="button" class="chip" data-linha="condutas" data-txt="' + esc(t) + '" tabindex="-1">' + esc(t.trim().split(" ").slice(0, 3).join(" ").toLowerCase().replace(/^./, function (c) { return c.toUpperCase(); })) + "</button>"; }).join("");
+    if (document.activeElement !== $("texto")) $("texto").value = ret ? M.textoRetorno(e) : M.texto(e);
+  }
+  function limpar(rolar) { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); iniciar(); desenhar(); if (rolar) window.scrollTo(0, 0); }
+
+  $("form").addEventListener("input", function (ev) { if (ev.target.id !== "texto") { if (ev.target.id === "alergia" && ev.target.value.trim()) est.alergiaNega = false; $("copiado").textContent = ""; desenhar(); } });
+  // Sem redesenho em "change": o evento "input" já atualizou tudo, e redesenhar ao sair do campo fazia perder o primeiro clique em "Copiar".
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return; var g = b.closest("[data-grupo]");
+    if (g) est[g.dataset.grupo] = b.dataset.v;
+    else if (b.dataset.multi) est[b.dataset.multi][b.dataset.i] = !est[b.dataset.multi][b.dataset.i];
+    else if (b.dataset.top !== undefined) { var k = Number(b.dataset.k); if (est.top[b.dataset.top] === k) delete est.top[b.dataset.top]; else est.top[b.dataset.top] = k; }
+    else if (b.dataset.para) { var c = $(b.dataset.para); c.value = b.dataset.soma && c.value.trim() ? c.value.trim() + ", " + b.dataset.txt : b.dataset.txt; }
+    else if (b.dataset.linha) { var t = $(b.dataset.linha); t.value = (t.value.trim() ? t.value.replace(/\s+$/, "") + "\n" : "") + b.dataset.txt; t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+    else if (b.dataset.tira !== undefined) { var m = b.closest(".med"), pai = m.parentNode; if (pai.querySelectorAll(".med").length > 1) pai.removeChild(m); else m.querySelectorAll("input").forEach(function (i) { i.value = ""; }); }
+    else if (b.id === "add_med") { est.medsNega = false; medLinha("meds", PH_MED).querySelector("input").focus(); }
+    else if (b.id === "add_rmed") medLinha("r_meds", PH_MED).querySelector("input").focus();
+    else if (b.id === "add_supl") medLinha("supl", PH_SUP).querySelector("input").focus();
+    else if (b.id === "meds_nega") est.medsNega = !est.medsNega;
+    else if (b.id === "alergia_nega") { est.alergiaNega = !est.alergiaNega; if (est.alergiaNega) $("alergia").value = ""; }
+    else if (b.id === "sintese_fatos") { var cp = M.comparar(estado().bio, estado().ant); if (cp.length) { var s = $("r_sintese"); s.value = (s.value.trim() ? s.value.replace(/\s+$/, "") + "\n" : "") + cp.map(function (c) { return c.t; }).join("\n"); } }
+    else if (b.id === "limpar") { limpar(false); return; } else if (b.id === "limpar_fim") { limpar(true); return; }
+    else if (b.id === "topo") { window.scrollTo(0, 0); return; } else return;
+    desenhar();
+  });
+  // Tab no último campo da última linha abre uma nova linha (medicações e suplementos)
+  ["meds", "supl", "r_meds"].forEach(function (a) { $(a).addEventListener("keydown", function (ev) {
+    if (ev.key !== "Tab" || ev.shiftKey) return; var ls = $(a).querySelectorAll(".med"), ult = ls[ls.length - 1], ins = ult.querySelectorAll("input");
+    if (ev.target !== ins[ins.length - 1] || !ins[0].value.trim()) return; ev.preventDefault(); medLinha(a, a === "supl" ? PH_SUP : PH_MED).querySelector("input").focus();
+  }); });
+  $("copiar").addEventListener("click", function () {
+    var t = $("texto"); if (!t.value) { $("copiado").textContent = "Nada para copiar."; return; }
+    var feito = function () { $("copiado").textContent = "Texto copiado."; };
+    // Cópia direta primeiro (responde na hora); a área de transferência assíncrona fica como reserva.
+    var manual = function () { $("copiado").textContent = "Selecione o texto e copie manualmente."; };
+    t.focus(); t.select(); var okc = false; try { okc = document.execCommand("copy"); } catch (x) {} t.blur();
+    if (okc) feito(); else if (navigator.clipboard && window.isSecureContext) { manual(); navigator.clipboard.writeText(t.value).then(feito, manual); } else manual();
+  });
+  window.addEventListener("scroll", function () { $("topo").hidden = window.pageYOffset < 600; });
+  $("form").addEventListener("submit", function (ev) { ev.preventDefault(); });
+  montarTela(); iniciar(); desenhar();
+})();
+</script>
+</body>
+</html>
