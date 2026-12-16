@@ -14,7 +14,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   // Na Rotina HAS/DM a conduta fica em campo próprio; aqui as duas partes são lidas em sequência.
   const texto = async () => { const a = await p.inputValue('#texto'), c = await p.locator('#parte_cd').isVisible() ? await p.inputValue('#texto_cd') : ''; return c ? a + '\n\n' + c : a; };
   ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && await p.locator('#exame .lin').count() === 6 && await p.locator('#exame input:checked').count() === 0, 'página em branco: só cabeçalho e META 01; exame do adulto desmarcado');
-  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 8, 'lista da REMUME e fontes carregadas');
+  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 10, 'lista da REMUME e fontes carregadas');
   await p.click('[data-grupo="tipo"] [data-v="demanda"]');
   ok((await texto()).startsWith('#DEMANDA LIVRE#\nREALIZO META 01'), 'demanda livre troca o cabeçalho');
   await p.click('[data-grupo="tipo"] [data-v="consulta"]');
@@ -211,7 +211,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('[data-grupo="rt_oftalmo"] [data-v="NAO"]');
   ok((await p.locator('#rt_imc').innerText()) === '31,1 kg/m²' && (await p.locator('#rt_mets').innerText()) === '7,61' && (await p.locator('#rt_faltam').innerText()) === '', 'rotina: IMC e METS-VF calculados; nada mais faltando');
   let tr = await texto();
-  ok(tr.includes('SINAIS VITAIS E MEDIDAS: PA: 148X92 MMHG | PESO: 92 KG | ALTURA: 172 CM | IMC: 31,1 KG/M² | CIRCUNFERÊNCIA ABDOMINAL: 108 CM\nAVALIAÇÃO OFTALMOLÓGICA: NÃO REALIZADA') && tr.includes('EXAMES LABORATORIAIS (01/12/2026):\nHBA1C: 8,1% | CREATININA: 1,1 | GLICEMIA: 162 | LDL: 128 | COLESTEROL TOTAL: 214 | TRIGLICERÍDEOS: 210 | HDL: 38\nDM2 DESCOMPENSADO (HBA1C 8,1% EM 01/12/2026; META < 7,0%).\nTFGE (CKD-EPI 2021): 75,9 ML/MIN/1,73 M²'), 'rotina: sinais vitais, oftalmologia e exames no texto');
+  ok(tr.includes('SINAIS VITAIS E MEDIDAS: PA: 148X92 MMHG | PESO: 92 KG | ALTURA: 172 CM | IMC: 31,1 KG/M² (SOBREPESO) | CIRCUNFERÊNCIA ABDOMINAL: 108 CM (RISCO CARDIOMETABÓLICO MUITO AUMENTADO)\nAVALIAÇÃO OFTALMOLÓGICA: NÃO REALIZADA') && tr.includes('EXAMES LABORATORIAIS (01/12/2026):\nHBA1C: 8,1% | CREATININA: 1,1 | GLICEMIA: 162 | LDL: 128 | COLESTEROL TOTAL: 214 | TRIGLICERÍDEOS: 210 | HDL: 38\nDM2 DESCOMPENSADO (HBA1C 8,1% EM 01/12/2026; META < 7,0%).\nTFGE (CKD-EPI 2021): 75,9 ML/MIN/1,73 M²'), 'rotina: sinais vitais, oftalmologia e exames no texto');
   ok(tr.indexOf('ANTECEDENTES') < tr.indexOf('EXAMES LABORATORIAIS') && tr.indexOf('EXAMES LABORATORIAIS') < tr.indexOf('SINAIS VITAIS') && tr.indexOf('SINAIS VITAIS') < tr.indexOf('EXAME FÍSICO:') && tr.indexOf('EXAME FÍSICO:') < tr.indexOf('CONDUTA:') && await p.evaluate(() => !!(document.getElementById('bloco_lab').compareDocumentPosition(document.getElementById('bloco_rt')) & 4)) && tr.indexOf('CONDUTA:') < tr.indexOf('#PTI#') && tr.indexOf('#PTI#') < tr.indexOf('#AGENDAMENTOS#'), 'rotina: ordem dos blocos');
   ok(tr.includes('- ENCAMINHO PARA AVALIAÇÃO OFTALMOLÓGICA') && tr.includes('- LDL-COLESTEROL: < 100 MG/DL;') && !tr.includes('RETORNO EM') && (await p.locator('#rt_alertas').innerText()).includes('Risco cardiovascular não informado'), 'rotina: sem categoria de risco, LDL < 100 e aviso; oftalmologia encaminhada');
   await p.click('#calc_botoes [data-calc="risco-cardiovascular"]');
@@ -231,7 +231,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok(await p.locator('#parte_cd').isVisible() && !evo.includes('CONDUTA:') && !evo.includes('#PTI#') && evo.includes('EXAME FÍSICO:') && evo.includes('EXAMES LABORATORIAIS') && cdt.startsWith('CONDUTA:\n- PRESCRIÇÃO MANTIDA CONFORME PRONTUÁRIO.') && cdt.includes('#PTI#') && cdt.includes('#AGENDAMENTOS#') && !cdt.includes('REALIZO META 01') && (await p.locator('#copiar').innerText()) === 'Copiar evolução', 'rotina: evolução e conduta em campos separados');
   await p.click('#copiar_cd'); await p.waitForFunction(() => document.getElementById('copiado_cd').textContent !== '');
   ok(/copiado|manualmente/.test(await p.locator('#copiado_cd').innerText()), 'rotina: botão de copiar a conduta responde');
-  ok(await p.locator('#encs .enc').count() === 4 && (await p.inputValue('#enc_todos')).includes('OFTALMOLOGIA:') && (await p.inputValue('#enc_oftalmo')).startsWith('PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nHBA1C 8,1% (01/12/2026), META < 7,0%.\nAVALIAÇÃO OFTALMOLÓGICA AINDA NÃO REALIZADA.') && (await p.inputValue('#enc_nutri')).includes('POR OBESIDADE, DM2 FORA DA META GLICÊMICA') && (await p.inputValue('#enc_enf')).includes('REALIZAÇÃO DE AMPI (62 ANOS)'), 'encaminhamentos: oftalmologia, nutricionista e enfermagem com texto próprio');
+  ok(await p.locator('#encs .enc').count() === 4 && (await p.inputValue('#enc_todos')).includes('OFTALMOLOGIA:') && (await p.inputValue('#enc_oftalmo')).startsWith('PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nHBA1C 8,1% (01/12/2026), META < 7,0%.\nAVALIAÇÃO OFTALMOLÓGICA AINDA NÃO REALIZADA.') && (await p.inputValue('#enc_nutri')).includes('POR SOBREPESO, DM2 FORA DA META GLICÊMICA') && (await p.inputValue('#enc_enf')).includes('REALIZAÇÃO DE AMPI (62 ANOS)'), 'encaminhamentos: oftalmologia, nutricionista e enfermagem com texto próprio');
   ok(!(await texto()).includes('SOLICITO AVALIAÇÃO DE ROTINA') && !(await texto()).includes('FARMACÊUTICA'), 'textos das guias não entram na evolução; farmacêutica só com motivo');
   await p.check('#rt_f_poli');
   ok(await p.locator('#encs .enc').count() === 5 && (await p.inputValue('#enc_farm')).includes('SOLICITO CONSULTA FARMACÊUTICA POR POLIFARMÁCIA,') && (await texto()).includes('- ENCAMINHO PARA AGENDAMENTO DE CONSULTA COM A FARMACÊUTICA DA UNIDADE.'), 'polifarmácia marcada: guia da farmacêutica e agendamento');
@@ -253,7 +253,26 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('[data-preenche="atividade"][data-v="Musculação"]'); await p.click('[data-preenche="atividade"][data-v="Corrida"]'); await p.click('[data-grupo="intensidade"] [data-v="moderada"]'); await p.fill('#freq', '3');
   ok((await p.inputValue('#atividade')) === 'Musculação e corrida' && (await texto()).includes('HÁBITOS: MUSCULAÇÃO E CORRIDA, INTENSIDADE MODERADA, 3X/SEMANA.') && await p.getAttribute('[data-preenche="atividade"][data-v="Corrida"]', 'aria-pressed') === 'true', 'hábitos: duas atividades marcadas (musculação e corrida)');
   await p.click('[data-preenche="atividade"][data-v="Musculação"]');
-  ok((await p.inputValue('#atividade')) === 'corrida' && await p.getAttribute('[data-preenche="atividade"][data-v="Musculação"]', 'aria-pressed') === 'false', 'hábitos: clicar de novo tira a atividade');
+  ok((await p.inputValue('#atividade')) === 'Corrida' && await p.getAttribute('[data-preenche="atividade"][data-v="Musculação"]', 'aria-pressed') === 'false', 'hábitos: clicar de novo tira a atividade');
+  // Hábitos por clique: frequência, sono (várias opções que se excluem aos pares), ingesta, tabagismo em maços, drogas.
+  await p.click('[data-preenche="freq"][data-v="5"]');
+  ok((await p.inputValue('#freq')) === '5' && await p.getAttribute('[data-preenche="freq"][data-v="5"]', 'aria-pressed') === 'true' && (await texto()).includes('5X/SEMANA'), 'hábitos: frequência por clique e destacada');
+  await p.click('[data-preenche="freq"][data-v="5"]');
+  ok((await p.inputValue('#freq')) === '', 'hábitos: segundo clique na frequência desmarca');
+  await p.click('[data-preenche="sono"][data-v="Insônia"]'); await p.click('[data-preenche="sono"][data-v="Não reparador"]');
+  ok((await p.inputValue('#sono')) === 'Insônia e não reparador' && (await texto()).includes('SONO: INSÔNIA E NÃO REPARADOR.'), 'hábitos: sono com duas opções');
+  await p.click('[data-preenche="sono"][data-v="Preservado"]'); await p.click('[data-preenche="sono"][data-v="Reparador"]');
+  ok((await p.inputValue('#sono')) === 'Preservado e reparador' && await p.getAttribute('[data-preenche="sono"][data-v="Insônia"]', 'aria-pressed') === 'false', 'hábitos: opções opostas do sono se excluem');
+  await p.click('[data-preenche="agua"][data-v="2,5"]');
+  ok((await texto()).includes('INGESTA HÍDRICA: 2,5 L/DIA'), 'hábitos: ingesta por clique');
+  await p.click('[data-grupo="tab"] [data-v="atual"]'); await p.click('[data-preenche="cig"][data-v="20"]'); await p.click('[data-preenche="anos_tab"][data-v="10"]');
+  ok((await texto()).includes('TABAGISTA, 20 CIGARROS/DIA (1 MAÇO) HÁ 10 ANOS, CARGA TABÁGICA DE 10 MAÇOS-ANO'), 'hábitos: tabagismo em maços por clique com carga tabágica');
+  await p.click('[data-preenche="drogas"][data-v="Maconha"]'); await p.click('[data-preenche="drogas"][data-v="Cocaína"]');
+  ok((await p.inputValue('#drogas')) === 'Maconha e cocaína', 'hábitos: drogas com mais de uma opção');
+  await p.click('[data-preenche="drogas"][data-v="Nega"]');
+  ok((await p.inputValue('#drogas')) === 'Nega', 'hábitos: "nega" tira as demais drogas');
+  await p.click('[data-preenche="etilismo"][data-v="Social"]');
+  ok(await p.getAttribute('[data-preenche="etilismo"][data-v="Social"]', 'aria-pressed') === 'true' && await p.getAttribute('[data-preenche="etilismo"][data-v="Nega"]', 'aria-pressed') === 'false', 'hábitos: etilismo destacado em laranja');
   if (process.env.CAPTURAS) await p.screenshot({ path: path.join(process.env.CAPTURAS, 'rotina-has-dm.png'), fullPage: true });
   if (process.env.CAPTURAS) require('fs').writeFileSync(path.join(process.env.CAPTURAS, 'rotina-has-dm.txt'), await texto());
   await p.setViewportSize({ width: 360, height: 800 });
@@ -270,6 +289,17 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
     ok(await p.locator('#parte_cd').isVisible() && !/^CONDUTA:/m.test(ev) && !/^RETORNO:/m.test(ev) && (cd === '' || /^(CONDUTA|ORIENTAÇÕES|RETORNO)/.test(cd)), 'modelo ' + m + ': conduta, orientações e retorno fora da evolução');
   }
   await p.click('[data-grupo="modelo"] [data-v="adulto"]');
+  // ---------- Hábitos por clique e gineco-obstétricos só com sexo feminino
+  await p.click('[data-grupo="modelo"] [data-v="adulto"]');
+  if (await p.getAttribute('[data-grupo="sexo"] [data-v="f"]', 'aria-pressed') === 'true') await p.click('[data-grupo="sexo"] [data-v="f"]');
+  if (await p.getAttribute('[data-grupo="sexo"] [data-v="m"]', 'aria-pressed') === 'true') await p.click('[data-grupo="sexo"] [data-v="m"]');
+  ok(await p.locator('#bloco_go').isHidden(), 'sem sexo marcado: gineco-obstétricos ocultos');
+  await p.click('[data-grupo="sexo"] [data-v="f"]');
+  ok(await p.locator('#bloco_go').isVisible(), 'sexo feminino: gineco-obstétricos aparecem');
+  await p.click('[data-grupo="bristol"] [data-v="4"]'); await p.click('[data-grupo="agua_q"] [data-v="PREJUDICADA"]');
+  ok((await texto()).includes('FEZES TIPO 4 DA ESCALA DE BRISTOL.') && (await texto()).includes('PREJUDICADA.') && (await p.locator('#bristol_desc').innerText()).includes('lisa e macia'), 'Bristol e ingesta hídrica por clique no texto');
+  await p.click('[data-grupo="bristol"] [data-v="4"]'); await p.click('[data-grupo="agua_q"] [data-v="PREJUDICADA"]');
+  ok(!(await texto()).includes('BRISTOL') && !(await texto()).includes('PREJUDICADA'), 'clicar de novo desmarca');
   // ---------- Voltar ao início e limpar no fim da página
   await p.setViewportSize({ width: 1180, height: 900 }); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForFunction(() => document.getElementById('topo').hidden);
   ok(await p.locator('#topo').isHidden(), 'botão de voltar ao início fica oculto no topo');
@@ -286,9 +316,9 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
     for (const [k, v] of Object.entries({ rt_idade: '58', rt_pas: '152', rt_pad: '94', rt_peso: '88', rt_altura: '174' })) await p.fill('#' + k, v);
     await p.click('[data-calc="risco-cardiovascular"]'); const qo = p.frameLocator('#calc_quadro'); await qo.locator('#inserir').waitFor();
     const qual = await qo.locator('#qual_escore').innerText(); await qo.locator('#inserir').click();
-    await p.waitForFunction(() => document.getElementById('texto_cd').value.includes('ESTRATIFICAÇÃO'), null, { timeout: 5000 }).catch(() => {});
+    await p.waitForFunction(() => document.getElementById('texto_cd').value.includes('(OMS/HEARTS)'), null, { timeout: 5000 }).catch(() => {});
     const cd = await p.inputValue('#texto_cd'), ev = await p.inputValue('#texto');
-    ok(qual.includes('OMS sem laboratório') && cd.includes('PELO ESCORE DA OMS/HEARTS SEM LABORATÓRIO') && cd.indexOf('ESTRATIFICAÇÃO DE RISCO CARDIOVASCULAR') > 0 && cd.indexOf('ESTRATIFICAÇÃO DE RISCO CARDIOVASCULAR') < cd.indexOf('#PTI#') && !ev.includes('ESTRATIFICAÇÃO'), 'rotina sem exames: escore da OMS automático, resultado acima do #PTI# e fora do campo da evolução');
+    ok(qual.includes('OMS sem laboratório') && cd.includes('PELO ESCORE DA OMS/HEARTS SEM LABORATÓRIO') && cd.indexOf('PARÂMETROS UTILIZADOS:') > 0 && cd.indexOf('PARÂMETROS UTILIZADOS:') < cd.indexOf('#PTI#') && !ev.includes('PARÂMETROS UTILIZADOS'), 'rotina sem exames: escore da OMS automático, resultado acima do #PTI# e fora do campo da evolução');
   }
   await b.close();
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTodos os testes passaram');

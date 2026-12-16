@@ -59,3 +59,7 @@ Quando a página é aberta pela Evolução clínica (`#evolucao` no endereço), 
 - **Sem exames** (falta qualquer um dos três): escore da OMS de 2019 sem laboratório (idade, sexo, tabagismo, PA sistólica e IMC), para 40 a 80 anos, com os coeficientes e a recalibração da região América Latina Tropical. Os dois modelos da OMS são conferidos contra 200 casos de referência do programa dos autores.
 - **Faixas usadas com o escore da OMS:** < 5% baixo, 5 a < 10% intermediário, ≥ 10% alto. O corte de 10% é o de alto risco da via HEARTS; a separação em 5% é desta ferramenta, para a regra de retorno do médico.
 - **Limites:** o escore sem laboratório não inclui o diabetes e não gera metas de LDL-c; o texto pede refazer com o PREVENT quando houver exames.
+
+## Texto para o prontuário
+
+Classificação do risco na primeira linha (categoria e escore), critério e metas; depois "PARÂMETROS UTILIZADOS", só com o que foi preenchido. Sem categoria de risco, nada vai para a evolução. IMC com classificação (OMS; SISVAN a partir de 60 anos) e circunferência abdominal acima do corte como "RISCO CARDIOMETABÓLICO AUMENTADO" ou "MUITO AUMENTADO".

@@ -35,6 +35,16 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
   let t = await texto();
   ok(t.startsWith('NOME: FULANA DE TESTE\nDATA DE NASCIMENTO: 10/05/1988\nIDADE: 38 ANOS\nSEXO: FEMININO\nALTURA: 1,65 M\nDATA DA CONSULTA: 16/12/2026\n\nQUEIXA PRINCIPAL\nDESEJA PERDER PESO'), 'consulta: cabeçalho e queixa');
   ok(t.includes('HÁBITOS\nSONO: 7 H POR NOITE') && t.includes('RECORDATÓRIO ALIMENTAR\nCAFÉ DA MANHÃ: 7H: PÃO COM OVO, CAFÉ SEM AÇÚCAR'), 'consulta: hábitos e recordatório');
+  // Hábitos por clique: marca, desmarca, opções opostas se excluem, destaque em laranja.
+  await p.click('[data-para="hab_sono"][data-txt="INSÔNIA"]'); await p.click('[data-para="hab_sono"][data-txt="PRESERVADO"]'); await p.click('[data-para="hab_sono"][data-txt="REPARADOR"]');
+  ok((await p.inputValue('#hab_sono')) === '7 h por noite, PRESERVADO, REPARADOR' && await p.getAttribute('[data-para="hab_sono"][data-txt="INSÔNIA"]', 'aria-pressed') === 'false' && await p.getAttribute('[data-para="hab_sono"][data-txt="PRESERVADO"]', 'aria-pressed') === 'true', 'hábitos: sono por clique, opostos se excluem');
+  await p.click('[data-para="hab_atividade"][data-txt="MUSCULAÇÃO"]'); await p.click('[data-para="hab_atividade"][data-txt="CORRIDA"]'); await p.click('[data-para="hab_atividade"][data-txt="3X/SEMANA"]'); await p.click('[data-para="hab_atividade"][data-txt="5X/SEMANA"]');
+  ok((await p.inputValue('#hab_atividade')) === 'MUSCULAÇÃO, CORRIDA, 5X/SEMANA', 'hábitos: atividades somam e a frequência troca');
+  await p.click('[data-para="hab_atividade"][data-txt="CORRIDA"]');
+  ok((await p.inputValue('#hab_atividade')) === 'MUSCULAÇÃO, 5X/SEMANA', 'hábitos: segundo clique desmarca');
+  await p.click('[data-para="hab_hidratacao"][data-txt="ADEQUADA (APROX. 35 ML/KG/DIA)"]'); await p.click('[data-para="hab_hidratacao"][data-txt="2 L/DIA"]');
+  ok((await p.inputValue('#hab_hidratacao')) === 'ADEQUADA (APROX. 35 ML/KG/DIA), 2 L/DIA', 'hábitos: vírgula dentro do parêntese não quebra a opção');
+  await p.fill('#hab_sono', '7 h por noite'); await p.fill('#hab_atividade', ''); await p.fill('#hab_hidratacao', '');
   ok(t.includes('RESULTADO: 32,3 KG/M²\nCLASSIFICAÇÃO: OBESIDADE GRAU I'), 'consulta: cálculo do IMC');
   ok(t.includes('PERFIL GLICÊMICO (01/12/2026): GLICEMIA 98 MG/DL ||| HBA1C 5,6%'), 'consulta: exames em uma linha por segmento');
   ok(t.includes('PESO AJUSTADO: 73,0 KG') && t.includes('GET: 2.432 KCAL/DIA\nDÉFICIT: 365 KCAL/DIA\nMETA CALÓRICA: 2.067 KCAL/DIA') && t.includes('META PROTEICA: 131 G/DIA'), 'consulta: necessidades nutricionais');

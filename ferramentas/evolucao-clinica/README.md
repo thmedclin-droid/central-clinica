@@ -34,7 +34,7 @@ O modelo de pré-natal segue a evolução fornecida pelo médico, cujos itens s�
 - DPP = início da gestação + 280 dias (mesma conta da calculadora de pré-natal).
 - Com USG e DUM preenchidas, vale a USG; o botão DUM troca a base. O que o médico digitar em "IG hoje" ou "DPP" prevalece; apagar o campo volta ao valor calculado.
 - A data da consulta vem preenchida com a data do computador e é editável. IG fora de 0 a 43 semanas não é calculada (aviso na tela).
-- IMC pré-gestacional = peso pré-gestacional ÷ altura²; ganho = peso atual − peso pré-gestacional. IMC ≥ 30 inclui o encaminhamento à nutricionista (regra do médico).
+- IMC pré-gestacional = peso pré-gestacional ÷ altura², classificado nas faixas da calculadora de pré-natal (baixo peso, adequado, sobrepeso, obesidade); ganho = peso atual − peso pré-gestacional. IMC ≥ 30 inclui o encaminhamento à nutricionista (regra do médico).
 
 ### Conduta do pré-natal
 
@@ -90,7 +90,7 @@ node testes/evolucao-clinica-navegador.teste.js
 
 Modelo próprio para a consulta de rotina do hipertenso e do diabético, separado da demanda livre.
 
-- **Sinais vitais e medidas:** PA, peso, altura, IMC (calculado) e circunferência abdominal. A tela avisa o que falta quando HAS ou DM2 está marcado.
+- **Sinais vitais e medidas:** PA, peso, altura, IMC (calculado, com classificação da OMS: baixo peso, eutrofia, sobrepeso, obesidade graus I, II e III) e circunferência abdominal. A tela avisa o que falta quando HAS ou DM2 está marcado.
 - **Avaliação oftalmológica:** regra do médico, anual para hipertensos e diabéticos. "Não passou" ou data há mais de 1 ano incluem o encaminhamento na conduta.
 - **Exames laboratoriais:** campos na ordem do laudo usado na unidade, mais hemoglobina, potássio, sódio e microalbuminúria. Só o preenchido entra no texto; não há interpretação automática.
 - **TFGe:** CKD-EPI 2021, mesma equação da calculadora de função renal (um teste compara as duas).
@@ -150,3 +150,26 @@ Quando a calculadora de puericultura é inserida com a caderneta "Em atraso", a 
 O texto inserido pela calculadora de risco fica no campo da conduta, logo acima do #PTI#, e não no campo da evolução. A linha de risco das orientações cita o escore usado: PREVENT (com exames) ou OMS/HEARTS sem laboratório (sem exames).
 
 As orientações do puerpério, do pré-natal e da puericultura estão em primeira pessoa (oriento, reforço, encaminho, incentivo).
+
+## Hábitos e antecedentes gineco-obstétricos
+
+- Os antecedentes gineco-obstétricos só aparecem (na tela e no texto) com o sexo feminino marcado.
+- Intestino: além do texto livre, a escala de Bristol (tipos 1 a 7, Lewis e Heaton, 1997) por clique: "FEZES TIPO N DA ESCALA DE BRISTOL."
+- Ingesta hídrica: além dos litros por dia, clique rápido "ADEQUADA (APROX. 35 ML/KG/DIA)" (referência do médico) ou "PREJUDICADA".
+
+## IMC e circunferência abdominal
+
+- IMC classificado pela OMS no adulto e pelas faixas do SISVAN a partir de 60 anos (≤ 22 baixo peso; > 22 e < 27 eutrofia; ≥ 27 sobrepeso).
+- Circunferência abdominal acima do ponto de corte do PCDT de Sobrepeso e Obesidade (mulher 80/88 cm; homem 94/102 cm): "RISCO CARDIOMETABÓLICO AUMENTADO" ou "MUITO AUMENTADO".
+- Guia da nutricionista: motivo com a classificação do IMC (obesidade com o grau, sobrepeso ou baixo peso) e as comorbidades; insulinas em uso numa linha própria.
+
+## Hábitos por clique
+
+- Cada hábito fica em uma linha, um abaixo do outro. O botão marcado fica em laranja; um segundo clique desmarca.
+- Frequência da atividade: 1x a 7x por semana.
+- Sono: preservado, insônia, reparador, não reparador. Pode marcar mais de uma; as opostas (preservado/insônia, reparador/não reparador) se excluem.
+- Intestino: regular, constipação, diarreia, além da escala de Bristol.
+- Ingesta hídrica: 1 a 3,5 L/dia, além de adequada ou prejudicada.
+- Tabagismo: cigarros por dia em maços (½, 1, 1½, 2 e 3 maços = 10, 20, 30, 40 e 60 cigarros), anos e tempo de cessação. O texto traz os maços quando o número de cigarros é múltiplo de 10: "20 CIGARROS/DIA (1 MAÇO)".
+- Etilismo: nega, social, etilista, ex-etilista. Drogas: nega, maconha, cocaína, crack (mais de uma; "nega" tira as demais).
+- Os campos de digitação continuam para o que não estiver nas opções.

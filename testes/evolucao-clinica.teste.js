@@ -25,8 +25,8 @@ test('carga tabágica: (cigarros/dia ÷ 20) × anos', () => {
 
 test('tabagismo: nega, tabagista e ex-tabagista', () => {
   assert.equal(E.tabagismo({ status: 'nunca' }), 'NEGA.');
-  assert.equal(E.tabagismo({ status: 'atual', cig: '20', anos: '15' }), 'TABAGISTA, 20 CIGARROS/DIA HÁ 15 ANOS, CARGA TABÁGICA DE 15 MAÇOS-ANO.');
-  assert.equal(E.tabagismo({ status: 'ex', cig: '10', anos: '15', parou: '4 anos' }), 'EX-TABAGISTA, 10 CIGARROS/DIA POR 15 ANOS, CARGA TABÁGICA DE 7,5 MAÇOS-ANO, CESSOU HÁ 4 ANOS.');
+  assert.equal(E.tabagismo({ status: 'atual', cig: '20', anos: '15' }), 'TABAGISTA, 20 CIGARROS/DIA (1 MAÇO) HÁ 15 ANOS, CARGA TABÁGICA DE 15 MAÇOS-ANO.');
+  assert.equal(E.tabagismo({ status: 'ex', cig: '10', anos: '15', parou: '4 anos' }), 'EX-TABAGISTA, 10 CIGARROS/DIA (0,5 MAÇO) POR 15 ANOS, CARGA TABÁGICA DE 7,5 MAÇOS-ANO, CESSOU HÁ 4 ANOS.');
   assert.equal(E.tabagismo({ status: 'atual' }), 'TABAGISTA.');
   assert.equal(E.tabagismo({}), '');
 });
@@ -280,7 +280,7 @@ test('pré-natal: peso no bloco de dados (IMC pré-gestacional, ganho e nutricio
   const p = E.pesoPrenatal({ altura: '160', pesoPre: '80', peso: '78,5' });
   assert.equal(E.fmt(p.imc, 1), '31,2'); assert.equal(E.fmt(p.ganho, 1), '-1,5');
   assert.deepEqual([E.pesoPrenatal({}).imc, E.pesoPrenatal({ altura: '1,60', pesoPre: '80' }).imc, E.pesoPrenatal({ pesoPre: '60', peso: '66' }).ganho], [null, null, 6]);
-  assert.ok(E.montar({ tipo: 'prenatal', pn: { altura: '160', pesoPre: '62', peso: '68,5' } }).endsWith('PESO PRÉ-GESTACIONAL: 62 KG | PESO ATUAL: 68,5 KG | GANHO: +6,5 KG | IMC PRÉ-GESTACIONAL: 24,2 KG/M²'));
+  assert.ok(E.montar({ tipo: 'prenatal', pn: { altura: '160', pesoPre: '62', peso: '68,5' } }).endsWith('PESO PRÉ-GESTACIONAL: 62 KG | PESO ATUAL: 68,5 KG | GANHO: +6,5 KG | IMC PRÉ-GESTACIONAL: 24,2 KG/M² (ADEQUADO)'));
   let r = E.condutaPrenatal({ pn: { ig: '20+0', odonto: 'ok', altura: '160', pesoPre: '80', peso: '78,5' } });
   assert.deepEqual(Array.from(r.linhas).map(l => l.id), ['nutri']); assert.ok(Array.from(r.alertas).some(a => a.includes('Perda de 1,5 kg')));
   r = E.condutaPrenatal({ pn: { ig: '20+0', odonto: 'ok', altura: '160', pesoPre: '62', peso: '68' } });
@@ -346,7 +346,7 @@ const RT = (o = {}) => ({ modelo: 'rotina', sexo: 'm', comorb: ['HAS', 'DM2'], g
 const ids = r => Array.from(r.linhas).map(l => l.id), lin = (r, id) => Array.from(r.linhas).find(l => l.id === id);
 test('rotina: sinais vitais, exames na ordem do laudo e avisos do que falta', () => {
   const r = E.rotina(RT());
-  assert.deepEqual(Array.from(r.sv), ['SINAIS VITAIS E MEDIDAS: PA: 148X92 MMHG | PESO: 92 KG | ALTURA: 172 CM | IMC: 31,1 KG/M² | CIRCUNFERÊNCIA ABDOMINAL: 108 CM', 'AVALIAÇÃO OFTALMOLÓGICA: REALIZADA EM 10/08/2026']);
+  assert.deepEqual(Array.from(r.sv), ['SINAIS VITAIS E MEDIDAS: PA: 148X92 MMHG | PESO: 92 KG | ALTURA: 172 CM | IMC: 31,1 KG/M² (SOBREPESO) | CIRCUNFERÊNCIA ABDOMINAL: 108 CM (RISCO CARDIOMETABÓLICO MUITO AUMENTADO)', 'AVALIAÇÃO OFTALMOLÓGICA: REALIZADA EM 10/08/2026']);
   assert.deepEqual(Array.from(r.lab), ['EXAMES LABORATORIAIS (01/12/2026):', 'HBA1C: 8,1% | CREATININA: 1,1 | GLICEMIA: 162 | LDL: 128 | COLESTEROL TOTAL: 214 | TRIGLICERÍDEOS: 210 | HDL: 38', 'DM2 DESCOMPENSADO (HBA1C 8,1% EM 01/12/2026; META < 7,0%).', 'TFGE (CKD-EPI 2021): 75,9 ML/MIN/1,73 M²']);
   assert.equal(Array.from(r.faltam).length, 0);
   assert.deepEqual(Array.from(E.LAB).map(l => l[0]).slice(0, 24), ['tgo', 'tgp', 'hba1c', 'urico', 'cr', 'fa', 'ferro', 'ggt', 'ist', 'folico', 'psa', 't4l', 'urina', 'ferritina', 'transferrina', 'glicemia', 'ureia', 'vitd', 'b12', 'ldl', 'ct', 'tg', 'hdl', 'tsh']);
@@ -408,7 +408,7 @@ test('rotina: textos das guias de encaminhamento', () => {
   const e = RT({ meds: [{ nome: 'metformina, cloridrato 850 mg comprimido', dose: '1', freq: '8/8 h' }, { nome: 'enalapril, maleato 20 mg comprimido', dose: '1', freq: '12/12 h' }], rt: { oftalmoData: '10/08/2025', farm: { poli: true, dif: true } } });
   const g = Object.fromEntries(Array.from(E.encaminhamentos(e, todos)).map(x => [x.id, x.texto]));
   assert.equal(g.oftalmo, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nHBA1C 8,1% (01/12/2026), META < 7,0%.\nÚLTIMA AVALIAÇÃO OFTALMOLÓGICA EM 10/08/2025.\nSOLICITO AVALIAÇÃO DE ROTINA, COM FUNDOSCOPIA, PARA RASTREAMENTO E MONITORAMENTO DE POSSÍVEIS COMPLICAÇÕES MICROVASCULARES.');
-  assert.equal(g.nutri, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nIMC 31,1 KG/M² | CIRCUNFERÊNCIA ABDOMINAL 108 CM | HBA1C 8,1% | LDL 128 MG/DL | TRIGLICERÍDEOS 210 MG/DL.\nSOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR OBESIDADE, DM2 FORA DA META GLICÊMICA, DISLIPIDEMIA FORA DA META E HAS (ORIENTAÇÃO DE DIETA HIPOSSÓDICA).');
+  assert.equal(g.nutri, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nIMC 31,1 KG/M² (SOBREPESO) | CIRCUNFERÊNCIA ABDOMINAL 108 CM (RISCO CARDIOMETABÓLICO MUITO AUMENTADO) | HBA1C 8,1% | LDL 128 MG/DL | TRIGLICERÍDEOS 210 MG/DL.\nSOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR SOBREPESO, DM2 FORA DA META GLICÊMICA, DISLIPIDEMIA FORA DA META E HAS.');
   assert.equal(g.enf, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nSOLICITO CONSULTA DE ENFERMAGEM PARA AVALIAÇÃO E CUIDADO DOS PÉS, COM PREVENÇÃO DE LESÕES, ÚLCERAS E OUTRAS COMPLICAÇÕES RELACIONADAS AO DIABETES E REALIZAÇÃO DE AMPI (62 ANOS).');
   assert.equal(g.farm, 'PACIENTE HIPERTENSO E COM DM2 DESCOMPENSADO, 62 ANOS.\nEM USO DE 2 MEDICAÇÕES: METFORMINA 850 MG 1-1-1 | ENALAPRIL 20 MG 1-0-1.\nSOLICITO CONSULTA FARMACÊUTICA POR POLIFARMÁCIA E DIFICULDADE NO USO DAS MEDICAÇÕES, PARA REFORÇO DAS ORIENTAÇÕES SOBRE ARMAZENAMENTO, MANUSEIO, HORÁRIOS DE ADMINISTRAÇÃO, ADESÃO E VALIDADE DOS MEDICAMENTOS.');
   assert.ok(ids(E.rotina(e)).includes('farm') && !ids(E.rotina(RT())).includes('farm'));
@@ -417,7 +417,7 @@ test('rotina: textos das guias de encaminhamento', () => {
   const m = Array.from(E.encaminhamentos(RT({ sexo: 'f', comorb: ['HAS'], rt: { idade: '48', peso: '60', oftalmo: 'NAO', lab: { itens: {} } } }), todos));
   assert.deepEqual(m.map(x => x.id), ['oftalmo', 'nutri'], 'hipertensa de 48 anos: sem pés nem AMPI');
   assert.equal(m[0].texto, 'PACIENTE HIPERTENSA, 48 ANOS.\nAVALIAÇÃO OFTALMOLÓGICA AINDA NÃO REALIZADA.\nSOLICITO AVALIAÇÃO DE ROTINA, COM FUNDOSCOPIA, PARA RASTREAMENTO E MONITORAMENTO DE POSSÍVEIS COMPLICAÇÕES MICROVASCULARES.');
-  assert.ok(m[1].texto.endsWith('SOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR HAS (ORIENTAÇÃO DE DIETA HIPOSSÓDICA).'));
+  assert.ok(m[1].texto.endsWith('SOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR HAS.'));
   assert.ok(!JSON.stringify(m).includes('NaN') && !JSON.stringify(Array.from(E.encaminhamentos({}, todos))).includes('NaN'));
 });
 
@@ -449,7 +449,7 @@ test('pré-natal: textos das guias de encaminhamento', () => {
   const g = Object.fromEntries(Array.from(E.encaminhamentosPn(e, { pnar: true, odonto: true, nutri: true, vacinas: true, parceiro: true })).map(x => [x.id, x.texto]));
   assert.equal(g.pnar, 'GESTANTE, G2P1A0, IG 23+4 (USG), DPP 04/04/2027.\nRISCO OBSTÉTRICO: ALTO RISCO (HIPERTENSÃO CRÔNICA).\nSOLICITO AVALIAÇÃO E ACOMPANHAMENTO NO PRÉ-NATAL DE ALTO RISCO.');
   assert.equal(g.odonto, 'GESTANTE, G2P1A0, IG 23+4 (USG), DPP 04/04/2027.\nRISCO OBSTÉTRICO: ALTO RISCO (HIPERTENSÃO CRÔNICA).\nSOLICITO AVALIAÇÃO ODONTOLÓGICA DE ROTINA DO PRÉ-NATAL.');
-  assert.equal(g.nutri, 'GESTANTE, G2P1A0, IG 23+4 (USG), DPP 04/04/2027.\nIMC PRÉ-GESTACIONAL 31,3 KG/M² | PESO ATUAL 77 KG | PERDA DE 3 KG NA GESTAÇÃO.\nSOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR OBESIDADE E PERDA DE PESO EXCESSIVA.'.replace('31,3', E.fmt(80 / 1.6 ** 2, 1)));
+  assert.equal(g.nutri, 'GESTANTE, G2P1A0, IG 23+4 (USG), DPP 04/04/2027.\nIMC PRÉ-GESTACIONAL 31,3 KG/M² (OBESIDADE) | PESO ATUAL 77 KG | PERDA DE 3 KG NA GESTAÇÃO.\nSOLICITO AVALIAÇÃO E ACOMPANHAMENTO NUTRICIONAL POR OBESIDADE E PERDA DE PESO EXCESSIVA.'.replace('31,3', E.fmt(80 / 1.6 ** 2, 1)));
   assert.equal(g.vacinas, 'GESTANTE, G2P1A0, IG 23+4 (USG), DPP 04/04/2027.\nVACINAS JÁ APLICADAS: INFLUENZA: 05/05/2026.\nSOLICITO ATUALIZAÇÃO DO CALENDÁRIO VACINAL DA GESTANTE (HEPATITE B).');
   assert.equal(g.parceiro, 'PARCEIRO DE GESTANTE EM ACOMPANHAMENTO PRÉ-NATAL NA UNIDADE (IG 23+4).\nFULANO DE TESTE | DN: 01/02/1990 | CNS: 700000000000000.\nSOLICITO AGENDAMENTO DE CONSULTA MÉDICA PARA O PRÉ-NATAL DO PARCEIRO.');
   assert.equal(Array.from(E.encaminhamentosPn(e, {})).length, 0);
@@ -500,4 +500,33 @@ test('rotina: linha de risco identifica o escore usado (PREVENT ou OMS sem labor
   const l = x => Array.from(E.rotina({ comorb: ['HAS'], rt: { risco: 'ALTO', riscoPct: '11,6', ...x } }).linhas).find(y => y.id === 'risco').t;
   assert.equal(l({ riscoEscore: 'oms' }), 'RISCO CARDIOVASCULAR CLASSIFICADO COMO ALTO PELO ESCORE DA OMS/HEARTS SEM LABORATÓRIO: 11,6% EM 10 ANOS, COM BASE NOS DADOS CLÍNICOS (SEM EXAMES LABORATORIAIS).');
   assert.ok(l({ riscoEscore: 'prevent' }).includes('PELO ESCORE PREVENT (SBC 2025): 11,6% EM 10 ANOS, COM BASE NOS EXAMES'));
+});
+
+test('classificação do IMC: adulto pela OMS; pré-gestacional nas faixas do pré-natal', () => {
+  const c = v => E.classeImc(v);
+  assert.deepEqual([18.4, 18.5, 24.9, 25, 29.9, 30, 34.9, 35, 39.9, 40].map(c), ['BAIXO PESO', 'EUTROFIA', 'EUTROFIA', 'SOBREPESO', 'SOBREPESO', 'OBESIDADE GRAU I', 'OBESIDADE GRAU I', 'OBESIDADE GRAU II', 'OBESIDADE GRAU II', 'OBESIDADE GRAU III']);
+  assert.deepEqual([18.4, 22, 27, 31].map(v => E.classeImc(v, true)), ['BAIXO PESO', 'ADEQUADO', 'SOBREPESO', 'OBESIDADE']);
+  assert.equal(E.classeImc(null), '');
+});
+
+test('IMC no idoso pelo SISVAN; cintura acima do corte; insulina e obesidade com grau na guia da nutricionista', () => {
+  assert.deepEqual([22, 22.1, 26.9, 27, 35].map(v => E.classeImc(v, false, 65)), ['BAIXO PESO', 'EUTROFIA', 'EUTROFIA', 'SOBREPESO', 'SOBREPESO']);
+  assert.equal(E.classeImc(31.1, false, 59), 'OBESIDADE GRAU I');
+  assert.equal(E.riscoCintura(79.9, 'f'), ''); assert.equal(E.riscoCintura(80, 'f'), 'RISCO CARDIOMETABÓLICO AUMENTADO'); assert.equal(E.riscoCintura(88, 'f'), 'RISCO CARDIOMETABÓLICO MUITO AUMENTADO');
+  assert.equal(E.riscoCintura(93.9, 'm'), ''); assert.equal(E.riscoCintura(94, 'm'), 'RISCO CARDIOMETABÓLICO AUMENTADO'); assert.equal(E.riscoCintura(102, 'm'), 'RISCO CARDIOMETABÓLICO MUITO AUMENTADO'); assert.equal(E.riscoCintura(100, null), '');
+  const g = Array.from(E.encaminhamentos(RT({ meds: [{ nome: 'insulina humana NPH 100 UI/mL suspensão injetável caneta', dose: '20/0/10', freq: '' }], rt: { idade: '52', peso: '92', altura: '172', cintura: '90', lab: { itens: {} } } }), { nutri: true }))[0].texto;
+  assert.ok(g.includes('IMC 31,1 KG/M² (OBESIDADE GRAU I) | CIRCUNFERÊNCIA ABDOMINAL 90 CM.') && g.includes('\nEM USO DE INSULINA: INSULINA NPH') && g.endsWith('POR OBESIDADE GRAU I, DM2 E HAS.') && !g.includes('HIPOSSÓDICA'));
+});
+
+test('hábitos: escala de Bristol e ingesta hídrica por clique; gineco-obstétricos só com sexo feminino', () => {
+  const h = o => E.montar({ go: {}, meds: [], exame: [], hab: { tab: {}, ...o } });
+  assert.ok(h({ intestino: 'regular', bristol: '4' }).includes('INTESTINO: REGULAR. FEZES TIPO 4 DA ESCALA DE BRISTOL.'));
+  assert.ok(h({ bristol: '2' }).includes('INTESTINO: FEZES TIPO 2 DA ESCALA DE BRISTOL.'));
+  assert.ok(!h({ bristol: '9' }).includes('BRISTOL'));
+  assert.ok(h({ aguaQ: 'PREJUDICADA' }).includes('INGESTA HÍDRICA: PREJUDICADA.'));
+  assert.ok(h({ agua: '2', aguaQ: 'ADEQUADA (APROX. 35 ML/KG/DIA)' }).includes('INGESTA HÍDRICA: 2 L/DIA, ADEQUADA (APROX. 35 ML/KG/DIA).'));
+  assert.ok(!h({ aguaQ: 'qualquer' }).includes('INGESTA'));
+  const go = { dum: '01/12/2026' };
+  assert.ok(E.montar({ sexo: 'f', go, hab: { tab: {} } }).includes('ANTECEDENTES GINECO-OBSTÉTRICOS'));
+  assert.ok(!E.montar({ sexo: null, go, hab: { tab: {} } }).includes('GINECO') && !E.montar({ sexo: 'm', go, hab: { tab: {} } }).includes('GINECO'));
 });

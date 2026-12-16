@@ -55,23 +55,30 @@ test('valores de referência: lipídios pela SBC (Tabela 3.1) e cintura pelo PCD
   assert.equal(t['Não-HDL-c'].valor, '190 mg/dL'); assert.equal(t['Não-HDL-c'].ok, false);
   const v = Array.from(R.referencias({}, R.sbc({}))); assert.ok(v.every(x => x.valor === '—' && x.ok === null));
 });
-test('texto para o prontuário: maiúsculas, só SBC, sem OMS, HEARTS nem tratamento', () => {
-  const e = { ...base, pad: '94', ldl: '150', peso: '88', altura: '174', cintura: '104' }, tx = R.texto(e, R.sbc(e));
+test('texto para o prontuário: classificação primeiro, depois só os parâmetros preenchidos; sem tratamento', () => {
+  const e = { ...base, pad: '94', ldl: '150', peso: '88', altura: '174', cintura: '104' }, tx = R.texto(e, R.sbc(e)), L = tx.split('\n');
   assert.equal(tx, tx.toUpperCase());
-  assert.ok(tx.includes('ESCORE PREVENT (EVENTO ATEROSCLERÓTICO EM 10 ANOS): 9,5%'));
-  assert.ok(tx.includes('CATEGORIA DE RISCO: INTERMEDIÁRIO')); assert.ok(tx.includes('METAS: LDL-C < 100 MG/DL | NÃO-HDL-C < 130 MG/DL'));
-  assert.ok(tx.includes('PA: 152/94 MMHG') && tx.includes('IMC: 29,1 KG/M²') && tx.includes('CIRCUNFERÊNCIA ABDOMINAL: 104,0 CM'));
-  assert.ok(!/OMS|HEARTS|ATORVASTATINA|ALTO RISCO \(/.test(tx)); assert.equal(tx.split('\n').length, 9);
-  assert.ok(tx.includes('CIRCUNFERÊNCIA ABDOMINAL: 104,0 CM (REF. < 94 CM)') && tx.includes('MARCADOR DE RISCO CARDIOMETABÓLICO (CIRCUNFERÊNCIA ABDOMINAL): RISCO CARDIOVASCULAR SIGNIFICATIVAMENTE ELEVADO (≥ 102 CM)'));
-  assert.ok(!R.texto({ ...e, cintura: '' }, R.sbc(e)).includes('MARCADOR'));
-  const p = R.texto({ idade: '50' }, R.sbc({ idade: '50' })); assert.ok(p.includes('CATEGORIA DE RISCO: NÃO DEFINIDA') && !p.includes('PA:') && !p.includes('NaN'));
+  assert.equal(L[0], 'RISCO CARDIOVASCULAR INTERMEDIÁRIO: ESCORE PREVENT 9,5% EM 10 ANOS (SBC 2025)');
+  assert.ok(L[1].startsWith('CRITÉRIO: ')); assert.equal(L[2], 'METAS: LDL-C < 100 MG/DL | NÃO-HDL-C < 130 MG/DL'); assert.equal(L[3], 'PARÂMETROS UTILIZADOS:');
+  assert.ok(tx.includes('PA: 152/94 MMHG') && tx.includes('IMC: 29,1 KG/M² (SOBREPESO)') && tx.includes('CIRCUNFERÊNCIA ABDOMINAL: 104,0 CM (RISCO CARDIOMETABÓLICO MUITO AUMENTADO)'));
+  assert.ok(!/OMS|HEARTS|ATORVASTATINA|REF\.|NENHUM ASSINALADO|NÃO DEFINIDA/.test(tx));
+  assert.ok(!R.texto({ ...e, cintura: '' }, R.sbc(e)).includes('CIRCUNFERÊNCIA'));
+  assert.ok(R.texto({ ...e, cintura: '90' }, R.sbc(e)).includes('CIRCUNFERÊNCIA ABDOMINAL: 90,0 CM\n'), 'abaixo do corte: sem marcador');
+  assert.equal(R.texto({ idade: '50' }, R.sbc({ idade: '50' })), '', 'sem categoria de risco: nada vai para a evolução');
+  const s = { idade: '55', sexo: 'f', pas: '130', peso: '70', altura: '160' }, t2 = R.texto(s, R.sbc(s));
+  assert.ok(!t2.includes('FATORES') && !t2.includes('CT:') && !t2.includes('TFGE:'), 'campos em branco não aparecem');
+});
+test('IMC no texto: OMS no adulto; SISVAN a partir de 60 anos', () => {
+  assert.equal(R.classeImc(31.1, 59), 'OBESIDADE GRAU I'); assert.equal(R.classeImc(31.1, 60), 'SOBREPESO');
+  assert.deepEqual([18.4, 24.9, 29.9, 34.9, 39.9, 40].map(v => R.classeImc(v, 40)), ['BAIXO PESO', 'EUTROFIA', 'SOBREPESO', 'OBESIDADE GRAU I', 'OBESIDADE GRAU II', 'OBESIDADE GRAU III']);
+  assert.deepEqual([22, 22.1, 26.9, 27].map(v => R.classeImc(v, 70)), ['BAIXO PESO', 'EUTROFIA', 'EUTROFIA', 'SOBREPESO']);
 });
 test('antropometria: IMC e relação cintura-estatura são só as contas, sem classificação', () => {
   const a = R.antropometria({ peso: '88', altura: '174', cintura: '104' }); assert.equal(+a.imc.toFixed(1), 29.1); assert.equal(+a.rce.toFixed(2), 0.6);
   const b = R.antropometria({}); assert.equal(b.imc, null); assert.equal(b.rce, null);
 });
 test('fontes: OMS de 2019 e HEARTS (escore sem laboratório) ao lado da SBC e do PREVENT', () => {
-  assert.deepEqual(Object.keys(R.FONTES), ['A', 'B', 'C', 'D', 'E', 'F']); assert.ok(/Kaptoge/.test(R.FONTES.A) && /HEARTS/.test(R.FONTES.C));
+  assert.deepEqual(Object.keys(R.FONTES), ['A', 'B', 'C', 'D', 'E', 'F', 'G']); assert.ok(/Kaptoge/.test(R.FONTES.A) && /HEARTS/.test(R.FONTES.C));
 });
 test('circunferência abdominal: pontos de corte fixos por sexo (PCDT de Sobrepeso e Obesidade, Quadro 3)', () => {
   assert.deepEqual({ ...R.CINTURA.f }, { elev: 80, sig: 88 }); assert.deepEqual({ ...R.CINTURA.m }, { elev: 94, sig: 102 });
@@ -100,7 +107,7 @@ test('escolha automática do escore: sem exames usa a OMS sem laboratório; com 
   assert.equal(a.escore, 'oms'); assert.equal(+(a.riscoOms * 100).toFixed(1), 10.0); assert.equal(a.risco, null); assert.equal(a.cat, 'intermediario'); // 9,98%: abaixo de 10%
   assert.equal(R.sbc({ ...base, pas: '170' }).cat, 'alto');
   const ta = R.texto(base, a);
-  assert.ok(ta.startsWith('ESTRATIFICAÇÃO DE RISCO CARDIOVASCULAR (OMS/HEARTS, SEM LABORATÓRIO)') && ta.includes('ESCORE DA OMS SEM LABORATÓRIO (EVENTO CARDIOVASCULAR EM 10 ANOS): 10,0%') && !ta.includes('METAS: LDL-C') && ta.includes('REFAZER COM O PREVENT'));
+  assert.ok(ta.startsWith('RISCO CARDIOVASCULAR INTERMEDIÁRIO: ESCORE DA OMS SEM LABORATÓRIO 10,0% EM 10 ANOS (OMS/HEARTS)') && !ta.includes('METAS: LDL-C') && ta.includes('REFAZER PELO PREVENT'));
   const b = R.sbc({ ...base, col: '228', hdl: '38', tfg: '82' });
   assert.equal(b.escore, 'prevent'); assert.equal(b.riscoOms, null); assert.ok(b.risco > 0); assert.ok(R.texto({ ...base, col: '228', hdl: '38', tfg: '82' }, b).includes('ESCORE PREVENT'));
   // exames incompletos (falta TFGe): ainda OMS
