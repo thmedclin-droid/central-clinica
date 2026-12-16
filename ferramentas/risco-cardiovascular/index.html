@@ -165,7 +165,8 @@ var RiscoCV = (function () {
     C: "Organização Pan-Americana da Saúde. Via clínica padrão HEARTS 2.0: manejo integrado cardiovascular, renal e metabólico na Atenção Primária à Saúde. Arquivo de agosto de 2026.",
     D: "Rached FH, et al. Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025. Arq Bras Cardiol. 2025;122(9):e20250640. Tabela 3.1 (valores referenciais e alvos) e Tabela 4.1 (categorias de risco).",
     E: "Khan SS, Matsushita K, Sang Y, et al. Development and validation of the American Heart Association's PREVENT equations. Circulation. 2024;149(6):430-449. Coeficientes do modelo básico de 10 anos na implementação do pacote preventr, versão 0.12.2.",
-    F: "Ministério da Saúde. Protocolo Clínico e Diretrizes Terapêuticas de Sobrepeso e Obesidade em Adultos. Portaria SCTIE/MS nº 53, de 11 de novembro de 2020. Quadro 3 (parâmetros para risco cardiovascular, segundo perímetro da cintura): mulher ≥ 80 cm e homem ≥ 94 cm, risco elevado; mulher ≥ 88 cm e homem ≥ 102 cm, risco significativamente elevado."
+    F: "Ministério da Saúde. Protocolo Clínico e Diretrizes Terapêuticas de Sobrepeso e Obesidade em Adultos. Portaria SCTIE/MS nº 53, de 11 de novembro de 2020. Quadro 3 (parâmetros para risco cardiovascular, segundo perímetro da cintura): mulher ≥ 80 cm e homem ≥ 94 cm, risco elevado; mulher ≥ 88 cm e homem ≥ 102 cm, risco significativamente elevado.",
+    G: "Classificação do IMC no texto. Adulto: Organização Mundial da Saúde, Obesity: preventing and managing the global epidemic (WHO Technical Report Series 894, 2000). A partir de 60 anos: Ministério da Saúde, Orientações para a coleta e análise de dados antropométricos em serviços de saúde – Norma técnica do SISVAN (2011): IMC ≤ 22 baixo peso; > 22 e < 27 eutrofia; ≥ 27 sobrepeso."
   };
   function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; return parseFloat(s.replace(",", ".")); }
   function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
@@ -303,27 +304,36 @@ var RiscoCV = (function () {
     L.push({ nome: "Circunferência abdominal", valor: cv === null ? "—" : fmt(cv, 1) + " cm", ref: ci.ref ? ci.ref + " (PCDT de obesidade)" : "mulher < 80 cm; homem < 94 cm", ok: ci.nivel === null ? null : ci.nivel === 0 });
     return L;
   }
-  // Texto para o prontuário: só dados informados e resultado; campos em branco são omitidos. Sem tratamento.
-  function texto(e, sb) {
-    var L = [sb.escore === "oms" ? "ESTRATIFICAÇÃO DE RISCO CARDIOVASCULAR (OMS/HEARTS, SEM LABORATÓRIO)" : "ESTRATIFICAÇÃO DE RISCO CARDIOVASCULAR (SBC 2025)"], a = [], v = function (x) { return num(x) !== null; }, an = antropometria(e), cat = sb.cat ? CAT[sb.cat] : null;
-    if (v(e.idade)) a.push("IDADE: " + fmt(num(e.idade)) + " ANOS"); if (e.sexo) a.push("SEXO: " + (e.sexo === "m" ? "MASCULINO" : "FEMININO"));
-    if (v(e.pas)) a.push("PA: " + fmt(num(e.pas)) + (v(e.pad) ? "/" + fmt(num(e.pad)) : " (SISTÓLICA)") + " MMHG"); if (a.length) L.push(a.join(" | "));
-    a = []; if (v(e.col)) a.push("CT: " + fmt(num(e.col)) + " (REF. < 190)"); if (v(e.hdl)) a.push("HDL-C: " + fmt(num(e.hdl)) + " (REF. > 40)"); if (v(e.ldl)) a.push("LDL-C: " + fmt(num(e.ldl))); if (sb.naoHdl !== null) a.push("NÃO-HDL-C: " + fmt(sb.naoHdl));
-    if (a.length) L.push(a.join(" | ") + " MG/DL");
-    a = []; if (v(e.tfg)) a.push("TFGE: " + fmt(num(e.tfg)) + " ML/MIN/1,73 M²"); if (an.imc !== null) a.push("IMC: " + fmt(an.imc, 1) + " KG/M²"); if (v(e.cintura)) a.push("CIRCUNFERÊNCIA ABDOMINAL: " + fmt(num(e.cintura), 1) + " CM" + (cintura(e).ref ? " (REF. " + cintura(e).ref.toUpperCase() + ")" : "")); if (a.length) L.push(a.join(" | "));
-    var ci = cintura(e); if (ci.nivel !== null) L.push("MARCADOR DE RISCO CARDIOMETABÓLICO (CIRCUNFERÊNCIA ABDOMINAL): " + ci.rotulo.toUpperCase());
-    a = []; if (e.fuma) a.push("TABAGISMO"); if (e.dm) a.push("DM2"); if (e.antihas) a.push("ANTI-HIPERTENSIVO"); if (e.estatina) a.push("ESTATINA"); if (e.dcv) a.push("DOENÇA ATEROSCLERÓTICA OU EVENTO PRÉVIO"); if (e.agravante) a.push("FATOR AGRAVANTE");
-    L.push("FATORES: " + (a.length ? a.join(", ") : "NENHUM ASSINALADO"));
-    if (sb.risco !== null) L.push("ESCORE PREVENT (EVENTO ATEROSCLERÓTICO EM 10 ANOS): " + fmt(sb.risco * 100, 1) + "%");
-    if (sb.riscoOms !== null) L.push("ESCORE DA OMS SEM LABORATÓRIO (EVENTO CARDIOVASCULAR EM 10 ANOS): " + fmt(sb.riscoOms * 100, 1) + "%");
-    if (cat) {
-      L.push("CATEGORIA DE RISCO: " + cat.nome.toUpperCase() + " (" + sb.motivos.join("; ").toUpperCase() + ")");
-      if (sb.escore === "oms") L.push("ESCORE SEM LABORATÓRIO: REFAZER COM O PREVENT QUANDO HOUVER COLESTEROL TOTAL, HDL-C E TFGE.");
-      else L.push("METAS: LDL-C " + cat.ldl.toUpperCase() + " | NÃO-HDL-C " + cat.naoHdl.toUpperCase());
-    } else L.push("CATEGORIA DE RISCO: NÃO DEFINIDA (DADOS INSUFICIENTES)");
-    return L.join("\n");
+  // Classificação do IMC [G]: adulto pela OMS; a partir de 60 anos, faixas do Ministério da Saúde (SISVAN) para idosos.
+  function classeImc(v, idade) {
+    if (v === null || v === undefined || !isFinite(v)) return "";
+    if (idade !== null && idade !== undefined && idade >= 60) return v <= 22 ? "BAIXO PESO" : v < 27 ? "EUTROFIA" : "SOBREPESO";
+    return v < 18.5 ? "BAIXO PESO" : v < 25 ? "EUTROFIA" : v < 30 ? "SOBREPESO" : v < 35 ? "OBESIDADE GRAU I" : v < 40 ? "OBESIDADE GRAU II" : "OBESIDADE GRAU III";
   }
-  return { FONTES: FONTES, CAL: CAL, riscoOMS: riscoOMS, PREV: PREV, CAT: CAT, num: num, invalido: invalido, fmt: fmt, prevent: prevent, sbc: sbc, antropometria: antropometria, CINTURA: CINTURA, cintura: cintura, referencias: referencias, texto: texto };
+  // Circunferência abdominal acima do ponto de corte do PCDT [F]: risco cardiometabólico aumentado (ou muito aumentado no 2º corte).
+  function riscoCintura(e) { var ci = cintura(e); return ci.nivel === 2 ? "RISCO CARDIOMETABÓLICO MUITO AUMENTADO" : ci.nivel === 1 ? "RISCO CARDIOMETABÓLICO AUMENTADO" : ""; }
+  // Texto para o prontuário: classificação do risco primeiro, depois só os parâmetros preenchidos. Sem categoria, sem texto. Sem tratamento.
+  function texto(e, sb) {
+    var v = function (x) { return num(x) !== null; }, an = antropometria(e), cat = sb.cat ? CAT[sb.cat] : null, L = [], a = [];
+    if (!cat) return "";
+    var esc = sb.risco !== null ? "ESCORE PREVENT " + fmt(sb.risco * 100, 1) + "% EM 10 ANOS" : sb.riscoOms !== null ? "ESCORE DA OMS SEM LABORATÓRIO " + fmt(sb.riscoOms * 100, 1) + "% EM 10 ANOS" : "";
+    L.push("RISCO CARDIOVASCULAR " + cat.nome.toUpperCase() + (esc ? ": " + esc : "") + (sb.escore === "oms" ? " (OMS/HEARTS)" : " (SBC 2025)"));
+    if (sb.motivos && sb.motivos.length) L.push("CRITÉRIO: " + sb.motivos.join("; ").toUpperCase());
+    if (sb.escore === "oms") L.push("REFAZER PELO PREVENT QUANDO HOUVER COLESTEROL TOTAL, HDL-C E TFGE.");
+    else L.push("METAS: LDL-C " + cat.ldl.toUpperCase() + " | NÃO-HDL-C " + cat.naoHdl.toUpperCase());
+    var P = [];
+    if (v(e.idade)) a.push("IDADE: " + fmt(num(e.idade)) + " ANOS"); if (e.sexo) a.push("SEXO: " + (e.sexo === "m" ? "MASCULINO" : "FEMININO"));
+    if (v(e.pas)) a.push("PA: " + fmt(num(e.pas)) + (v(e.pad) ? "/" + fmt(num(e.pad)) : " (SISTÓLICA)") + " MMHG"); if (a.length) P.push(a.join(" | "));
+    a = []; if (v(e.col)) a.push("CT: " + fmt(num(e.col))); if (v(e.hdl)) a.push("HDL-C: " + fmt(num(e.hdl))); if (v(e.ldl)) a.push("LDL-C: " + fmt(num(e.ldl))); if (sb.naoHdl !== null) a.push("NÃO-HDL-C: " + fmt(sb.naoHdl));
+    if (a.length) P.push(a.join(" | ") + " MG/DL");
+    a = []; if (v(e.tfg)) a.push("TFGE: " + fmt(num(e.tfg)) + " ML/MIN/1,73 M²"); if (an.imc !== null) a.push("IMC: " + fmt(an.imc, 1) + " KG/M² (" + classeImc(an.imc, num(e.idade)) + ")"); if (a.length) P.push(a.join(" | "));
+    if (v(e.cintura)) { var rc = riscoCintura(e); P.push("CIRCUNFERÊNCIA ABDOMINAL: " + fmt(num(e.cintura), 1) + " CM" + (rc ? " (" + rc + ")" : "")); }
+    a = []; if (e.fuma) a.push("TABAGISMO"); if (e.dm) a.push("DM2"); if (e.antihas) a.push("ANTI-HIPERTENSIVO"); if (e.estatina) a.push("ESTATINA"); if (e.dcv) a.push("DOENÇA ATEROSCLERÓTICA OU EVENTO PRÉVIO"); if (e.agravante) a.push("FATOR AGRAVANTE");
+    if (a.length) P.push("FATORES: " + a.join(", "));
+    if (P.length) L.push("PARÂMETROS UTILIZADOS:");
+    return L.concat(P).join("\n");
+  }
+  return { classeImc: classeImc, riscoCintura: riscoCintura, FONTES: FONTES, CAL: CAL, riscoOMS: riscoOMS, PREV: PREV, CAT: CAT, num: num, invalido: invalido, fmt: fmt, prevent: prevent, sbc: sbc, antropometria: antropometria, CINTURA: CINTURA, cintura: cintura, referencias: referencias, texto: texto };
 })();
 if (typeof module !== "undefined") module.exports = RiscoCV;
 </script>

@@ -48,3 +48,7 @@ Montagem do plano alimentar.
 node --test testes/evolucao-metabolica.teste.js
 node testes/evolucao-metabolica-navegador.teste.js
 ```
+
+## Hábitos por clique
+
+Cada hábito fica em uma linha. Os botões marcam e desmarcam a opção no campo, com destaque em laranja; opções opostas se excluem (ex.: preservado/insônia, reparador/não reparador, frequências 1x a 7x por semana, intensidade, volumes de ingesta). Sedentário tira as atividades, e uma atividade tira o sedentário.

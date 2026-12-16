@@ -187,7 +187,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
       <div class="larga"><label for="familiares">Antecedentes familiares <span class="fonte">(só os relevantes, um por linha)</span></label><textarea id="familiares" class="livre" rows="2"></textarea></div>
     </div>
     <p class="sub">Hábitos</p>
-    <div class="campos" id="habitos"></div>
+    <div class="campos" id="habitos" style="grid-template-columns:1fr"></div>
     <p class="sub">Suplementação <span class="fonte">(suplemento, dose, frequência, adesão)</span></p>
     <div id="supl"></div>
     <p style="margin-top:8px"><button type="button" class="chip" id="add_supl" tabindex="-1">+ Suplemento</button></p>
@@ -488,7 +488,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = Metab;
   var NEG = ["NEGA PANCREATITE", "NEGA DOENÇA DA VESÍCULA BILIAR", "NEGA GASTROPARESIA", "NEGA CIRURGIA BARIÁTRICA", "NEGA GESTAÇÃO OU AMAMENTAÇÃO", "NEGA HISTÓRIA PESSOAL OU FAMILIAR DE CÂNCER MEDULAR DE TIREOIDE/MEN 2"];
   var HD = ["OBESIDADE (CID-10 E66.9)", "DIABETES MELLITUS TIPO 2 (CID-10 E11.9)", "HIPERTENSÃO ARTERIAL (CID-10 I10)", "HIPERCOLESTEROLEMIA (CID-10 E78.0)", "HIPERTRIGLICERIDEMIA (CID-10 E78.1)", "HIPERLIPIDEMIA MISTA (CID-10 E78.2)", "ESTEATOSE HEPÁTICA (CID-10 K76.0)", "HIPOTIREOIDISMO (CID-10 E03.9)", "SÍNDROME DOS OVÁRIOS POLICÍSTICOS (CID-10 E28.2)", "DEFICIÊNCIA DE VITAMINA D (CID-10 E55.9)"];
   var HNM = ["ADIPOSIDADE AUMENTADA", "RISCO DE PERDA MUSCULAR", "INGESTÃO PROTEICA INSUFICIENTE", "BAIXA DISPONIBILIDADE ENERGÉTICA", "HIDRATAÇÃO INSUFICIENTE", "SONO INADEQUADO", "PADRÃO ALIMENTAR DESORGANIZADO", "CONSTIPAÇÃO", "SINTOMAS DISPÉPTICOS", "DEFICIÊNCIA DE MICRONUTRIENTES", "ALTERAÇÕES METABÓLICAS/HORMONAIS"];
-  var HAB_SUG = { sono: ["REPARADOR", "NÃO REPARADOR", "INSÔNIA"], hidratacao: ["1 L/DIA", "2 L/DIA", "3 L/DIA"], intestino: ["DIÁRIO", "CONSTIPAÇÃO"], tabalcool: ["NEGA TABAGISMO E ETILISMO", "ETILISMO SOCIAL"], emocional: ["ESTÁVEL", "ANSIEDADE", "ALIMENTAÇÃO EMOCIONAL"], atividade: ["SEDENTÁRIO", "MUSCULAÇÃO", "CAMINHADA", "CORRIDA"] };
+  var HAB_SUG = { sono: ["PRESERVADO", "INSÔNIA", "REPARADOR", "NÃO REPARADOR"], hidratacao: ["1 L/DIA", "1,5 L/DIA", "2 L/DIA", "2,5 L/DIA", "3 L/DIA", "3,5 L/DIA", "ADEQUADA (APROX. 35 ML/KG/DIA)", "PREJUDICADA"], intestino: ["DIÁRIO", "CONSTIPAÇÃO", "DIARREIA"], tabalcool: ["NEGA TABAGISMO E ETILISMO", "NEGA TABAGISMO", "TABAGISTA", "EX-TABAGISTA", "NEGA ETILISMO", "ETILISMO SOCIAL", "ETILISTA"], emocional: ["ESTÁVEL", "ANSIEDADE", "ALIMENTAÇÃO EMOCIONAL"], atividade: ["SEDENTÁRIO", "MUSCULAÇÃO", "CAMINHADA", "CORRIDA", "INTENSIDADE LEVE", "INTENSIDADE MODERADA", "INTENSIDADE INTENSA", "1X/SEMANA", "2X/SEMANA", "3X/SEMANA", "4X/SEMANA", "5X/SEMANA", "6X/SEMANA", "7X/SEMANA"] };
+  // Opções que se excluem: marcar uma tira a outra do mesmo campo.
+  var HAB_EXCLUI = [["PRESERVADO", "INSÔNIA"], ["REPARADOR", "NÃO REPARADOR"], ["DIÁRIO", "CONSTIPAÇÃO", "DIARREIA"], ["NEGA TABAGISMO E ETILISMO", "NEGA TABAGISMO", "TABAGISTA", "EX-TABAGISTA"], ["NEGA TABAGISMO E ETILISMO", "NEGA ETILISMO", "ETILISMO SOCIAL", "ETILISTA"], ["INTENSIDADE LEVE", "INTENSIDADE MODERADA", "INTENSIDADE INTENSA"], ["1X/SEMANA", "2X/SEMANA", "3X/SEMANA", "4X/SEMANA", "5X/SEMANA", "6X/SEMANA", "7X/SEMANA"], ["1 L/DIA", "1,5 L/DIA", "2 L/DIA", "2,5 L/DIA", "3 L/DIA", "3,5 L/DIA"], ["ADEQUADA (APROX. 35 ML/KG/DIA)", "PREJUDICADA"]];
+  function itensHab(v) { return v.split(/\s*,\s*(?![^(]*\))/).map(function (x) { return x.trim(); }).filter(Boolean); }
   var CD = { consulta: ["PRESCREVO TIRZEPATIDA 2,5 MG SC 1X/SEMANA POR 4 SEMANAS", "PRESCREVO ", "MANTENHO ", "SUSPENDO ", "NÃO INDICO ", "REALIZO  IM (LOTE , VALIDADE )", "ORIENTO ALIMENTAÇÃO CONFORME AS METAS CALCULADAS", "ORIENTO TREINO RESISTIDO", "ORIENTO HIGIENE DO SONO", "SOLICITO EXAMES LABORATORIAIS", "RETORNO EM 30 DIAS", "METAS: "] };
   CD.retorno = CD.consulta;
   var TOP = [["Fome", ["FOME REDUZIDA", "FOME CONTROLADA", "FOME AUMENTADA"]], ["Saciedade", ["SACIEDADE PRECOCE", "SACIEDADE ADEQUADA", "SACIEDADE REDUZIDA"]], ["Food noise", ["FOOD NOISE AUSENTE", "FOOD NOISE REDUZIDO", "FOOD NOISE PRESENTE"]],
@@ -541,6 +544,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Metab;
     var ret = est.modelo === "retorno"; $("m_consulta").hidden = ret; $("m_retorno").hidden = !ret;
     document.querySelectorAll(".so-c").forEach(function (x) { x.hidden = ret; }); document.querySelectorAll(".so-f").forEach(function (x) { x.hidden = est.sexo === "m"; });
     document.querySelectorAll("[data-grupo]").forEach(function (g) { g.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", String(est[g.dataset.grupo] === b.dataset.v)); }); });
+    document.querySelectorAll("[data-soma]").forEach(function (b) { var c = $(b.dataset.para); b.setAttribute("aria-pressed", String(!!c && itensHab(c.value).map(function (x) { return x.toUpperCase(); }).indexOf(b.dataset.txt) !== -1)); });
     document.querySelectorAll("[data-multi]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!est[b.dataset.multi][b.dataset.i])); });
     document.querySelectorAll("[data-top]").forEach(function (b) { b.setAttribute("aria-pressed", String(est.top[b.dataset.top] === Number(b.dataset.k))); });
     $("meds_nega").setAttribute("aria-pressed", String(est.medsNega)); $("alergia_nega").setAttribute("aria-pressed", String(est.alergiaNega));
@@ -569,7 +573,17 @@ if (typeof module !== "undefined" && module.exports) module.exports = Metab;
     if (g) est[g.dataset.grupo] = b.dataset.v;
     else if (b.dataset.multi) est[b.dataset.multi][b.dataset.i] = !est[b.dataset.multi][b.dataset.i];
     else if (b.dataset.top !== undefined) { var k = Number(b.dataset.k); if (est.top[b.dataset.top] === k) delete est.top[b.dataset.top]; else est.top[b.dataset.top] = k; }
-    else if (b.dataset.para) { var c = $(b.dataset.para); c.value = b.dataset.soma && c.value.trim() ? c.value.trim() + ", " + b.dataset.txt : b.dataset.txt; }
+    else if (b.dataset.para && b.dataset.soma) { // hábitos: cada clique marca ou desmarca a opção no campo
+      var c = $(b.dataset.para), t = b.dataset.txt, it = itensHab(c.value), up = it.map(function (x) { return x.toUpperCase(); });
+      if (up.indexOf(t) !== -1) it.splice(up.indexOf(t), 1);
+      else {
+        var tira = []; HAB_EXCLUI.forEach(function (g) { if (g.indexOf(t) !== -1) tira = tira.concat(g); });
+        if (t === "SEDENTÁRIO") tira = tira.concat(HAB_SUG.atividade); else if (b.dataset.para === "hab_atividade") tira.push("SEDENTÁRIO");
+        it = it.filter(function (x) { return tira.indexOf(x.toUpperCase()) === -1; }); it.push(t);
+      }
+      c.value = it.join(", ");
+    }
+    else if (b.dataset.para) { var c2 = $(b.dataset.para); c2.value = b.dataset.txt; }
     else if (b.dataset.linha) { var t = $(b.dataset.linha); t.value = (t.value.trim() ? t.value.replace(/\s+$/, "") + "\n" : "") + b.dataset.txt; t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
     else if (b.dataset.tira !== undefined) { var m = b.closest(".med"), pai = m.parentNode; if (pai.querySelectorAll(".med").length > 1) pai.removeChild(m); else m.querySelectorAll("input").forEach(function (i) { i.value = ""; }); }
     else if (b.id === "add_med") { est.medsNega = false; medLinha("meds", PH_MED).querySelector("input").focus(); }
