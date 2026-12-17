@@ -483,6 +483,7 @@ if (typeof module !== "undefined") module.exports = PreNatal;
   c.parentNode.insertBefore(b, c);
   b.addEventListener("click", function () {
     var t = $("texto").value; if (!t) { $("copiado").textContent = "Nada para inserir."; return; }
+    t = t.split("\n").filter(function (l) { return l !== "PRÉ-NATAL – DATAÇÃO E ACOMPANHAMENTO"; }).join("\n"); // sem cabeçalho na evolução
     var msg = { tipo: "central-clinica:texto", ferramenta: "pre-natal", texto: t };
     if (typeof window.camposEvolucao === "function") msg.campos = window.camposEvolucao();
     window.parent.postMessage(msg, location.protocol === "file:" ? "*" : location.origin);

@@ -66,3 +66,11 @@ Todos os exemplos usam dados fictícios.
 ## Dentro da Evolução clínica
 
 Aberta pela Evolução clínica, a calculadora esconde o cabeçalho, recebe idade e peso e ganha o botão "Inserir na evolução", que envia um texto em maiúsculas com o perfil e as metas, a HbA1c e a glicemia de jejum informadas, a dose inicial de NPH (quando não há NPH em uso) ou a titulação da NPH noturna e da manhã com a nova dose, e a insulina regular diária. Nada é salvo.
+
+## Texto para a evolução
+
+Entra só a dose que o médico digitou (prescrita): NPH antes de dormir, NPH antes do desjejum e insulina regular, com a titulação calculada quando há glicemia, e a dose total diária com U/kg/dia quando há peso. A dose inicial sugerida (10 U ou 0,1 a 0,2 U/kg) aparece só na tela.
+
+Glargina: a seção 5 tem o campo "Glargina prescrita (U/dia)" e o horário (manhã ou noite). Com glargina digitada, o texto traz "INSULINA GLARGINA: X U 1 VEZ AO DIA, À NOITE." no lugar das linhas de NPH, e a dose total soma glargina e regular. A dose de glargina calculada pela nota técnica fica só na tela.
+
+O texto enviado à evolução não tem cabeçalho (regra do médico para todas as calculadoras).
