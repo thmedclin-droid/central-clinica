@@ -639,5 +639,24 @@ if (typeof module !== "undefined") module.exports = AC;
   desenhar();
 })();
 </script>
+<script id="embutir">
+/* Só age quando a página é aberta dentro da Evolução clínica: envia o texto da evolução e a guia à página que a abriu. Nada é salvo. */
+(function () {
+  "use strict";
+  if (window.parent === window || location.hash.indexOf("#evolucao") !== 0) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var st = document.createElement("style"); st.textContent = "header.topo,.rodape{display:none}"; document.head.appendChild(st);
+  var c = document.querySelector('[data-copiar="t_evolucao"]'), b = document.createElement("button");
+  b.type = "button"; b.className = "botao"; b.id = "inserir"; b.tabIndex = -1; b.textContent = "Inserir na evolução"; b.style.marginRight = "8px";
+  c.parentNode.insertBefore(b, c);
+  b.addEventListener("click", function () {
+    var t = $("t_evolucao").value, aviso = document.querySelector('[data-copiado="t_evolucao"]');
+    if (!t.trim()) { aviso.textContent = "Nada para inserir."; return; }
+    var g = $("b_guia").hidden || $("b_guia").offsetParent === null ? "" : $("t_guia").value;
+    window.parent.postMessage({ tipo: "central-clinica:texto", ferramenta: "anticoncepcao", texto: t, campos: { guia: g } }, location.protocol === "file:" ? "*" : location.origin);
+    aviso.textContent = "Inserido na evolução.";
+  });
+})();
+</script>
 </body>
 </html>

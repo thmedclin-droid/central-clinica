@@ -111,7 +111,7 @@ Em todos os modelos, cada medicação sai em uma linha curta: nome sem sal nem f
 | tarde ou almoço | `0-1-0` |
 | noite ou ao deitar | `0-0-1` |
 
-As medicações saem em uma linha contínua, separadas por ` | `: `MEDICAÇÕES DE USO CONTÍNUO: METFORMINA 850 MG 1-1-1 | ENALAPRIL 20 MG 1-0-1`. O esquema também pode ser digitado direto no campo da dose. Outros intervalos (6/6 h, em jejum, 1x/semana, se necessário) saem por extenso, como `OMEPRAZOL 20 MG 01 CÁPS EM JEJUM`. Insulinas saem como `INSULINA NPH 32-6-18 UI`; fitoterápicos, pelo nome popular.
+As medicações saem em uma linha contínua, separadas por ` | `: `MUC: METFORMINA 850 MG 1-1-1 | ENALAPRIL 20 MG 1-0-1`. O esquema também pode ser digitado direto no campo da dose. Outros intervalos (6/6 h, em jejum, 1x/semana, se necessário) saem por extenso, como `OMEPRAZOL 20 MG 01 CÁPS EM JEJUM`. Insulinas saem como `INSULINA NPH 32-6-18 UI`; fitoterápicos, pelo nome popular.
 
 ## Perfil da HbA1c, DM2 compensado ou descompensado e encaminhamentos
 
@@ -212,8 +212,16 @@ A conduta inicial vai para a lista automática da conduta, desmarcável:
 |---|---|
 | Negativa | rastreamento a cada 3 anos, após 2 exames negativos com intervalo anual (opção "1º negativo": repetir em 1 ano) |
 | Amostra insatisfatória, sem resultado | nova coleta o mais breve possível, corrigindo o motivo |
-| ASC-US | < 25 anos: 3 anos · 25 a 29 anos: 12 meses · ≥ 30 anos: 6 meses |
-| LSIL | < 25 anos: 3 anos · ≥ 25 anos: 6 meses |
+| ASC-US (células escamosas atípicas de significado indeterminado, possivelmente não neoplásicas) | < 25 anos: 3 anos · 25 a 29 anos: 12 meses · ≥ 30 anos: 6 meses |
+| LSIL (lesão intraepitelial de baixo grau) | < 25 anos: 3 anos · ≥ 25 anos: 6 meses |
 | ASC-H, AGC, AOI, HSIL, HSIL não excluindo microinvasão, carcinoma escamoso invasor, AIS ou adenocarcinoma | encaminho para colposcopia |
 
 Fonte: quadro de conduta inicial do Protocolo de Enfermagem da SMS-SP, Saúde da Mulher (dez/2024), que reproduz as Diretrizes do INCA de 2016. A Parte II das Diretrizes do Ministério da Saúde (Portaria Conjunta nº 105, de 20/10/2026) manda seguir o seguimento citológico de 2016 enquanto o teste de DNA-HPV não estiver implantado. A frase da amostra insatisfatória vem da Parte II (declaração de boas práticas); o protocolo municipal não traz prazo. Achados benignos e microbiologia são só registrados, sem conduta automática.
+
+## Método anticonceptivo e a ferramenta Anticoncepção
+
+No campo "Método anticonceptivo" (antecedentes gineco-obstétricos) há dois botões: "Nenhum" e "Deseja iniciar". "Deseja iniciar" escreve "DESEJA INICIAR MÉTODO CONTRACEPTIVO" nos antecedentes e abre a Anticoncepção no quadro das calculadoras (também disponível pelo botão "Anticoncepção").
+
+Na Anticoncepção, "Inserir na evolução" (ao lado de "Copiar evolução") manda o texto de evolução do método escolhido para a parte da conduta, como um bloco próprio. Para DIU, SIU e implante, a guia de encaminhamento entra em "Encaminhamentos", na caixa "Anticoncepção (inserção)". A prescrição (receita) continua só na Anticoncepção, para copiar ou imprimir.
+
+O resultado fica só nos antecedentes, por extenso e com a sigla entre parênteses, para quem lê o prontuário (enfermagem) entender sem consultar a nomenclatura. A conduta é direta e não repete o resultado: "ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 6 MESES.", "ENCAMINHO PARA COLPOSCOPIA.". Com resultado negativo, a conduta só aparece depois de marcar 1º negativo (1 ano) ou 2 negativos anuais (3 anos). Nos botões da tela, a sigla vem seguida de um resumo do significado.

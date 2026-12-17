@@ -288,7 +288,7 @@ var PreNatal = (function () {
     if (n === 2) return { nivel: 2, texto: "Hipertensão arterial moderada (PAS 150–159 e/ou PAD 100–109 mmHg)" };
     if (n === 1) return { nivel: 1, texto: "Hipertensão arterial leve (PAS 140–149 e/ou PAD 90–99 mmHg)" };
     if ((s !== null && s > 130 && s < 140) || (d !== null && d > 80 && d < 90)) return { nivel: 0.5, texto: "PAS 131–139 e/ou PAD 81–89 mmHg: controle na UBS com retorno semanal" };
-    return { nivel: 0, texto: "Abaixo dos critérios de hipertensão do protocolo" };
+    return { nivel: 0, texto: "Sem critério de hipertensão" };
   }
 
   // Rastreamento de diabetes [A, p. 9–10]
@@ -302,7 +302,7 @@ var PreNatal = (function () {
     var a = num(j), b = num(h1), c = num(h2); if (a === null && b === null && c === null) return null;
     if ((a !== null && a >= 126) || (c !== null && c >= 200)) return { nivel: 2, texto: "Jejum ≥ 126 ou 2ª hora ≥ 200 mg/dL: diabetes mellitus — encaminhar ao PNAR" };
     if ((a !== null && a >= 92) || (b !== null && b >= 180) || (c !== null && c >= 153)) return { nivel: 1, texto: "Ao menos um valor alterado (jejum 92–125, 1ª hora ≥ 180 ou 2ª hora 153–199 mg/dL): diabetes mellitus gestacional" };
-    if (a === null || b === null || c === null) return { nivel: 0, texto: "Valores informados normais; faltam dosagens para concluir (jejum, 1ª e 2ª hora)" };
+    if (a === null || b === null || c === null) return { nivel: 0, texto: "Valores informados normais; faltam dosagens para concluir (jejum, 1ª e 2ª hora)", prontuario: false };
     return { nivel: 0, texto: "Três valores normais (jejum < 92, 1ª hora < 180, 2ª hora < 153 mg/dL): pré-natal habitual na UBS" };
   }
   function hemoglobina(v) { var h = num(v); if (h === null) return null; return h < 11 ? { nivel: 1, texto: "Hb < 11 g/dL: anemia" } : { nivel: 0, texto: "Hb ≥ 11 g/dL" }; }
@@ -310,8 +310,8 @@ var PreNatal = (function () {
   var TSH = { 1: [0.1, 2.5], 2: [0.2, 3], 3: [0.3, 3] };
   function tsh(v, tri) {
     var t = num(v); if (t === null) return null;
-    if (t > 10) return { nivel: 2, texto: "TSH acima de 10 mU/L: o protocolo cita esse valor como suspeita de hipotireoidismo subclínico" };
-    if (!tri) return { nivel: 0, texto: "Informe a datação para comparar com a referência do trimestre" };
+    if (t > 10) return { nivel: 2, texto: "TSH acima de 10 mU/L: suspeita de hipotireoidismo subclínico" };
+    if (!tri) return { nivel: 0, texto: "Informe a datação para comparar com a referência do trimestre", prontuario: false };
     var f = TSH[tri], fx = fmt(f[0], 1) + " a " + fmt(f[1], 1) + " mU/L";
     return t < f[0] || t > f[1] ? { nivel: 1, texto: "Fora da referência do " + tri + "º trimestre (" + fx + ")" } : { nivel: 0, texto: "Dentro da referência do " + tri + "º trimestre (" + fx + ")" };
   }
@@ -351,11 +351,11 @@ var PreNatal = (function () {
       s += " | GANHO TOTAL RECOMENDADO: " + fmt(p.faixa.total[0], 1) + " A " + fmt(p.faixa.total[1], 1) + " KG";
       L.push(s);
     }
-    var pa = pressao(x.pas, x.pad); if (pa) L.push("PA: " + (num(x.pas) === null ? "—" : fmt(num(x.pas))) + "/" + (num(x.pad) === null ? "—" : fmt(num(x.pad))) + " MMHG – " + pa.texto);
+    var pa = pressao(x.pas, x.pad); if (pa) L.push((num(x.pas) !== null && num(x.pad) !== null ? "PA: " + fmt(num(x.pas)) + "/" + fmt(num(x.pad)) : num(x.pas) !== null ? "PAS: " + fmt(num(x.pas)) : "PAD: " + fmt(num(x.pad))) + " MMHG – " + pa.texto);
     var hb = hemoglobina(x.hb); if (hb) L.push("HEMOGLOBINA: " + fmt(num(x.hb), 1) + " G/DL – " + hb.texto);
-    var ts = tsh(x.tsh, d.tri); if (ts) L.push("TSH: " + fmt(num(x.tsh), 2) + " MU/L – " + ts.texto);
+    var ts = tsh(x.tsh, d.tri); if (ts && ts.prontuario !== false) L.push("TSH: " + fmt(num(x.tsh), 2) + " MU/L – " + ts.texto);
     var gj = glicemiaJejum(x.gj, d.igDias); if (gj) L.push("GLICEMIA DE JEJUM: " + fmt(num(x.gj)) + " MG/DL – " + gj.texto);
-    var tt = totg(x.t0, x.t1, x.t2); if (tt) L.push("TOTG 75 G: " + [x.t0, x.t1, x.t2].map(function (v) { return num(v) === null ? "—" : fmt(num(v)); }).join(" / ") + " MG/DL – " + tt.texto);
+    var tt = totg(x.t0, x.t1, x.t2); if (tt && tt.prontuario !== false) L.push("TOTG 75 G: " + [x.t0, x.t1, x.t2].map(function (v) { return num(v) === null ? "—" : fmt(num(v)); }).join(" / ") + " MG/DL – " + tt.texto);
     var as = aas(x.aasAlto || 0, x.aasMod || 0, d.igDias); if (as.indicado) L.push("AAS: INDICADO PELO QUADRO DE FATORES DE RISCO DO PROTOCOLO (" + ((x.aasAlto || 0) >= 1 ? x.aasAlto + " DE ALTO RISCO" : x.aasMod + " MODERADOS") + ")");
     return L.map(M).join("\n");
   }
