@@ -14,6 +14,15 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   const txt = async s => (await p.locator(s).innerText());
   ok(!(await txt('body')).includes('NaN') && (await txt('#out_metas')).includes('80 a 130') && (await txt('#out_inicio')).includes('10 U'), 'página em branco: sem NaN, metas do adulto e dose fixa de 10 U');
   await p.fill('#peso', '80'); await p.fill('#a1c', '9,5');
+  ok(!(await p.evaluate(() => window.textoEvolucao())).includes('NPH'), 'texto: sem dose digitada, nenhuma dose sugerida');
+  await p.fill('#nph_noite', '14'); await p.fill('#nph_manha', '10'); await p.dispatchEvent('#form', 'input');
+  ok((await p.evaluate(() => window.textoEvolucao())).includes('NPH ANTES DE DORMIR: 14 U.\nNPH ANTES DO DESJEJUM: 10 U.\nDOSE TOTAL DIÁRIA DE INSULINA: 24 U (0,30 U/KG/DIA).'), 'texto: dose prescrita e total por peso');
+  ok(!(await p.evaluate(() => window.textoEvolucao())).includes('INSULINIZAÇÃO NO DM2'), 'texto: sem cabeçalho');
+  await p.fill('#glar_dose', '19'); await p.selectOption('#glar_hora', 'À NOITE'); await p.dispatchEvent('#form', 'input');
+  const tg = await p.evaluate(() => window.textoEvolucao());
+  ok(tg.includes('INSULINA GLARGINA: 19 U 1 VEZ AO DIA, À NOITE.') && !tg.includes('NPH ANTES') && tg.includes('DOSE TOTAL DIÁRIA DE INSULINA: 19 U (0,24 U/KG/DIA).'), 'texto: glargina prescrita substitui a NPH');
+  await p.fill('#glar_dose', ''); await p.selectOption('#glar_hora', '');
+  await p.fill('#nph_noite', ''); await p.fill('#nph_manha', ''); await p.dispatchEvent('#form', 'input');
   ok((await txt('#out_inicio')).includes('8,0 a 16,0 U') && (await txt('#av_metas')).includes('HbA1c > 9%'), '80 kg: 8 a 16 U; HbA1c 9,5% sinaliza hiperglicemia');
   await p.fill('#nph_noite', '30'); await p.fill('#gj', '160');
   ok((await txt('#out_tit')).includes('Aumentar 2 U') && (await txt('#out_tit')).includes('32 U'), 'jejum 160 com 30 U: aumentar para 32 U');

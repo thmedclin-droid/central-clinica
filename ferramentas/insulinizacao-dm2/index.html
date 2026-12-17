@@ -162,7 +162,9 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <h2>5. Glargina no SUS</h2>
     <p class="dica">Transição da NPH para a insulina glargina na Atenção Primária, conforme a Nota Técnica Conjunta nº 169/2026 do Ministério da Saúde. Usa as doses de NPH informadas na etapa 2.</p>
     <div class="duas">
-      <div><div class="res" id="out_glar"></div><div class="avisos" id="av_glar"></div></div>
+      <div><div class="res" id="out_glar"></div><div class="avisos" id="av_glar"></div>
+        <div class="campos" style="margin-top:14px"><div><label for="glar_dose">Glargina prescrita <small>U/dia</small></label><input id="glar_dose" inputmode="decimal"></div><div><label for="glar_hora">Horário</label><select id="glar_hora"><option value=""></option><option value="PELA MANHÃ">Manhã</option><option value="À NOITE">Noite</option></select></div></div>
+        <p class="dica" style="margin-top:6px">No texto entra só a dose prescrita. Com glargina prescrita, a NPH sai do texto.</p></div>
       <div>
         <p class="sub">Princípios da transição [B]</p><ul class="lista" id="glar_princ"></ul>
         <p class="sub">Populações priorizadas para análogos de ação prolongada [A]</p><ul class="lista" id="glar_prior"></ul>
@@ -352,21 +354,22 @@ if (typeof module !== "undefined") module.exports = Insulina;
 
   // Texto para a Evolução clínica: só o que foi preenchido, com as regras da própria calculadora.
   window.textoEvolucao = function () {
-    var pf = I.perfil($("perfil").value), peso = $("peso").value, n = function (id) { return I.num($(id).value); }, L = ["INSULINIZAÇÃO NO DM2 (PCDT DM2):"];
+    var pf = I.perfil($("perfil").value), peso = $("peso").value, n = function (id) { return I.num($(id).value); }, L = []; // sem cabeçalho: o texto entra direto na evolução
     L.push("PERFIL: " + pf.nome.toUpperCase() + " | META DE HBA1C: " + pf.a1cTexto.toUpperCase() + " | META DE GLICEMIA DE JEJUM: " + pf.jejum[0] + " A " + pf.jejum[1] + " MG/DL");
     var a = []; if (n("a1c") !== null) a.push("HBA1C: " + I.fmt(n("a1c"), 1) + "%"); if (n("gj0") !== null) a.push("GLICEMIA DE JEJUM: " + I.fmt(n("gj0"), 0) + " MG/DL"); if (a.length) L.push(a.join(" | "));
-    if (n("nph_noite") === null) {
-      var ini = I.inicio(peso);
-      L.push("INÍCIO DE NPH ANTES DE DORMIR: " + u(ini.fixa).toUpperCase() + (ini.min === null ? "" : " OU " + I.fmt(ini.min, 1) + " A " + u(ini.max, 1) + " (0,1 A 0,2 U/KG)") + "; AJUSTE DE 2 U A CADA 3 DIAS ATÉ A META DE JEJUM.");
-    } else {
+    var gl = n("glar_dose"); // glargina prescrita substitui a NPH no texto
+    if (gl !== null) L.push("INSULINA GLARGINA: " + u(gl, gl % 1 ? 1 : 0) + " 1 VEZ AO DIA" + ($("glar_hora").value ? ", " + $("glar_hora").value : "") + ".");
+    if (gl === null && n("nph_noite") !== null) { // no texto só a dose prescrita (digitada); a dose inicial sugerida fica só na tela
       var tn = I.titularNoite({ dose: $("nph_noite").value, gj: $("gj").value, hipo: $("hipo").checked, perfil: pf.id });
       L.push("NPH ANTES DE DORMIR: " + u(n("nph_noite"), n("nph_noite") % 1 ? 1 : 0) + (n("gj") !== null ? " | GLICEMIA DE JEJUM: " + I.fmt(n("gj"), 0) + " MG/DL" : "") + (tn.texto ? " | " + tn.texto.toUpperCase() : "") + (tn.nova ? " | NOVA DOSE: " + faixaU(tn.nova) : "") + ".");
     }
-    if (n("nph_manha") !== null) {
+    if (gl === null && n("nph_manha") !== null) {
       var tm = I.titularManha({ dose: $("nph_manha").value, gjantar: $("gjantar").value });
       L.push("NPH ANTES DO DESJEJUM: " + u(n("nph_manha"), n("nph_manha") % 1 ? 1 : 0) + (n("gjantar") !== null ? " | GLICEMIA ANTES DO JANTAR: " + I.fmt(n("gjantar"), 0) + " MG/DL" : "") + (tm.texto ? " | " + tm.texto.toUpperCase() : "") + (tm.nova ? " | NOVA DOSE: " + faixaU(tm.nova) : "") + ".");
     }
     if (n("reg") !== null) L.push("INSULINA REGULAR: " + u(n("reg"), n("reg") % 1 ? 1 : 0) + " AO DIA.");
+    var tot = I.totais({ peso: peso, noite: gl !== null ? String(gl) : $("nph_noite").value, manha: gl !== null ? "" : $("nph_manha").value, regular: $("reg").value });
+    if (tot.dtdi !== null) L.push("DOSE TOTAL DIÁRIA DE INSULINA: " + u(tot.dtdi, tot.dtdi % 1 ? 1 : 0) + (tot.dtdiKg !== null ? " (" + I.fmt(tot.dtdiKg, 2) + " U/KG/DIA)" : "") + ".");
     return L.join("\n");
   };
 

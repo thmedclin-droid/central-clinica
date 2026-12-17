@@ -96,3 +96,12 @@ node testes/anticoncepcao-navegador.teste.js
 ## Pendências
 
 - Nenhuma. Portal publicado em https://thmedclin-droid.github.io/central-clinica/
+
+## Regras para o texto que vai ao prontuário
+
+Valem para todas as ferramentas, inclusive as novas:
+
+- Sem cabeçalho ou título da calculadora no texto enviado à evolução (o prontuário já identifica a consulta).
+- Só entra o que foi preenchido; campo em branco não gera linha nem "NÃO CALCULADO".
+- Sem frases de sugestão ou instrução ("a confirmar", "considerar", "informe…"); a dose que entra é a prescrita (digitada), não a sugerida.
+- Conduta direta, em primeira pessoa, sem repetir o resultado que já está na evolução.

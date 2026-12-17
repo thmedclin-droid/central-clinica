@@ -323,6 +323,8 @@ if (typeof module !== "undefined") module.exports = Renal;
   c.parentNode.insertBefore(b, c);
   b.addEventListener("click", function () {
     var t = $("texto").value; if (!t) { $("copiado").textContent = "Nada para inserir."; return; }
+    // Na evolução o cabeçalho e o sexo não entram: já constam no prontuário.
+    t = t.split("\n").map(function (l) { if (l === "FUNÇÃO RENAL") return null; var p = l.split(" | ").filter(function (x) { return x.indexOf("SEXO: ") !== 0; }); return p.length ? p.join(" | ") : null; }).filter(function (l) { return l !== null; }).join("\n");
     var msg = { tipo: "central-clinica:texto", ferramenta: "funcao-renal", texto: t };
     if (typeof window.camposEvolucao === "function") msg.campos = window.camposEvolucao();
     window.parent.postMessage(msg, location.protocol === "file:" ? "*" : location.origin);
