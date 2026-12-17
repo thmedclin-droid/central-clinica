@@ -147,7 +147,7 @@ Quando a calculadora de puericultura é inserida com a caderneta "Em atraso", a 
 
 ## Rotina HAS/DM: resultado do risco cardiovascular
 
-O texto inserido pela calculadora de risco fica no campo da conduta, logo acima do #PTI#, e não no campo da evolução. A linha de risco das orientações cita o escore usado: PREVENT (com exames) ou OMS/HEARTS sem laboratório (sem exames).
+O texto da calculadora de risco fica na caixa separada "Risco cardiovascular", fora da evolução e da conduta. A linha de risco das orientações cita o escore usado: PREVENT (com exames) ou OMS/HEARTS sem laboratório (sem exames).
 
 As orientações do puerpério, do pré-natal e da puericultura estão em primeira pessoa (oriento, reforço, encaminho, incentivo).
 
@@ -173,3 +173,47 @@ As orientações do puerpério, do pré-natal e da puericultura estão em primei
 - Tabagismo: cigarros por dia em maços (½, 1, 1½, 2 e 3 maços = 10, 20, 30, 40 e 60 cigarros), anos e tempo de cessação. O texto traz os maços quando o número de cigarros é múltiplo de 10: "20 CIGARROS/DIA (1 MAÇO)".
 - Etilismo: nega, social, etilista, ex-etilista. Drogas: nega, maconha, cocaína, crack (mais de uma; "nega" tira as demais).
 - Os campos de digitação continuam para o que não estiver nas opções.
+
+## Exame físico com achados alterados
+
+- "Marcar todas" continua trazendo o exame normal de cada modelo, sem mudança.
+- Abaixo de cada linha com sistema reconhecido (estado geral, ORL, oroscopia, otoscopia, AR/AP, ACV, abdome, MMII/extremidades) há botões "Alterado". O clique troca só o trecho normal da linha pelo achado; o segundo clique volta ao normal. Vários achados se juntam na mesma linha.
+- "___" fica no texto para completar lado, foco ou intensidade: nada é presumido.
+- Frases aprovadas pelo médico: REG; DESCORADA +/4+; DESIDRATADA +/4+; FEBRIL; TAQUIPNEICA; OROFARINGE HIPEREMIADA; EXSUDATO AMIGDALIANO; HIPERTROFIA AMIGDALIANA; OTOSCOPIA: MEMBRANA TIMPÂNICA HIPEREMIADA E ABAULADA À ___; SIBILOS DIFUSOS; RONCOS DIFUSOS; CREPITAÇÕES EM BASE ___; MURMÚRIO VESICULAR DIMINUÍDO EM ___; SOPRO SISTÓLICO ___/6+ EM FOCO ___; TAQUICÁRDICO(A); RITMO IRREGULAR; DOLOROSO À PALPAÇÃO EM ___; GLOBOSO; DESCOMPRESSÃO BRUSCA POSITIVA; GIORDANO POSITIVO À ___; EDEMA +/4+ BILATERAL, CACIFO POSITIVO; VARIZES; EMPASTAMENTO DE PANTURRILHA À ___.
+
+## Alergias por clique
+
+Dipirona, AAS, penicilina/amoxicilina, sulfa, AINE, iodo/contraste e látex, além de "Nega". Pode marcar mais de uma; "Nega" limpa as marcadas.
+
+## Insulinização e terapia hormonal a partir da evolução
+
+- Marcar "DM2 INSULINO-DEPENDENTE" nas comorbidades abre a calculadora de insulinização (na Rotina HAS/DM, idade e peso seguem para ela). O botão "Inserir na evolução" da calculadora leva perfil, metas, HbA1c, doses de NPH/regular, titulação e nova dose, tudo pelas regras da própria calculadora (PCDT DM2).
+- Nos gineco-obstétricos, a menopausa tem as opções não, perimenopausa e pós-menopausa, com a idade da menopausa, e há a linha de queixas climatéricas (fogachos, ressecamento vaginal, dispareunia, insônia, alteração de humor).
+- Sexo feminino + perimenopausa ou pós-menopausa + ao menos uma queixa climatérica abre o fluxograma de TRH uma vez. Fase e indicação (fogachos, sintomas vaginais ou ambos) seguem para ele e são atualizadas enquanto estiver aberto. Na Rotina HAS/DM, os anos desde a menopausa saem da idade atual menos a idade da menopausa.
+- O texto inserido traz o perfil decidido e o modelo de prescrição do fluxograma, como escolhido pelo médico. Esses modelos são do consultório e não seguem a REMUME. "µg" é escrito como "MCG", porque o "µ" em maiúscula se confunde com "M".
+
+
+## Risco cardiovascular na Rotina HAS/DM
+
+- A calculadora de risco cardiovascular abre sozinha dentro de "Sinais vitais e medidas". Sinais vitais, exames, DM2 e tabagismo digitados na evolução seguem para ela e são atualizados enquanto estiver aberta; o resultado entra sozinho, sem clicar em "Inserir na evolução".
+- O bloco da calculadora (classificação, critério, metas e parâmetros preenchidos) fica só na caixa "Risco cardiovascular", separada, para copiar à parte. Na conduta fica apenas a linha do risco cardiovascular.
+
+## Motivo rápido na queixa
+
+Abaixo do campo de queixa: "Retorna em consulta para resultados de exames", "Comparece para renovação de receitas", "Comparece para solicitação de exames de rotina", "Retorna com contrarreferência de especialista", "Comparece para solicitação de relatório médico", "Comparece para acompanhamento de doença crônica" e "Nega queixas no momento". Cada clique põe ou tira a frase em uma linha própria da queixa; o que foi digitado à mão continua.
+
+## Colpocitologia oncótica (antecedentes ginecológicos) [K]
+
+O campo livre "Última colpocitologia oncótica" virou um bloco com opções: data da coleta, adequabilidade, epitélios, alterações benignas, microbiologia e resultado. Só entra no texto o que foi marcado, numa linha dos antecedentes gineco-obstétricos. O material e o método não entram (pedido do médico).
+
+A conduta inicial vai para a lista automática da conduta, desmarcável:
+
+| Resultado | Conduta |
+|---|---|
+| Negativa | rastreamento a cada 3 anos, após 2 exames negativos com intervalo anual (opção "1º negativo": repetir em 1 ano) |
+| Amostra insatisfatória, sem resultado | nova coleta o mais breve possível, corrigindo o motivo |
+| ASC-US | < 25 anos: 3 anos · 25 a 29 anos: 12 meses · ≥ 30 anos: 6 meses |
+| LSIL | < 25 anos: 3 anos · ≥ 25 anos: 6 meses |
+| ASC-H, AGC, AOI, HSIL, HSIL não excluindo microinvasão, carcinoma escamoso invasor, AIS ou adenocarcinoma | encaminho para colposcopia |
+
+Fonte: quadro de conduta inicial do Protocolo de Enfermagem da SMS-SP, Saúde da Mulher (dez/2024), que reproduz as Diretrizes do INCA de 2016. A Parte II das Diretrizes do Ministério da Saúde (Portaria Conjunta nº 105, de 20/10/2026) manda seguir o seguimento citológico de 2016 enquanto o teste de DNA-HPV não estiver implantado. A frase da amostra insatisfatória vem da Parte II (declaração de boas práticas); o protocolo municipal não traz prazo. Achados benignos e microbiologia são só registrados, sem conduta automática.

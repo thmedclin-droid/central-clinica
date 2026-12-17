@@ -53,4 +53,32 @@ if(f.uterus==='3'||age>=60||(f.stage==='2'&&(f.years===''||years>10))||age<45||(
 const m=models[f.uterus==='2'?'alone':f.stage==='1'?'seq':'cont'];return [m[0],m[1]+(vag?'\n\nPara sintomas vaginais associados: '+local:'')]}
 function sync(){const f=Object.fromEntries(fields.map(([id])=>[id,$(id).value]));const [title,body]=decide(f);$('caseout').textContent=title;$('rx').value=body;$('msg').textContent=''}
 $('fields').oninput=sync;$('reset').onclick=()=>{$('form').reset();sync()};$('example').onclick=()=>{$('form').reset();Object.entries({age:52,years:2,stage:2,uterus:1,sym:3}).forEach(([k,v])=>$(k).value=v);$('note').value='Refere fogachos e ressecamento vaginal. Atrofia descrita no CCO. Nega tabagismo e etilismo. Confirmar impacto dos fogachos, sangramento, PA, antecedentes e preferência.';sync()};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('rx').value);$('msg').textContent='Texto copiado.'}catch{$('rx').select();$('msg').textContent='Texto selecionado. Use Ctrl+C ou ⌘C.'}};window.onbeforeprint=()=>{$('pn').textContent=$('note').value;$('pr').textContent=$('rx').value};sync()
+</script>
+<script id="embutir">
+/* Só age quando a página é aberta dentro da Evolução clínica: recebe fase, indicação e idade, e envia a decisão e o modelo de prescrição. Nada é salvo. */
+(function(){
+  "use strict";
+  if(window.parent===window||location.hash.indexOf("#evolucao")!==0)return;
+  const $=id=>document.getElementById(id);
+  const st=document.createElement("style");st.textContent="header,main>div:first-child{display:none}";document.head.appendChild(st);
+  const OK={age:/^\d{2,3}$/,years:/^\d{1,2}$/,stage:/^[123]$/,sym:/^[1-4]$/};
+  const aplicar=(k,v)=>{if(OK[k]&&OK[k].test(v)&&$(k))$(k).value=v};
+  location.hash.split(";").slice(1).forEach(par=>{const i=par.indexOf("=");aplicar(par.slice(0,i),par.slice(i+1))});
+  sync();
+  // Fase, indicação e anos desde a menopausa atualizados na evolução depois de aberto o fluxograma.
+  window.addEventListener("message",ev=>{
+    const d=ev.data;if(ev.source!==window.parent||!d||d.tipo!=="central-clinica:dados"||!d.campos)return;
+    if(location.protocol!=="file:"&&ev.origin!==location.origin)return;
+    ["stage","sym","years"].forEach(k=>{if(typeof d.campos[k]==="string")aplicar(k,d.campos[k])});sync();
+  });
+  const b=document.createElement("button"),msg=$("msg");b.type="button";b.id="inserir";b.textContent="Inserir na evolução";
+  $("rx").parentNode.insertBefore(b,$("rx").nextSibling);
+  // µg vira MCG antes das maiúsculas: "µ" maiúsculo vira "Μ" grego, que se confunde com "M" (mg).
+  const mai=t=>t.replace(/µg/g,"mcg").replace(/μg/g,"mcg").toUpperCase();
+  b.addEventListener("click",()=>{
+    const t=$("caseout").textContent.trim(),r=$("rx").value.trim();if(!t)return;
+    window.parent.postMessage({tipo:"central-clinica:texto",ferramenta:"terapia-hormonal-menopausa",texto:mai("Terapia hormonal na menopausa: "+t+(r?"\n"+r:""))},location.protocol==="file:"?"*":location.origin);
+    if(msg)msg.textContent="Inserido na evolução.";
+  });
+})();
 </script></html>

@@ -63,3 +63,8 @@ Quando a página é aberta pela Evolução clínica (`#evolucao` no endereço), 
 ## Texto para o prontuário
 
 Classificação do risco na primeira linha (categoria e escore), critério e metas; depois "PARÂMETROS UTILIZADOS", só com o que foi preenchido. Sem categoria de risco, nada vai para a evolução. IMC com classificação (OMS; SISVAN a partir de 60 anos) e circunferência abdominal acima do corte como "RISCO CARDIOMETABÓLICO AUMENTADO" ou "MUITO AUMENTADO".
+
+
+## Dentro da Rotina HAS/DM
+
+Na Rotina HAS/DM da Evolução clínica, a calculadora abre sozinha dentro de "Sinais vitais e medidas". O que for digitado nos sinais vitais e nos exames segue para ela enquanto estiver aberta, e o resultado vai para a evolução a cada mudança, sem clique. O texto traz só o que foi preenchido: não há mais a frase sugerindo refazer pelo PREVENT.

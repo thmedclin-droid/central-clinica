@@ -350,12 +350,52 @@ if (typeof module !== "undefined") module.exports = Insulina;
     $("av_total").innerHTML = tot.alertas.map(function (a) { return aviso(a.texto, true); }).join("");
   }
 
+  // Texto para a Evolução clínica: só o que foi preenchido, com as regras da própria calculadora.
+  window.textoEvolucao = function () {
+    var pf = I.perfil($("perfil").value), peso = $("peso").value, n = function (id) { return I.num($(id).value); }, L = ["INSULINIZAÇÃO NO DM2 (PCDT DM2):"];
+    L.push("PERFIL: " + pf.nome.toUpperCase() + " | META DE HBA1C: " + pf.a1cTexto.toUpperCase() + " | META DE GLICEMIA DE JEJUM: " + pf.jejum[0] + " A " + pf.jejum[1] + " MG/DL");
+    var a = []; if (n("a1c") !== null) a.push("HBA1C: " + I.fmt(n("a1c"), 1) + "%"); if (n("gj0") !== null) a.push("GLICEMIA DE JEJUM: " + I.fmt(n("gj0"), 0) + " MG/DL"); if (a.length) L.push(a.join(" | "));
+    if (n("nph_noite") === null) {
+      var ini = I.inicio(peso);
+      L.push("INÍCIO DE NPH ANTES DE DORMIR: " + u(ini.fixa).toUpperCase() + (ini.min === null ? "" : " OU " + I.fmt(ini.min, 1) + " A " + u(ini.max, 1) + " (0,1 A 0,2 U/KG)") + "; AJUSTE DE 2 U A CADA 3 DIAS ATÉ A META DE JEJUM.");
+    } else {
+      var tn = I.titularNoite({ dose: $("nph_noite").value, gj: $("gj").value, hipo: $("hipo").checked, perfil: pf.id });
+      L.push("NPH ANTES DE DORMIR: " + u(n("nph_noite"), n("nph_noite") % 1 ? 1 : 0) + (n("gj") !== null ? " | GLICEMIA DE JEJUM: " + I.fmt(n("gj"), 0) + " MG/DL" : "") + (tn.texto ? " | " + tn.texto.toUpperCase() : "") + (tn.nova ? " | NOVA DOSE: " + faixaU(tn.nova) : "") + ".");
+    }
+    if (n("nph_manha") !== null) {
+      var tm = I.titularManha({ dose: $("nph_manha").value, gjantar: $("gjantar").value });
+      L.push("NPH ANTES DO DESJEJUM: " + u(n("nph_manha"), n("nph_manha") % 1 ? 1 : 0) + (n("gjantar") !== null ? " | GLICEMIA ANTES DO JANTAR: " + I.fmt(n("gjantar"), 0) + " MG/DL" : "") + (tm.texto ? " | " + tm.texto.toUpperCase() : "") + (tm.nova ? " | NOVA DOSE: " + faixaU(tm.nova) : "") + ".");
+    }
+    if (n("reg") !== null) L.push("INSULINA REGULAR: " + u(n("reg"), n("reg") % 1 ? 1 : 0) + " AO DIA.");
+    return L.join("\n");
+  };
+
   $("form").addEventListener("input", desenhar); $("form").addEventListener("change", desenhar);
   document.addEventListener("mousedown", function (e) { if (e.target.closest("[data-fc]")) e.preventDefault(); });
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-fc]"); if (b) { $("fc").value = b.dataset.fc; desenhar(); } });
   $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); desenhar(); });
   $("form").addEventListener("submit", function (e) { e.preventDefault(); });
   desenhar();
+})();
+</script>
+<script id="embutir">
+/* Só age quando a página é aberta dentro da Evolução clínica: envia o texto à página que a abriu. Nada é salvo. */
+(function () {
+  "use strict";
+  if (window.parent === window || location.hash.indexOf("#evolucao") !== 0) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var st = document.createElement("style"); st.textContent = "header.topo,.rodape{display:none}"; document.head.appendChild(st);
+  var NUM_OK = ["idade", "peso"], veio = false;
+  location.hash.split(";").slice(1).forEach(function (par) { var i = par.indexOf("="), k = par.slice(0, i), val = par.slice(i + 1); if (NUM_OK.indexOf(k) !== -1 && /^\d{1,4}([.,]\d{1,2})?$/.test(val) && $(k)) { $(k).value = val; veio = true; } });
+  if (veio) $("form").dispatchEvent(new Event("input", { bubbles: true }));
+  var c = $("limpar"), b = document.createElement("button"), aviso = document.createElement("span");
+  b.type = "button"; b.className = "botao"; b.id = "inserir"; b.tabIndex = -1; b.textContent = "Inserir na evolução"; b.style.marginRight = "8px";
+  aviso.id = "inserido"; aviso.style.marginLeft = "8px"; aviso.style.fontSize = "13px";
+  c.parentNode.insertBefore(b, c); c.parentNode.appendChild(aviso);
+  b.addEventListener("click", function () {
+    window.parent.postMessage({ tipo: "central-clinica:texto", ferramenta: "insulinizacao-dm2", texto: window.textoEvolucao() }, location.protocol === "file:" ? "*" : location.origin);
+    aviso.textContent = "Inserido na evolução.";
+  });
 })();
 </script>
 </body>

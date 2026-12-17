@@ -319,8 +319,7 @@ var RiscoCV = (function () {
     var esc = sb.risco !== null ? "ESCORE PREVENT " + fmt(sb.risco * 100, 1) + "% EM 10 ANOS" : sb.riscoOms !== null ? "ESCORE DA OMS SEM LABORATÓRIO " + fmt(sb.riscoOms * 100, 1) + "% EM 10 ANOS" : "";
     L.push("RISCO CARDIOVASCULAR " + cat.nome.toUpperCase() + (esc ? ": " + esc : "") + (sb.escore === "oms" ? " (OMS/HEARTS)" : " (SBC 2025)"));
     if (sb.motivos && sb.motivos.length) L.push("CRITÉRIO: " + sb.motivos.join("; ").toUpperCase());
-    if (sb.escore === "oms") L.push("REFAZER PELO PREVENT QUANDO HOUVER COLESTEROL TOTAL, HDL-C E TFGE.");
-    else L.push("METAS: LDL-C " + cat.ldl.toUpperCase() + " | NÃO-HDL-C " + cat.naoHdl.toUpperCase());
+    if (sb.escore !== "oms") L.push("METAS: LDL-C " + cat.ldl.toUpperCase() + " | NÃO-HDL-C " + cat.naoHdl.toUpperCase());
     var P = [];
     if (v(e.idade)) a.push("IDADE: " + fmt(num(e.idade)) + " ANOS"); if (e.sexo) a.push("SEXO: " + (e.sexo === "m" ? "MASCULINO" : "FEMININO"));
     if (v(e.pas)) a.push("PA: " + fmt(num(e.pas)) + (v(e.pad) ? "/" + fmt(num(e.pad)) : " (SISTÓLICA)") + " MMHG"); if (a.length) P.push(a.join(" | "));
@@ -395,6 +394,16 @@ if (typeof module !== "undefined") module.exports = RiscoCV;
   var NUM_OK = ["idade", "pas", "pad", "col", "hdl", "ldl", "tfg", "peso", "altura", "cintura"], CHK_OK = ["dm", "fuma"], veio = false;
   location.hash.split(";").slice(1).forEach(function (par) { var i = par.indexOf("="), k = par.slice(0, i), val = par.slice(i + 1); if (NUM_OK.indexOf(k) !== -1 && /^\d{1,4}([.,]\d{1,2})?$/.test(val) && $(k)) { $(k).value = val; veio = true; } else if (CHK_OK.indexOf(k) !== -1 && val === "1" && $(k)) { $(k).checked = true; veio = true; } });
   if (veio) $("form").dispatchEvent(new Event("input", { bubbles: true }));
+  // Sinais vitais e exames alterados na evolução depois de aberta a calculadora: atualiza os mesmos campos.
+  window.addEventListener("message", function (ev) {
+    var d = ev.data; if (ev.source !== window.parent || !d || d.tipo !== "central-clinica:dados" || !d.campos) return;
+    if (location.protocol !== "file:" && ev.origin !== location.origin) return;
+    var c = d.campos;
+    NUM_OK.forEach(function (k) { if (typeof c[k] !== "string" || !$(k)) return; $(k).value = /^\d{1,4}([.,]\d{1,2})?$/.test(c[k]) ? c[k] : ""; });
+    CHK_OK.forEach(function (k) { if (typeof c[k] === "boolean" && $(k)) $(k).checked = c[k]; });
+    if (c.sexo === "f" || c.sexo === "m") { var bx = document.querySelector('[data-sexo="' + c.sexo + '"]'); if (bx && bx.getAttribute("aria-pressed") !== "true") bx.click(); }
+    $("form").dispatchEvent(new Event("input", { bubbles: true }));
+  });
   window.camposEvolucao = function () { var e = { sexo: (document.querySelector('[data-sexo][aria-pressed="true"]') || { dataset: {} }).dataset.sexo || null }; ["idade", "pas", "pad", "col", "hdl", "ldl", "tfg", "peso", "altura", "cintura"].forEach(function (id) { e[id] = $(id).value; }); ["fuma", "antihas", "estatina", "dm", "dcv", "agravante"].forEach(function (id) { e[id] = $(id).checked; }); var sb = RiscoCV.sbc(e); return { cat: sb.cat, risco: sb.risco !== null ? sb.risco : sb.riscoOms, escore: sb.escore }; };
   var c = $("copiar"), b = document.createElement("button");
   b.type = "button"; b.className = "botao"; b.id = "inserir"; b.tabIndex = -1; b.textContent = "Inserir na evolução"; b.style.marginRight = "8px";
@@ -406,6 +415,18 @@ if (typeof module !== "undefined") module.exports = RiscoCV;
     window.parent.postMessage(msg, location.protocol === "file:" ? "*" : location.origin);
     $("copiado").textContent = "Inserido na evolução.";
   });
+  // Na Rotina HAS/DM (auto=1), o resultado vai para a evolução sozinho a cada mudança; sem resultado, sai do texto.
+  if (/;auto=1(;|$)/.test(location.hash)) {
+    var ult = null, enviar = function () {
+      var t = $("texto").value; if (t === ult) return; ult = t;
+      var msg = { tipo: "central-clinica:texto", ferramenta: "risco-cardiovascular", texto: t, auto: true };
+      if (typeof window.camposEvolucao === "function") msg.campos = window.camposEvolucao();
+      window.parent.postMessage(msg, location.protocol === "file:" ? "*" : location.origin);
+    };
+    ["input", "change", "click"].forEach(function (tp) { document.addEventListener(tp, function () { setTimeout(enviar, 0); }); });
+    window.addEventListener("message", function () { setTimeout(enviar, 0); });
+    setTimeout(enviar, 0);
+  }
 })();
 </script>
 </body>

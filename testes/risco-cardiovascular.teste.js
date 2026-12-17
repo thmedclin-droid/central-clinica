@@ -107,7 +107,7 @@ test('escolha automática do escore: sem exames usa a OMS sem laboratório; com 
   assert.equal(a.escore, 'oms'); assert.equal(+(a.riscoOms * 100).toFixed(1), 10.0); assert.equal(a.risco, null); assert.equal(a.cat, 'intermediario'); // 9,98%: abaixo de 10%
   assert.equal(R.sbc({ ...base, pas: '170' }).cat, 'alto');
   const ta = R.texto(base, a);
-  assert.ok(ta.startsWith('RISCO CARDIOVASCULAR INTERMEDIÁRIO: ESCORE DA OMS SEM LABORATÓRIO 10,0% EM 10 ANOS (OMS/HEARTS)') && !ta.includes('METAS: LDL-C') && ta.includes('REFAZER PELO PREVENT'));
+  assert.ok(ta.startsWith('RISCO CARDIOVASCULAR INTERMEDIÁRIO: ESCORE DA OMS SEM LABORATÓRIO 10,0% EM 10 ANOS (OMS/HEARTS)') && !ta.includes('METAS: LDL-C') && !ta.includes('REFAZER'));
   const b = R.sbc({ ...base, col: '228', hdl: '38', tfg: '82' });
   assert.equal(b.escore, 'prevent'); assert.equal(b.riscoOms, null); assert.ok(b.risco > 0); assert.ok(R.texto({ ...base, col: '228', hdl: '38', tfg: '82' }, b).includes('ESCORE PREVENT'));
   // exames incompletos (falta TFGe): ainda OMS

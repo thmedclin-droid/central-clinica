@@ -14,7 +14,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   // Na Rotina HAS/DM a conduta fica em campo próprio; aqui as duas partes são lidas em sequência.
   const texto = async () => { const a = await p.inputValue('#texto'), c = await p.locator('#parte_cd').isVisible() ? await p.inputValue('#texto_cd') : ''; return c ? a + '\n\n' + c : a; };
   ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && await p.locator('#exame .lin').count() === 6 && await p.locator('#exame input:checked').count() === 0, 'página em branco: só cabeçalho e META 01; exame do adulto desmarcado');
-  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 10, 'lista da REMUME e fontes carregadas');
+  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 11, 'lista da REMUME e fontes carregadas');
   await p.click('[data-grupo="tipo"] [data-v="demanda"]');
   ok((await texto()).startsWith('#DEMANDA LIVRE#\nREALIZO META 01'), 'demanda livre troca o cabeçalho');
   await p.click('[data-grupo="tipo"] [data-v="consulta"]');
@@ -213,12 +213,17 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   let tr = await texto();
   ok(tr.includes('SINAIS VITAIS E MEDIDAS: PA: 148X92 MMHG | PESO: 92 KG | ALTURA: 172 CM | IMC: 31,1 KG/M² (SOBREPESO) | CIRCUNFERÊNCIA ABDOMINAL: 108 CM (RISCO CARDIOMETABÓLICO MUITO AUMENTADO)\nAVALIAÇÃO OFTALMOLÓGICA: NÃO REALIZADA') && tr.includes('EXAMES LABORATORIAIS (01/12/2026):\nHBA1C: 8,1% | CREATININA: 1,1 | GLICEMIA: 162 | LDL: 128 | COLESTEROL TOTAL: 214 | TRIGLICERÍDEOS: 210 | HDL: 38\nDM2 DESCOMPENSADO (HBA1C 8,1% EM 01/12/2026; META < 7,0%).\nTFGE (CKD-EPI 2021): 75,9 ML/MIN/1,73 M²'), 'rotina: sinais vitais, oftalmologia e exames no texto');
   ok(tr.indexOf('ANTECEDENTES') < tr.indexOf('EXAMES LABORATORIAIS') && tr.indexOf('EXAMES LABORATORIAIS') < tr.indexOf('SINAIS VITAIS') && tr.indexOf('SINAIS VITAIS') < tr.indexOf('EXAME FÍSICO:') && tr.indexOf('EXAME FÍSICO:') < tr.indexOf('CONDUTA:') && await p.evaluate(() => !!(document.getElementById('bloco_lab').compareDocumentPosition(document.getElementById('bloco_rt')) & 4)) && tr.indexOf('CONDUTA:') < tr.indexOf('#PTI#') && tr.indexOf('#PTI#') < tr.indexOf('#AGENDAMENTOS#'), 'rotina: ordem dos blocos');
-  ok(tr.includes('- ENCAMINHO PARA AVALIAÇÃO OFTALMOLÓGICA') && tr.includes('- LDL-COLESTEROL: < 100 MG/DL;') && !tr.includes('RETORNO EM') && (await p.locator('#rt_alertas').innerText()).includes('Risco cardiovascular não informado'), 'rotina: sem categoria de risco, LDL < 100 e aviso; oftalmologia encaminhada');
-  await p.click('#calc_botoes [data-calc="risco-cardiovascular"]');
+  // Na rotina, a calculadora de risco abre sozinha dentro de "Sinais vitais e medidas", recebe o que foi digitado e manda o resultado sem clique.
+  ok(await p.evaluate(() => document.getElementById('bloco_calc').parentNode.id) === 'bloco_rt' && (await p.getAttribute('#calc_quadro', 'src') || '').includes('risco-cardiovascular/index.html#evolucao'), 'rotina: calculadora de risco aberta dentro de sinais vitais e medidas');
   const fr = p.frameLocator('#calc_quadro');
   await fr.locator('#inserir').waitFor();
+  await p.waitForFunction(() => document.getElementById('texto_rcv').value.includes('PREVENT'));
   ok((await fr.locator('#idade').inputValue()) === '62' && (await fr.locator('#pas').inputValue()) === '148' && (await fr.locator('#col').inputValue()) === '214' && (await fr.locator('#hdl').inputValue()) === '38' && (await fr.locator('#ldl').inputValue()) === '128' && (await fr.locator('#tfg').inputValue()) === '76' && (await fr.locator('#cintura').inputValue()) === '108' && await fr.locator('#dm').isChecked() && await fr.locator('[data-sexo="m"][aria-pressed="true"]').count() === 1, 'calculadora de risco abre já com sinais vitais, exames, TFGe, diabetes e sexo');
-  await fr.locator('#inserir').click();
+  ok(tr.includes('- ENCAMINHO PARA AVALIAÇÃO OFTALMOLÓGICA'), 'rotina: oftalmologia encaminhada');
+  ok((await p.inputValue('#texto_rcv')).startsWith('RISCO CARDIOVASCULAR ') && (await p.inputValue('#texto_rcv')).includes('PARÂMETROS UTILIZADOS:') && !(await p.inputValue('#texto_cd')).includes('PARÂMETROS UTILIZADOS') && !(await p.inputValue('#texto')).includes('PARÂMETROS UTILIZADOS') && !(await p.inputValue('#texto_rcv')).includes('REFAZER'), 'rotina: resultado da calculadora só na caixa separada do risco cardiovascular');
+  await p.fill('#rt_pas', '150'); await p.waitForFunction(() => document.getElementById('texto_rcv').value.includes('PA: 150/92 MMHG'));
+  ok((await fr.locator('#pas').inputValue()) === '150', 'rotina: PA alterada nos sinais vitais chega à calculadora e ao texto');
+  await p.fill('#rt_pas', '148'); await p.waitForFunction(() => document.getElementById('texto_rcv').value.includes('PA: 148/92 MMHG'));
   const catRt = await p.locator('[data-grupo="rt_risco"] [aria-pressed="true"]').getAttribute('data-v');
   tr = await texto();
   ok(!!catRt && tr.includes('RISCO CARDIOVASCULAR CLASSIFICADO COMO ' + catRt + ' PELO ESCORE PREVENT (SBC 2025): 12,8% EM 10 ANOS, COM BASE') && tr.includes('- RETORNO EM ') && !tr.includes('FRAMINGHAM'), 'categoria da calculadora (' + catRt + ') preenche a conduta, a meta de LDL e o retorno');
@@ -254,6 +259,28 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok((await p.inputValue('#atividade')) === 'Musculação e corrida' && (await texto()).includes('HÁBITOS: MUSCULAÇÃO E CORRIDA, INTENSIDADE MODERADA, 3X/SEMANA.') && await p.getAttribute('[data-preenche="atividade"][data-v="Corrida"]', 'aria-pressed') === 'true', 'hábitos: duas atividades marcadas (musculação e corrida)');
   await p.click('[data-preenche="atividade"][data-v="Musculação"]');
   ok((await p.inputValue('#atividade')) === 'Corrida' && await p.getAttribute('[data-preenche="atividade"][data-v="Musculação"]', 'aria-pressed') === 'false', 'hábitos: clicar de novo tira a atividade');
+  // DM2 insulino-dependente abre a insulinização; o texto inserido entra na evolução.
+  await p.click('[data-comorb="DM2 INSULINO-DEPENDENTE"]');
+  ok((await p.getAttribute('#calc_quadro', 'src') || '').includes('insulinizacao-dm2/index.html#evolucao'), 'insulinização abre ao marcar DM2 insulino-dependente');
+  { const fr = p.frameLocator('#calc_quadro'); await fr.locator('#inserir').waitFor(); await fr.locator('#nph_noite').fill('20'); await fr.locator('#gj').fill('180'); await fr.locator('#inserir').click(); await p.waitForTimeout(300); }
+  ok((await texto()).includes('NPH ANTES DE DORMIR: 20 U | GLICEMIA DE JEJUM: 180 MG/DL | AUMENTAR 2 U A CADA 3 DIAS') && (await texto()).includes('NOVA DOSE: 22 U.'), 'insulinização: texto inserido na evolução');
+  await p.click('[data-comorb="DM2 INSULINO-DEPENDENTE"]');
+  // Motivo rápido da queixa: cada clique põe ou tira a frase em linha própria.
+  { const q0 = await p.inputValue('#queixa');
+    await p.click('[data-queixa="Retorna em consulta para resultados de exames"]');
+    ok((await texto()).includes('RETORNA EM CONSULTA PARA RESULTADOS DE EXAMES.') && await p.getAttribute('[data-queixa="Retorna em consulta para resultados de exames"]', 'aria-pressed') === 'true', 'queixa: motivo rápido entra no texto e fica destacado');
+    await p.click('[data-queixa="Retorna em consulta para resultados de exames"]');
+    ok((await p.inputValue('#queixa')) === q0, 'queixa: segundo clique tira só a frase do motivo'); }
+  // Exame físico: "Marcar todas" traz o normal; "Alterado" troca só o trecho; segundo clique volta ao normal.
+  await p.click('[data-todas="exame"]'); await p.click('[data-alt="Sibilos"]');
+  ok((await texto()).includes('SEM RUÍDOS ADVENTÍCIOS') === false && (await texto()).includes('COM SIBILOS DIFUSOS.') && await p.getAttribute('[data-alt="Sibilos"]', 'aria-pressed') === 'true', 'exame: sibilos trocam o trecho normal');
+  await p.click('[data-alt="Sibilos"]');
+  ok((await texto()).includes('SEM RUÍDOS ADVENTÍCIOS.'), 'exame: segundo clique volta ao normal');
+  // Alergias por clique, mais de uma; "Nega" limpa.
+  await p.click('[data-preenche="alergia"][data-v="Dipirona"]'); await p.click('[data-preenche="alergia"][data-v="Penicilina/amoxicilina"]');
+  ok((await texto()).includes('ALERGIA: DIPIRONA E PENICILINA/AMOXICILINA.'), 'alergias por clique');
+  await p.click('[data-nega="alergia"]');
+  ok((await p.inputValue('#alergia')) === '' && (await texto()).includes('ALERGIA: NEGA.'), 'alergia: nega limpa as marcadas');
   // Hábitos por clique: frequência, sono (várias opções que se excluem aos pares), ingesta, tabagismo em maços, drogas.
   await p.click('[data-preenche="freq"][data-v="5"]');
   ok((await p.inputValue('#freq')) === '5' && await p.getAttribute('[data-preenche="freq"][data-v="5"]', 'aria-pressed') === 'true' && (await texto()).includes('5X/SEMANA'), 'hábitos: frequência por clique e destacada');
@@ -300,6 +327,17 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok((await texto()).includes('FEZES TIPO 4 DA ESCALA DE BRISTOL.') && (await texto()).includes('PREJUDICADA.') && (await p.locator('#bristol_desc').innerText()).includes('lisa e macia'), 'Bristol e ingesta hídrica por clique no texto');
   await p.click('[data-grupo="bristol"] [data-v="4"]'); await p.click('[data-grupo="agua_q"] [data-v="PREJUDICADA"]');
   ok(!(await texto()).includes('BRISTOL') && !(await texto()).includes('PREJUDICADA'), 'clicar de novo desmarca');
+  // Menopausa com queixa climatérica abre o fluxograma de TRH; as queixas marcadas depois seguem para ele.
+  await p.click('[data-grupo="go_fase"] [data-v="PÓS-MENOPAUSA"]'); await p.fill('#go_menopausa', '50');
+  await p.click('[data-preenche="go_clim"][data-v="Fogachos"]');
+  ok((await p.getAttribute('#calc_quadro', 'src') || '').includes('terapia-hormonal-menopausa/index.html#evolucao') && (await p.getAttribute('#calc_quadro', 'src')).includes('stage=2;sym=1'), 'TRH abre com pós-menopausa e fogachos');
+  { const fr = p.frameLocator('#calc_quadro'); await fr.locator('#inserir').waitFor();
+    await p.click('[data-preenche="go_clim"][data-v="Ressecamento vaginal"]'); await p.waitForTimeout(300);
+    ok(await fr.locator('#sym').inputValue() === '3' && await fr.locator('#stage').inputValue() === '2', 'TRH: queixa marcada depois atualiza a indicação');
+    await fr.locator('#age').fill('53'); await fr.locator('#years').fill('3');
+    for (const [k, v] of [['bleed', '1'], ['uterus', '1'], ['risk', '1'], ['choice', '1'], ['history', '1'], ['local', '1']]) await fr.locator('#' + k).selectOption(v);
+    await fr.locator('#inserir').click(); await p.waitForTimeout(300); }
+  ok((await texto()).includes('MENOPAUSA: PÓS-MENOPAUSA (MENOPAUSA AOS 50 ANOS)') && (await texto()).includes('QUEIXAS CLIMATÉRICAS: FOGACHOS E RESSECAMENTO VAGINAL.') && (await texto()).includes('TERAPIA HORMONAL NA MENOPAUSA: PÓS-MENOPAUSA COM ÚTERO') && (await texto()).includes('ADESIVO DE 25 MCG/24 H') && !/ΜG|µG/.test(await texto()), 'TRH: perfil e prescrição inseridos, µg escrito como MCG');
   // ---------- Voltar ao início e limpar no fim da página
   await p.setViewportSize({ width: 1180, height: 900 }); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForFunction(() => document.getElementById('topo').hidden);
   ok(await p.locator('#topo').isHidden(), 'botão de voltar ao início fica oculto no topo');
@@ -314,12 +352,34 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   { // rotina sem exames: escore da OMS sem laboratório, com o resultado acima do #PTI# e fora da evolução
     await p.click('[data-grupo="modelo"] [data-v="rotina"]'); await p.click('[data-grupo="sexo"] [data-v="m"]'); await p.click('[data-comorb="HAS"]');
     for (const [k, v] of Object.entries({ rt_idade: '58', rt_pas: '152', rt_pad: '94', rt_peso: '88', rt_altura: '174' })) await p.fill('#' + k, v);
-    await p.click('[data-calc="risco-cardiovascular"]'); const qo = p.frameLocator('#calc_quadro'); await qo.locator('#inserir').waitFor();
-    const qual = await qo.locator('#qual_escore').innerText(); await qo.locator('#inserir').click();
-    await p.waitForFunction(() => document.getElementById('texto_cd').value.includes('(OMS/HEARTS)'), null, { timeout: 5000 }).catch(() => {});
-    const cd = await p.inputValue('#texto_cd'), ev = await p.inputValue('#texto');
-    ok(qual.includes('OMS sem laboratório') && cd.includes('PELO ESCORE DA OMS/HEARTS SEM LABORATÓRIO') && cd.indexOf('PARÂMETROS UTILIZADOS:') > 0 && cd.indexOf('PARÂMETROS UTILIZADOS:') < cd.indexOf('#PTI#') && !ev.includes('PARÂMETROS UTILIZADOS'), 'rotina sem exames: escore da OMS automático, resultado acima do #PTI# e fora do campo da evolução');
+    const qo = p.frameLocator('#calc_quadro'); await qo.locator('#inserir').waitFor(); // abre sozinha na rotina
+    await p.waitForFunction(() => document.getElementById('texto_rcv').value.includes('(OMS/HEARTS)'), null, { timeout: 5000 }).catch(() => {});
+    const qual = await qo.locator('#qual_escore').innerText(), cd = await p.inputValue('#texto_cd'), ev = await p.inputValue('#texto'), rc = await p.inputValue('#texto_rcv');
+    ok(qual.includes('OMS sem laboratório') && cd.includes('PELO ESCORE DA OMS/HEARTS SEM LABORATÓRIO') && rc.startsWith('RISCO CARDIOVASCULAR') && rc.includes('(OMS/HEARTS)') && rc.includes('PARÂMETROS UTILIZADOS:') && !rc.includes('REFAZER') && !cd.includes('PARÂMETROS UTILIZADOS') && !ev.includes('PARÂMETROS UTILIZADOS'), 'rotina sem exames: escore da OMS automático, sem a frase do PREVENT, só na caixa separada');
   }
+  // colpocitologia oncótica nos antecedentes ginecológicos (dados fictícios)
+  await p.click('#limpar_fim').catch(() => {}); p.once('dialog', (d) => d.accept()); await p.click('#limpar');
+  await p.click('[data-grupo="sexo"] [data-v="f"]');
+  ok(await p.locator('#go_cco').count() === 0 && await p.locator('#bloco_cco').isVisible() && !(await p.locator('#cco_idade_w').isVisible()), 'colpocitologia: bloco com opções no lugar do campo livre');
+  await p.fill('#go_cco_data', '10/03/2026'); await p.click('[data-grupo="cco_adeq"] [data-v="SATISFATÓRIA"]');
+  await p.click('[data-multi="cco_epi"] [data-m="ESCAMOSO"]'); await p.click('[data-multi="cco_epi"] [data-m="GLANDULAR"]');
+  await p.click('[data-multi="cco_benig"] [data-m="INFLAMAÇÃO"]'); await p.click('[data-multi="cco_micro"] [data-m="OUTROS BACILOS"]');
+  await p.click('[data-grupo="cco_res"] [data-v="NEG"]');
+  let tc = await texto();
+  ok(tc.includes('COLPOCITOLOGIA ONCÓTICA (10/03/2026): AMOSTRA SATISFATÓRIA | EPITÉLIOS REPRESENTADOS: ESCAMOSO E GLANDULAR | ALTERAÇÕES CELULARES BENIGNAS: INFLAMAÇÃO | MICROBIOLOGIA: OUTROS BACILOS | NEGATIVA PARA LESÃO INTRAEPITELIAL OU MALIGNIDADE.'), 'colpocitologia: linha nos antecedentes');
+  ok(/CONDUTA:[\s\S]*COLPOCITOLOGIA ONCÓTICA NEGATIVA: ORIENTO MANTER O RASTREAMENTO A CADA 3 ANOS/.test(tc) && await p.locator('#cco_neg_w').isVisible(), 'colpocitologia: conduta da negativa');
+  await p.click('[data-grupo="cco_neg"] [data-v="2"]');
+  ok((await texto()).includes('COM 2 EXAMES NEGATIVOS CONSECUTIVOS COM INTERVALO ANUAL: ORIENTO NOVA COLPOCITOLOGIA ONCÓTICA EM 3 ANOS.'), 'colpocitologia: 2 negativos → 3 anos');
+  await p.click('[data-grupo="cco_res"] [data-v="ASCUS"]');
+  ok(await p.locator('#cco_idade_w').isVisible() && (await p.locator('#cco_aviso').innerText()).includes('faixa etária') && !(await texto()).includes('SOLICITO NOVA COLPOCITOLOGIA'), 'colpocitologia: ASC-US pede a faixa etária');
+  await p.click('[data-grupo="cco_idade"] [data-v="25-29"]');
+  ok((await texto()).includes('COLPOCITOLOGIA ONCÓTICA COM ASC-US EM PACIENTE COM 25 A 29 ANOS: SOLICITO NOVA COLPOCITOLOGIA ONCÓTICA EM 12 MESES.'), 'colpocitologia: ASC-US 25-29 → 12 meses');
+  await p.click('[data-grupo="cco_res"] [data-v="HSIL"]');
+  ok((await texto()).includes('COLPOCITOLOGIA ONCÓTICA COM HSIL: ENCAMINHO PARA COLPOSCOPIA.') && !(await p.locator('#cco_idade_w').isVisible()), 'colpocitologia: HSIL → colposcopia');
+  await p.locator('[data-auto="cco"]').uncheck();
+  ok(!(await texto()).includes('ENCAMINHO PARA COLPOSCOPIA') && (await texto()).includes('(HSIL)'), 'colpocitologia: conduta desmarcável, resultado fica');
+  await p.click('[data-grupo="sexo"] [data-v="f"]');
+  ok(!(await texto()).includes('COLPOCITOLOGIA'), 'colpocitologia: some sem sexo feminino');
   await b.close();
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTodos os testes passaram');
   process.exit(falhas ? 1 : 0);
