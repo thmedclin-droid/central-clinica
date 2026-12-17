@@ -86,14 +86,14 @@ test('puericultura: conduta, retorno e grupo educativo no formato do modelo', ()
   const M = E.MODELOS.puericultura;
   const t = E.montar({ sexo: 'f', historia: M.historia.slice(0, 1), tituloExame: M.tituloExame, exame: [], tituloConduta: M.tituloConduta, conduta: M.conduta.slice(1, 2), retorno: M.retorno, grupo: M.grupos[0] });
   assert.ok(t.includes('GENITORA COMPARECE COM A CRIANÇA PARA CONSULTA DE PUERICULTURA DE ROTINA. NEGA QUEIXAS NO MOMENTO.'));
-  assert.ok(t.endsWith('CONDUTA:\nORIENTO MANTER VACINAÇÃO CONFORME CALENDÁRIO VIGENTE.\n\nRETORNO:\nCONFORME CRONOGRAMA DE PUERICULTURA DA UNIDADE.\n\nGRUPOS EDUCATIVOS:\n• ATÉ 3 MESES:\nENCAMINHO PARA GRUPO DE INCENTIVO AO ALEITAMENTO MATERNO E FORTALECIMENTO DO VÍNCULO MÃE-BEBÊ.\nLOCAL: SALA DE REUNIÕES DA UBS SÃO JORGE.\nDATA: 1ª TERÇA-FEIRA DO MÊS.\nHORÁRIO: 10H ÀS 11H.'));
+  assert.ok(t.endsWith('CONDUTA:\nORIENTO MANTER VACINAÇÃO CONFORME CALENDÁRIO VIGENTE.\n\nAGENDAMENTOS:\nRETORNO CONFORME CRONOGRAMA DE PUERICULTURA DA UNIDADE.\n\nGRUPOS EDUCATIVOS:\n• ATÉ 3 MESES:\nENCAMINHO PARA GRUPO DE INCENTIVO AO ALEITAMENTO MATERNO E FORTALECIMENTO DO VÍNCULO MÃE-BEBÊ.\nLOCAL: SALA DE REUNIÕES DA UBS SÃO JORGE.\nDATA: 1ª TERÇA-FEIRA DO MÊS.\nHORÁRIO: 10H ÀS 11H.'));
   assert.ok(!t.includes('EXAME FÍSICO'));
 });
 
 test('puerpério: títulos próprios', () => {
   const M = E.MODELOS.puerperio;
   const t = E.montar({ sexo: 'f', tituloExame: M.tituloExame, exame: M.exame, tituloConduta: M.tituloConduta, conduta: M.conduta });
-  assert.ok(t.includes('EXAME FÍSICO PUERPERAL:\nBEG, LOTE, CORADA') && t.includes('CONDUTA E ORIENTAÇÕES:\nENCAMINHO AO GRUPO DE PLANEJAMENTO REPRODUTIVO/LARCS.'));
+  assert.ok(t.includes('EXAME FÍSICO PUERPERAL:\nBEG, LOTE, CORADA') && t.includes('CONDUTA E ORIENTAÇÕES:\n') && /AGENDAMENTOS:\nENCAMINHO AO GRUPO DE PLANEJAMENTO REPRODUTIVO\/LARCS\.$/.test(t) && !E.montar({ sexo: 'f', conduta: M.conduta, parte: 'conduta' }).includes('GRUPO DE PLANEJAMENTO'));
 });
 
 test('REMUME: lista de nomes e busca', () => {
@@ -187,9 +187,9 @@ test('pré-natal: lembrete da dTpa muda com a IG', () => {
   assert.ok(v(10 * 7).includes('Ainda antes da janela') && v(24 * 7).includes('dentro da janela preferencial') && v(30 * 7).includes('no máximo até 36 semanas') && v(37 * 7).includes('passou de 36 semanas'));
 });
 
-test('conduta automática e retorno entram na conduta, com o retorno por último', () => {
+test('conduta automática na conduta; retorno na seção de agendamentos', () => {
   const t = E.montar({ tipo: 'prenatal', pn: {}, condutaAuto: ['ENCAMINHO PARA ODONTOLOGIA.'], condutaLivre: 'solicito exames', retornoAuto: 'RETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.' });
-  assert.ok(t.endsWith('CONDUTA:\nENCAMINHO PARA ODONTOLOGIA.\nSOLICITO EXAMES\nRETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.'));
+  assert.ok(t.endsWith('CONDUTA:\nENCAMINHO PARA ODONTOLOGIA.\nSOLICITO EXAMES\n\nAGENDAMENTOS:\nRETORNO EM 30 DIAS, EM CONSULTA DE ENFERMAGEM.'));
 });
 
 test('pré-natal: exames por trimestre e ultrassonografias no texto', () => {
@@ -473,12 +473,15 @@ test('encaminhamentos: bloco único para colar e imprimir de uma vez', () => {
   assert.ok(r.every(x => x.texto.startsWith('PACIENTE HIPERTENSO')), 'guias individuais continuam completas');
 });
 
-test('texto em partes: evolução e conduta separadas, e juntas dão o texto inteiro', () => {
+test('texto em partes: evolução, conduta e agendamentos separados, e juntos dão o texto inteiro', () => {
   const e = { queixa: 'Retorno de rotina.', go: {}, hab: { sedentario: true, tab: {} }, meds: [], exame: [{ t: 'BEG.' }], hd: 'HAS', conduta: [{ t: '- Prescrição mantida.' }], aposConduta: [['#PTI#', '- PA < 130/80.'], ['#AGENDAMENTOS#', '- RETORNO EM 3 MESES.']] };
-  const todo = E.montar({ ...e }), cl = E.montar({ ...e, parte: 'clinica' }), cd = E.montar({ ...e, parte: 'conduta' });
-  assert.equal(cl + '\n\n' + cd, todo);
+  const todo = E.montar({ ...e }), cl = E.montar({ ...e, parte: 'clinica' }), cd = E.montar({ ...e, parte: 'conduta' }), ag = E.montar({ ...e, parte: 'agendamentos' });
+  assert.equal(cl + '\n\n' + cd + '\n\n' + ag, todo);
   assert.ok(cl.startsWith('#CONSULTA MÉDICA#\nREALIZO META 01') && cl.endsWith('HIPÓTESES DIAGNÓSTICAS:\nHAS') && !cl.includes('CONDUTA:'));
-  assert.equal(cd, 'CONDUTA:\n- PRESCRIÇÃO MANTIDA.\n\n#PTI#\n- PA < 130/80.\n\n#AGENDAMENTOS#\n- RETORNO EM 3 MESES.');
+  assert.equal(cd, 'CONDUTA:\n- PRESCRIÇÃO MANTIDA.\n\n#PTI#\n- PA < 130/80.');
+  assert.equal(ag, '#AGENDAMENTOS#\n- RETORNO EM 3 MESES.');
+  // linha de agendamento digitada na conduta vai para o #AGENDAMENTOS# da rotina
+  assert.equal(E.montar({ ...e, condutaLivre: 'retorno com resultados de exames', parte: 'agendamentos' }), '#AGENDAMENTOS#\n- RETORNO EM 3 MESES.\n- RETORNO COM RESULTADOS DE EXAMES');
   assert.equal(E.montar({ go: {}, hab: { tab: {} }, meds: [], exame: [], parte: 'conduta' }), '');
 });
 
