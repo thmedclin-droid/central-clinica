@@ -48,3 +48,7 @@ Ferramenta de apoio à consulta de planejamento reprodutivo na UBS. Tudo roda no
 - **Células com duas categorias:** "2 início · 3 manutenção" e "2 ou 3" (conforme o caso); para destacar a maior categoria conta o maior número. Células só com nota (B, C, D e E, F e G) não entram no máximo.
 - **Fora da ferramenta:** o injetável de medroxiprogesterona com cipionato de estradiol, citado no protocolo mas fora da REMUME; efeitos colaterais da pílula e dos injetáveis, que as fontes municipais não detalham.
 - **Quantidade na receita:** começa em 1 (2 comprimidos na emergência) e é ajustada pelo médico.
+
+## Dentro da Evolução clínica
+
+Aberta pela Evolução clínica, a página esconde o cabeçalho e ganha o botão "Inserir na evolução", ao lado de "Copiar evolução". Ele envia o texto de evolução e, quando houver, a guia de encaminhamento. Nada é salvo.

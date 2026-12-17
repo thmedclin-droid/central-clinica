@@ -114,3 +114,9 @@ test('texto para o prontuário e campos enviados à evolução clínica', () => 
   assert.equal(P.texto({ hoje: '2026-12-12' }), '');
   assert.ok(!P.texto({ hoje: '2026-12-12', dum: '2026-06-20', pas: 'abc' }).includes('NaN'));
 });
+
+test('texto do prontuário: só dado preenchido, sem frase de instrução', () => {
+  const t = P.texto({ dum: '2026-01-01', hoje: '2026-04-01', pas: '120', pad: '', tsh: '2', t0: '90', t1: '', t2: '' });
+  assert.ok(!/—|faltam dosagens|Informe a datação/i.test(t), t);
+  assert.ok(/PAS: 120 MMHG/.test(t), t);
+});

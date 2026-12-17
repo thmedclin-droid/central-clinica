@@ -60,6 +60,7 @@ test('medicamentos do guia: busca sem acento e destaque só quando o texto cita 
 test('texto para o prontuário', () => {
   const e = { cr: '2,4', idade: '70', sexo: 'm', rac: '350' }, t = R.texto(e, R.calcular(e));
   assert.equal(t, t.toUpperCase());
-  for (const x of ['CREATININA: 2,40 MG/DL | IDADE: 70 ANOS | SEXO: MASCULINO', 'TFGE (CKD-EPI 2021): 28 ML/MIN/1,73 M² (REF. ≥ 60)', 'CATEGORIA: G4-G5', 'RELAÇÃO ALBUMINA-CREATININA: 350,0 MG/G (REF. < 30), MUITO AUMENTADA', 'CRITÉRIO DE DRC PRESENTE']) assert.ok(t.includes(x), x);
-  assert.ok(R.texto({ idade: '50' }, R.calcular({ idade: '50' })).includes('TFGE (CKD-EPI 2021): NÃO CALCULADA'));
+  for (const x of ['CREATININA: 2,40 MG/DL | IDADE: 70 ANOS | SEXO: MASCULINO', 'TFGE (CKD-EPI 2021): 28 ML/MIN/1,73 M² (REF. ≥ 60)', 'CATEGORIA: G4-G5', 'RELAÇÃO ALBUMINA-CREATININA: 350,0 MG/G (REF. < 30), MUITO AUMENTADA']) assert.ok(t.includes(x), x);
+  assert.ok(!t.includes('A CONFIRMAR'), 'sem frase de sugestão no texto');
+  assert.ok(!R.texto({ idade: '50' }, R.calcular({ idade: '50' })).includes('TFGE')); // dado em branco não entra no texto
 });

@@ -253,10 +253,9 @@ var Renal = (function () {
   function texto(e, r) {
     var L = ["FUNÇÃO RENAL"], a = [], v = function (x) { return num(x) !== null; };
     if (v(e.cr)) a.push("CREATININA: " + fmt(num(e.cr), 2) + " MG/DL"); if (v(e.idade)) a.push("IDADE: " + fmt(num(e.idade)) + " ANOS"); if (e.sexo) a.push("SEXO: " + (e.sexo === "m" ? "MASCULINO" : "FEMININO")); if (a.length) L.push(a.join(" | "));
-    L.push("TFGE (CKD-EPI 2021): " + (r.tfg === null ? "NÃO CALCULADA" : fmt(r.tfg) + " ML/MIN/1,73 M² (REF. ≥ 60)"));
+    if (r.tfg !== null) L.push("TFGE (CKD-EPI 2021): " + fmt(r.tfg) + " ML/MIN/1,73 M² (REF. ≥ 60)");
     if (r.estagio) L.push("CATEGORIA: " + r.estagio.id + " (" + r.estagio.nome.toUpperCase() + ")");
     if (v(e.rac)) L.push("RELAÇÃO ALBUMINA-CREATININA: " + fmt(num(e.rac), 1) + " MG/G (REF. < 30), " + r.alb.split(" (")[0].toUpperCase());
-    if (r.drc === true) L.push("CRITÉRIO DE DRC PRESENTE (TFGE < 60 E/OU RAC ≥ 30 MG/G), A CONFIRMAR POR MAIS DE 3 MESES");
     return L.join("\n");
   }
   return { FONTES: FONTES, ESTAGIOS: ESTAGIOS, REGRAS: REGRAS, MED: MED, num: num, invalido: invalido, fmt: fmt, ckd2021: ckd2021, ckd2009: ckd2009, estagio: estagio, albuminuria: albuminuria, calcular: calcular, regras: regras, medicamentos: medicamentos, texto: texto };

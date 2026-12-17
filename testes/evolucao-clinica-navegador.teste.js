@@ -25,7 +25,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('#add_med');
   ok(await p.locator('#meds .med').count() === 2, 'adicionar medicação cria nova linha');
   await p.click('[data-nega="alergia"]');
-  ok((await texto()).includes('ANTECEDENTES PATOLÓGICOS: HAS, DM2.\nMEDICAÇÕES DE USO CONTÍNUO: LOSARTANA POTÁSSICA 50 MG 1-0-1\nALERGIA: NEGA.'), 'antecedentes, medicação e alergia no texto');
+  ok((await texto()).includes('AP. PATOLÓGICOS: HAS, DM2.\nMUC: LOSARTANA POTÁSSICA 50 MG 1-0-1\nALERGIA: NEGA.'), 'antecedentes, medicação e alergia no texto');
   await p.click('[data-grupo="tab"] [data-v="atual"]'); await p.fill('#cig', '20'); await p.fill('#anos_tab', '15');
   ok((await p.locator('#carga').innerText()) === '15' && (await texto()).includes('CARGA TABÁGICA DE 15 MAÇOS-ANO'), 'carga tabágica automática: 20 cigarros/dia por 15 anos = 15 maços-ano');
   await p.click('#sedentario'); await p.fill('#agua', '1,5');
@@ -324,7 +324,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('[data-grupo="sexo"] [data-v="f"]');
   ok(await p.locator('#bloco_go').isVisible(), 'sexo feminino: gineco-obstétricos aparecem');
   await p.click('[data-grupo="bristol"] [data-v="4"]'); await p.click('[data-grupo="agua_q"] [data-v="PREJUDICADA"]');
-  ok((await texto()).includes('FEZES TIPO 4 DA ESCALA DE BRISTOL.') && (await texto()).includes('PREJUDICADA.') && (await p.locator('#bristol_desc').innerText()).includes('lisa e macia'), 'Bristol e ingesta hídrica por clique no texto');
+  ok((await texto()).includes('HÁBITO INTESTINAL (BRISTOL 4).') && (await texto()).includes('PREJUDICADA.') && (await p.locator('#bristol_desc').innerText()).includes('lisa e macia'), 'Bristol e ingesta hídrica por clique no texto');
   await p.click('[data-grupo="bristol"] [data-v="4"]'); await p.click('[data-grupo="agua_q"] [data-v="PREJUDICADA"]');
   ok(!(await texto()).includes('BRISTOL') && !(await texto()).includes('PREJUDICADA'), 'clicar de novo desmarca');
   // Menopausa com queixa climatérica abre o fluxograma de TRH; as queixas marcadas depois seguem para ele.
@@ -367,19 +367,29 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('[data-grupo="cco_res"] [data-v="NEG"]');
   let tc = await texto();
   ok(tc.includes('COLPOCITOLOGIA ONCÓTICA (10/03/2026): AMOSTRA SATISFATÓRIA | EPITÉLIOS REPRESENTADOS: ESCAMOSO E GLANDULAR | ALTERAÇÕES CELULARES BENIGNAS: INFLAMAÇÃO | MICROBIOLOGIA: OUTROS BACILOS | NEGATIVA PARA LESÃO INTRAEPITELIAL OU MALIGNIDADE.'), 'colpocitologia: linha nos antecedentes');
-  ok(/CONDUTA:[\s\S]*COLPOCITOLOGIA ONCÓTICA NEGATIVA: ORIENTO MANTER O RASTREAMENTO A CADA 3 ANOS/.test(tc) && await p.locator('#cco_neg_w').isVisible(), 'colpocitologia: conduta da negativa');
+  ok(!tc.includes('ORIENTO CONTROLE') && await p.locator('#cco_neg_w').isVisible() && (await p.locator('#cco_aviso').innerText()).includes('negativo'), 'colpocitologia: negativa pede 1º ou 2º negativo');
   await p.click('[data-grupo="cco_neg"] [data-v="2"]');
-  ok((await texto()).includes('COM 2 EXAMES NEGATIVOS CONSECUTIVOS COM INTERVALO ANUAL: ORIENTO NOVA COLPOCITOLOGIA ONCÓTICA EM 3 ANOS.'), 'colpocitologia: 2 negativos → 3 anos');
+  ok((await p.inputValue('#texto_cd')).includes('ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 3 ANOS.'), 'colpocitologia: 2 negativos → 3 anos');
   await p.click('[data-grupo="cco_res"] [data-v="ASCUS"]');
-  ok(await p.locator('#cco_idade_w').isVisible() && (await p.locator('#cco_aviso').innerText()).includes('faixa etária') && !(await texto()).includes('SOLICITO NOVA COLPOCITOLOGIA'), 'colpocitologia: ASC-US pede a faixa etária');
+  ok(await p.locator('#cco_idade_w').isVisible() && (await p.locator('#cco_aviso').innerText()).includes('faixa etária') && !(await texto()).includes('ORIENTO CONTROLE'), 'colpocitologia: ASC-US pede a faixa etária');
   await p.click('[data-grupo="cco_idade"] [data-v="25-29"]');
-  ok((await texto()).includes('COLPOCITOLOGIA ONCÓTICA COM ASC-US EM PACIENTE COM 25 A 29 ANOS: SOLICITO NOVA COLPOCITOLOGIA ONCÓTICA EM 12 MESES.'), 'colpocitologia: ASC-US 25-29 → 12 meses');
+  ok((await p.inputValue('#texto_cd')).includes('ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 12 MESES.'), 'colpocitologia: ASC-US 25-29 → 12 meses');
   await p.click('[data-grupo="cco_res"] [data-v="HSIL"]');
-  ok((await texto()).includes('COLPOCITOLOGIA ONCÓTICA COM HSIL: ENCAMINHO PARA COLPOSCOPIA.') && !(await p.locator('#cco_idade_w').isVisible()), 'colpocitologia: HSIL → colposcopia');
+  ok((await p.inputValue('#texto_cd')).includes('ENCAMINHO PARA COLPOSCOPIA.') && !(await p.inputValue('#texto_cd')).includes('HSIL') && !(await p.locator('#cco_idade_w').isVisible()), 'colpocitologia: HSIL → colposcopia');
   await p.locator('[data-auto="cco"]').uncheck();
   ok(!(await texto()).includes('ENCAMINHO PARA COLPOSCOPIA') && (await texto()).includes('(HSIL)'), 'colpocitologia: conduta desmarcável, resultado fica');
   await p.click('[data-grupo="sexo"] [data-v="f"]');
   ok(!(await texto()).includes('COLPOCITOLOGIA'), 'colpocitologia: some sem sexo feminino');
+  // método anticonceptivo: "Deseja iniciar" abre a Anticoncepção; o texto vai para a conduta e a guia para os encaminhamentos
+  p.once('dialog', (d) => d.accept()); await p.click('#limpar');
+  await p.click('[data-grupo="sexo"] [data-v="f"]'); await p.click('#mac_iniciar'); await p.waitForTimeout(600);
+  const fa = p.frameLocator('#calc_quadro');
+  ok(await p.locator('#calc_quadro').isVisible() && (await texto()).includes('MÉTODO ANTICONCEPTIVO: DESEJA INICIAR MÉTODO CONTRACEPTIVO.'), 'anticoncepção: deseja iniciar abre a ferramenta e entra nos antecedentes');
+  await fa.locator('[data-aba="presc"]').click(); await fa.locator('[data-metodo="implante"]').click(); await fa.locator('[data-crit]').first().click(); await fa.locator('#inserir').click(); await p.waitForTimeout(400);
+  ok((await p.inputValue('#texto_cd')).includes('#IMPLANTE SUBDÉRMICO DE ETONOGESTREL#') && !(await p.inputValue('#texto')).includes('#IMPLANTE') && /FILA INTERNA/.test(await p.inputValue('#enc_anticoncepcao')), 'anticoncepção: implante na conduta e guia separada');
+  await p.click('[data-calc="anticoncepcao"]'); await p.waitForTimeout(400);
+  await fa.locator('[data-aba="presc"]').click(); await fa.locator('[data-metodo="aco"]').click(); await fa.locator('#inserir').click(); await p.waitForTimeout(400);
+  ok((await p.inputValue('#texto_cd')).includes('PACIENTE OPTA POR PÍLULA COMBINADA') && !(await p.inputValue('#texto_cd')).includes('#IMPLANTE') && await p.locator('#enc_anticoncepcao').count() === 0, 'anticoncepção: troca para pílula, sem guia');
   await b.close();
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTodos os testes passaram');
   process.exit(falhas ? 1 : 0);

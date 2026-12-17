@@ -68,10 +68,10 @@ test('evolução completa: ordem das seções e maiúsculas', () => {
   });
   assert.equal(t, [
     '#CONSULTA MÉDICA#', 'REALIZO META 01', '',
-    'QUEIXA: RETORNO DE ROTINA', '',
-    'ANTECEDENTES PATOLÓGICOS: HAS, DM2, ASMA.', 'MEDICAÇÕES DE USO CONTÍNUO: LOSARTANA POTÁSSICA 50 MG 1-0-1', 'ALERGIA: NEGA.',
+    'MOTIVO DA CONSULTA: RETORNO DE ROTINA', '',
+    'AP. PATOLÓGICOS: HAS, DM2, ASMA.', 'MUC: LOSARTANA POTÁSSICA 50 MG 1-0-1', 'ALERGIA: NEGA.',
     'ANTECEDENTES GINECO-OBSTÉTRICOS:', 'DUM: 01/11/2026 | MENARCA: 12 ANOS', 'G2 P2 C1 A0', 'QUEIXAS VAGINAIS: NEGA.', '',
-    'HÁBITOS: CAMINHADA, INTENSIDADE MODERADA, 3X/SEMANA.', 'SONO: PRESERVADO.', 'INTESTINO: HÁBITO INTESTINAL REGULAR.', 'TABAGISMO: NEGA.', 'ETILISMO: SOCIAL.', 'DROGAS: NEGA.', 'INGESTA HÍDRICA: 2 L/DIA.', '',
+    'HÁBITOS: CAMINHADA, INTENSIDADE MODERADA, 3X/SEMANA.', 'SONO: PRESERVADO.', 'HÁBITO INTESTINAL REGULAR.', 'TABAGISMO: NEGA.', 'ETILISMO: SOCIAL.', 'DROGAS: NEGA.', 'INGESTA HÍDRICA: 2 L/DIA.', '',
     'EXAME FÍSICO:', 'BEG, LOTE, CORADA, HIDRATADA, EUPNEICA, AFEBRIL, GLASGOW 15.', 'PA 120X80 MMHG', '',
     'HIPÓTESES DIAGNÓSTICAS:', 'HAS CONTROLADA', '',
     'CONDUTA:', 'MANTENHO MEDICAÇÕES'
@@ -119,7 +119,7 @@ test('pré-natal: cabeçalho próprio e dados obrigatórios na ordem do modelo',
     '#CONSULTA PRÉ NATAL#', '#REALIZADO META 01#', '',
     'GESTANTE EM ACOMPANHAMENTO PRÉ-NATAL DE ROTINA. REFERE BOM ESTADO GERAL.', 'DESCONHECE ANTECEDENTES DE TROMBOFILIA.', '',
     '1ª USG: 24/11/2026 - IG 21+2S', 'IG: 23+4 USG', 'DUM: 20/06/2026', 'DPP: 27/03/2027', 'RISCO OBSTÉTRICO: ALTO RISCO (MAU PASSADO OBSTÉTRICO)', 'VACINAS: PENDENTES PARA IDADE (HOJE IRÁ APLICAR HEP B + INFLUENZA)',
-    'SÍFILIS: NEGA TRATAMENTO', 'ACOMPANHAMENTO PNAR: ENCAMINHADA', 'ANT. GINECO-OBSTÉTRICOS: G4P3A0', 'ANTECEDENTES PATOLÓGICOS PESSOAIS: NEGA', 'MEDICAÇÕES DE USO CONTÍNUO: NEGA',
+    'SÍFILIS: NEGA TRATAMENTO', 'ACOMPANHAMENTO PNAR: ENCAMINHADA', 'ANT. GINECO-OBSTÉTRICOS: G4P3A0', 'AP. PATOLÓGICOS: NEGA', 'MUC: NEGA',
     'CONSULTA ODONTOLOGIA: 27/11/2026', 'CONSULTA NUTRICIONISTA: NÃO SE APLICA', 'PARCEIRO: PENDENTE PRÉ NATAL DO HOMEM', '',
     'EXAME FÍSICO:', 'BEG, CONSCIENTE, ORIENTADA, CORADA, HIDRATADA, ACIANÓTICA E AFEBRIL.'
   ].join('\n'));
@@ -429,7 +429,7 @@ test('rotina: escore da calculadora entra na linha de risco da conduta', () => {
 
 test('medicações de uso contínuo em linha única, separadas por |', () => {
   const t = E.montar({ go: {}, hab: { tab: {} }, exame: [], meds: [{ nome: 'metformina, cloridrato 850 mg comprimido', dose: '1', freq: '8/8 h' }, { nome: '' }, { nome: 'enalapril, maleato 20 mg comprimido', dose: '1', freq: '12/12 h' }, { nome: 'sinvastatina 20 mg comprimido', dose: '1', freq: 'à noite' }] });
-  assert.ok(t.includes('MEDICAÇÕES DE USO CONTÍNUO: METFORMINA 850 MG 1-1-1 | ENALAPRIL 20 MG 1-0-1 | SINVASTATINA 20 MG 0-0-1\n') || t.endsWith('SINVASTATINA 20 MG 0-0-1'));
+  assert.ok(t.includes('MUC: METFORMINA 850 MG 1-1-1 | ENALAPRIL 20 MG 1-0-1 | SINVASTATINA 20 MG 0-0-1\n') || t.endsWith('SINVASTATINA 20 MG 0-0-1'));
 });
 
 // ---------- Pré-natal: vacinas com data, parceiro e guias (dados fictícios)
@@ -520,8 +520,8 @@ test('IMC no idoso pelo SISVAN; cintura acima do corte; insulina e obesidade com
 
 test('hábitos: escala de Bristol e ingesta hídrica por clique; gineco-obstétricos só com sexo feminino', () => {
   const h = o => E.montar({ go: {}, meds: [], exame: [], hab: { tab: {}, ...o } });
-  assert.ok(h({ intestino: 'regular', bristol: '4' }).includes('INTESTINO: REGULAR. FEZES TIPO 4 DA ESCALA DE BRISTOL.'));
-  assert.ok(h({ bristol: '2' }).includes('INTESTINO: FEZES TIPO 2 DA ESCALA DE BRISTOL.'));
+  assert.ok(h({ intestino: 'regular', bristol: '4' }).includes('HÁBITO INTESTINAL REGULAR (BRISTOL 4).'));
+  assert.ok(h({ bristol: '2' }).includes('HÁBITO INTESTINAL (BRISTOL 2).'));
   assert.ok(!h({ bristol: '9' }).includes('BRISTOL'));
   assert.ok(h({ aguaQ: 'PREJUDICADA' }).includes('INGESTA HÍDRICA: PREJUDICADA.'));
   assert.ok(h({ agua: '2', aguaQ: 'ADEQUADA (APROX. 35 ML/KG/DIA)' }).includes('INGESTA HÍDRICA: 2 L/DIA, ADEQUADA (APROX. 35 ML/KG/DIA).'));
@@ -555,20 +555,27 @@ test('colpocitologia oncótica: texto só com o que foi marcado e conduta pelo r
     'COLPOCITOLOGIA ONCÓTICA (01/02/2026): AMOSTRA SATISFATÓRIA | EPITÉLIOS REPRESENTADOS: ESCAMOSO E GLANDULAR | ALTERAÇÕES CELULARES BENIGNAS: INFLAMAÇÃO | MICROBIOLOGIA: OUTROS BACILOS | NEGATIVA PARA LESÃO INTRAEPITELIAL OU MALIGNIDADE.');
   assert.equal(E.ccoTexto({ data: '', epi: [], benig: [], micro: [] }), '');
   assert.equal(E.ccoTexto({ data: '01/02/2026', epi: [], benig: [], micro: [] }), 'DATA DA ÚLTIMA COLPOCITOLOGIA ONCÓTICA: 01/02/2026');
-  assert.deepEqual(Array.from(E.gineco({ ccoR: { res: 'LSIL', epi: [], benig: [], micro: [] } })), ['COLPOCITOLOGIA ONCÓTICA: LESÃO INTRAEPITELIAL DE BAIXO GRAU (LSIL).']);
+  assert.deepEqual(Array.from(E.gineco({ ccoR: { res: 'LSIL', epi: [], benig: [], micro: [] } })), ['COLPOCITOLOGIA ONCÓTICA: LESÃO INTRAEPITELIAL DE BAIXO GRAU (LSIL), COMPREENDENDO EFEITO CITOPÁTICO PELO HPV E NEOPLASIA INTRAEPITELIAL CERVICAL GRAU I.']);
   const cd = (c) => (E.ccoConduta(c) || {}).t || null;
-  assert.match(cd({ res: 'NEG' }), /A CADA 3 ANOS, APÓS 2 EXAMES NEGATIVOS/);
-  assert.match(cd({ res: 'NEG', neg: '1' }), /EM 1 ANO;/);
-  assert.match(cd({ res: 'NEG', neg: '2' }), /EM 3 ANOS\.$/);
-  assert.equal(cd({ adeq: 'INSATISFATÓRIA' }), 'COLPOCITOLOGIA ONCÓTICA COM AMOSTRA INSATISFATÓRIA: SOLICITO NOVA COLETA O MAIS BREVE POSSÍVEL, CORRIGINDO O MOTIVO DA INSATISFATORIEDADE.');
+  assert.equal(cd({ res: 'NEG' }), null);
+  assert.equal(cd({ res: 'NEG', neg: '1' }), 'ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 1 ANO.');
+  assert.equal(cd({ res: 'NEG', neg: '2' }), 'ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 3 ANOS.');
+  assert.equal(cd({ adeq: 'INSATISFATÓRIA' }), 'ORIENTO NOVA COLETA DE COLPOCITOLOGIA ONCÓTICA O MAIS BREVE POSSÍVEL.');
   // tabela municipal (INCA 2016): ASC-US <25 → 3 anos; 25-29 → 12 meses; ≥30 → 6 meses; LSIL <25 → 3 anos; ≥25 → 6 meses
   assert.equal(cd({ res: 'ASCUS' }), null);
-  assert.match(cd({ res: 'ASCUS', idade: '<25' }), /MENOS DE 25 ANOS: SOLICITO NOVA COLPOCITOLOGIA ONCÓTICA EM 3 ANOS\.$/);
-  assert.match(cd({ res: 'ASCUS', idade: '25-29' }), /25 A 29 ANOS: .* EM 12 MESES\.$/);
-  assert.match(cd({ res: 'ASCUS', idade: '>=30' }), /30 ANOS OU MAIS: .* EM 6 MESES\.$/);
-  assert.match(cd({ res: 'LSIL', idade: '<25' }), /EM 3 ANOS\.$/);
-  assert.match(cd({ res: 'LSIL', idade: '25-29' }), /25 ANOS OU MAIS: .* EM 6 MESES\.$/);
-  assert.match(cd({ res: 'LSIL', idade: '>=30' }), /25 ANOS OU MAIS: .* EM 6 MESES\.$/);
-  ['ASCH', 'AGC', 'AOI', 'HSIL', 'HSILM', 'CEI', 'AIS'].forEach((r) => assert.match(cd({ res: r }), /: ENCAMINHO PARA COLPOSCOPIA\.$/, r));
+  assert.equal(cd({ res: 'ASCUS', idade: '<25' }), 'ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 3 ANOS.');
+  assert.equal(cd({ res: 'ASCUS', idade: '25-29' }), 'ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 12 MESES.');
+  assert.equal(cd({ res: 'ASCUS', idade: '>=30' }), 'ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 6 MESES.');
+  assert.equal(cd({ res: 'LSIL', idade: '<25' }), 'ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 3 ANOS.');
+  assert.equal(cd({ res: 'LSIL', idade: '25-29' }), 'ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 6 MESES.');
+  assert.equal(cd({ res: 'LSIL', idade: '>=30' }), 'ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 6 MESES.');
+  ['ASCH', 'AGC', 'AOI', 'HSIL', 'HSILM', 'CEI', 'AIS'].forEach((r) => assert.equal(cd({ res: r }), 'ENCAMINHO PARA COLPOSCOPIA.', r));
   assert.equal(E.ccoConduta({ res: 'HSIL' }).id, 'cco');
+});
+
+test('hábito intestinal direto: regular ou constipado com o tipo de Bristol', () => {
+  const h = (x) => E.montar({ go: {}, meds: [], exame: [], hab: { tab: {}, ...x } });
+  assert.ok(h({ intestino: 'Constipado', bristol: '2' }).includes('HÁBITO INTESTINAL CONSTIPADO (BRISTOL 2).'));
+  assert.ok(h({ intestino: 'Constipação' }).includes('HÁBITO INTESTINAL CONSTIPADO.'));
+  assert.ok(h({ intestino: 'Hábito intestinal regular' }).includes('HÁBITO INTESTINAL REGULAR.'));
 });
