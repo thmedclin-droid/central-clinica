@@ -201,3 +201,19 @@ Dipirona, AAS, penicilina/amoxicilina, sulfa, AINE, iodo/contraste e látex, al�
 ## Motivo rápido na queixa
 
 Abaixo do campo de queixa: "Retorna em consulta para resultados de exames", "Comparece para renovação de receitas", "Comparece para solicitação de exames de rotina", "Retorna com contrarreferência de especialista", "Comparece para solicitação de relatório médico", "Comparece para acompanhamento de doença crônica" e "Nega queixas no momento". Cada clique põe ou tira a frase em uma linha própria da queixa; o que foi digitado à mão continua.
+
+## Colpocitologia oncótica (antecedentes ginecológicos) [K]
+
+O campo livre "Última colpocitologia oncótica" virou um bloco com opções: data da coleta, adequabilidade, epitélios, alterações benignas, microbiologia e resultado. Só entra no texto o que foi marcado, numa linha dos antecedentes gineco-obstétricos. O material e o método não entram (pedido do médico).
+
+A conduta inicial vai para a lista automática da conduta, desmarcável:
+
+| Resultado | Conduta |
+|---|---|
+| Negativa | rastreamento a cada 3 anos, após 2 exames negativos com intervalo anual (opção "1º negativo": repetir em 1 ano) |
+| Amostra insatisfatória, sem resultado | nova coleta o mais breve possível, corrigindo o motivo |
+| ASC-US | < 25 anos: 3 anos · 25 a 29 anos: 12 meses · ≥ 30 anos: 6 meses |
+| LSIL | < 25 anos: 3 anos · ≥ 25 anos: 6 meses |
+| ASC-H, AGC, AOI, HSIL, HSIL não excluindo microinvasão, carcinoma escamoso invasor, AIS ou adenocarcinoma | encaminho para colposcopia |
+
+Fonte: quadro de conduta inicial do Protocolo de Enfermagem da SMS-SP, Saúde da Mulher (dez/2024), que reproduz as Diretrizes do INCA de 2016. A Parte II das Diretrizes do Ministério da Saúde (Portaria Conjunta nº 105, de 20/10/2026) manda seguir o seguimento citológico de 2016 enquanto o teste de DNA-HPV não estiver implantado. A frase da amostra insatisfatória vem da Parte II (declaração de boas práticas); o protocolo municipal não traz prazo. Achados benignos e microbiologia são só registrados, sem conduta automática.

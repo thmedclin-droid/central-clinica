@@ -549,3 +549,26 @@ test('gineco-obstétricos: fase da menopausa e queixas climatéricas', () => {
   assert.deepEqual(Array.from(E.gineco({ fase: 'NÃO', menopausa: '' })), ['MENOPAUSA: NÃO']);
   assert.deepEqual(Array.from(E.gineco({ menopausa: '48' })), ['MENOPAUSA: 48 ANOS']);
 });
+
+test('colpocitologia oncótica: texto só com o que foi marcado e conduta pelo resultado [K]', () => {
+  assert.equal(E.ccoTexto({ data: '01/02/2026', adeq: 'SATISFATÓRIA', epi: ['ESCAMOSO', 'GLANDULAR'], benig: ['INFLAMAÇÃO'], micro: ['OUTROS BACILOS'], res: 'NEG' }),
+    'COLPOCITOLOGIA ONCÓTICA (01/02/2026): AMOSTRA SATISFATÓRIA | EPITÉLIOS REPRESENTADOS: ESCAMOSO E GLANDULAR | ALTERAÇÕES CELULARES BENIGNAS: INFLAMAÇÃO | MICROBIOLOGIA: OUTROS BACILOS | NEGATIVA PARA LESÃO INTRAEPITELIAL OU MALIGNIDADE.');
+  assert.equal(E.ccoTexto({ data: '', epi: [], benig: [], micro: [] }), '');
+  assert.equal(E.ccoTexto({ data: '01/02/2026', epi: [], benig: [], micro: [] }), 'DATA DA ÚLTIMA COLPOCITOLOGIA ONCÓTICA: 01/02/2026');
+  assert.deepEqual(Array.from(E.gineco({ ccoR: { res: 'LSIL', epi: [], benig: [], micro: [] } })), ['COLPOCITOLOGIA ONCÓTICA: LESÃO INTRAEPITELIAL DE BAIXO GRAU (LSIL).']);
+  const cd = (c) => (E.ccoConduta(c) || {}).t || null;
+  assert.match(cd({ res: 'NEG' }), /A CADA 3 ANOS, APÓS 2 EXAMES NEGATIVOS/);
+  assert.match(cd({ res: 'NEG', neg: '1' }), /EM 1 ANO;/);
+  assert.match(cd({ res: 'NEG', neg: '2' }), /EM 3 ANOS\.$/);
+  assert.equal(cd({ adeq: 'INSATISFATÓRIA' }), 'COLPOCITOLOGIA ONCÓTICA COM AMOSTRA INSATISFATÓRIA: SOLICITO NOVA COLETA O MAIS BREVE POSSÍVEL, CORRIGINDO O MOTIVO DA INSATISFATORIEDADE.');
+  // tabela municipal (INCA 2016): ASC-US <25 → 3 anos; 25-29 → 12 meses; ≥30 → 6 meses; LSIL <25 → 3 anos; ≥25 → 6 meses
+  assert.equal(cd({ res: 'ASCUS' }), null);
+  assert.match(cd({ res: 'ASCUS', idade: '<25' }), /MENOS DE 25 ANOS: SOLICITO NOVA COLPOCITOLOGIA ONCÓTICA EM 3 ANOS\.$/);
+  assert.match(cd({ res: 'ASCUS', idade: '25-29' }), /25 A 29 ANOS: .* EM 12 MESES\.$/);
+  assert.match(cd({ res: 'ASCUS', idade: '>=30' }), /30 ANOS OU MAIS: .* EM 6 MESES\.$/);
+  assert.match(cd({ res: 'LSIL', idade: '<25' }), /EM 3 ANOS\.$/);
+  assert.match(cd({ res: 'LSIL', idade: '25-29' }), /25 ANOS OU MAIS: .* EM 6 MESES\.$/);
+  assert.match(cd({ res: 'LSIL', idade: '>=30' }), /25 ANOS OU MAIS: .* EM 6 MESES\.$/);
+  ['ASCH', 'AGC', 'AOI', 'HSIL', 'HSILM', 'CEI', 'AIS'].forEach((r) => assert.match(cd({ res: r }), /: ENCAMINHO PARA COLPOSCOPIA\.$/, r));
+  assert.equal(E.ccoConduta({ res: 'HSIL' }).id, 'cco');
+});

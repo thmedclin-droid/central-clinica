@@ -14,7 +14,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   // Na Rotina HAS/DM a conduta fica em campo próprio; aqui as duas partes são lidas em sequência.
   const texto = async () => { const a = await p.inputValue('#texto'), c = await p.locator('#parte_cd').isVisible() ? await p.inputValue('#texto_cd') : ''; return c ? a + '\n\n' + c : a; };
   ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && await p.locator('#exame .lin').count() === 6 && await p.locator('#exame input:checked').count() === 0, 'página em branco: só cabeçalho e META 01; exame do adulto desmarcado');
-  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 10, 'lista da REMUME e fontes carregadas');
+  ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 11, 'lista da REMUME e fontes carregadas');
   await p.click('[data-grupo="tipo"] [data-v="demanda"]');
   ok((await texto()).startsWith('#DEMANDA LIVRE#\nREALIZO META 01'), 'demanda livre troca o cabeçalho');
   await p.click('[data-grupo="tipo"] [data-v="consulta"]');
@@ -357,6 +357,29 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
     const qual = await qo.locator('#qual_escore').innerText(), cd = await p.inputValue('#texto_cd'), ev = await p.inputValue('#texto'), rc = await p.inputValue('#texto_rcv');
     ok(qual.includes('OMS sem laboratório') && cd.includes('PELO ESCORE DA OMS/HEARTS SEM LABORATÓRIO') && rc.startsWith('RISCO CARDIOVASCULAR') && rc.includes('(OMS/HEARTS)') && rc.includes('PARÂMETROS UTILIZADOS:') && !rc.includes('REFAZER') && !cd.includes('PARÂMETROS UTILIZADOS') && !ev.includes('PARÂMETROS UTILIZADOS'), 'rotina sem exames: escore da OMS automático, sem a frase do PREVENT, só na caixa separada');
   }
+  // colpocitologia oncótica nos antecedentes ginecológicos (dados fictícios)
+  await p.click('#limpar_fim').catch(() => {}); p.once('dialog', (d) => d.accept()); await p.click('#limpar');
+  await p.click('[data-grupo="sexo"] [data-v="f"]');
+  ok(await p.locator('#go_cco').count() === 0 && await p.locator('#bloco_cco').isVisible() && !(await p.locator('#cco_idade_w').isVisible()), 'colpocitologia: bloco com opções no lugar do campo livre');
+  await p.fill('#go_cco_data', '10/03/2026'); await p.click('[data-grupo="cco_adeq"] [data-v="SATISFATÓRIA"]');
+  await p.click('[data-multi="cco_epi"] [data-m="ESCAMOSO"]'); await p.click('[data-multi="cco_epi"] [data-m="GLANDULAR"]');
+  await p.click('[data-multi="cco_benig"] [data-m="INFLAMAÇÃO"]'); await p.click('[data-multi="cco_micro"] [data-m="OUTROS BACILOS"]');
+  await p.click('[data-grupo="cco_res"] [data-v="NEG"]');
+  let tc = await texto();
+  ok(tc.includes('COLPOCITOLOGIA ONCÓTICA (10/03/2026): AMOSTRA SATISFATÓRIA | EPITÉLIOS REPRESENTADOS: ESCAMOSO E GLANDULAR | ALTERAÇÕES CELULARES BENIGNAS: INFLAMAÇÃO | MICROBIOLOGIA: OUTROS BACILOS | NEGATIVA PARA LESÃO INTRAEPITELIAL OU MALIGNIDADE.'), 'colpocitologia: linha nos antecedentes');
+  ok(/CONDUTA:[\s\S]*COLPOCITOLOGIA ONCÓTICA NEGATIVA: ORIENTO MANTER O RASTREAMENTO A CADA 3 ANOS/.test(tc) && await p.locator('#cco_neg_w').isVisible(), 'colpocitologia: conduta da negativa');
+  await p.click('[data-grupo="cco_neg"] [data-v="2"]');
+  ok((await texto()).includes('COM 2 EXAMES NEGATIVOS CONSECUTIVOS COM INTERVALO ANUAL: ORIENTO NOVA COLPOCITOLOGIA ONCÓTICA EM 3 ANOS.'), 'colpocitologia: 2 negativos → 3 anos');
+  await p.click('[data-grupo="cco_res"] [data-v="ASCUS"]');
+  ok(await p.locator('#cco_idade_w').isVisible() && (await p.locator('#cco_aviso').innerText()).includes('faixa etária') && !(await texto()).includes('SOLICITO NOVA COLPOCITOLOGIA'), 'colpocitologia: ASC-US pede a faixa etária');
+  await p.click('[data-grupo="cco_idade"] [data-v="25-29"]');
+  ok((await texto()).includes('COLPOCITOLOGIA ONCÓTICA COM ASC-US EM PACIENTE COM 25 A 29 ANOS: SOLICITO NOVA COLPOCITOLOGIA ONCÓTICA EM 12 MESES.'), 'colpocitologia: ASC-US 25-29 → 12 meses');
+  await p.click('[data-grupo="cco_res"] [data-v="HSIL"]');
+  ok((await texto()).includes('COLPOCITOLOGIA ONCÓTICA COM HSIL: ENCAMINHO PARA COLPOSCOPIA.') && !(await p.locator('#cco_idade_w').isVisible()), 'colpocitologia: HSIL → colposcopia');
+  await p.locator('[data-auto="cco"]').uncheck();
+  ok(!(await texto()).includes('ENCAMINHO PARA COLPOSCOPIA') && (await texto()).includes('(HSIL)'), 'colpocitologia: conduta desmarcável, resultado fica');
+  await p.click('[data-grupo="sexo"] [data-v="f"]');
+  ok(!(await texto()).includes('COLPOCITOLOGIA'), 'colpocitologia: some sem sexo feminino');
   await b.close();
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTodos os testes passaram');
   process.exit(falhas ? 1 : 0);
