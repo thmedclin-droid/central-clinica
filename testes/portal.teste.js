@@ -27,6 +27,9 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
     await p.goto(alvo); await p.waitForTimeout(400);
     ok(await p.locator('.cartao').count() === n.total, `${nome}: ${n.total} cartões exibidos`);
     ok(await p.locator('.grupo h2').count() === n.especialidades, `${nome}: ${n.especialidades} especialidades`);
+    ok(JSON.stringify(await p.locator('.subsecao').allTextContents()) === JSON.stringify(['Evolução', 'Clínica médica', 'Puericultura', 'Saúde da mulher']), `${nome}: subseções da UBS na ordem`);
+    await p.fill('#busca', 'saude da mulher');
+    ok(await p.locator('.cartao').count() === 3 && await p.locator('.subsecao').count() === 1, `${nome}: busca pela subseção`);
     await p.fill('#busca', 'ubs');
     ok(await p.locator('.cartao').count() === n.ubs, `${nome}: busca filtra por especialidade`);
     await p.fill('#busca', 'zzzz');

@@ -69,6 +69,10 @@ h1 { margin: 0; font: 400 clamp(36px, 6vw, 54px)/1.1 var(--serifa); letter-spaci
   margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--linha);
   font: 400 22px/1.2 var(--serifa);
 }
+.subsecao {
+  margin: 26px 0 12px; font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; color: var(--terracota);
+}
+.grupo h2 + .subsecao { margin-top: 4px; }
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
 .cartao {
   display: flex; flex-direction: column; min-height: 176px; padding: 22px 22px 20px;

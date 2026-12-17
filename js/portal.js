@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   var ferramentas = self.FERRAMENTAS || [];
+  var secoes = self.SECOES || {};
   var lista = document.getElementById("lista");
   var vazio = document.getElementById("vazio");
   var busca = document.getElementById("busca");
@@ -32,7 +33,7 @@
     var grupos = {};
     var ordem = [];
     ferramentas.forEach(function (f) {
-      var alvo = normalizar([f.titulo, f.descricao, f.especialidade, f.finalidade].join(" "));
+      var alvo = normalizar([f.titulo, f.descricao, f.especialidade, f.secao || "", f.finalidade].join(" "));
       if (termo && alvo.indexOf(termo) === -1) return;
       if (!grupos[f.especialidade]) { grupos[f.especialidade] = []; ordem.push(f.especialidade); }
       grupos[f.especialidade].push(f);
@@ -43,9 +44,16 @@
     ordem.forEach(function (esp) {
       var secao = el("section", "grupo");
       secao.appendChild(el("h2", null, esp));
-      var grade = el("div", "grade");
-      grupos[esp].forEach(function (f) { grade.appendChild(cartao(f)); });
-      secao.appendChild(grade);
+      // subseções na ordem de SECOES; cartões sem secao vêm antes, sem título
+      var ord = secoes[esp] || [], subs = {}, nomes = [];
+      grupos[esp].forEach(function (f) { var k = f.secao || ""; if (!subs[k]) { subs[k] = []; nomes.push(k); } subs[k].push(f); });
+      nomes.sort(function (a, b) { var ia = a ? (ord.indexOf(a) === -1 ? ord.length : ord.indexOf(a)) : -1, ib = b ? (ord.indexOf(b) === -1 ? ord.length : ord.indexOf(b)) : -1; return ia - ib; });
+      nomes.forEach(function (k) {
+        if (k) secao.appendChild(el("h3", "subsecao", k));
+        var grade = el("div", "grade");
+        subs[k].forEach(function (f) { grade.appendChild(cartao(f)); });
+        secao.appendChild(grade);
+      });
       lista.appendChild(secao);
     });
     vazio.hidden = ordem.length > 0;
