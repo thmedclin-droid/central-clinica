@@ -25,14 +25,14 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
 
     // Portal -> cada ferramenta pelo cartão, e volta
     await p.goto(base + 'index.html');
-    ok(await p.locator('a.cartao').count() === 12, `${modo}: 12 ferramentas disponíveis no portal`);
+    ok(await p.locator('a.cartao').count() === 13, `${modo}: 13 ferramentas disponíveis no portal`);
     ok(await p.locator('.marca img').evaluate(e => e.complete && e.naturalWidth === 180) && (await p.textContent('.marca')).includes('Dr. Túlio Castro'), `${modo}: ícone TC e nome no cabeçalho`);
 
     ok(await p.locator('a.cartao').evaluateAll(a => a.every(c => c.target === '_blank' && c.rel === 'noopener')), `${modo}: cartões abrem em nova aba`);
     // O cartão abre em nova aba: o clique real é conferido uma vez; depois o teste segue o endereço do cartão na mesma página.
     const [nova] = await Promise.all([p.context().waitForEvent('page'), p.click('a.cartao:has-text("Evolução clínica")')]);
     await nova.waitForLoadState();
-    ok(nova.url().endsWith('ferramentas/evolucao-clinica/index.html') && p.url().endsWith('index.html') && await p.locator('.cartao').count() === 12, `${modo}: clique abre a ferramenta em outra aba e o portal continua aberto`);
+    ok(nova.url().endsWith('ferramentas/evolucao-clinica/index.html') && p.url().endsWith('index.html') && await p.locator('.cartao').count() === 13, `${modo}: clique abre a ferramenta em outra aba e o portal continua aberto`);
     await nova.close();
     const abrir = async txt => p.goto(await p.locator(`a.cartao:has-text("${txt}")`).evaluate(a => a.href));
 
@@ -63,7 +63,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + m); if (!c) f
     ok((await p.textContent('#vet')).trim() === '2.219' && (await p.inputValue('#surplus')) === '0', `${modo}: nutrologia — Manutenção zera o superávit (VET 2.219)`);
     await p.click('a:has-text("Voltar à Central Clínica")');
     await p.waitForSelector('.cartao');
-    ok(await p.locator('.cartao').count() === 12, `${modo}: nutrologia — link de retorno`);
+    ok(await p.locator('.cartao').count() === 13, `${modo}: nutrologia — link de retorno`);
 
     // Pediatria
     await abrir('Antiparasitários');

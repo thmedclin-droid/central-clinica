@@ -101,6 +101,15 @@ self.FERRAMENTAS = [
     arquivos: ["index.html"]
   },
   {
+    id: "anticoncepcao",
+    titulo: "Anticoncepção",
+    descricao: "Elegibilidade da OMS, métodos da rede municipal, prescrição e encaminhamento para DIU, SIU e implante.",
+    especialidade: "UBS",
+    finalidade: "Fluxograma",
+    status: "disponivel",
+    arquivos: ["index.html"]
+  },
+  {
     id: "terapia-hormonal-menopausa",
     titulo: "Menopausa e terapia hormonal",
     descricao: "Fluxograma de avaliação, elegibilidade, opções de tratamento e acompanhamento.",

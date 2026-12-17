@@ -89,6 +89,8 @@ node --test testes/evolucao-clinica.teste.js
 node testes/evolucao-clinica-navegador.teste.js
 node --test testes/evolucao-metabolica.teste.js
 node testes/evolucao-metabolica-navegador.teste.js
+node --test testes/anticoncepcao.teste.js
+node testes/anticoncepcao-navegador.teste.js
 ```
 
 ## Pendências
