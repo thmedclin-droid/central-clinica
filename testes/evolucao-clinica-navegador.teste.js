@@ -268,6 +268,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   // Motivo rápido da queixa: cada clique põe ou tira a frase em linha própria.
   { const q0 = await p.inputValue('#queixa');
     await p.click('[data-queixa="Retorna em consulta para resultados de exames"]');
+    ok((await p.inputValue('#queixa')).split('\n').includes('RETORNA EM CONSULTA PARA RESULTADOS DE EXAMES.'), 'motivo rápido entra em maiúsculas no campo');
     ok((await texto()).includes('RETORNA EM CONSULTA PARA RESULTADOS DE EXAMES.') && await p.getAttribute('[data-queixa="Retorna em consulta para resultados de exames"]', 'aria-pressed') === 'true', 'queixa: motivo rápido entra no texto e fica destacado');
     await p.click('[data-queixa="Retorna em consulta para resultados de exames"]');
     ok((await p.inputValue('#queixa')) === q0, 'queixa: segundo clique tira só a frase do motivo'); }

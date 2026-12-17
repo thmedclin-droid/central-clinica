@@ -1418,7 +1418,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     else if (b.dataset.nega === "alergia") { est.alergiaNega = !est.alergiaNega; if (est.alergiaNega) $("alergia").value = ""; }
     else if (b.dataset.queixa) { // motivo rápido: cada clique põe ou tira a frase, numa linha própria da queixa
       var ql = $("queixa").value.split("\n"), qv = b.dataset.queixa.toLowerCase(), qi = ql.map(function (x) { return x.trim().replace(/\.$/, "").toLowerCase(); }).indexOf(qv);
-      if (qi !== -1) ql.splice(qi, 1); else ql.push(b.dataset.queixa + ".");
+      if (qi !== -1) ql.splice(qi, 1); else ql.push(b.dataset.queixa.toUpperCase() + ".");
       $("queixa").value = ql.filter(function (x) { return x.trim(); }).join("\n");
     }
     else if (b.dataset.alt) { var li = b.parentNode.dataset.li, sl = est.alt[li] = est.alt[li] || [], ix = sl.indexOf(b.dataset.alt); if (ix === -1) sl.push(b.dataset.alt); else sl.splice(ix, 1); aplicarAlt(li); }
