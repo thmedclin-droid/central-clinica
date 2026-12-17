@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F3EC">
+<title>Anticoncepção | Dr. Túlio Castro</title>
+<link rel="icon" href="../../assets/icone-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icone-180.png">
+<style>
+:root{--fundo:#F7F3EC;--sup:#FFFDF9;--grafite:#2E2E2C;--suave:#6A665F;--laranja:#D9691F;--laranja-escuro:#B5500F;--linha:#E3DACB;--alerta:#9B2C1C;--serifa:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--texto:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--grafite);font:15px/1.5 var(--texto)}
+[hidden]{display:none!important}
+.largura{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;line-height:1.2}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+.topo{border-bottom:1px solid var(--linha)}
+.topo .largura{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marca{display:flex;align-items:center;gap:12px;font:400 20px/1 var(--serifa)}
+.marca img{width:36px;height:36px;border-radius:8px;display:block}
+.voltar{color:var(--laranja-escuro);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.abertura{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 20px}
+.sobre{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja-escuro);margin:0 0 8px}
+h1{font-size:clamp(28px,4vw,40px)}
+.apoio{margin:8px 0 0;color:var(--suave);font-size:14px;max-width:680px}
+.botao{font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:6px;padding:11px 16px;cursor:pointer}
+.botao.claro{background:transparent;color:var(--grafite);border-color:var(--linha)}
+.botao.claro:hover{border-color:var(--laranja)}
+.botao[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:22px;margin-bottom:18px}
+.cartao>h2{font-size:22px;margin-bottom:4px}
+.dica{margin:0 0 16px;color:var(--suave);font-size:13px}
+.campos{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+label small{font-weight:400;color:var(--suave)}
+input,select{width:100%;font:15px/1.3 var(--texto);color:var(--grafite);background:#fff;border:1px solid var(--linha);border-radius:6px;padding:9px 10px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+input:focus,select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 2px rgba(217,105,31,.2)}
+input[aria-invalid="true"]{border-color:var(--alerta)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.sub{font:600 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-escuro);margin:18px 0 10px}
+.sub:first-child{margin-top:0}
+.nota{font-size:13px;margin:0 0 6px;padding-left:14px;position:relative}
+.nota::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--laranja)}
+.opcoes{display:grid;gap:8px}
+.opcao{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--linha);border-radius:8px;padding:10px 12px;cursor:pointer}
+.opcao:hover{border-color:var(--laranja)}
+.opcao[aria-pressed="true"]{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
+.opcao b{display:block;font-weight:600}
+.opcao span{display:block;font-size:13px;color:var(--suave)}
+.selo{display:inline-block;font:600 10px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha);border-radius:999px;padding:3px 7px;margin-left:8px;color:var(--suave);vertical-align:middle}
+.selo.sim{border-color:var(--laranja);color:var(--laranja-escuro)}
+.opcao em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro)}
+.sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.chip{font:600 12px/1 var(--texto);color:var(--grafite);background:transparent;border:1px solid var(--linha);border-radius:999px;padding:6px 10px;cursor:pointer}
+.chip:hover{border-color:var(--laranja);background:#fff}
+.res{border-top:1px solid var(--linha);margin-top:6px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.r span{color:var(--suave)}
+.r strong{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.r.destaque strong{font-size:20px;color:var(--laranja-escuro)}
+.avisos{margin-top:12px;display:grid;gap:8px}
+.aviso{font-size:13px;padding:8px 10px;border-left:3px solid var(--laranja);background:#fff;border-radius:0 6px 6px 0}
+.aviso.alerta{border-left-color:var(--alerta);color:var(--alerta);font-weight:600}
+.receita{margin-top:14px;padding:12px;background:#fff;border:1px dashed var(--linha);border-radius:8px;font-size:14px;white-space:pre-wrap}
+.fonte{font-size:12px;color:var(--suave);margin-top:10px}
+.refs{font-size:13px;color:var(--suave);margin:0;padding-left:0;list-style:none}
+.refs li{margin-bottom:6px}
+.rodape{color:var(--suave);font-size:12px;padding:6px 0 34px}
+.linha-check{display:flex;align-items:center;font-size:13px;margin-top:10px}
+@media (max-width:900px){.duas{grid-template-columns:1fr}}
+.duas>div{min-width:0}.checks{display:grid;gap:6px;margin-top:12px}.checks label{display:flex;align-items:flex-start;font-weight:400;font-size:13px;margin:0}.tab{width:100%;border-collapse:collapse;font-size:14px}.tab th,.tab td{padding:8px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}.tab th{font-size:12px;color:var(--suave);font-weight:600}.tab tr.aplica td{background:#FBEFE4}.tab td.tipo{font-weight:600;white-space:nowrap}.risco{font:400 54px/1 var(--serifa);color:var(--laranja-escuro);margin:4px 0}.faixa{display:inline-block;font:600 12px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 10px;color:#fff;background:var(--grafite)}.faixa.alto{background:var(--alerta)}@media (max-width:640px){.tab.med thead{display:none}.tab.med tr,.tab.med td{display:block}.tab.med td{border:0;padding:2px 0}.tab.med tr{border-bottom:1px solid var(--linha);padding:8px 0}}
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.grupo{margin-top:14px}.grupo:first-child{margin-top:0}
+.grupo>p{font:600 12px/1.3 var(--texto);margin:0 0 6px}
+.chip[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.cat{display:inline-block;min-width:26px;text-align:center;font:600 13px/1 var(--texto);border-radius:6px;padding:6px 7px}
+.c1{background:#F1ECE3;color:var(--grafite)}.c2{background:#F6DFC8;color:#7A3D0E}.c3{background:#E9A77A;color:#4A1F05}.c4{background:var(--alerta);color:#fff}.cn{background:#fff;border:1px dashed var(--linha);color:var(--suave)}
+.tab.el td,.tab.el th{text-align:center}.tab.el td:first-child,.tab.el th:first-child{text-align:left}
+.tab.el tr.total td{font-weight:600;border-top:2px solid var(--grafite)}
+.legenda{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:12px;color:var(--suave);margin-top:12px}
+.metodo{border:1px solid var(--linha);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff}
+.metodo h3{font-size:19px;margin-bottom:2px}
+.metodo .tag{font-size:12px;color:var(--suave);margin:0 0 10px}
+.metodo dl{margin:0;display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 14px;font-size:14px}
+.metodo dt{font-weight:600;color:var(--laranja-escuro);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.metodo dd{margin:0}
+.metodo ul{margin:0;padding-left:18px}
+.ok-larc{font-size:13px;padding:8px 10px;border-radius:6px;background:#F1ECE3;margin-top:10px}
+.ok-larc.nao{background:#F7E3DE;color:var(--alerta);font-weight:600}
+textarea.saida{width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical}
+.bloco-saida{margin-top:16px}.bloco-saida h3{font-size:17px;margin-bottom:6px}
+.fluxo{display:grid;gap:8px}.fluxo div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;font-size:14px;border-left:3px solid var(--laranja);background:#fff;padding:8px 12px;border-radius:0 8px 8px 0}
+.fluxo b{font-weight:600}
+@media (max-width:640px){.metodo dl,.fluxo div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="largura">
+    <div class="marca"><img src="../../assets/icone-180.png" alt=""><span>Dr. Túlio Castro</span></div>
+    <a class="voltar" href="../../index.html" tabindex="-1">‹ Voltar à Central Clínica</a>
+  </div>
+</header>
+
+<main class="largura">
+<form id="form" autocomplete="off" novalidate>
+  <section class="abertura">
+    <div>
+      <p class="sobre">UBS · Planejamento reprodutivo</p>
+      <h1>Anticoncepção</h1>
+      <p class="apoio">Critérios de elegibilidade da OMS como constam no protocolo municipal, métodos da rede municipal de São Paulo, texto de prescrição e de encaminhamento para DIU, SIU e implante. Apoio à consulta: a decisão é do médico. Nada é salvo nem enviado.</p>
+    </div>
+    <button type="button" class="botao claro" id="limpar" tabindex="-1">Limpar tudo</button>
+  </section>
+
+  <nav class="abas" id="abas">
+    <button type="button" class="botao claro" data-aba="eleg" aria-pressed="true" tabindex="-1">Elegibilidade</button>
+    <button type="button" class="botao claro" data-aba="metodos" aria-pressed="false" tabindex="-1">Métodos</button>
+    <button type="button" class="botao claro" data-aba="presc" aria-pressed="false" tabindex="-1">Prescrição e encaminhamento</button>
+    <button type="button" class="botao claro" data-aba="emerg" aria-pressed="false" tabindex="-1">Emergência e esterilização</button>
+  </nav>
+
+  <div data-painel="eleg">
+    <section class="cartao">
+      <h2>Condições da paciente</h2>
+      <p class="dica">Marque o que se aplica. A tabela mostra a categoria da OMS de cada método para cada condição marcada, como no protocolo municipal (2024).</p>
+      <div id="condicoes"></div>
+    </section>
+    <section class="cartao">
+      <h2>Categoria por método</h2>
+      <p class="dica">Categorias 1 e 2: pode usar (prescrição por médico ou enfermeiro). Categoria 3: uso geralmente não recomendado, salvo quando outros métodos indicados não estejam disponíveis ou não sejam aceitáveis. Categoria 4: não deve ser usado.</p>
+      <div style="overflow-x:auto"><table class="tab el"><thead id="el_cab"></thead><tbody id="el_corpo"></tbody></table></div>
+      <div class="legenda"><span><span class="cat c1">1</span> sem restrição</span><span><span class="cat c2">2</span> vantagens superam riscos</span><span><span class="cat c3">3</span> riscos superam vantagens</span><span><span class="cat c4">4</span> risco inaceitável</span><span><span class="cat cn">nota</span> ver nota abaixo</span></div>
+      <div class="avisos" id="el_notas"></div>
+    </section>
+    <section class="cartao">
+      <h2>DIU, SIU e implante: contraindicações municipais</h2>
+      <p class="dica">Estes métodos não estão na tabela da OMS do protocolo; cada nota técnica municipal traz a sua lista. Marque o que estiver presente.</p>
+      <div class="duas" id="larc_listas"></div>
+    </section>
+  </div>
+
+  <div data-painel="metodos" hidden>
+    <section class="cartao">
+      <h2>Métodos disponíveis na rede municipal</h2>
+      <p class="dica">Medicamentos da REMUME e insumos da rede. Só aparece o que consta nas fontes municipais; campo sem informação na fonte fica de fora.</p>
+      <div id="catalogo"></div>
+    </section>
+  </div>
+
+  <div data-painel="presc" hidden>
+    <section class="cartao">
+      <h2>Método escolhido</h2>
+      <p class="dica">O texto acompanha a escolha. As categorias da aba Elegibilidade entram no texto quando houver condição marcada.</p>
+      <div class="opcoes" id="escolha" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
+      <div id="opcoes_metodo" style="margin-top:16px"></div>
+      <div class="avisos" id="presc_avisos"></div>
+    </section>
+    <section class="cartao" id="saidas" hidden>
+      <h2>Textos para o prontuário</h2>
+      <p class="dica">Os textos podem ser editados antes de copiar.</p>
+      <div class="bloco-saida" id="b_receita"><h3>Prescrição</h3><textarea class="saida" id="t_receita" rows="5" spellcheck="false" tabindex="-1"></textarea><p style="margin-top:8px"><button type="button" class="botao" data-copiar="t_receita" tabindex="-1">Copiar prescrição</button> <span class="fonte" data-copiado="t_receita" role="status"></span></p></div>
+      <div class="bloco-saida" id="b_evolucao"><h3>Evolução e conduta</h3><textarea class="saida" id="t_evolucao" rows="13" spellcheck="false" tabindex="-1"></textarea><p style="margin-top:8px"><button type="button" class="botao" data-copiar="t_evolucao" tabindex="-1">Copiar evolução</button> <span class="fonte" data-copiado="t_evolucao" role="status"></span></p></div>
+      <div class="bloco-saida" id="b_guia"><h3>Guia de encaminhamento</h3><textarea class="saida" id="t_guia" rows="8" spellcheck="false" tabindex="-1"></textarea><p style="margin-top:8px"><button type="button" class="botao" data-copiar="t_guia" tabindex="-1">Copiar guia</button> <span class="fonte" data-copiado="t_guia" role="status"></span></p></div>
+    </section>
+  </div>
+
+  <div data-painel="emerg" hidden>
+    <section class="cartao">
+      <h2>Anticoncepção de emergência</h2>
+      <p class="dica">Fluxograma do protocolo municipal (adaptado do Manual Técnico de Saúde da Mulher – SP, 2017). Levonorgestrel 0,75 mg (cartela com 2 comprimidos) ou 1,5 mg (cartela com 1).</p>
+      <div class="fluxo" id="fluxo_emerg"></div>
+      <p class="fonte">Todas as unidades têm a pílula do dia seguinte para todas as pessoas que desejarem. Em violência sexual: notificação, profilaxia de IST e de gravidez, Núcleo de Prevenção da Violência (NPV) da unidade (roteiro municipal, 2025). Para prescrever, use a aba Prescrição e encaminhamento.</p>
+    </section>
+    <section class="cartao">
+      <h2>Esterilização: laqueadura e vasectomia</h2>
+      <p class="dica">Lei 9.263/1996, art. 10, com a redação da Lei 14.443/2022.</p>
+      <div class="fluxo" id="fluxo_ester"></div>
+    </section>
+  </div>
+
+  <section class="cartao">
+    <h2>Fontes</h2>
+    <ol class="refs" id="refs"></ol>
+  </section>
+</form>
+<p class="rodape">Ferramenta de apoio profissional: não substitui o julgamento clínico, a bula nem a consulta às fontes originais. Nenhum dado é armazenado ou transmitido.</p>
+</main>
+
+<script id="motor">
+/* Motor — sem acesso à página. Usado também pelos testes. Todo o conteúdo clínico vem das fontes listadas; nada foi estimado. */
+var AC = (function () {
+  "use strict";
+  var FONTES = {
+    P: "Secretaria Municipal da Saúde de São Paulo. Protocolo de Enfermagem na Atenção Primária, Módulo 4: Saúde da Mulher. 5ª edição revisada, novembro de 2024. Itens 3.4 a 3.6 (critérios de elegibilidade da OMS, métodos da rede, posologia e anticoncepção de emergência).",
+    D: "SMS-SP, Área Técnica de Saúde da Mulher. Nota técnica de 19 de maio de 2023: critérios de inserção do dispositivo intrauterino de cobre (DIU-Cu), fluxos e encaminhamentos.",
+    S: "SMS-SP, Área Técnica de Saúde da Mulher. Nota Técnica nº 05 (outubro de 2022, revisada em fevereiro de 2025): critérios para indicação do SIU de levonorgestrel de 52 mg e de 19,5 mg.",
+    M: "SMS-SP, Área Técnica de Saúde da Mulher. Nota Técnica nº 02/2025 (30 de julho de 2025): SIU de levonorgestrel de 52 mg com uso para contracepção ampliado de 5 para 8 anos.",
+    I: "SMS-SP, Área Técnica de Saúde da Mulher. Protocolo do implante subdérmico de etonogestrel para atendimento às pessoas vulneráveis (2ª revisão, dezembro de 2023).",
+    N: "SMS-SP, Área Técnica de Saúde da Mulher. Nota técnica de 9 de novembro de 2026: implante de etonogestrel 68 mg com eficácia contraceptiva estendida de 3 para até 5 anos (RE nº 4.184, de 22/10/2026).",
+    T: "SMS-SP, Área Técnica de Saúde da Mulher. Nota Técnica nº 01/2026: atualização do protocolo municipal do implante de etonogestrel 68 mg. Acesso para todas as adolescentes e mulheres de 14 a 49 anos (Portarias SECTICS/MS nº 47 e 48/2025); inserção e remoção por médicos e enfermeiros capacitados; Anexo I sobre adolescentes.",
+    R: "SMS-SP, Coordenadoria da Atenção Básica. Roteiro para grupos de planejamento sexual e reprodutivo na Atenção Primária. Fevereiro de 2025.",
+    L: "Lei nº 9.263, de 12 de janeiro de 1996 (planejamento familiar), art. 10, com a redação dada pela Lei nº 14.443, de 2 de setembro de 2022."
+  };
+
+  // Colunas da tabela de elegibilidade do protocolo [P]
+  var COLUNAS = [
+    { id: "aco", nome: "Pílula combinada" },
+    { id: "mensal", nome: "Injetável mensal" },
+    { id: "trim", nome: "Injetável trimestral" },
+    { id: "mini", nome: "Minipílula" },
+    { id: "diu", nome: "DIU de cobre" },
+    { id: "barreira", nome: "Preservativo" }
+  ];
+  // Célula: "1".."4"; "2/3" = categoria conforme o caso; "2|3" = início do método | manutenção; letra = nota da legenda.
+  // grupo: condições do mesmo grupo se excluem (uma só por vez).
+  var CONDICOES = [
+    { id: "id_m40", grupo: "idade", secao: "Idade", nome: "Menos de 40 anos", c: ["1", "1", "1", "1", "1·A", "1"] },
+    { id: "id_40", grupo: "idade", secao: "Idade", nome: "40 anos ou mais", c: ["2", "2", "2", "1", "1", "1"] },
+    { id: "gravidez", secao: "Gestação e pós-parto", nome: "Gravidez", c: ["B", "B", "C", "C", "4", "1"] },
+    { id: "am_6s", grupo: "amam", secao: "Gestação e pós-parto", nome: "Amamentação: menos de 6 semanas pós-parto", c: ["4", "4", "3", "3", "D/E", "1"] },
+    { id: "am_6m", grupo: "amam", secao: "Gestação e pós-parto", nome: "Amamentação: 6 semanas a 6 meses pós-parto", c: ["3", "3", "1", "1", "1", "1"] },
+    { id: "am_mais", grupo: "amam", secao: "Gestação e pós-parto", nome: "Amamentação: mais de 6 meses pós-parto", c: ["2", "2", "1", "1", "1", "1"] },
+    { id: "fumo_m35", grupo: "fumo", secao: "Tabagismo", nome: "Fuma, menos de 35 anos", c: ["2", "2", "1", "1", "1", "1"] },
+    { id: "fumo_35", grupo: "fumo", secao: "Tabagismo", nome: "Fuma, 35 anos ou mais, até 15 cigarros/dia", c: ["3", "3", "1", "1", "1", "1"] },
+    { id: "fumo_35p", grupo: "fumo", secao: "Tabagismo", nome: "Fuma, 35 anos ou mais, mais de 15 cigarros/dia", c: ["4", "4", "1", "1", "1", "1"] },
+    { id: "has_sem", grupo: "has", secao: "Hipertensão", nome: "HAS sem acompanhamento", c: ["3", "3", "2", "2", "1", "1"] },
+    { id: "has_ctrl", grupo: "has", secao: "Hipertensão", nome: "HAS controlada, em acompanhamento", c: ["3", "3", "2", "1", "1", "1"] },
+    { id: "has_1", grupo: "has", secao: "Hipertensão", nome: "PAS 140 a 159 ou PAD 90 a 99 mmHg", c: ["3", "3", "2", "1", "1", "1"] },
+    { id: "has_2", grupo: "has", secao: "Hipertensão", nome: "PAS ≥ 160 ou PAD ≥ 100 mmHg", c: ["4", "4", "3", "2", "1", "1"] },
+    { id: "has_vasc", secao: "Hipertensão", nome: "HAS com doença vascular", c: ["4", "4", "3", "2", "1", "1"] },
+    { id: "tev_atual", grupo: "tev", secao: "Trombose, coração e AVC", nome: "TEP/TVP atual", c: ["4", "4", "3", "3", "1", "1"] },
+    { id: "tev_anticoag", grupo: "tev", secao: "Trombose, coração e AVC", nome: "TEP/TVP prévio, em uso de anticoagulante", c: ["4", "4", "2", "2", "1", "1"] },
+    { id: "tev_previa", grupo: "tev", secao: "Trombose, coração e AVC", nome: "TEP/TVP prévio", c: ["4", "4", "2", "2", "1", "1"] },
+    { id: "isquemia", secao: "Trombose, coração e AVC", nome: "Isquemia cardíaca", c: ["4", "4", "3", "2|3", "1", "1"] },
+    { id: "avc", secao: "Trombose, coração e AVC", nome: "AVC", c: ["4", "4", "3", "2|3", "1", "1"] },
+    { id: "dislip", secao: "Metabólicas", nome: "Dislipidemia", c: ["2/3", "2/3", "2", "2", "1", "1"] },
+    { id: "dm_vasc", secao: "Metabólicas", nome: "Diabetes há mais de 20 anos ou com doença vascular", c: ["3/4", "3/4", "3", "2", "1", "1"] },
+    { id: "obesidade", secao: "Metabólicas", nome: "Obesidade", c: ["2", "2", "1", "1", "1", "1"] },
+    { id: "enx_m35", grupo: "enx", secao: "Enxaqueca", nome: "Enxaqueca sem aura, menos de 35 anos", c: ["2|3", "2|3", "2", "1|2", "1", "1"] },
+    { id: "enx_35", grupo: "enx", secao: "Enxaqueca", nome: "Enxaqueca sem aura, 35 anos ou mais", c: ["3|4", "3|4", "2|3", "2|3", "1", "1"] },
+    { id: "enx_aura", grupo: "enx", secao: "Enxaqueca", nome: "Enxaqueca com aura", c: ["4", "4", "2|3", "2|3", "1", "1"] },
+    { id: "ca_mama", grupo: "mama", secao: "Outras condições", nome: "Câncer de mama atual", c: ["4", "4", "4", "4", "1", "1"] },
+    { id: "ca_mama5", grupo: "mama", secao: "Outras condições", nome: "Câncer de mama prévio, sem evidência de doença há 5 anos", c: ["3", "3", "3", "3", "1", "1"] },
+    { id: "ist", secao: "Outras condições", nome: "IST (exceto HIV e hepatites)", c: ["1", "1", "1", "1", "F/G", "1"] },
+    { id: "anticonv", secao: "Outras condições", nome: "Uso atual de anticonvulsivante", c: ["3", "2", "1", "3", "1", "1"] }
+  ];
+  var NOTAS = {
+    A: "O DIU de cobre é categoria 2.",
+    B: "Ainda não há riscos demonstrados para o feto, para a mulher ou para a evolução da gestação nesses casos quando usados acidentalmente durante a gravidez.",
+    C: "Ainda não há riscos demonstrados para o feto, para a mulher ou para a evolução da gestação quando usados acidentalmente durante a gravidez, mas ainda não está definida a relação entre o uso do acetato de medroxiprogesterona na gravidez e os efeitos sobre o feto.",
+    D: "O DIU de cobre é categoria 1 se: a) for introduzido em menos de 48 horas do parto, com ou sem aleitamento, desde que não haja infecção puerperal (categoria 4); b) for introduzido após quatro semanas do parto.",
+    E: "O DIU de cobre é categoria 3 se introduzido entre 48 horas e quatro semanas após o parto.",
+    F: "Categoria 4 para colocação de DIU de cobre em casos de DIP atual, cervicite purulenta, clamídia ou gonorreia.",
+    G: "Em quaisquer casos, inclusive DIP atual, o DIU de cobre é categoria 2 se o caso for continuação do método (usuária desenvolveu a condição durante sua utilização), ou se forem outras IST que não as listadas na nota F."
+  };
+  // Valor numérico da célula para destacar a maior categoria: maior algarismo presente; só letras = null.
+  function valor(cel) { var m = String(cel).replace(/[A-G]/g, "").match(/[1-4]/g); return m ? Math.max.apply(null, m.map(Number)) : null; }
+  function notasDe(cel) { return (String(cel).match(/[A-G]/g) || []); }
+  function rotulo(cel) {
+    var s = String(cel);
+    if (s.indexOf("|") !== -1) { var p = s.split("|"); return p[0] + " início · " + p[1] + " manutenção"; }
+    if (s === "1·A") return "1 (nota A)";
+    if (/^[A-G](\/[A-G])?$/.test(s)) return "nota " + s.replace("/", " e ");
+    if (s.indexOf("/") !== -1) return s.replace("/", " ou ");
+    return s;
+  }
+  function condicao(id) { for (var i = 0; i < CONDICOES.length; i++) if (CONDICOES[i].id === id) return CONDICOES[i]; return null; }
+  // Elegibilidade para as condições marcadas: por coluna, maior categoria e notas envolvidas.
+  function elegibilidade(ids) {
+    var cs = (ids || []).map(condicao).filter(Boolean), notas = [];
+    var col = COLUNAS.map(function (c, j) {
+      var max = null, nota = false;
+      cs.forEach(function (x) { var v = valor(x.c[j]); if (v !== null && (max === null || v > max)) max = v; notasDe(x.c[j]).forEach(function (n) { nota = true; if (notas.indexOf(n) === -1) notas.push(n); }); });
+      return { id: c.id, nome: c.nome, max: max, nota: nota };
+    });
+    return { condicoes: cs, colunas: col, notas: notas.sort() };
+  }
+
+  // Listas municipais dos métodos fora da tabela
+  var LARC = {
+    diu: { titulo: "DIU de cobre", fonte: "D", itens: ["Gravidez ou suspeita de gravidez", "Infecção pélvica aguda ou subaguda", "Infecção puerperal nos últimos três meses", "Aborto séptico nos três meses anteriores à inserção", "Sangramento genital de etiologia desconhecida", "Malignidade uterina conhecida ou suspeita por citologia oncológica", "Doença inflamatória pélvica atual ou nos últimos três meses", "IST atual ou nos últimos três meses, incluindo cervicite purulenta", "Doença trofoblástica gestacional maligna ou benigna", "Malformação uterina congênita", "Anomalias da cavidade uterina incompatíveis com a permanência do DIU", "Tuberculose pélvica", "Entre 48 horas e quatro semanas após parto ou aborto com DIU previamente inserido e não removido", "HIV com CD4 < 200", "Alergia ao cobre (doença de Wilson)", "Menstruação volumosa e muito dolorosa*", "Distúrbios de coagulação*"],
+      obs: "* Não são contraindicações absolutas, mas devem ser evitadas, pois o DIU de cobre pode aumentar o volume menstrual e a dismenorreia." },
+    siu: { titulo: "SIU de levonorgestrel (52 mg e 19,5 mg)", fonte: "S", itens: ["Gravidez", "DIP ou IST atual, recorrente ou recente (últimos três meses)", "Sepse puerperal", "Cavidade uterina severamente deturpada", "Imediatamente pós-aborto séptico", "Hemorragia vaginal inexplicada", "Câncer cervical ou endometrial", "Doença trofoblástica maligna", "Câncer de mama", "Episódio tromboembólico recente, como embolia pulmonar ou trombose venosa", "Hepatopatia grave, como cirrose descompensada"],
+      exclusao: ["Patologia uterina (miomatose uterina, adenomiose e outras)", "Necessidade de manter amenorreia", "Histerometria menor que 6 cm ou maior que 10 cm"],
+      obs: "Para o SIU de 19,5 mg, considerar histerometria entre 6 e 9 cm; menor que 6 cm: encaminhar para ginecologia especializada." },
+    implante: { titulo: "Implante de etonogestrel", fonte: "I", itens: ["Cefaleia com aura", "Sangramento genital inexplicável", "Trombose venosa profunda atual", "Doença cardíaca isquêmica", "Câncer de mama", "Hepatite viral aguda", "Cirrose e tumores hepáticos", "Medicamento que afeta enzimas hepáticas (ex.: rifampicina)", "Anticonvulsivante", "Alergia a lidocaína (contraindica a aplicação)"],
+      avaliar: ["Hipótese de gravidez atual", "Mais de 45 anos", "Amamentação exclusiva abaixo de 6 semanas pós-parto, se houver problemas relativos à percepção da fertilidade", "Controle de pressão arterial não disponível", "Cirurgia de grande porte com imobilização prolongada", "Diabetes"] }
+  };
+
+  // Critérios de indicação municipais
+  var CRIT = {
+    siu52: { fonte: "S", itens: ["Síndrome anêmica", "Anemia falciforme", "Antes e após cirurgia bariátrica", "IMC maior ou igual a 35", "HIV positivo fase 1 e 2", "Cardiopatia de alto risco com contraindicação à gravidez (OMS classe 4)", "Cardiopatia de risco intermediário à gestação (OMS classe 2 ou 3)", "Sangramento uterino anormal", "Homem trans ou pessoa transmasculina", "Acompanhamento médico e terapêutico para epilepsia", "Endometriose", "Perimenopausa ou menopausa, como opção para terapia hormonal"] },
+    siu19: { fonte: "S", itens: ["Contracepção em adolescente de 14 a 19 anos", "Benefício superior ao do DIU de cobre ou do SIU de 52 mg", "Pessoa em situação de rua e/ou usuária de drogas ilícitas em idade reprodutiva", "Vulnerabilidade psicossocial pelos critérios da OMS", "Sangramento menstrual de grande volume e/ou dismenorreia moderada a intensa"] },
+    implante: { fonte: "T", itens: ["Mulher de 18 a 49 anos", "Adolescente de 14 a 17 anos", "Adolescente de 10 a 13 anos (caso especial)"] }
+  };
+
+  // Métodos: catálogo e textos. Campos ausentes = não constam na fonte.
+  var METODOS = [
+    { id: "aco", nome: "Pílula combinada", remume: "Levonorgestrel 0,15 mg + etinilestradiol 0,03 mg, comprimido (cartela)", rx: "LEVONORGESTREL 0,15 MG + ETINILESTRADIOL 0,03 MG", un: ["CARTELA", "CARTELAS"], col: 0, fonte: "P",
+      inicio: "Preferencialmente no 1º dia do ciclo menstrual (sangramento); pode ser iniciada até o 7º dia do ciclo, com método de barreira por 7 dias.",
+      uso: "21 dias consecutivos, no mesmo horário. Depois, intervalo de 7 dias (em geral o sangramento vem no 2º ou 3º dia); nova cartela no 8º dia após o fim da anterior.",
+      puerperio: "Lactantes: não deve ser utilizada. Não lactantes: não iniciar antes do 28º dia após o parto (risco de tromboembolismo).",
+      esquecer: "Atraso menor que 12 horas: tomar o comprimido assim que lembrar e seguir no horário habitual. Atraso maior que 12 horas: tomar dois comprimidos assim que lembrar e associar preservativo nos próximos 30 dias.",
+      posologia: "TOMAR 1 COMPRIMIDO POR VIA ORAL AO DIA, SEMPRE NO MESMO HORÁRIO, POR 21 DIAS. AO TERMINAR A CARTELA, FAZER PAUSA DE 7 DIAS E INICIAR A NOVA CARTELA NO 8º DIA. INICIAR NO 1º DIA DA MENSTRUAÇÃO (OU ATÉ O 7º DIA, ASSOCIANDO PRESERVATIVO POR 7 DIAS).",
+      orienta: "ORIENTO TOMAR NO MESMO HORÁRIO; EM ATRASO MAIOR QUE 12 HORAS, TOMAR 2 COMPRIMIDOS ASSIM QUE LEMBRAR E ASSOCIAR PRESERVATIVO POR 30 DIAS." },
+    { id: "mini", nome: "Minipílula", remume: "Noretisterona 0,35 mg, comprimido", rx: "NORETISTERONA 0,35 MG", un: ["CARTELA", "CARTELAS"], col: 3, fonte: "P",
+      inicio: "No 1º dia do ciclo menstrual (sangramento).",
+      uso: "Uso diário, sempre no mesmo horário, sem intervalo entre as cartelas.",
+      puerperio: "Lactantes: iniciar 6 semanas após o parto.",
+      esquecer: "Atraso de mais de 3 horas: tomar o comprimido assim que lembrar e, no dia seguinte, voltar ao horário regular. Associar outro método nos próximos 30 dias.",
+      posologia: "TOMAR 1 COMPRIMIDO POR VIA ORAL AO DIA, SEMPRE NO MESMO HORÁRIO, SEM PAUSA ENTRE AS CARTELAS. INICIAR NO 1º DIA DA MENSTRUAÇÃO.",
+      orienta: "ORIENTO TOMAR SEMPRE NO MESMO HORÁRIO, SEM PAUSA ENTRE AS CARTELAS; EM ATRASO MAIOR QUE 3 HORAS, TOMAR ASSIM QUE LEMBRAR E ASSOCIAR PRESERVATIVO POR 30 DIAS." },
+    { id: "mensal_nor", nome: "Injetável mensal (noretisterona + estradiol)", remume: "Enantato de noretisterona 50 mg/mL + valerato de estradiol 5 mg/mL, solução injetável", rx: "ENANTATO DE NORETISTERONA 50 MG/ML + VALERATO DE ESTRADIOL 5 MG/ML", un: ["AMPOLA", "AMPOLAS"], col: 1, fonte: "P",
+      inicio: "No 1º dia do ciclo menstrual (sangramento).",
+      uso: "A cada 30 dias, respeitando o intervalo de 27 a 33 dias.",
+      puerperio: "Não deve ser utilizado.",
+      esquecer: "Intervalo maior que 33 dias: teste de gravidez; se negativo, aplicar, e as próximas aplicações respeitam o intervalo de 27 a 33 dias a partir desta data.",
+      posologia: "APLICAR 1 AMPOLA POR VIA INTRAMUSCULAR A CADA 30 DIAS (INTERVALO DE 27 A 33 DIAS). PRIMEIRA APLICAÇÃO NO 1º DIA DA MENSTRUAÇÃO.",
+      orienta: "ORIENTO APLICAÇÃO A CADA 30 DIAS (27 A 33 DIAS); COM INTERVALO MAIOR QUE 33 DIAS, REALIZAR TESTE DE GRAVIDEZ ANTES DA APLICAÇÃO." },
+    { id: "mensal_alg", nome: "Injetável mensal (algestona + estradiol)", remume: "Algestona acetofenida 150 mg/mL + enantato de estradiol 10 mg/mL, suspensão injetável", rx: "ALGESTONA ACETOFENIDA 150 MG/ML + ENANTATO DE ESTRADIOL 10 MG/ML", un: ["AMPOLA", "AMPOLAS"], col: 1, fonte: "P",
+      inicio: "Idealmente entre o 7º e o 10º dia do ciclo menstrual (contando do início do sangramento); depois do 10º dia há maior risco de falha no primeiro mês. Método de barreira associado nos primeiros 30 dias.",
+      uso: "A cada 30 dias.",
+      puerperio: "Lactantes: não deve ser utilizado. Não lactantes: iniciar 3 semanas após o parto.",
+      esquecer: "Intervalo maior que 30 dias: usar método alternativo até o início de um novo ciclo menstrual e reiniciar como se fosse a primeira aplicação.",
+      posologia: "APLICAR 1 AMPOLA POR VIA INTRAMUSCULAR A CADA 30 DIAS. PRIMEIRA APLICAÇÃO ENTRE O 7º E O 10º DIA DO CICLO, ASSOCIANDO PRESERVATIVO NOS PRIMEIROS 30 DIAS.",
+      orienta: "ORIENTO APLICAÇÃO A CADA 30 DIAS E PRESERVATIVO NOS PRIMEIROS 30 DIAS; COM INTERVALO MAIOR QUE 30 DIAS, USAR OUTRO MÉTODO ATÉ A PRÓXIMA MENSTRUAÇÃO E REINICIAR." },
+    { id: "trim", nome: "Injetável trimestral", remume: "Medroxiprogesterona, acetato 150 mg/mL, suspensão injetável", rx: "ACETATO DE MEDROXIPROGESTERONA 150 MG/ML", un: ["AMPOLA", "AMPOLAS"], col: 2, fonte: "P",
+      inicio: "Idealmente até o 5º dia do ciclo menstrual (contando do início do sangramento); depois do 5º dia há maior risco de falha no primeiro mês. Método de barreira associado nos primeiros 30 dias.",
+      uso: "A cada 12 semanas (84 dias) a 13 semanas (91 dias).",
+      puerperio: "Lactantes: iniciar 6 semanas após o parto. Não lactantes: iniciar 5 dias após o parto.",
+      esquecer: "Intervalo maior que 13 semanas (91 dias): teste de gravidez; se negativo, aplicar, e as próximas respeitam o intervalo de 12 a 13 semanas a partir desta data.",
+      posologia: "APLICAR 1 AMPOLA POR VIA INTRAMUSCULAR A CADA 12 SEMANAS (84 DIAS), NO MÁXIMO A CADA 13 SEMANAS (91 DIAS). PRIMEIRA APLICAÇÃO ATÉ O 5º DIA DO CICLO, ASSOCIANDO PRESERVATIVO NOS PRIMEIROS 30 DIAS.",
+      orienta: "ORIENTO APLICAÇÃO A CADA 12 SEMANAS (ATÉ 13 SEMANAS) E PRESERVATIVO NOS PRIMEIROS 30 DIAS; COM INTERVALO MAIOR QUE 13 SEMANAS, REALIZAR TESTE DE GRAVIDEZ ANTES DA APLICAÇÃO." },
+    { id: "emerg", nome: "Anticoncepção de emergência", remume: "Levonorgestrel 0,75 mg, comprimido", rx: "LEVONORGESTREL 0,75 MG", un: ["COMPRIMIDOS", "COMPRIMIDOS"], qtd: 2, fonte: "P",
+      inicio: "Sempre que necessário nas relações desprotegidas: falha ou esquecimento de algum método, ruptura do preservativo, esquecimento de pílulas ou injetáveis, deslocamento do DIU ou diafragma; em violência sexual, se a mulher não estiver usando nenhum método.",
+      uso: "1 comprimido de 1,5 mg ou 2 comprimidos de 0,75 mg juntos, em dose única, até 72 horas após a relação. Pode ser tomada até 5 dias após, mas a eficácia é maior quanto mais próxima da relação.",
+      esquecer: "Se houver atraso menstrual, fazer teste de gravidez; se positivo, encaminhar ao pré-natal. O uso repetitivo diminui a eficácia: não é método de rotina.",
+      posologia: "TOMAR 2 COMPRIMIDOS JUNTOS POR VIA ORAL, EM DOSE ÚNICA, O MAIS PRÓXIMO POSSÍVEL DA RELAÇÃO SEXUAL DESPROTEGIDA (ATÉ 72 HORAS).",
+      orienta: "ORIENTO QUE A EFICÁCIA É MAIOR QUANTO MAIS PRÓXIMO DA RELAÇÃO E QUE O USO REPETIDO DIMINUI A EFICÁCIA, NÃO SENDO MÉTODO DE ROTINA." },
+    { id: "diu", nome: "DIU de cobre", remume: "Dispositivo intrauterino de cobre (insumo da rede)", col: 4, fonte: "D", larc: true, validade: 10,
+      inicio: "Pós-parto: na internação, de preferência logo após a expulsão da placenta, ou em até 48 horas; passado esse período, aguardar pelo menos 4 semanas (não é preciso estar menstruada). Pós-curetagem por abortamento: após o completo esvaziamento da cavidade.",
+      uso: "Falha de 0,6% a 0,8% ao ano. Durabilidade de 10 anos (a OMS recomenda 12 anos).",
+      efeitos: "Pode aumentar o volume menstrual e a dismenorreia.",
+      fluxo: "Pessoa cadastrada na UBS, com Cartão Nacional SUS, em seguimento médico, opta pelo DIU. Sem contraindicação: o médico insere e acompanha, ou encaminha para a unidade de referência. TCLE em 2 vias, uma arquivada no prontuário. O médico solicita o DIU na farmácia da unidade.",
+      pos: "USG transvaginal a critério médico. Relação sexual liberada 24 a 48 horas após a inserção, com preservativo. Preservativo como uso rotineiro. Fio não visualizado no exame especular: comunicar o médico e garantir outro método até a investigação." },
+    { id: "siu19", nome: "SIU de levonorgestrel 19,5 mg", remume: "Levonorgestrel 19,5 mg, sistema intrauterino", col: null, fonte: "S", larc: true, validade: 5,
+      uso: "Indicado por até 5 anos. Para contracepção, é o SIU indicado pelo protocolo municipal (o de 52 mg tem indicações específicas).",
+      efeitos: "Falha do método entre 0,3% e 3,3%; alterações do ciclo menstrual e sangramentos; infecção local (termo de consentimento municipal).",
+      fluxo: "Indicação justificada em impresso próprio (Anexo 2 da nota técnica) e termo de consentimento assinado após informação sobre riscos, benefícios e os outros métodos do SUS. Histerometria entre 6 e 9 cm. Retirada ou troca garantida a qualquer tempo." },
+    { id: "siu52", nome: "SIU de levonorgestrel 52 mg", remume: "Levonorgestrel 52 mg, sistema intrauterino", col: null, fonte: "S", larc: true, validade: 8, validadeTrat: 5,
+      uso: "Não é considerado prioritariamente método contraceptivo, e sim opção terapêutica para situações específicas; grupo de planejamento familiar não é obrigatório. Até 8 anos quando usado só para contracepção, em útero íntegro (NT 02/2025); 5 anos no tratamento de sangramento uterino anormal, adenomiose ou endometriose.",
+      efeitos: "Falha do método entre 0,3% e 3,3%; alterações do ciclo menstrual e sangramentos; infecção local (termo de consentimento municipal).",
+      fluxo: "Indicação justificada em impresso próprio (Anexo 2 da nota técnica) e termo de consentimento assinado. O de 19,5 mg não substitui o de 52 mg quando é preciso manter amenorreia (síndromes anêmicas, anemia falciforme, sangramento uterino anormal)." },
+    { id: "implante", nome: "Implante de etonogestrel", remume: "Etonogestrel 68 mg, implante subdérmico", col: null, fonte: "T", larc: true, validade: 5,
+      inicio: "Fora do puerpério: entre o 1º e o 5º dia do ciclo, se sem método; em uso de outro método, troca imediata; em amenorreia ou depois do 5º dia (com razoável certeza de não gravidez), barreira por 7 dias, de preferência com teste rápido de gravidez antes. Puerpério: amamentando, após 28 dias ou de 24 a 48 horas no alojamento conjunto; não amamentando, 24 a 48 horas ou após 28 dias. Pós-aborto: imediatamente.",
+      uso: "Eficácia superior a 99%. Até 5 anos em útero íntegro, só para contracepção (nota técnica de novembro de 2026); não é preciso trocar antes disso. Inserido no braço não dominante, com lidocaína 1% ou 2% sem vasoconstritor, por médico ou enfermeiro capacitado (Nota Técnica nº 01/2026).",
+      efeitos: "Sangramento irregular (15 em cada 100 terão sangramento mais frequente), mais comum no primeiro ano; alterações de pele, cefaleia, náuseas, sensibilidade mamária e variação do humor; cistos ovarianos benignos. Dor, edema ou pequeno hematoma no local, autolimitados.",
+      fluxo: "Acesso para todas as adolescentes e mulheres de 14 a 49 anos (Nota Técnica nº 01/2026, que substitui o público restrito do protocolo de 2023). Termo de consentimento no dia da inserção. De 10 a 13 anos, só em casos especiais; ato sexual com menor de 14 anos é estupro de vulnerável e exige notificação no SINAN.",
+      adolescente: "Não é obrigatória nem deve ser exigida autorização ou assinatura de pais ou responsáveis; a Área Técnica recomenda, preferencialmente, assinatura conjunta de um adulto responsável (maior de 18 anos, não necessariamente familiar). Necessário: consentimento informado da própria adolescente e registro em prontuário do aconselhamento, da decisão e do procedimento. Sigilo obrigatório, salvo risco à vida, violência ou determinação legal. Remoção garantida a qualquer tempo.",
+      pos: "Retornos com 1, 3, 6 e 12 meses; depois, semestrais ou anuais. Sangramento por mais de 7 dias seguidos: 1º AINE por 5 dias; 2º pílula combinada (EE 30 mcg + levonorgestrel 150 mcg) por 21 dias, 3 ciclos com pausa; 3º encaminhar ao ginecologista se difícil manejo ou desejo de retirada. Sangramento há mais de 6 meses, dispareunia ou dor pélvica: USG transvaginal." },
+    { id: "barreira", nome: "Preservativo interno e externo", remume: "Insumo da rede", col: 5, fonte: "P",
+      uso: "Recomendado como uso rotineiro, inclusive associado aos outros métodos, para prevenção de IST." },
+    { id: "ester", nome: "Laqueadura e vasectomia", remume: "Esterilização cirúrgica (rede hospitalar)", col: null, fonte: "L" }
+  ];
+  // Textos de prontuário dos métodos de inserção: conteúdo das fontes municipais; período de adaptação de 6 meses e fila definidos pelo Dr. Túlio.
+  var PRONT = {
+    implante: { cab: "IMPLANTE SUBDÉRMICO DE ETONOGESTREL", nome: "IMPLANTE SUBDÉRMICO DE ETONOGESTREL", dose: "68 MG", fila: "interna", protocolo: "PROTOCOLO MUNICIPAL DO IMPLANTE",
+      duracao: "DE ATÉ 5 ANOS", termo: "TERMO DE CONSENTIMENTO ASSINADO",
+      efeitos: "SANGRAMENTO IRREGULAR (AUMENTO DO FLUXO OU AUSÊNCIA DE MENSTRUAÇÃO), MAIS COMUM NO PRIMEIRO ANO; CEFALEIA, NÁUSEAS, SENSIBILIDADE MAMÁRIA, ALTERAÇÕES DE PELE E DE HUMOR; DOR OU PEQUENO HEMATOMA NO LOCAL DA INSERÇÃO",
+      alerta: "SANGRAMENTO POR MAIS DE 7 DIAS SEGUIDOS",
+      adaptacao: "IRREGULARIDADES MENSTRUAIS SÃO ESPERADAS E NÃO SIGNIFICAM FALHA DO MÉTODO",
+      apos: "RETORNOS COM 1, 3, 6 E 12 MESES APÓS A INSERÇÃO.",
+      tcle: "TERMO DE CONSENTIMENTO A SER ASSINADO NO DIA DA INSERÇÃO." },
+    diu: { cab: "DISPOSITIVO INTRAUTERINO DE COBRE (DIU-CU)", nome: "DIU DE COBRE", fila: "interna", protocolo: "NOTA TÉCNICA MUNICIPAL DO DIU DE COBRE",
+      duracao: "DE 10 ANOS", termo: "TCLE ASSINADO EM 2 VIAS",
+      efeitos: "AUMENTO DO VOLUME MENSTRUAL E DE CÓLICAS MENSTRUAIS",
+      alerta: "DOR ABDOMINAL, FEBRE, FRAQUEZA OU DESMAIO",
+      adaptacao: "",
+      apos: "RETORNO DA ATIVIDADE SEXUAL 24 A 48 HORAS APÓS A INSERÇÃO, COM PRESERVATIVO.",
+      tcle: "TCLE EM 2 VIAS A SER ASSINADO NO DIA DA INSERÇÃO, COM 1 VIA ARQUIVADA NO PRONTUÁRIO." },
+    siu19: { cab: "SISTEMA INTRAUTERINO DE LEVONORGESTREL 19,5 MG", nome: "SIU DE LEVONORGESTREL 19,5 MG", fila: "regulacao", protocolo: "NOTA TÉCNICA MUNICIPAL DO SIU",
+      duracao: "DE ATÉ 5 ANOS",
+      efeitos: "ALTERAÇÕES DO CICLO MENSTRUAL E SANGRAMENTOS, INFECÇÃO LOCAL E POSSIBILIDADE DE FALHA DO MÉTODO (0,3% A 3,3%)",
+      alerta: "", adaptacao: "", apos: "",
+      tcle: "TERMO DE CONSENTIMENTO E JUSTIFICATIVA EM IMPRESSO PRÓPRIO (ANEXO 2 DA NOTA TÉCNICA MUNICIPAL)." },
+    siu52: { cab: "SISTEMA INTRAUTERINO DE LEVONORGESTREL 52 MG", nome: "SIU DE LEVONORGESTREL 52 MG", fila: "regulacao", protocolo: "NOTA TÉCNICA MUNICIPAL DO SIU",
+      duracao: "DE ATÉ 8 ANOS QUANDO USADO SOMENTE PARA CONTRACEPÇÃO E DE 5 ANOS NO USO PARA TRATAMENTO",
+      efeitos: "ALTERAÇÕES DO CICLO MENSTRUAL E SANGRAMENTOS, INFECÇÃO LOCAL E POSSIBILIDADE DE FALHA DO MÉTODO (0,3% A 3,3%)",
+      alerta: "", adaptacao: "", apos: "",
+      tcle: "TERMO DE CONSENTIMENTO E JUSTIFICATIVA EM IMPRESSO PRÓPRIO (ANEXO 2 DA NOTA TÉCNICA MUNICIPAL)." }
+  };
+  function metodo(id) { for (var i = 0; i < METODOS.length; i++) if (METODOS[i].id === id) return METODOS[i]; return null; }
+
+  // Validade do LARC a partir da data de inserção (aaaa-mm-dd)
+  function somaAnos(iso, anos) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); if (!m || !anos) return null;
+    var d = new Date(Date.UTC(+m[1] + anos, +m[2] - 1, +m[3]));
+    if (d.getUTCMonth() !== +m[2] - 1) d = new Date(Date.UTC(+m[1] + anos, +m[2], 0));
+    return d;
+  }
+  function dataBR(d) { if (!d) return ""; var p = function (n) { return (n < 10 ? "0" : "") + n; }; return p(d.getUTCDate()) + "/" + p(d.getUTCMonth() + 1) + "/" + d.getUTCFullYear(); }
+  function isoBR(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : ""; }
+  function anosValidade(m, tratamento) { return m.id === "siu52" && tratamento ? m.validadeTrat : m.validade; }
+
+  function catTexto(e, m) {
+    if (!e || !e.condicoes.length || m.col === null || m.col === undefined) return "";
+    var c = e.colunas[m.col], partes = e.condicoes.map(function (x) { return x.nome.toUpperCase() + " (" + rotulo(x.c[m.col]).toUpperCase() + ")"; });
+    return "CRITÉRIOS DE ELEGIBILIDADE DA OMS: " + partes.join("; ") + (c.max !== null ? ". MAIOR CATEGORIA PARA O MÉTODO: " + c.max : "") + ".";
+  }
+  // Textos do prontuário. s = { metodo, qtd, modo ("encaminhar"|"uso"), criterios[], conferido, data (iso), tratamento, tipoEster }
+  function textos(s, e) {
+    var m = metodo(s.metodo), r = { receita: "", evolucao: "", guia: "", avisos: [] };
+    if (!m) return r;
+    var cat = catTexto(e, m), L = [];
+    if (m.col !== null && m.col !== undefined && e && e.condicoes.length) {
+      var mx = e.colunas[m.col].max;
+      if (mx === 4) r.avisos.push("Categoria 4 para este método nas condições marcadas: não deve ser usado.");
+      else if (mx === 3) r.avisos.push("Categoria 3 para este método: uso geralmente não recomendado, salvo se outros métodos indicados não estiverem disponíveis ou não forem aceitáveis.");
+      if (e.colunas[m.col].nota) r.avisos.push("Há nota da legenda para este método nas condições marcadas: confira na aba Elegibilidade.");
+    }
+    if (m.posologia) {
+      var q = parseInt(s.qtd, 10); if (!(q > 0)) q = m.qtd || 1;
+      var un = m.id === "emerg" ? "COMPRIMIDOS" : (q === 1 ? m.un[0] : m.un[1]);
+      r.receita = m.rx + " ---- " + (q < 10 ? "0" + q : q) + " " + un + "\n" + m.posologia;
+      if (m.id === "emerg") {
+        L.push("PACIENTE REFERE RELAÇÃO SEXUAL DESPROTEGIDA. PRESCREVO ANTICONCEPÇÃO DE EMERGÊNCIA COM LEVONORGESTREL 1,5 MG EM DOSE ÚNICA.");
+        L.push(m.orienta);
+        L.push("ORIENTO TESTE DE GRAVIDEZ SE HOUVER ATRASO MENSTRUAL.");
+        L.push("OFEREÇO CONSULTA DE PLANEJAMENTO REPRODUTIVO PARA ESCOLHA DE MÉTODO REGULAR.");
+      } else {
+        L.push("PACIENTE OPTA POR " + m.nome.toUpperCase().replace(/\s*\(.*\)$/, "") + " (" + m.rx + ").");
+        if (cat) L.push(cat);
+        L.push(m.orienta);
+        L.push("ORIENTO USO DE PRESERVATIVO PARA PREVENÇÃO DE IST.");
+      }
+      r.evolucao = L.join("\n");
+      return r;
+    }
+    if (m.larc) {
+      var nome = m.nome.toUpperCase();
+      if (s.modo === "uso") {
+        var anos = anosValidade(m, s.tratamento), fim = somaAnos(s.data, anos);
+        if (!fim) { r.avisos.push("Informe a data de inserção para registrar a validade."); return r; }
+        r.evolucao = "EM USO DE " + nome + ", INSERIDO EM " + isoBR(s.data) + ". VALIDADE DE " + anos + " ANOS" + (m.id === "siu52" ? (s.tratamento ? " (USO TERAPÊUTICO)" : " (USO EXCLUSIVO PARA CONTRACEPÇÃO)") : "") + ": TROCA PREVISTA ATÉ " + dataBR(fim) + ".";
+        return r;
+      }
+      var P = PRONT[m.id], adol = m.id === "implante" && (s.criterios || []).some(function (c) { return /Adolescente/.test(c); });
+      var crit = s.criterios && s.criterios.length ? s.criterios.join("; ").toUpperCase() : "";
+      var fila = P.fila === "interna" ? "FILA INTERNA DA UNIDADE" : "FILA DA REGULAÇÃO";
+      var eleg = crit ? (m.id === "implante" ? "ELEGÍVEL CONFORME NOTA TÉCNICA Nº 01/2026 SMS-SP (" + crit + ")" : "CRITÉRIO DE INDICAÇÃO DA NOTA TÉCNICA MUNICIPAL: " + crit) : "";
+      var sem = s.conferido ? "SEM CONTRAINDICAÇÕES AO MÉTODO" : "";
+      var sep = m.id === "implante" ? ", " : ". ", linha2 = [eleg, sem].filter(Boolean).join(sep);
+      L.push("#" + P.cab + "#");
+      L.push("PACIENTE DESEJA " + P.nome + " COMO MÉTODO CONTRACEPTIVO" + (m.id === "siu52" ? " / TRATAMENTO" : "") + ".");
+      if (linha2) L.push(linha2 + ".");
+      if (adol) L.push("ADOLESCENTE DEMONSTRA COMPREENSÃO DO MÉTODO E MANIFESTA CONSENTIMENTO INFORMADO. GARANTIDOS SIGILO E DIREITO À RETIRADA A QUALQUER TEMPO." + (s.responsavel ? " PRESENTE ADULTO RESPONSÁVEL, QUE ASSINARÁ EM CONJUNTO." : ""));
+      L.push("ESCLAREÇO DÚVIDAS E ORIENTO:");
+      L.push("- DURAÇÃO " + P.duracao + ".");
+      L.push("- EFEITOS COLATERAIS: " + P.efeitos + ".");
+      L.push("- PERÍODO DE ADAPTAÇÃO DE NO MÍNIMO 6 MESES" + (P.adaptacao ? ": " + P.adaptacao : "") + "; ANTES DE CONSIDERAR A RETIRADA, SERÃO TENTADAS MEDIDAS DE TRATAMENTO EM CONJUNTO COM A EQUIPE.");
+      L.push("- EM CASO DE QUAISQUER SINTOMAS" + (P.alerta ? ", ESPECIALMENTE " + P.alerta : "") + ", PROCURAR ATENDIMENTO MÉDICO NA UNIDADE.");
+      if (P.fila === "interna") L.push("- COMPARECER À UNIDADE 1 DIA ANTES DA INSERÇÃO PARA REALIZAÇÃO DOS TESTES RÁPIDOS; " + P.termo + " NO DIA DA INSERÇÃO.");
+      L.push("- MANTER MÉTODO CONTRACEPTIVO ATUAL E PRESERVATIVO ATÉ A INSERÇÃO.");
+      if (P.apos) L.push("- " + P.apos);
+      L.push("ENCAMINHO PARA " + fila + " PARA INSERÇÃO DE " + P.nome + ".");
+      L.push("PACIENTE CIENTE DAS ORIENTAÇÕES, COMPREENDE E CONCORDA COM A CONDUTA.");
+      r.evolucao = L.join("\n");
+      var G = ["#" + P.cab + "#", "ENCAMINHO PACIENTE PARA " + fila + " PARA INSERÇÃO DE " + P.nome + (P.dose ? " " + P.dose : "") + ", COMO MÉTODO CONTRACEPTIVO" + (m.id === "siu52" ? " / TRATAMENTO" : "") + ", POR DESEJO DA PACIENTE."];
+      G.push(["AVALIADA EM CONSULTA MÉDICA", eleg].filter(Boolean).join(", ") + (sem ? sep + sem : "") + ".");
+      if (adol) G.push("ADOLESCENTE COM CONSENTIMENTO INFORMADO REGISTRADO EM PRONTUÁRIO" + (s.responsavel ? "; ADULTO RESPONSÁVEL ASSINARÁ EM CONJUNTO" : "") + ".");
+      G.push("ORIENTADA SOBRE DURAÇÃO, EFEITOS COLATERAIS E PERÍODO DE ADAPTAÇÃO.");
+      G.push(P.fila === "interna" ? "ORIENTADA A COMPARECER 1 DIA ANTES DA INSERÇÃO PARA TESTES RÁPIDOS; " + P.termo + " NO DIA DA INSERÇÃO." : P.tcle);
+      r.guia = G.join("\n");
+      if ((m.id === "siu19" || m.id === "siu52") && !(s.criterios && s.criterios.length)) r.avisos.push("Marque o critério de indicação: a justificativa é obrigatória no impresso municipal.");
+      if (m.id === "implante" && !(s.criterios && s.criterios.length)) r.avisos.push("Marque a faixa etária (acesso de 14 a 49 anos).");
+      if (m.id === "implante" && (s.criterios || []).some(function (c) { return /10 a 13/.test(c); })) r.avisos.push("Menor de 14 anos: ato sexual é estupro de vulnerável (Código Penal, art. 217-A); notificar no SINAN. Implante só em casos especiais.");
+      if (!s.conferido) r.avisos.push("Confira as contraindicações na aba Elegibilidade e marque “Contraindicações conferidas”.");
+      return r;
+    }
+    if (m.id === "ester") {
+      var proc = s.tipoEster === "vasectomia" ? "VASECTOMIA" : "LAQUEADURA TUBÁRIA";
+      L.push("PACIENTE MANIFESTA DESEJO DE " + proc + ".");
+      L.push("ORIENTO SOBRE RISCOS DA CIRURGIA, POSSÍVEIS EFEITOS COLATERAIS, DIFICULDADE DE REVERSÃO E OPÇÕES DE CONTRACEPÇÃO REVERSÍVEIS DISPONÍVEIS.");
+      L.push("ORIENTO PRAZO MÍNIMO DE 60 DIAS ENTRE A MANIFESTAÇÃO DA VONTADE E O PROCEDIMENTO, COM REGISTRO EM DOCUMENTO ESCRITO E ASSINADO.");
+      if (s.tipoEster !== "vasectomia") L.push("ORIENTO QUE A LAQUEADURA NO PARTO É GARANTIDA SE A SOLICITAÇÃO FOR FEITA PELO MENOS 60 DIAS ANTES DO PARTO.");
+      L.push("ATÉ O PROCEDIMENTO, MANTER MÉTODO CONTRACEPTIVO E PRESERVATIVO.");
+      L.push("ENCAMINHO PARA " + proc + ".");
+      r.evolucao = L.join("\n");
+      r.guia = "PACIENTE DESEJA " + proc + ". ORIENTADA(O) SOBRE IRREVERSIBILIDADE E MÉTODOS REVERSÍVEIS. MANIFESTAÇÃO DE VONTADE EM " + (isoBR(s.data) || "__/__/____") + ". SOLICITO AVALIAÇÃO PARA " + proc + ".";
+      r.avisos.push("Requisitos da lei: capacidade civil plena e mais de 21 anos ou pelo menos 2 filhos vivos; ou risco à vida ou à saúde atestado por dois médicos. Não depende de consentimento do cônjuge.");
+      return r;
+    }
+    if (m.id === "barreira") { r.evolucao = "ORIENTO USO DE PRESERVATIVO EM TODAS AS RELAÇÕES SEXUAIS PARA PREVENÇÃO DE GRAVIDEZ E IST."; return r; }
+    return r;
+  }
+
+  return { FONTES: FONTES, COLUNAS: COLUNAS, CONDICOES: CONDICOES, NOTAS: NOTAS, LARC: LARC, CRIT: CRIT, METODOS: METODOS,
+    valor: valor, rotulo: rotulo, elegibilidade: elegibilidade, metodo: metodo, somaAnos: somaAnos, dataBR: dataBR, textos: textos };
+})();
+if (typeof module !== "undefined") module.exports = AC;
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var A = AC, $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var est;
+  function zerar() { est = { aba: "eleg", cond: [], larc: {}, metodo: null, qtd: "", modo: "encaminhar", criterios: [], exames: [], conferido: false, data: "", tratamento: false, tipoEster: "laqueadura", responsavel: false }; }
+  zerar();
+
+  function chip(attr, val, txt, on) { return '<button type="button" class="chip" ' + attr + '="' + esc(val) + '" aria-pressed="' + (on ? "true" : "false") + '" tabindex="-1">' + esc(txt) + "</button>"; }
+  function cel(c) { var v = A.valor(c), cls = v === null ? "cn" : "c" + v; if (String(c).indexOf("|") !== -1 || String(c).indexOf("/") !== -1 && v !== null || c === "1·A") cls = "c" + v; return '<span class="cat ' + cls + '">' + esc(A.rotulo(c)) + "</span>"; }
+
+  function montarFixos() {
+    var sec = {}, ordem = [];
+    A.CONDICOES.forEach(function (c) { if (!sec[c.secao]) { sec[c.secao] = []; ordem.push(c.secao); } sec[c.secao].push(c); });
+    $("condicoes").innerHTML = ordem.map(function (s) { return '<div class="grupo"><p>' + esc(s) + '</p><div class="sug">' + sec[s].map(function (c) { return chip("data-cond", c.id, c.nome, false); }).join("") + "</div></div>"; }).join("");
+    $("el_cab").innerHTML = "<tr><th>Condição</th>" + A.COLUNAS.map(function (c) { return "<th>" + esc(c.nome) + "</th>"; }).join("") + "</tr>";
+    $("larc_listas").innerHTML = ["diu", "siu", "implante"].map(function (k) {
+      var l = A.LARC[k], h = '<div><p class="sub">' + esc(l.titulo) + "</p>";
+      var lista = function (titulo, itens, pref) { return (titulo ? '<p class="fonte" style="margin:10px 0 4px">' + esc(titulo) + "</p>" : "") + '<div class="checks">' + itens.map(function (t, i) { return '<label><input type="checkbox" data-larc="' + k + '" data-tipo="' + pref + '" value="' + i + '" tabindex="-1">' + esc(t) + "</label>"; }).join("") + "</div>"; };
+      h += lista(k === "implante" ? "Não utilizar" : "Contraindicações", l.itens, "ci");
+      if (l.exclusao) h += lista("Critérios de exclusão", l.exclusao, "ex");
+      if (l.avaliar) h += lista("Avaliar no processo decisório", l.avaliar, "av");
+      if (l.obs) h += '<p class="fonte">' + esc(l.obs) + "</p>";
+      return h + '<div class="ok-larc" id="larc_' + k + '"></div></div>';
+    }).join("");
+    $("catalogo").innerHTML = A.METODOS.filter(function (m) { return m.id !== "ester"; }).map(function (m) {
+      var linhas = [["Na REMUME / rede", m.remume], ["Como iniciar", m.inicio], ["Uso", m.uso], ["Puerpério", m.puerperio], ["Se esquecer", m.esquecer], ["Efeitos esperados", m.efeitos], ["Fluxo", m.fluxo], ["Após a inserção", m.pos], ["Adolescentes", m.adolescente]].filter(function (x) { return x[1]; });
+      var ci = m.col !== null && m.col !== undefined ? "Ver categoria na aba Elegibilidade (coluna " + A.COLUNAS[m.col].nome + ")." : m.id === "diu" ? "" : (m.id === "implante" ? "Ver lista “Não utilizar” na aba Elegibilidade." : "Ver contraindicações e critérios de exclusão do SIU na aba Elegibilidade.");
+      if (m.id === "diu") ci = "Ver lista do DIU de cobre na aba Elegibilidade e categoria na tabela da OMS.";
+      if (ci && m.id !== "emerg") linhas.push(["Contraindicações", ci]);
+      var crit = m.id === "siu52" ? A.CRIT.siu52.itens : m.id === "siu19" ? A.CRIT.siu19.itens : m.id === "implante" ? A.CRIT.implante.itens : null;
+      return '<article class="metodo"><h3>' + esc(m.nome) + '</h3><p class="tag">Fonte: ' + esc(A.FONTES[m.fonte].split(".")[0] + ". " + A.FONTES[m.fonte].split(".")[1]) + ".</p><dl>" + linhas.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + (crit ? "<dt>" + (m.id === "implante" ? "Quem pode receber" : "Indicação municipal") + "</dt><dd><ul>" + crit.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></dd>" : "") + "</dl></article>";
+    }).join("");
+    $("escolha").innerHTML = A.METODOS.map(function (m) { return '<button type="button" class="opcao" data-metodo="' + m.id + '" aria-pressed="false" tabindex="-1"><b>' + esc(m.nome) + "</b><span>" + esc(m.remume) + "</span></button>"; }).join("");
+    var em = A.metodo("emerg");
+    $("fluxo_emerg").innerHTML = [["Indicação", em.inicio], ["Coleta de dados", "Verificar atraso menstrual. Se houver, fazer teste de gravidez; se positivo, encaminhar ao pré-natal."], ["Exame físico", "Conforme necessidade."], ["Prescrição", "Médico ou enfermeiro: 1 comprimido de 1,5 mg ou 2 comprimidos de 0,75 mg até 72 horas após a relação."], ["Observação", "Pode ser tomada até 5 dias após a relação desprotegida; a eficácia é maior quanto mais próxima da relação. O uso repetitivo diminui a eficácia: não é método de rotina. Realizar consulta individual e/ou encaminhar para grupo de planejamento reprodutivo. Atender de forma acolhedora, sem prejulgamentos."]].map(function (x) { return "<div><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("");
+    $("fluxo_ester").innerHTML = [["Quem pode", "Homens e mulheres com capacidade civil plena e maiores de 21 anos, ou com pelo menos 2 filhos vivos. Ou risco à vida ou à saúde da mulher ou do futuro concepto, em relatório escrito e assinado por dois médicos."], ["Prazo", "Mínimo de 60 dias entre a manifestação da vontade e a cirurgia, com acesso a regulação da fecundidade e aconselhamento por equipe multidisciplinar."], ["Documento", "Manifestação da vontade em documento escrito e assinado, após informação sobre riscos, efeitos colaterais, dificuldade de reversão e métodos reversíveis."], ["No parto", "Laqueadura durante o parto garantida se houver 60 dias entre a manifestação da vontade e o parto, e condições médicas."], ["Cônjuge", "Não é exigido o consentimento do cônjuge (§ 5º revogado em 2022)."], ["Não vale", "Manifestação durante alteração da capacidade de discernimento (álcool, drogas, estados emocionais alterados, incapacidade mental). Pessoas absolutamente incapazes: só com autorização judicial."], ["Técnica", "Laqueadura tubária, vasectomia ou outro método cientificamente aceito; vedadas histerectomia e ooforectomia. Notificação compulsória à direção do SUS."]].map(function (x) { return "<div><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("");
+    $("refs").innerHTML = Object.keys(A.FONTES).map(function (k) { return "<li>" + esc(A.FONTES[k]) + "</li>"; }).join("");
+  }
+
+  function opcoesMetodo(m) {
+    if (!m) return "";
+    var h = "";
+    if (m.posologia) h += '<div class="campos" style="max-width:420px"><div><label for="qtd">Quantidade <small>' + esc(m.id === "emerg" ? "comprimidos" : m.un[1].toLowerCase()) + '</small></label><input id="qtd" inputmode="numeric" value="' + esc(est.qtd || String(m.qtd || 1)) + '"></div></div>';
+    if (m.larc) {
+      h += '<div class="grupo"><p>Situação</p><div class="seg">' + chip("data-modo", "encaminhar", "Encaminhar para inserção", est.modo === "encaminhar") + chip("data-modo", "uso", "Já em uso: registrar validade", est.modo === "uso") + "</div></div>";
+      if (est.modo === "uso") {
+        h += '<div class="campos" style="max-width:420px;margin-top:12px"><div><label for="data_ins">Data da inserção</label><input id="data_ins" type="date" value="' + esc(est.data) + '"></div></div>';
+        if (m.id === "siu52") h += '<div class="grupo"><p>Finalidade</p><div class="seg">' + chip("data-trat", "0", "Só contracepção (8 anos)", !est.tratamento) + chip("data-trat", "1", "Tratamento: SUA, adenomiose ou endometriose (5 anos)", est.tratamento) + "</div></div>";
+      } else {
+        var crit = m.id === "siu52" ? A.CRIT.siu52.itens : m.id === "siu19" ? A.CRIT.siu19.itens : m.id === "implante" ? A.CRIT.implante.itens : null;
+        if (crit) h += '<div class="grupo"><p>' + (m.id === "implante" ? "Faixa etária (Nota Técnica nº 01/2026)" : "Critério de indicação (protocolo municipal)") + '</p><div class="sug">' + crit.map(function (t) { return chip("data-crit", t, t, est.criterios.indexOf(t) !== -1); }).join("") + "</div></div>";
+        if (m.id === "implante" && est.criterios.some(function (c) { return /Adolescente/.test(c); })) h += '<div class="grupo"><p>Adolescente</p><div class="sug">' + chip("data-resp", "1", "Adulto responsável presente (opcional)", est.responsavel) + '</div><p class="fonte">' + esc(m.adolescente) + "</p></div>";
+        h += '<div class="grupo"><p>Contraindicações</p><div class="sug">' + chip("data-conf", "1", "Contraindicações conferidas: nenhuma presente", est.conferido) + "</div></div>";
+      }
+    }
+    if (m.id === "ester") {
+      h += '<div class="grupo"><p>Procedimento</p><div class="seg">' + chip("data-ester", "laqueadura", "Laqueadura tubária", est.tipoEster !== "vasectomia") + chip("data-ester", "vasectomia", "Vasectomia", est.tipoEster === "vasectomia") + "</div></div>";
+      h += '<div class="campos" style="max-width:420px;margin-top:12px"><div><label for="data_ins">Data da manifestação da vontade <small>opcional</small></label><input id="data_ins" type="date" value="' + esc(est.data) + '"></div></div>';
+    }
+    return h;
+  }
+
+  function desenhar() {
+    document.querySelectorAll("[data-aba]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.aba === est.aba ? "true" : "false"); });
+    document.querySelectorAll("[data-painel]").forEach(function (p) { p.hidden = p.dataset.painel !== est.aba; });
+    document.querySelectorAll("[data-cond]").forEach(function (b) { b.setAttribute("aria-pressed", est.cond.indexOf(b.dataset.cond) !== -1 ? "true" : "false"); });
+    var e = A.elegibilidade(est.cond);
+    if (!e.condicoes.length) $("el_corpo").innerHTML = '<tr><td colspan="7" style="color:var(--suave)">Nenhuma condição marcada.</td></tr>';
+    else $("el_corpo").innerHTML = e.condicoes.map(function (c) { return "<tr><td>" + esc(c.nome) + "</td>" + c.c.map(function (x) { return "<td>" + cel(x) + "</td>"; }).join("") + "</tr>"; }).join("")
+      + '<tr class="total"><td>Maior categoria</td>' + e.colunas.map(function (c) { return "<td>" + (c.max === null ? '<span class="cat cn">nota</span>' : '<span class="cat c' + c.max + '">' + c.max + "</span>") + "</td>"; }).join("") + "</tr>";
+    $("el_notas").innerHTML = e.notas.map(function (n) { return '<div class="aviso"><strong>Nota ' + n + ".</strong> " + esc(A.NOTAS[n]) + "</div>"; }).join("");
+    ["diu", "siu", "implante"].forEach(function (k) {
+      var marc = Array.prototype.filter.call(document.querySelectorAll('[data-larc="' + k + '"]'), function (x) { return x.checked; });
+      var ci = marc.filter(function (x) { return x.dataset.tipo !== "av"; }).length, av = marc.length - ci, o = $("larc_" + k);
+      o.className = "ok-larc" + (ci ? " nao" : "");
+      o.textContent = ci ? "Contraindicação ou critério de exclusão presente: não indicar " + (k === "diu" ? "o DIU de cobre." : k === "siu" ? "o SIU." : "o implante.") : av ? "Sem contraindicação marcada; " + av + " condição(ões) para avaliar no processo decisório." : "Nenhum item marcado.";
+    });
+    document.querySelectorAll("[data-metodo]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.metodo === est.metodo ? "true" : "false"); });
+    var m = A.metodo(est.metodo), foco = document.activeElement && document.activeElement.id;
+    if (foco !== "qtd" && foco !== "data_ins") $("opcoes_metodo").innerHTML = opcoesMetodo(m);
+    var r = A.textos({ metodo: est.metodo, qtd: est.qtd, modo: est.modo, criterios: est.criterios, exames: est.exames, conferido: est.conferido, data: est.data, tratamento: est.tratamento, tipoEster: est.tipoEster, responsavel: est.responsavel }, e);
+    $("presc_avisos").innerHTML = r.avisos.map(function (t) { return '<div class="aviso' + (/Categoria 4/.test(t) ? " alerta" : "") + '">' + esc(t) + "</div>"; }).join("");
+    $("saidas").hidden = !(r.receita || r.evolucao || r.guia);
+    [["receita", r.receita], ["evolucao", r.evolucao], ["guia", r.guia]].forEach(function (x) { $("b_" + x[0]).hidden = !x[1]; if (document.activeElement !== $("t_" + x[0])) $("t_" + x[0]).value = x[1]; });
+    document.querySelectorAll("[data-copiado]").forEach(function (s) { s.textContent = ""; });
+  }
+
+  function alterna(lista, v) { var i = lista.indexOf(v); if (i === -1) lista.push(v); else lista.splice(i, 1); }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    var d = b.dataset;
+    if (d.aba) est.aba = d.aba;
+    else if (d.cond) {
+      var c = A.CONDICOES.filter(function (x) { return x.id === d.cond; })[0], tem = est.cond.indexOf(c.id) !== -1;
+      if (c.grupo) est.cond = est.cond.filter(function (id) { var o = A.CONDICOES.filter(function (x) { return x.id === id; })[0]; return !o || o.grupo !== c.grupo; });
+      else est.cond = est.cond.filter(function (id) { return id !== c.id; });
+      if (!tem) est.cond.push(c.id);
+    }
+    else if (d.metodo) { if (est.metodo !== d.metodo) { est.metodo = d.metodo; est.qtd = ""; est.modo = "encaminhar"; est.criterios = []; est.exames = []; est.conferido = false; est.data = ""; est.tratamento = false; est.responsavel = false; } }
+    else if (d.modo) est.modo = d.modo;
+    else if (d.crit) { if (est.metodo === "implante") est.criterios = est.criterios[0] === d.crit ? [] : [d.crit]; else alterna(est.criterios, d.crit); }
+    else if (d.resp) est.responsavel = !est.responsavel;
+    else if (d.conf) est.conferido = !est.conferido;
+    else if (d.trat) est.tratamento = d.trat === "1";
+    else if (d.ester) est.tipoEster = d.ester;
+    else if (d.copiar) { copiar(d.copiar); return; }
+    else return;
+    desenhar();
+  });
+  $("form").addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (t.id === "qtd") est.qtd = t.value;
+    else if (t.id === "data_ins") est.data = t.value;
+    else if (t.dataset.larc === undefined) return;
+    desenhar();
+  });
+  $("form").addEventListener("change", function (ev) { if (ev.target.dataset.larc !== undefined) desenhar(); });
+  function copiar(id) {
+    var t = $(id), msg = document.querySelector('[data-copiado="' + id + '"]');
+    if (!t.value) { msg.textContent = "Nada para copiar."; return; }
+    var feito = function () { msg.textContent = "Texto copiado."; };
+    var reserva = function () { t.focus(); t.select(); var okc = false; try { okc = document.execCommand("copy"); } catch (x) {} if (okc) feito(); else msg.textContent = "Selecione o texto e copie manualmente."; t.blur(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
+  }
+  $("limpar").addEventListener("click", function () { if (!window.confirm("Limpar todos os campos?")) return; $("form").reset(); var aba = est.aba; zerar(); est.aba = aba; desenhar(); });
+  $("form").addEventListener("submit", function (ev) { ev.preventDefault(); });
+  montarFixos();
+  desenhar();
+})();
+</script>
+</body>
+</html>
