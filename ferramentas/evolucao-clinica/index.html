@@ -357,10 +357,16 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <textarea id="texto" rows="24" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical" tabindex="-1"></textarea>
     <p style="margin-top:10px"><button type="button" class="botao" id="copiar" tabindex="-1">Copiar texto</button> <span class="fonte" id="copiado" role="status"></span></p>
     <div id="parte_cd" hidden>
-      <h2 style="margin-top:22px" id="titulo_cd">Conduta, orientações e agendamentos</h2>
-      <p class="dica">Campo separado, para colar na parte de conduta do prontuário. Os encaminhamentos ficam na seção logo abaixo.</p>
+      <h2 style="margin-top:22px" id="titulo_cd">Conduta e orientações</h2>
+      <p class="dica">Campo separado, para colar na parte de conduta do prontuário. Os agendamentos vêm logo abaixo, e os encaminhamentos na seção seguinte.</p>
       <textarea id="texto_cd" rows="18" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical"></textarea>
       <p style="margin-top:10px"><button type="button" class="botao" id="copiar_cd" tabindex="-1">Copiar conduta</button> <span class="fonte" id="copiado_cd" role="status"></span></p>
+    </div>
+    <div id="parte_ag" hidden>
+      <h2 style="margin-top:22px">Agendamentos</h2>
+      <p class="dica">Retorno, consultas a agendar na unidade e grupos, separados da conduta.</p>
+      <textarea id="texto_ag" rows="8" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--grafite);resize:vertical"></textarea>
+      <p style="margin-top:10px"><button type="button" class="botao" id="copiar_ag" tabindex="-1">Copiar agendamentos</button> <span class="fonte" id="copiado_ag" role="status"></span></p>
     </div>
     <div id="parte_rcv" hidden>
       <h2 style="margin-top:22px">Risco cardiovascular</h2>
@@ -1115,6 +1121,8 @@ var Evolucao = (function () {
   }
 
   // Junta linhas marcadas; as de mesmo grupo "p" consecutivas formam um parágrafo.
+  // Linhas da conduta que são agendamento: retorno, consulta a agendar na unidade e grupos.
+  var AGENDA = /^(- )?(RETORNO\b|ENCAMINHO (PARA|AO|À) (AGENDAMENTO|GRUPO)\b|ENCAMINHO PARA AGENDAMENTO)/;
   function paragrafos(linhas) {
     var out = [], ult = null;
     (linhas || []).forEach(function (l) {
@@ -1167,15 +1175,21 @@ var Evolucao = (function () {
 
     if (mai(e.hd)) B.push(["HIPÓTESES DIAGNÓSTICAS:"].concat(String(e.hd).split(/\n+/).map(mai).filter(Boolean)));
 
-    var nClin = B.length; // daqui em diante: conduta, blocos finais, retorno e grupos (e.parte separa as duas metades)
+    var nClin = B.length; // daqui em diante: conduta e blocos finais; depois, os agendamentos (e.parte separa as três partes)
     var cd = paragrafos(e.conduta); (e.condutaAuto || []).map(mai).filter(Boolean).forEach(function (t) { cd.push(t); }); if (mai(e.condutaLivre)) String(e.condutaLivre).split(/\n+/).map(mai).filter(Boolean).forEach(function (t) { cd.push(t); });
-    if (mai(e.retornoAuto)) cd.push(mai(e.retornoAuto));
+    // Agendamentos (retorno, consultas a agendar na unidade e grupos) saem da conduta e ficam numa seção própria.
+    var ag = cd.filter(function (t) { return AGENDA.test(t); }); cd = cd.filter(function (t) { return !AGENDA.test(t); });
+    ag = paragrafos(e.retorno).map(function (t) { return /^RETORNO/.test(t) ? t : "RETORNO " + t; }).concat(mai(e.retornoAuto) ? [mai(e.retornoAuto)] : [], ag);
     if (cd.length) B.push([mai(e.tituloConduta) || "CONDUTA:"].concat(cd));
-    (e.aposConduta || []).forEach(function (b) { if (b && b.length) B.push(b); });
-    var rt = paragrafos(e.retorno); if (rt.length) B.push(["RETORNO:"].concat(rt));
-    if (e.grupo && e.grupo.faixa) B.push(["GRUPOS EDUCATIVOS:", "• " + mai(e.grupo.faixa) + ":"].concat((e.grupo.linhas || []).map(function (t) { return mai(flex(t, sexo)); })));
+    var agB = [];
+    (e.aposConduta || []).forEach(function (b) { if (!b || !b.length) return; if (b[0] === "#AGENDAMENTOS#") agB.push(b); else B.push(b); });
+    if (ag.length) { if (agB.length) agB[0] = agB[0].concat(ag.map(function (t) { return /^- /.test(t) ? t : "- " + t; })); else agB.push(["AGENDAMENTOS:"].concat(ag)); }
+    if (e.grupo && e.grupo.faixa) agB.push(["GRUPOS EDUCATIVOS:", "• " + mai(e.grupo.faixa) + ":"].concat((e.grupo.linhas || []).map(function (t) { return mai(flex(t, sexo)); })));
+    var nCd = B.length; B = B.concat(agB);
 
-    if (e.parte === "conduta") return B.slice(nClin).map(function (b) { return b.join("\n"); }).join("\n\n");
+    var junta = function (bs) { return bs.map(function (b) { return b.join("\n"); }).join("\n\n"); };
+    if (e.parte === "conduta") return junta(B.slice(nClin, nCd));
+    if (e.parte === "agendamentos") return junta(B.slice(nCd));
     if (e.parte === "clinica") B = B.slice(0, nClin);
     return cab.join("\n") + (B.length ? "\n\n" + B.map(function (b) { return b.join("\n"); }).join("\n\n") : "");
   }
@@ -1370,11 +1384,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     $("calc_quadro").hidden = !est.calcAberta; $("calc_fechar").hidden = !est.calcAberta;
     document.querySelectorAll(".lin").forEach(function (d) { d.classList.toggle("on", d.firstChild.checked); });
     // Todos os modelos: evolução e conduta (orientações, retorno, agendamentos) em campos separados, cada um com o seu botão de copiar.
-    e.parte = "conduta"; var txCd = E.montar(e); e.parte = "clinica";
+    e.parte = "conduta"; var txCd = E.montar(e); e.parte = "agendamentos"; var txAg = E.montar(e); e.parte = "clinica";
     if (document.activeElement !== $("texto")) $("texto").value = E.montar(e);
     $("parte_cd").hidden = false; $("titulo_texto").textContent = "Texto para o prontuário: evolução"; $("copiar").textContent = "Copiar evolução";
-    $("titulo_cd").textContent = rot ? "Conduta, PTI e agendamentos" : "Conduta, orientações e agendamentos";
+    $("titulo_cd").textContent = rot ? "Conduta e PTI" : "Conduta e orientações";
     if (document.activeElement !== $("texto_cd")) $("texto_cd").value = txCd;
+    $("parte_ag").hidden = !txAg; if (document.activeElement !== $("texto_ag")) $("texto_ag").value = txAg;
     var rcv = est.calc.filter(function (c) { return c.id === "risco-cardiovascular"; })[0], txRcv = rcv ? rcv.texto.split(/\n+/).map(function (l) { return l.trim().toUpperCase(); }).filter(Boolean).join("\n") : "";
     $("parte_rcv").hidden = !txRcv; if (document.activeElement !== $("texto_rcv")) $("texto_rcv").value = txRcv;
     // Encaminhamentos: as caixas só são refeitas quando o texto gerado muda (preserva a edição feita à mão).
@@ -1389,7 +1404,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   }
 
   $("form").addEventListener("input", function (ev) {
-    var t = ev.target; if (t.id === "texto" || t.id === "texto_cd" || t.id === "texto_rcv" || (t.classList && t.classList.contains("enc_t"))) return;
+    var t = ev.target; if (t.id === "texto" || t.id === "texto_cd" || t.id === "texto_ag" || t.id === "texto_rcv" || (t.classList && t.classList.contains("enc_t"))) return;
     if (t.dataset && t.dataset.auto) est.autoOff[t.dataset.auto] = !t.checked;
     if (t.tagName === "TEXTAREA" && t.parentNode.classList.contains("lin")) t.parentNode.firstChild.checked = true;
     // Frases alternativas (mesmo data-x): marcar uma desmarca a outra.
@@ -1555,7 +1570,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(feito, reserva); else reserva();
     });
   }
-  ligarCopia("copiar", "texto", "copiado"); ligarCopia("copiar_cd", "texto_cd", "copiado_cd"); ligarCopia("copiar_rcv", "texto_rcv", "copiado_rcv");
+  ligarCopia("copiar", "texto", "copiado"); ligarCopia("copiar_cd", "texto_cd", "copiado_cd"); ligarCopia("copiar_ag", "texto_ag", "copiado_ag"); ligarCopia("copiar_rcv", "texto_rcv", "copiado_rcv");
   function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, rt_oftalmo: null, rt_risco: null, rt_risco_pct: null, rt_perfil: "adulto", pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, mac_iniciar: false, cco_adeq: null, cco_res: null, cco_idade: null, cco_neg: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); $("rt_data").value = $("pn_data").value; aplicarModelo(); desenhar(); }
   function limparTudo() { if (!window.confirm("Limpar todos os campos?")) return false; $("form").reset(); iniciar(); return true; }
   $("limpar").addEventListener("click", limparTudo);
