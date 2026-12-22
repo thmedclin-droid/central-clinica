@@ -225,3 +225,15 @@ No campo "Método anticonceptivo" (antecedentes gineco-obstétricos) há dois bo
 Na Anticoncepção, "Inserir na evolução" (ao lado de "Copiar evolução") manda o texto de evolução do método escolhido para a parte da conduta, como um bloco próprio. Para DIU, SIU e implante, a guia de encaminhamento entra em "Encaminhamentos", na caixa "Anticoncepção (inserção)". A prescrição (receita) continua só na Anticoncepção, para copiar ou imprimir.
 
 O resultado fica só nos antecedentes, por extenso e com a sigla entre parênteses, para quem lê o prontuário (enfermagem) entender sem consultar a nomenclatura. A conduta é direta e não repete o resultado: "ORIENTO CONTROLE COLPOCITOLOGIA ONCÓTICA EM 6 MESES.", "ENCAMINHO PARA COLPOSCOPIA.". Com resultado negativo, a conduta só aparece depois de marcar 1º negativo (1 ano) ou 2 negativos anuais (3 anos). Nos botões da tela, a sigla vem seguida de um resumo do significado.
+
+## Puericultura: estrutura da evolução
+
+O texto de puericultura segue a ordem do modelo do médico:
+
+1. **História:** quem acompanha (botões: genitora, genitor, avós, responsável legal), queixas e intercorrências, alergias, MUC dos suplementos, vacinação (com a situação da caderneta vinda da calculadora), hábitos fisiológicos, sono, higiene oral, telas, com quem mora (botões) e vínculo familiar. As frases são marcadas uma a uma.
+2. **ALIMENTAÇÃO:** aleitamento, fórmula e introdução alimentar, com os botões "Da família, boa aceitação" e "Oferta regular de água".
+3. **DESENVOLVIMENTO:** marcos, ausentes, sinais de alerta e classificação, vindos da calculadora de puericultura.
+4. **SINAIS VITAIS E MEDIDAS:** nascimento, idade, medidas e escores z da calculadora.
+5. **EXAME FÍSICO:** com pele, fontanela anterior, olhos (reflexo vermelho e alinhamento) e neurológico. No sexo masculino, a genitália inclui "TESTÍCULOS TÓPICOS BILATERALMENTE".
+
+Os suplementos entram como "MUC: AD-TIL® 2 GOTAS AO DIA | SULFATO FERROSO 12 GOTAS AO DIA".

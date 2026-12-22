@@ -42,12 +42,12 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   if (process.env.CAPTURAS) await p.screenshot({ path: path.join(process.env.CAPTURAS, 'evolucao-clinica.png'), fullPage: true });
 
   await p.click('[data-grupo="modelo"] [data-v="puericultura"]');
-  ok(await p.locator('#historia .lin').count() === 4 && await p.locator('#exame .lin').count() === 10 && await p.locator('#conduta .lin').count() === 7 && await p.locator('#grupos .chip').count() === 5 && await p.locator('#exame input:checked').count() === 0, 'modelo puericultura: 4 frases de história, 10 de exame, 7 de conduta, 5 grupos, tudo desmarcado');
+  ok(await p.locator('#historia .lin').count() === 8 && await p.locator('#exame .lin').count() === 14 && await p.locator('#conduta .lin').count() === 7 && await p.locator('#grupos .chip').count() === 5 && await p.locator('#exame input:checked').count() === 0, 'modelo puericultura: 8 frases de história, 14 de exame, 7 de conduta, 5 grupos, tudo desmarcado');
   ok(!(await texto()).includes('AD-TIL') && (await p.inputValue('#sup_adtil_dose')) === '2 gotas ao dia' && (await p.inputValue('#sup_sulfato_dose')) === '12 gotas ao dia', 'suplementação: nada no texto sem clique; doses já sugeridas');
   await p.click('[data-grupo="sup_adtil"] [data-v="uso"]');
-  ok((await texto()).includes('REFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA.') && !(await texto()).includes('SULFATO') && (await texto()).includes('ORIENTO MANTER AD-TIL® 2 GOTAS AO DIA.'), 'AD-TIL em uso: história e conduta; sulfato não é mencionado');
+  ok((await texto()).includes('MUC: AD-TIL® 2 GOTAS AO DIA\n') && !(await texto()).includes('SULFATO') && (await texto()).includes('ORIENTO MANTER AD-TIL® 2 GOTAS AO DIA.'), 'AD-TIL em uso: história e conduta; sulfato não é mencionado');
   await p.click('[data-grupo="sup_sulfato"] [data-v="uso"]'); await p.click('[data-grupo="sup_soro"] [data-v="nao"]');
-  ok((await texto()).includes('REFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA E SULFATO FERROSO 12 GOTAS AO DIA. NÃO ESTÁ EM USO DE SORO FISIOLÓGICO.') && (await texto()).includes('ORIENTO MANTER SULFATO FERROSO 12 GOTAS AO DIA.'), 'AD-TIL e sulfato em uso, sem soro: frase composta e conduta de manter');
+  ok((await texto()).includes('MUC: AD-TIL® 2 GOTAS AO DIA | SULFATO FERROSO 12 GOTAS AO DIA\nNÃO ESTÁ EM USO DE SORO FISIOLÓGICO.') && (await texto()).includes('ORIENTO MANTER SULFATO FERROSO 12 GOTAS AO DIA.'), 'AD-TIL e sulfato em uso, sem soro: linha MUC e conduta de manter');
   await p.click('[data-grupo="sup_sulfato_cd"] [data-v="suspender"]');
   ok((await texto()).includes('SUSPENDO SULFATO FERROSO.') && !(await texto()).includes('ORIENTO MANTER SULFATO'), 'conduta do sulfato: suspender');
   await p.click('[data-grupo="sup_sulfato_cd"] [data-v="suspender"]'); await p.click('[data-grupo="sup_sulfato"] [data-v="uso"]'); await p.click('[data-grupo="sup_soro"] [data-v="nao"]');
@@ -176,6 +176,9 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok(!(await texto()).includes('MEDIDAS:'), 'puericultura: nada de medidas no texto antes de inserir o resultado');
   await fp.locator('#inserir').click();
   await p.waitForFunction(() => document.getElementById('texto').value.includes('7,5'), null, { timeout: 5000 }).catch(() => {});
+  { const t = await texto(); ok(t.includes('SINAIS VITAIS E MEDIDAS:\n') && t.indexOf('SINAIS VITAIS E MEDIDAS:') < t.indexOf('EXAME FÍSICO') || !t.includes('EXAME FÍSICO'), 'puericultura: medidas da calculadora antes do exame físico'); }
+  await p.click('[data-multi="pu_acomp"] [data-m="GENITOR"]'); await p.click('[data-multi="pu_acomp"] [data-m="AVÓ MATERNA"]'); await p.click('[data-multi="pu_mora"] [data-m="MÃE"]');
+  ok(await p.locator('#bloco_pu_hist').isVisible() && (await texto()).includes('GENITOR E AVÓ MATERNA COMPARECEM COM A CRIANÇA PARA CONSULTA DE PUERICULTURA DE ROTINA.') && (await texto()).includes('MORA COM MÃE.'), 'puericultura: acompanhante e mora com por clique');
   { const t = await texto(); ok(t.includes('7,5') && t.includes('42,5') && !t.includes('ANTECEDENTES') && !t.includes('HÁBITOS'), 'puericultura: resultado da calculadora no texto; sem antecedentes nem hábitos'); }
   await p.setViewportSize({ width: 360, height: 800 });
   ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, 'puericultura: sem rolagem lateral a 360 px');
