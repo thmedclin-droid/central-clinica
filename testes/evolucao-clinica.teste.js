@@ -44,7 +44,7 @@ test('concordância por sexo nos textos-padrão', () => {
 test('modelos: quantidade de linhas dos textos fornecidos', () => {
   const M = E.MODELOS;
   assert.equal(M.adulto.exame.length, 6);
-  assert.deepEqual([M.puericultura.historia.length, M.puericultura.exame.length, M.puericultura.conduta.length, M.puericultura.grupos.length], [4, 10, 7, 5]);
+  assert.deepEqual([M.puericultura.historia.length, M.puericultura.exame.length, M.puericultura.conduta.length, M.puericultura.grupos.length], [8, 14, 7, 5]);
   assert.deepEqual([M.puerperio.exame.length, M.puerperio.conduta.length], [7, 10]);
   assert.equal(M.mental.exame.length, 13);
   assert.deepEqual([M.prenatal.historia.length, M.prenatal.exame.length], [16, 6]);
@@ -85,7 +85,7 @@ test('sexo masculino: antecedentes gineco-obstétricos não entram', () => {
 test('puericultura: conduta, retorno e grupo educativo no formato do modelo', () => {
   const M = E.MODELOS.puericultura;
   const t = E.montar({ sexo: 'f', historia: M.historia.slice(0, 1), tituloExame: M.tituloExame, exame: [], tituloConduta: M.tituloConduta, conduta: M.conduta.slice(1, 2), retorno: M.retorno, grupo: M.grupos[0] });
-  assert.ok(t.includes('GENITORA COMPARECE COM A CRIANÇA PARA CONSULTA DE PUERICULTURA DE ROTINA. NEGA QUEIXAS NO MOMENTO.'));
+  assert.ok(t.includes('NEGA QUEIXAS E INTERCORRÊNCIAS DESDE A ÚLTIMA CONSULTA.'));
   assert.ok(t.endsWith('CONDUTA:\nORIENTO MANTER VACINAÇÃO CONFORME CALENDÁRIO VIGENTE.\n\nAGENDAMENTOS:\nRETORNO CONFORME CRONOGRAMA DE PUERICULTURA DA UNIDADE.\n\nGRUPOS EDUCATIVOS:\n• ATÉ 3 MESES:\nENCAMINHO PARA GRUPO DE INCENTIVO AO ALEITAMENTO MATERNO E FORTALECIMENTO DO VÍNCULO MÃE-BEBÊ.\nLOCAL: SALA DE REUNIÕES DA UBS SÃO JORGE.\nDATA: 1ª TERÇA-FEIRA DO MÊS.\nHORÁRIO: 10H ÀS 11H.'));
   assert.ok(!t.includes('EXAME FÍSICO'));
 });
@@ -240,8 +240,8 @@ test('puericultura: tipos de aleitamento e introdução alimentar', () => {
 
 test('puericultura: suplementação selecionável na história e na conduta', () => {
   const S = s => E.suplementos(s), h = s => Array.from(S(s).historia), c = s => Array.from(S(s).conduta).map(l => l.t);
-  assert.deepEqual(h({ adtil: { st: 'uso', dose: '2 gotas ao dia' } }), ['REFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA.']);
-  assert.deepEqual(h({ adtil: { st: 'uso', dose: '2 gotas ao dia' }, sulfato: { st: 'uso', dose: '12 gotas ao dia' }, soro: { st: 'nao' } }), ['REFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA E SULFATO FERROSO 12 GOTAS AO DIA. NÃO ESTÁ EM USO DE SORO FISIOLÓGICO.']);
+  assert.deepEqual(h({ adtil: { st: 'uso', dose: '2 gotas ao dia' } }), ['MUC: AD-TIL® 2 GOTAS AO DIA']);
+  assert.deepEqual(h({ adtil: { st: 'uso', dose: '2 gotas ao dia' }, sulfato: { st: 'uso', dose: '12 gotas ao dia' }, soro: { st: 'nao' } }), ['MUC: AD-TIL® 2 GOTAS AO DIA | SULFATO FERROSO 12 GOTAS AO DIA', 'NÃO ESTÁ EM USO DE SORO FISIOLÓGICO.']);
   assert.deepEqual(h({ adtil: { st: 'nao' }, sulfato: { st: 'nao' }, soro: { st: 'nao' } }), ['NÃO ESTÁ EM USO DE AD-TIL®, SULFATO FERROSO E SORO FISIOLÓGICO.']);
   assert.deepEqual(h({ adtil: { dose: '2 gotas ao dia' }, sulfato: { dose: '12 gotas ao dia' }, soro: {} }), []);
   assert.deepEqual(c({ adtil: { st: 'uso', dose: '2 gotas ao dia' }, sulfato: { st: 'uso', dose: '12 gotas ao dia' } }), ['ORIENTO MANTER AD-TIL® 2 GOTAS AO DIA.', 'ORIENTO MANTER SULFATO FERROSO 12 GOTAS AO DIA.']);
@@ -249,7 +249,7 @@ test('puericultura: suplementação selecionável na história e na conduta', ()
   assert.deepEqual(c({ sulfato: { st: 'uso', dose: '12 gotas ao dia', cd: 'suspender' } }), ['SUSPENDO SULFATO FERROSO.']);
   assert.deepEqual(c({ adtil: { st: 'nao' }, sulfato: {} }), []);
   assert.ok(!E.MODELOS.puericultura.historia.concat(E.MODELOS.puericultura.conduta).some(l => String(l.t || l).includes('AD-TIL')));
-  assert.ok(E.montar({ historia: ['SONO ADEQUADO.'], supl: { adtil: { st: 'uso', dose: '2 gotas ao dia' } }, aleitamento: { tipo: 'MATERNO' } }).endsWith('SONO ADEQUADO.\nREFERE USO REGULAR DE AD-TIL® 2 GOTAS AO DIA.\nEM ALEITAMENTO MATERNO.'));
+  assert.ok(E.montar({ historia: ['SONO ADEQUADO.'], supl: { adtil: { st: 'uso', dose: '2 gotas ao dia' } }, aleitamento: { tipo: 'MATERNO' } }).endsWith('SONO ADEQUADO.\nMUC: AD-TIL® 2 GOTAS AO DIA\nEM ALEITAMENTO MATERNO.'));
 });
 
 test('puericultura: esquema do sulfato ferroso pela idade (6–9 meses, pausa, 12–15 meses)', () => {
@@ -581,4 +581,19 @@ test('hábito intestinal direto: regular ou constipado com o tipo de Bristol', (
   assert.ok(h({ intestino: 'Constipado', bristol: '2' }).includes('HÁBITO INTESTINAL CONSTIPADO (BRISTOL 2).'));
   assert.ok(h({ intestino: 'Constipação' }).includes('HÁBITO INTESTINAL CONSTIPADO.'));
   assert.ok(h({ intestino: 'Hábito intestinal regular' }).includes('HÁBITO INTESTINAL REGULAR.'));
+});
+
+test('puericultura: acompanhante, mora com, alimentação, desenvolvimento e medidas antes do exame', () => {
+  const M = E.MODELOS.puericultura;
+  const calc = 'NASCIMENTO: 10/12/2025\nIDADE: 1 ANO\nPESO: 9,80 KG | COMPRIMENTO: 75,0 CM\nCADERNETA VACINAL: EM DIA PARA A IDADE (PNI 2026)\nMARCOS DE DESENVOLVIMENTO (12 MESES): DÁ TCHAU.\nDESENVOLVIMENTO NEUROPSICOMOTOR: ADEQUADO PARA A IDADE';
+  const t = E.montar({ sexo: 'm', acomp: ['GENITOR', 'AVÓ MATERNA'], moraCom: ['MÃE', 'PAI'], historia: M.historia, supl: { adtil: { st: 'uso', dose: '2 gotas ao dia' } },
+    aleitamento: { tipo: 'COMPLEMENTAR', formula: 'Fórmula fictícia', qtd: '220', freq: '8/8 h', ia: { status: 'INICIADA', extra: ['OFERTA REGULAR DE ÁGUA'] } },
+    pueri: calc, tituloExame: M.tituloExame, exame: M.exame.slice(-2).map(l => ({ t: E.flex(l.t, 'm') })) });
+  assert.ok(t.includes('GENITOR E AVÓ MATERNA COMPARECEM COM A CRIANÇA PARA CONSULTA DE PUERICULTURA DE ROTINA.\nNEGA QUEIXAS E INTERCORRÊNCIAS DESDE A ÚLTIMA CONSULTA.\nNEGA ALERGIAS.\nMUC: AD-TIL® 2 GOTAS AO DIA\nVACINAÇÃO EM DIA PARA A FAIXA ETÁRIA.\nCADERNETA VACINAL: EM DIA'));
+  assert.ok(t.includes('MORA COM MÃE E PAI.\nBOM VÍNCULO FAMILIAR E REDE DE APOIO.'));
+  assert.ok(t.includes('ALIMENTAÇÃO:\nEM ALEITAMENTO COMPLEMENTAR.\nFÓRMULA: FÓRMULA FICTÍCIA, 220 ML, 8/8 H.\nINTRODUÇÃO ALIMENTAR: INICIADA. OFERTA REGULAR DE ÁGUA.'));
+  const ia = t.indexOf('ALIMENTAÇÃO:'), id = t.indexOf('DESENVOLVIMENTO:\nMARCOS'), im = t.indexOf('SINAIS VITAIS E MEDIDAS:\nNASCIMENTO'), ie = t.indexOf('EXAME FÍSICO:');
+  assert.ok(ia > 0 && ia < id && id < im && im < ie, 'ordem: alimentação, desenvolvimento, medidas, exame');
+  assert.ok(t.includes('GENITÁLIA: ÍNTEGRA, SEM LESÕES, BOA HIGIENE. TESTÍCULOS TÓPICOS BILATERALMENTE.') && E.flex(M.exame[12].t, 'f') === 'GENITÁLIA: ÍNTEGRA, SEM LESÕES, BOA HIGIENE.');
+  assert.ok(!E.montar({ sexo: 'f', pueri: '', historia: [] }).includes('ALIMENTAÇÃO:'));
 });

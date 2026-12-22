@@ -145,6 +145,10 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <h2>Motivo da consulta e história</h2>
     <textarea id="queixa" rows="3" class="livre" placeholder="Motivo da consulta e história, em texto livre"></textarea>
     <div class="sug" id="queixas_rapidas"><span class="fonte" style="margin:0">Motivo rápido (pode marcar mais de um):</span><button type="button" class="chip" data-queixa="Retorna em consulta para resultados de exames" aria-pressed="false" tabindex="-1">Retorna em consulta para resultados de exames</button><button type="button" class="chip" data-queixa="Comparece para renovação de receitas" aria-pressed="false" tabindex="-1">Comparece para renovação de receitas</button><button type="button" class="chip" data-queixa="Comparece para solicitação de exames de rotina" aria-pressed="false" tabindex="-1">Comparece para solicitação de exames de rotina</button><button type="button" class="chip" data-queixa="Retorna com contrarreferência de especialista" aria-pressed="false" tabindex="-1">Retorna com contrarreferência de especialista</button><button type="button" class="chip" data-queixa="Comparece para solicitação de relatório médico" aria-pressed="false" tabindex="-1">Comparece para solicitação de relatório médico</button><button type="button" class="chip" data-queixa="Comparece para acompanhamento de doença crônica" aria-pressed="false" tabindex="-1">Comparece para acompanhamento de doença crônica</button><button type="button" class="chip" data-queixa="Nega queixas no momento" aria-pressed="false" tabindex="-1">Nega queixas no momento</button></div>
+    <div id="bloco_pu_hist" hidden>
+      <label style="margin-top:14px">Acompanhante</label><div class="sug" data-multi="pu_acomp" style="margin-top:0"><button type="button" class="chip" data-m="GENITORA" tabindex="-1">Genitora</button><button type="button" class="chip" data-m="GENITOR" tabindex="-1">Genitor</button><button type="button" class="chip" data-m="AVÓ MATERNA" tabindex="-1">Avó materna</button><button type="button" class="chip" data-m="AVÓ PATERNA" tabindex="-1">Avó paterna</button><button type="button" class="chip" data-m="AVÔ MATERNO" tabindex="-1">Avô materno</button><button type="button" class="chip" data-m="AVÔ PATERNO" tabindex="-1">Avô paterno</button><button type="button" class="chip" data-m="RESPONSÁVEL LEGAL" tabindex="-1">Responsável legal</button></div>
+      <label style="margin-top:10px">Mora com</label><div class="sug" data-multi="pu_mora" style="margin-top:0"><button type="button" class="chip" data-m="MÃE" tabindex="-1">Mãe</button><button type="button" class="chip" data-m="PAI" tabindex="-1">Pai</button><button type="button" class="chip" data-m="AVÓ" tabindex="-1">Avó</button><button type="button" class="chip" data-m="AVÔ" tabindex="-1">Avô</button><button type="button" class="chip" data-m="IRMÃOS" tabindex="-1">Irmãos</button><button type="button" class="chip" data-m="TIOS" tabindex="-1">Tios</button></div>
+    </div>
     <div id="bloco_historia" hidden><p class="dica">Frases do modelo: marque as que se aplicam e edite se preciso.</p><div class="acoes"><button type="button" class="chip" data-todas="historia" tabindex="-1">Marcar todas</button><button type="button" class="chip" data-nenhuma="historia" tabindex="-1">Desmarcar</button></div><div class="linhas" id="historia"></div></div>
     <div id="bloco_aleit" hidden>
       <label style="margin-top:14px">Suplementação</label>
@@ -171,6 +175,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
         </div>
         <label style="margin-top:10px">Método</label><div class="sug" data-multi="ia_metodo" style="margin-top:0"><button type="button" class="chip" data-m="TRADICIONAL (COLHER)" tabindex="-1">Tradicional (colher)</button><button type="button" class="chip" data-m="BLW" tabindex="-1">BLW</button><button type="button" class="chip" data-m="PARTICIPATIVA" tabindex="-1">Participativa</button></div>
         <label style="margin-top:10px">Consistência</label><div class="sug" data-multi="ia_consist" style="margin-top:0"><button type="button" class="chip" data-m="AMASSADA" tabindex="-1">Amassada</button><button type="button" class="chip" data-m="EM PEDAÇOS" tabindex="-1">Em pedaços</button><button type="button" class="chip" data-m="LIQUIDIFICADA OU PENEIRADA" tabindex="-1">Liquidificada ou peneirada</button><button type="button" class="chip" data-m="COMIDA DA FAMÍLIA" tabindex="-1">Comida da família</button></div>
+        <label style="margin-top:10px">Alimentação</label><div class="sug" data-multi="ia_extra" style="margin-top:0"><button type="button" class="chip" data-m="ALIMENTAÇÃO DA FAMÍLIA, COM BOA ACEITAÇÃO" tabindex="-1">Da família, boa aceitação</button><button type="button" class="chip" data-m="OFERTA REGULAR DE ÁGUA" tabindex="-1">Oferta regular de água</button></div>
         <label style="margin-top:10px">Grupos oferecidos</label><div class="sug" data-multi="ia_grupos" style="margin-top:0"><button type="button" class="chip" data-m="FRUTAS" tabindex="-1">Frutas</button><button type="button" class="chip" data-m="LEGUMES E VERDURAS" tabindex="-1">Legumes e verduras</button><button type="button" class="chip" data-m="CEREAIS E TUBÉRCULOS" tabindex="-1">Cereais e tubérculos</button><button type="button" class="chip" data-m="FEIJÕES" tabindex="-1">Feijões</button><button type="button" class="chip" data-m="CARNES" tabindex="-1">Carnes</button><button type="button" class="chip" data-m="OVO" tabindex="-1">Ovo</button><button type="button" class="chip" data-m="ÁGUA" tabindex="-1">Água</button></div>
         <label style="margin-top:10px">Recebe</label><div class="sug" data-multi="ia_recebe" style="margin-top:0"><button type="button" class="chip" data-m="AÇÚCAR" tabindex="-1">Açúcar</button><button type="button" class="chip" data-m="SAL ADICIONADO" tabindex="-1">Sal adicionado</button><button type="button" class="chip" data-m="ULTRAPROCESSADOS" tabindex="-1">Ultraprocessados</button><button type="button" class="chip" data-m="SUCOS" tabindex="-1">Sucos</button><button type="button" class="chip" data-m="MEL" tabindex="-1">Mel</button><button type="button" class="chip" data-m="LEITE DE VACA" tabindex="-1">Leite de vaca</button><button type="button" class="chip" id="ia_nenhum" aria-pressed="false" tabindex="-1">Nenhum destes</button></div>
       </div>
@@ -430,23 +435,31 @@ var Evolucao = (function () {
     puericultura: {
       nome: "Puericultura", tituloExame: "EXAME FÍSICO:", tituloConduta: "CONDUTA:",
       historia: [
-        "GENITORA COMPARECE COM A CRIANÇA PARA CONSULTA DE PUERICULTURA DE ROTINA. NEGA QUEIXAS NO MOMENTO.",
+        "NEGA QUEIXAS E INTERCORRÊNCIAS DESDE A ÚLTIMA CONSULTA.",
+        "NEGA ALERGIAS.",
         "VACINAÇÃO EM DIA PARA A FAIXA ETÁRIA.",
         "NEGA ALTERAÇÕES DOS HÁBITOS FISIOLÓGICOS.",
-        "SONO ADEQUADO."
+        "SONO ADEQUADO.",
+        "HIGIENE ORAL ADEQUADA.",
+        "SEM EXPOSIÇÃO A TELAS.",
+        "BOM VÍNCULO FAMILIAR E REDE DE APOIO."
       ],
       aleitamento: true,
       exame: [
         { t: "BEG, CORAD{O}, HIDRATAD{O}, ATIV{O}, RESPONSIV{O} E EUPNEIC{O}." },
         { t: "MUCOSAS CORADAS. LINFONODOS NÃO PALPÁVEIS." },
+        { t: "PELE: ÍNTEGRA, SEM LESÕES." },
         { t: "CABEÇA E PESCOÇO: SEM ALTERAÇÕES AO EXAME, BOA HIGIENE." },
+        { t: "FONTANELA ANTERIOR NORMOTENSA." },
+        { t: "OLHOS: REFLEXO VERMELHO PRESENTE BILATERALMENTE, SEM ESTRABISMO." },
         { t: "OROSCOPIA: SEM ALTERAÇÕES, BOA HIGIENE ORAL." },
         { t: "OTOSCOPIA: SEM ALTERAÇÕES." },
         { t: "AP: MURMÚRIO VESICULAR PRESENTE BILATERALMENTE, SEM RUÍDOS ADVENTÍCIOS." },
         { t: ACV },
         { t: "ABDOME PLANO, FLÁCIDO, INDOLOR À PALPAÇÃO, RUÍDOS HIDROAÉREOS PRESENTES." },
         { t: "MMSS E MMII: SEM DEFORMIDADES OU ALTERAÇÕES APARENTES." },
-        { t: "GENITÁLIA: ÍNTEGRA, SEM LESÕES, BOA HIGIENE." }
+        { t: "GENITÁLIA: ÍNTEGRA, SEM LESÕES, BOA HIGIENE.{TEST}" },
+        { t: "NEUROLÓGICO: TÔNUS E FORÇA PRESERVADOS, SEM ALTERAÇÕES AO EXAME." }
       ],
       conduta: [
         "REFORÇO ORIENTAÇÕES QUANTO À IMPORTÂNCIA DA PERIODICIDADE DAS CONSULTAS DE PUERICULTURA.",
@@ -621,7 +634,7 @@ var Evolucao = (function () {
     if (extras.length) s += " " + extras.join(" ");
     return flex(s, sexo);
   }
-  function flex(t, sexo) { return String(t).replace(/\{A\}/g, sexo === "m" ? "O" : "A").replace(/\{O\}/g, sexo === "f" ? "A" : "O"); }
+  function flex(t, sexo) { return String(t).replace(/\{A\}/g, sexo === "m" ? "O" : "A").replace(/\{O\}/g, sexo === "f" ? "A" : "O").replace(/\{TEST\}/g, sexo === "m" ? " TESTÍCULOS TÓPICOS BILATERALMENTE." : ""); }
   function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; var n = Number(s.replace(",", ".")); return isFinite(n) ? n : null; }
   function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
   function fmt(n, casas) { if (n === null || n === undefined || !isFinite(n)) return "—"; var c = casas === undefined ? 1 : casas; var r = Math.round(n * Math.pow(10, c)) / Math.pow(10, c); return r.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: c }); }
@@ -1090,8 +1103,7 @@ var Evolucao = (function () {
     if (ad.st === "uso") uso.push(nAd); else if (ad.st === "nao") nao.push("AD-TIL®");
     if (sf.st === "uso") uso.push(nSf); else if (sf.st === "nao") nao.push("SULFATO FERROSO");
     if (so.st === "uso") uso.push("SORO FISIOLÓGICO NASAL"); else if (so.st === "nao") nao.push("SORO FISIOLÓGICO");
-    var h = []; if (uso.length) h.push("REFERE USO REGULAR DE " + eLista(uso) + "."); if (nao.length) h.push("NÃO ESTÁ EM USO DE " + eLista(nao) + ".");
-    if (h.length) R.historia.push(h.join(" "));
+    if (uso.length) R.historia.push("MUC: " + uso.join(" | ")); if (nao.length) R.historia.push("NÃO ESTÁ EM USO DE " + eLista(nao) + ".");
     if (ad.st === "uso") R.conduta.push({ id: "adtil", t: "ORIENTO MANTER " + nAd + "." });
     if (sf.cd === "suspender") R.conduta.push({ id: "sulfato", t: "SUSPENDO SULFATO FERROSO." });
     else if (sf.cd === "iniciar") R.conduta.push({ id: "sulfato", t: "PRESCREVO " + nSf + "." });
@@ -1114,6 +1126,7 @@ var Evolucao = (function () {
       if (lst(ia.grupos)) p.push("GRUPOS OFERECIDOS: " + lst(ia.grupos) + ".");
       if (mai(ia.refeicoes)) p.push("REFEIÇÕES: " + ponto(mai(ia.refeicoes)));
       if (lst(ia.recebe)) p.push("RECEBE: " + lst(ia.recebe) + "."); else if (ia.nenhum) p.push("NÃO RECEBE AÇÚCAR, SAL ADICIONADO, ULTRAPROCESSADOS, SUCOS, MEL OU LEITE DE VACA.");
+      (ia.extra || []).map(mai).filter(Boolean).forEach(function (x) { p.push(ponto(x)); });
       if (mai(ia.obs)) p.push(ponto(mai(ia.obs)));
       L.push(p.join(" "));
     }
@@ -1133,14 +1146,36 @@ var Evolucao = (function () {
     return out;
   }
 
+  // Puericultura: quem acompanha, com quem mora e o texto da calculadora dividido em vacinas, desenvolvimento e medidas.
+  function puericultura(e) {
+    var R = { abertura: "", mora: "", vacinas: [], desenv: [], medidas: [] };
+    var ac = (e.acomp || []).map(mai).filter(Boolean);
+    if (ac.length) R.abertura = eLista(ac) + (ac.length > 1 ? " COMPARECEM" : " COMPARECE") + " COM A CRIANÇA PARA CONSULTA DE PUERICULTURA DE ROTINA.";
+    var mc = (e.moraCom || []).map(mai).filter(Boolean); if (mc.length) R.mora = "MORA COM " + eLista(mc) + ".";
+    var dev = /^(MARCOS DE DESENVOLVIMENTO|MARCOS AUSENTES|SINAIS DE ALERTA|DESENVOLVIMENTO NEUROPSICOMOTOR)/, vac = /^(CADERNETA VACINAL|VACINAS PENDENTES)/;
+    String(e.pueri || "").split(/\n+/).map(mai).filter(Boolean).forEach(function (l) { if (vac.test(l)) R.vacinas.push(l); else if (dev.test(l)) R.desenv.push(l); else R.medidas.push(l); });
+    return R;
+  }
+
   function montar(e) {
     e = e || {}; var sexo = e.sexo || null, B = [], h = e.hab || {};
     var cab = e.tipo === "prenatal" ? ["#CONSULTA PRÉ NATAL#", "#REALIZADO META 01#"] : [e.tipo === "demanda" ? "#DEMANDA LIVRE#" : "#CONSULTA MÉDICA#", "REALIZO META 01"];
     var hist = []; if (mai(e.queixa)) hist.push("MOTIVO DA CONSULTA: " + String(e.queixa).split(/\n+/).map(mai).filter(Boolean).join("\n"));
+    var pu = puericultura(e), sp = suplementos(e.supl).historia;
+    if (pu.abertura) hist.push(pu.abertura);
     paragrafos(e.historia).forEach(function (t) { hist.push(t); });
-    suplementos(e.supl).historia.forEach(function (t) { hist.push(t); });
-    aleitamento(e.aleitamento).forEach(function (t) { hist.push(t); });
-    if (hist.length) B.push(hist);
+    if (e.pueri !== undefined) { // ordem do modelo: queixas e alergias, MUC, vacinação, hábitos, com quem mora e vínculo
+      var pos = function (re) { for (var i = 0; i < hist.length; i++) if (re.test(hist[i])) return i; return -1; };
+      var ins = function (i, ls) { if (!ls.length) return; if (i < 0) i = hist.length; hist.splice.apply(hist, [i, 0].concat(ls)); };
+      ins(pos(/^(VACINAÇÃO|NEGA ALTERAÇÕES|SONO|HIGIENE|SEM EXPOSIÇÃO|BOM VÍNCULO)/), sp);
+      var iv = pos(/^VACINAÇÃO/); ins(iv < 0 ? pos(/^(NEGA ALTERAÇÕES|SONO|HIGIENE|SEM EXPOSIÇÃO|BOM VÍNCULO)/) : iv + 1, pu.vacinas);
+      if (pu.mora) ins(pos(/^BOM VÍNCULO/), [pu.mora]);
+    } else sp.forEach(function (t) { hist.push(t); });
+    var ali = aleitamento(e.aleitamento);
+    if (e.pueri !== undefined) { if (hist.length) B.push(hist); if (ali.length) B.push(["ALIMENTAÇÃO:"].concat(ali)); }
+    else { ali.forEach(function (t) { hist.push(t); }); if (hist.length) B.push(hist); }
+    if (pu.desenv.length) e.antesExameP = [["DESENVOLVIMENTO:"].concat(pu.desenv)].concat(pu.medidas.length ? [["SINAIS VITAIS E MEDIDAS:"].concat(pu.medidas)] : []);
+    else e.antesExameP = pu.medidas.length ? [["SINAIS VITAIS E MEDIDAS:"].concat(pu.medidas)] : [];
 
     var pnL = e.pn ? prenatal(e) : null; if (pnL && pnL.length) B.push(pnL);
     var ant = [], cm = (e.comorb || []).map(mai).filter(Boolean); if (mai(e.comorbOutras)) cm.push(mai(e.comorbOutras));
@@ -1165,7 +1200,7 @@ var Evolucao = (function () {
     if (num(h.agua) !== null || aq) hb.push("INGESTA HÍDRICA: " + [num(h.agua) !== null ? fmt(num(h.agua)) + " L/DIA" : "", aq].filter(Boolean).join(", ") + ".");
     if (hb.length) B.push(hb);
 
-    (e.antesExame || []).forEach(function (b) { if (b && b.length) B.push(b); });
+    (e.antesExameP || []).concat(e.antesExame || []).forEach(function (b) { if (b && b.length) B.push(b); });
     var ex = paragrafos(e.exame); if (mai(e.exameOutros)) String(e.exameOutros).split(/\n+/).map(mai).filter(Boolean).forEach(function (t) { ex.push(t); });
     if (ex.length) B.push([mai(e.tituloExame) || "EXAME FÍSICO:"].concat(ex));
 
@@ -1274,7 +1309,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     return {
       tipo: est.tipo, sexo: est.sexo, queixa: v("queixa"), historia: lerLinhas("historia"),
       supl: m.aleitamento ? { adtil: { st: est.sup_adtil, dose: v("sup_adtil_dose") }, sulfato: { st: est.sup_sulfato, dose: v("sup_sulfato_dose"), cd: est.sup_sulfato_cd }, soro: { st: est.sup_soro } } : null,
-      aleitamento: m.aleitamento ? { tipo: est.aleit, formula: v("al_formula"), qtd: v("al_qtd"), freq: v("al_freq"), ia: { status: est.ia, inicio: v("ia_inicio"), refeicoes: v("ia_refeicoes"), obs: v("ia_obs"), metodo: multi("ia_metodo"), consist: multi("ia_consist"), grupos: multi("ia_grupos"), recebe: multi("ia_recebe"), nenhum: est.ia_nenhum } } : null,
+      aleitamento: m.aleitamento ? { tipo: est.aleit, formula: v("al_formula"), qtd: v("al_qtd"), freq: v("al_freq"), ia: { status: est.ia, inicio: v("ia_inicio"), refeicoes: v("ia_refeicoes"), obs: v("ia_obs"), extra: multi("ia_extra"), metodo: multi("ia_metodo"), consist: multi("ia_consist"), grupos: multi("ia_grupos"), recebe: multi("ia_recebe"), nenhum: est.ia_nenhum } } : null,
       comorb: E.COMORBIDADES.filter(function (c) { return est.comorb[c]; }), comorbOutras: v("comorb_outras"), comorbNega: est.comorbNega,
       meds: Array.prototype.map.call($("meds").querySelectorAll(".med"), function (d) { var i = d.querySelectorAll("input"); return { nome: i[0].value, dose: i[1].value, freq: i[2].value }; }), medsNega: est.medsNega,
       alergia: v("alergia"), alergiaNega: est.alergiaNega,
@@ -1283,7 +1318,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       tituloExame: m.tituloExame, exame: lerLinhas("exame"), exameOutros: v("exame_outros"), hd: "", // hipóteses diagnósticas: preenchidas direto no prontuário eletrônico
       tituloConduta: m.tituloConduta, conduta: lerLinhas("conduta"), condutaLivre: v("conduta_livre"), retorno: lerLinhas("retorno"),
       grupo: est.grupo === null ? null : m.grupos[est.grupo],
-      calculadoras: est.calc.filter(function (c) { return c.id !== "risco-cardiovascular" && c.id !== "anticoncepcao"; }).map(function (c) { return c.texto; }), // o risco cardiovascular vai para a caixa própria
+      calculadoras: est.calc.filter(function (c) { return c.id !== "risco-cardiovascular" && c.id !== "anticoncepcao" && !(m.aleitamento && c.id === "puericultura"); }).map(function (c) { return c.texto; }),
+      // puericultura: o texto da calculadora é dividido em vacinas, desenvolvimento e medidas, antes do exame físico
+      pueri: m.aleitamento ? est.calc.filter(function (c) { return c.id === "puericultura"; }).map(function (c) { return c.texto; }).join("\n") : undefined,
+      acomp: m.aleitamento ? multi("pu_acomp") : [], moraCom: m.aleitamento ? multi("pu_mora") : [], // o risco cardiovascular vai para a caixa própria
       rt: m.rotina ? { hoje: v("rt_data"), idade: v("rt_idade"), pas: v("rt_pas"), pad: v("rt_pad"), peso: v("rt_peso"), altura: v("rt_altura"), cintura: v("rt_cintura"), oftalmo: est.rt_oftalmo, oftalmoData: v("rt_oft_data"), risco: est.rt_risco, riscoPct: est.rt_risco_pct, riscoEscore: est.rt_risco_escore, perfil: est.rt_perfil, farm: { poli: $("rt_f_poli").checked, duv: $("rt_f_duv").checked, dif: $("rt_f_dif").checked }, lab: { data: v("lab_data"), itens: E.LAB.reduce(function (o, l) { o[l[0]] = v("lab_" + l[0]); return o; }, {}) } } : null,
       pnExames: m.prenatal ? [1, 2, 3].reduce(function (o, t) { o[t] = { data: v("ex_" + t + "_data"), itens: E.EXAMES_PN[t].reduce(function (a, id) { a[id] = v("ex_" + t + "_" + id); return a; }, {}) }; return o; }, {}) : null,
       pnUsgs: m.prenatal ? Array.prototype.map.call($("usgs").querySelectorAll(".usg"), function (d) { var i = d.querySelectorAll("input"); return { tipo: i[0].value, data: i[1].value, ig: i[2].value, laudo: i[3].value }; }) : null,
@@ -1343,7 +1381,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       $("rt_alertas").innerHTML = (!rr.has && !rr.dm ? ['Marque HAS ou DM2 em "Antecedentes" para ajustar as orientações e as metas.'] : []).concat(rr.alertas).map(function (t) { return '<div class="aviso">' + esc(t) + "</div>"; }).join("");
       e.antesExame = [rr.lab, rr.sv]; // exames logo depois dos hábitos, depois sinais vitais e exame físico
     }
-    $("bloco_pn").hidden = !pre; $("bloco_ex").hidden = !pre; $("bloco_aleit").hidden = !E.MODELOS[est.modelo].aleitamento;
+    $("bloco_pn").hidden = !pre; $("bloco_ex").hidden = !pre; $("bloco_aleit").hidden = !E.MODELOS[est.modelo].aleitamento; $("bloco_pu_hist").hidden = !E.MODELOS[est.modelo].aleitamento;
     $("ia_campos").hidden = est.ia !== "INICIADA";
     document.querySelectorAll("[data-multi] [data-m]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!est.multi[b.parentNode.dataset.multi + "|" + b.dataset.m])); });
     $("ia_nenhum").setAttribute("aria-pressed", String(!!est.ia_nenhum));
