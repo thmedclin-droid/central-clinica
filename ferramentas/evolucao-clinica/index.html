@@ -352,6 +352,10 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <div id="bloco_auto" hidden><label style="margin-top:14px">Conduta automática</label><p class="dica">Entra no texto sem clique; desmarque o que não se aplicar.</p><div class="linhas" id="auto"></div></div>
     <label for="conduta_livre" style="margin-top:14px">Conduta (texto livre)</label>
     <textarea id="conduta_livre" rows="3" class="livre"></textarea>
+    <label style="margin-top:14px">Retorno rápido</label>
+    <p class="dica">Prazo e profissional; vai para a caixa de agendamentos e substitui o retorno automático.</p>
+    <div class="seg" data-grupo="rt_prazo"><button type="button" class="chip" data-v="20 DIAS" tabindex="-1">20 dias</button><button type="button" class="chip" data-v="30 DIAS" tabindex="-1">30 dias</button><button type="button" class="chip" data-v="60 DIAS" tabindex="-1">60 dias</button><button type="button" class="chip" data-v="90 DIAS" tabindex="-1">90 dias</button><button type="button" class="chip" data-v="6 MESES" tabindex="-1">6 meses</button><button type="button" class="chip" data-v="1 ANO" tabindex="-1">1 ano</button></div>
+    <div style="margin-top:8px"><div class="seg" data-grupo="rt_prof"><button type="button" class="chip" data-v="MÉDICA" tabindex="-1">Consulta médica</button><button type="button" class="chip" data-v="DE ENFERMAGEM" tabindex="-1">Consulta de enfermagem</button></div></div>
     <div id="bloco_retorno" hidden><label style="margin-top:14px">Retorno</label><div class="linhas" id="retorno"></div>
       <label style="margin-top:14px">Grupo educativo</label><div class="seg" data-grupo="grupo" id="grupos"></div></div>
   </section>
@@ -1157,6 +1161,9 @@ var Evolucao = (function () {
     return R;
   }
 
+  // Retorno escolhido por clique: prazo e, se marcado, o profissional.
+  function retornoRapido(prazo, prof) { return mai(prazo) ? "RETORNO EM " + mai(prazo) + (mai(prof) ? ", EM CONSULTA " + mai(prof) : "") + "." : ""; }
+
   function montar(e) {
     e = e || {}; var sexo = e.sexo || null, B = [], h = e.hab || {};
     var cab = e.tipo === "prenatal" ? ["#CONSULTA PRÉ NATAL#", "#REALIZADO META 01#"] : [e.tipo === "demanda" ? "#DEMANDA LIVRE#" : "#CONSULTA MÉDICA#", "REALIZO META 01"];
@@ -1231,7 +1238,7 @@ var Evolucao = (function () {
 
   function buscar(q) { var s = limpo(q).toLowerCase(); if (!s) return []; return REMUME.filter(function (n) { return n.toLowerCase().indexOf(s) !== -1; }); }
 
-  return { CCO_RES: CCO_RES, ccoTexto: ccoTexto, ccoConduta: ccoConduta, ALTERACOES: ALTERACOES, sistemaExame: sistemaExame, alterarExame: alterarExame, classeImc: classeImc, riscoCintura: riscoCintura, FONTES: FONTES, REMUME: REMUME, COMORBIDADES: COMORBIDADES, MODELOS: MODELOS, flex: flex, num: num, invalido: invalido, fmt: fmt, cargaTabagica: cargaTabagica, tabagismo: tabagismo, atividade: atividade, gineco: gineco, paragrafos: paragrafos, sulfatoFase: sulfatoFase, suplementos: suplementos, aleitamento: aleitamento, prenatal: prenatal, faltamPrenatal: faltamPrenatal, EX: EX, EXAMES_PN: EXAMES_PN, examesPrenatal: examesPrenatal, faltamExames: faltamExames, medCurta: medCurta, medTexto: medTexto, esquema: esquema, LAB: LAB, RISCO_RT: RISCO_RT, tfgCkd: tfgCkd, metsVf: metsVf, rotina: rotina, secoesRotina: secoesRotina, encaminhamentos: encaminhamentos, encaminhamentosPn: encaminhamentosPn, vacinaPueri: vacinaPueri, encaminhamentosJuntos: encaminhamentosJuntos, medidasPueri: medidasPueri, dataISO: dataISO, VACS_PN: VACS_PN, vacinasAplicadas: vacinasAplicadas, parceiroDados: parceiroDados, PERFIS_A1C: PERFIS_A1C, dataLer: dataLer, datarPrenatal: datarPrenatal, pesoPrenatal: pesoPrenatal, suplGestante: suplGestante, ordenar: ordenar, igDias: igDias, retornoPrenatal: retornoPrenatal, vacinasPrenatal: vacinasPrenatal, condutaPrenatal: condutaPrenatal, montar: montar, buscar: buscar };
+  return { retornoRapido: retornoRapido, CCO_RES: CCO_RES, ccoTexto: ccoTexto, ccoConduta: ccoConduta, ALTERACOES: ALTERACOES, sistemaExame: sistemaExame, alterarExame: alterarExame, classeImc: classeImc, riscoCintura: riscoCintura, FONTES: FONTES, REMUME: REMUME, COMORBIDADES: COMORBIDADES, MODELOS: MODELOS, flex: flex, num: num, invalido: invalido, fmt: fmt, cargaTabagica: cargaTabagica, tabagismo: tabagismo, atividade: atividade, gineco: gineco, paragrafos: paragrafos, sulfatoFase: sulfatoFase, suplementos: suplementos, aleitamento: aleitamento, prenatal: prenatal, faltamPrenatal: faltamPrenatal, EX: EX, EXAMES_PN: EXAMES_PN, examesPrenatal: examesPrenatal, faltamExames: faltamExames, medCurta: medCurta, medTexto: medTexto, esquema: esquema, LAB: LAB, RISCO_RT: RISCO_RT, tfgCkd: tfgCkd, metsVf: metsVf, rotina: rotina, secoesRotina: secoesRotina, encaminhamentos: encaminhamentos, encaminhamentosPn: encaminhamentosPn, vacinaPueri: vacinaPueri, encaminhamentosJuntos: encaminhamentosJuntos, medidasPueri: medidasPueri, dataISO: dataISO, VACS_PN: VACS_PN, vacinasAplicadas: vacinasAplicadas, parceiroDados: parceiroDados, PERFIS_A1C: PERFIS_A1C, dataLer: dataLer, datarPrenatal: datarPrenatal, pesoPrenatal: pesoPrenatal, suplGestante: suplGestante, ordenar: ordenar, igDias: igDias, retornoPrenatal: retornoPrenatal, vacinasPrenatal: vacinasPrenatal, condutaPrenatal: condutaPrenatal, montar: montar, buscar: buscar };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
 </script>
@@ -1389,7 +1396,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     $("sup_aviso").innerHTML = fs ? '<div class="aviso">Criança com ' + est.meses + " meses pela calculadora. " + esc(fs.texto) + " Esquema para lactente a termo e com peso adequado [F]; prematuro ou baixo peso ao nascer segue esquema próprio.</div>" : "";
     $("ia_aviso").innerHTML = E.MODELOS[est.modelo].aleitamento && typeof est.meses === "number" && est.meses >= 6 && !est.ia ? '<div class="aviso">Criança com ' + est.meses + " meses pela calculadora: registrar a introdução alimentar.</div>" : "";
     $("ex_faltam").innerHTML = pre ? E.faltamExames(e.pnExames, E.igDias($("pn_ig").value)).map(function (x) { return '<div class="aviso">Exames do ' + x.tri + "º trimestre ainda sem registro: " + esc(x.exames.join("; ")) + ".</div>"; }).join("") : "";
+    var rm = E.retornoRapido(est.rt_prazo, est.rt_prof), rmL = rm ? { id: "retorno", o: rot ? 300 : 15, t: rm } : null; // retorno por clique substitui o automático
+    if (rm && rot) rr.linhas = rr.linhas.filter(function (l) { return l.id !== "retorno"; }).concat([rmL]);
     var au = pre ? E.condutaPrenatal(e) : rot ? { linhas: rr.linhas, alertas: [], vacinas: [] } : { linhas: E.suplementos(e.supl).conduta, alertas: [], vacinas: [] }, vp = pu ? E.vacinaPueri(est.pu_vac, est.pu_vac ? est.pu_vac.nasc : "") : null, autos = au.linhas.concat(au.retorno ? [au.retorno] : []);
+    if (rm && pre) { au.retorno = rmL; autos = autos.filter(function (l) { return l.id !== "retorno"; }).concat([rmL]); }
+    else if (rm && !rot) { au.linhas = au.linhas.concat([rmL]); autos = autos.concat([rmL]); }
     if (vp) { au.linhas = au.linhas.concat([vp.linha]); autos = autos.concat([vp.linha]); }
     var cc = est.sexo === "f" && !pu ? E.ccoConduta(e.go.ccoR) : null; // conduta da colpocitologia: entra na lista automática, desmarcável
     if (cc) { au.linhas = au.linhas.concat([cc]); autos = autos.concat([cc]); }
@@ -1463,6 +1474,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       else if (k === "modelo") { if (est.modelo !== val) { est.modelo = val; aplicarModelo(); abrirDoModelo(); } }
       else if (k === "tipo") { est.tipo = val; if (val === "prenatal" && est.modelo !== "prenatal") { est.modelo = "prenatal"; aplicarModelo(); abrirDoModelo(); } else if (val !== "prenatal" && est.modelo === "prenatal") { est.modelo = "adulto"; aplicarModelo(); abrirDoModelo(); est.tipo = val; } }
       else est[k] = String(est[k]) === String(val) ? null : val;
+      if (k === "rt_prazo" || k === "rt_prof") est.autoOff.retorno = false;
       if (k === "intensidade" && est.intensidade) est.sedentario = false;
       if (k === "rt_risco") { est.rt_risco_pct = null; est.rt_risco_escore = null; } // categoria marcada à mão: o escore da calculadora deixa de valer
     } else if (b.dataset.comorb) { est.comorb[b.dataset.comorb] = !est.comorb[b.dataset.comorb]; if (est.comorb[b.dataset.comorb]) est.comorbNega = false; if (b.dataset.comorb === "DM2 INSULINO-DEPENDENTE" && est.comorb[b.dataset.comorb] && !inserida("insulinizacao-dm2")) abrirCalc("insulinizacao-dm2"); }

@@ -395,6 +395,10 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('[data-calc="anticoncepcao"]'); await p.waitForTimeout(400);
   await fa.locator('[data-aba="presc"]').click(); await fa.locator('[data-metodo="aco"]').click(); await fa.locator('#inserir').click(); await p.waitForTimeout(400);
   ok((await p.inputValue('#texto_cd')).includes('PACIENTE OPTA POR PÍLULA COMBINADA') && !(await p.inputValue('#texto_cd')).includes('#IMPLANTE') && await p.locator('#enc_anticoncepcao').count() === 0, 'anticoncepção: troca para pílula, sem guia');
+  await p.goto(url); await p.click('[data-grupo="rt_prazo"] [data-v="90 DIAS"]'); await p.click('[data-grupo="rt_prof"] [data-v="DE ENFERMAGEM"]');
+  ok((await p.inputValue('#texto_ag')) === 'AGENDAMENTOS:\nRETORNO EM 90 DIAS, EM CONSULTA DE ENFERMAGEM.' && !(await p.inputValue('#texto_cd')).includes('RETORNO'), 'retorno rápido vai só para agendamentos');
+  await p.click('[data-grupo="modelo"] [data-v="prenatal"]');
+  ok((await p.inputValue('#texto_ag')).startsWith('AGENDAMENTOS:\nRETORNO EM 90 DIAS, EM CONSULTA DE ENFERMAGEM.') && (await p.inputValue('#texto_ag')).split('RETORNO').length === 2, 'retorno rápido substitui o automático do pré-natal');
   await b.close();
   console.log(falhas ? `\n${falhas} falha(s)` : '\nTodos os testes passaram');
   process.exit(falhas ? 1 : 0);

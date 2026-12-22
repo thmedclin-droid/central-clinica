@@ -237,3 +237,7 @@ O texto de puericultura segue a ordem do modelo do médico:
 5. **EXAME FÍSICO:** com pele, fontanela anterior, olhos (reflexo vermelho e alinhamento) e neurológico. No sexo masculino, a genitália inclui "TESTÍCULOS TÓPICOS BILATERALMENTE".
 
 Os suplementos entram como "MUC: AD-TIL® 2 GOTAS AO DIA | SULFATO FERROSO 12 GOTAS AO DIA".
+
+## Retorno rápido
+
+Na conduta, os botões de prazo (20, 30, 60 e 90 dias, 6 meses, 1 ano) e de profissional (consulta médica ou de enfermagem) montam "RETORNO EM 30 DIAS, EM CONSULTA MÉDICA.". A linha vai para a caixa de agendamentos e substitui o retorno automático do modelo (pré-natal, rotina HAS/DM). Desmarcar o prazo volta o retorno automático.
