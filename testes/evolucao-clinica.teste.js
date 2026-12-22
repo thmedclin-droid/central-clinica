@@ -597,3 +597,10 @@ test('puericultura: acompanhante, mora com, alimentação, desenvolvimento e med
   assert.ok(t.includes('GENITÁLIA: ÍNTEGRA, SEM LESÕES, BOA HIGIENE. TESTÍCULOS TÓPICOS BILATERALMENTE.') && E.flex(M.exame[12].t, 'f') === 'GENITÁLIA: ÍNTEGRA, SEM LESÕES, BOA HIGIENE.');
   assert.ok(!E.montar({ sexo: 'f', pueri: '', historia: [] }).includes('ALIMENTAÇÃO:'));
 });
+
+test('retorno rápido: prazo e profissional por clique', () => {
+  assert.equal(E.retornoRapido('30 DIAS', 'MÉDICA'), 'RETORNO EM 30 DIAS, EM CONSULTA MÉDICA.');
+  assert.equal(E.retornoRapido('6 MESES', 'DE ENFERMAGEM'), 'RETORNO EM 6 MESES, EM CONSULTA DE ENFERMAGEM.');
+  assert.equal(E.retornoRapido('1 ANO', null), 'RETORNO EM 1 ANO.');
+  assert.equal(E.retornoRapido(null, 'MÉDICA'), '');
+});
