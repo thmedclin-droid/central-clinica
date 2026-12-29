@@ -78,7 +78,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('[data-grupo="modelo"] [data-v="mental"]');
   ok(await p.locator('#exame .lin').count() === 13 && (await p.locator('#dica_exame').innerText()).includes('achados alterados') && await p.locator('#calc_quadro').isHidden() && await p.locator('#bloco_aleit').isHidden(), 'modelo saúde mental: 13 linhas e aviso de achados alterados; calculadora e aleitamento fechados');
   await p.click('[data-grupo="modelo"] [data-v="puerperio"]'); await p.click('[data-todas="exame"]');
-  ok((await texto()).includes('EXAME FÍSICO PUERPERAL:') && await p.locator('#conduta .lin').count() === 10, 'modelo puerpério: título próprio e 10 linhas de conduta');
+  ok((await texto()).includes('EXAME FÍSICO PUERPERAL:') && await p.locator('#conduta .lin').count() === 9 && await p.locator('#exame .lin').count() === 11, 'modelo puerpério: título próprio, 11 linhas de exame e 9 de conduta');
   // Calculadora aberta dentro da evolução: função renal devolve o texto
   await p.click('[data-calc="funcao-renal"]');
   const q = p.frameLocator('#calc_quadro');
@@ -395,6 +395,17 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('[data-calc="anticoncepcao"]'); await p.waitForTimeout(400);
   await fa.locator('[data-aba="presc"]').click(); await fa.locator('[data-metodo="aco"]').click(); await fa.locator('#inserir').click(); await p.waitForTimeout(400);
   ok((await p.inputValue('#texto_cd')).includes('PACIENTE OPTA POR PÍLULA COMBINADA') && !(await p.inputValue('#texto_cd')).includes('#IMPLANTE') && await p.locator('#enc_anticoncepcao').count() === 0, 'anticoncepção: troca para pílula, sem guia');
+  await p.goto(url); await p.click('[data-grupo="modelo"] [data-v="puerperio"]');
+  await p.click('[data-lo="3"] [data-op="1"]');
+  ok((await texto()).includes('MAMAS: INGURGITADAS BILATERALMENTE, DOLOROSAS, SEM HIPEREMIA.') && await p.locator('[data-lo="3"] [data-op="1"][aria-pressed="true"]').count() === 1, 'puerpério: troca da frase das mamas por clique');
+  await p.click('[data-lo="3"] [data-op="1"]');
+  ok((await texto()).includes('MAMAS: FLÁCIDAS, COM EXPRESSÃO LÁCTEA BILATERAL') && !(await texto()).includes('INGURGITADAS'), 'puerpério: novo clique volta à frase normal');
+  ok(await p.locator('[data-lo]').count() === 8 && await p.locator('[data-op]').count() === 20, 'puerpério: 8 linhas com opções de troca, 20 opções');
+  await p.click('[data-lo="7"] [data-op="0"]');
+  ok((await texto()).includes('FERIDA OPERATÓRIA: CICATRIZ DE CESÁREA TIPO PFANNENSTIEL, COM PONTOS,') && (await p.inputValue('#texto_cd')).includes('AUTORIZO RETIRADA DE PONTOS DA FERIDA OPERATÓRIA E ENCAMINHO À SALA DE CURATIVO.'), 'puerpério: ferida com pontos leva a autorização da retirada à conduta');
+  ok(await p.locator('#bloco_enc').isVisible() && (await p.locator('#encs textarea').evaluateAll(a => a.map(x => x.value).join('|'))).includes('PUÉRPERA EM PÓS-OPERATÓRIO DE CESÁREA.\nAUTORIZO RETIRADA DE PONTOS DA FERIDA OPERATÓRIA E REALIZAÇÃO DE CURATIVO.'), 'puerpério: guia para a sala de curativo');
+  await p.click('[data-lo="7"] [data-op="0"]');
+  ok(!(await texto()).includes('RETIRADA DE PONTOS') && await p.locator('#bloco_enc').isHidden(), 'puerpério: desfazer a troca tira a autorização da conduta');
   await p.goto(url); await p.click('[data-grupo="rt_prazo"] [data-v="90 DIAS"]'); await p.click('[data-grupo="rt_prof"] [data-v="DE ENFERMAGEM"]');
   ok((await p.inputValue('#texto_ag')) === 'AGENDAMENTOS:\nRETORNO EM 90 DIAS, EM CONSULTA DE ENFERMAGEM.' && !(await p.inputValue('#texto_cd')).includes('RETORNO'), 'retorno rápido vai só para agendamentos');
   await p.click('[data-grupo="modelo"] [data-v="prenatal"]');

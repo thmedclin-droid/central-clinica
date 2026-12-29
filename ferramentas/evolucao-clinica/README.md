@@ -241,3 +241,7 @@ Os suplementos entram como "MUC: AD-TIL® 2 GOTAS AO DIA | SULFATO FERROSO 12 GO
 ## Retorno rápido
 
 Na conduta, os botões de prazo (20, 30, 60 e 90 dias, 6 meses, 1 ano) e de profissional (consulta médica ou de enfermagem) montam "RETORNO EM 30 DIAS, EM CONSULTA MÉDICA.". A linha vai para a caixa de agendamentos e substitui o retorno automático do modelo (pré-natal, rotina HAS/DM). Desmarcar o prazo volta o retorno automático.
+
+## Puerpério: frases de troca no exame
+
+Cada linha do exame puerperal tem os botões "Trocar por:" com as variações mais frequentes, enviadas pelo médico. O clique troca a frase inteira e marca a linha; um novo clique volta à frase normal. Os espaços "___" (local da fissura, cruzes do edema) ficam para completar. A linha de períneo serve para o parto vaginal, e a da ferida operatória para a cesárea: marque só a que se aplica. Na ferida operatória, "Com pontos" registra os pontos no exame e já coloca na conduta "AUTORIZO RETIRADA DE PONTOS DA FERIDA OPERATÓRIA E ENCAMINHO À SALA DE CURATIVO.", com a guia da sala de curativo (as duas saem se a linha for desmarcada na conduta automática).

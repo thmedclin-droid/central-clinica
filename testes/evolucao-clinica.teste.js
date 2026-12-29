@@ -45,7 +45,7 @@ test('modelos: quantidade de linhas dos textos fornecidos', () => {
   const M = E.MODELOS;
   assert.equal(M.adulto.exame.length, 6);
   assert.deepEqual([M.puericultura.historia.length, M.puericultura.exame.length, M.puericultura.conduta.length, M.puericultura.grupos.length], [8, 14, 7, 5]);
-  assert.deepEqual([M.puerperio.exame.length, M.puerperio.conduta.length], [7, 10]);
+  assert.deepEqual([M.puerperio.exame.length, M.puerperio.conduta.length], [11, 9]);
   assert.equal(M.mental.exame.length, 13);
   assert.deepEqual([M.prenatal.historia.length, M.prenatal.exame.length], [16, 6]);
   assert.deepEqual(Array.from(E.COMORBIDADES), ['HAS', 'DM2', 'DM2 INSULINO-DEPENDENTE', 'HIPOTIREOIDISMO', 'DISLIPIDEMIA', 'OBESIDADE', 'DPOC', 'DEPRESSÃO', 'ANSIEDADE']);
@@ -93,7 +93,7 @@ test('puericultura: conduta, retorno e grupo educativo no formato do modelo', ()
 test('puerpério: títulos próprios', () => {
   const M = E.MODELOS.puerperio;
   const t = E.montar({ sexo: 'f', tituloExame: M.tituloExame, exame: M.exame, tituloConduta: M.tituloConduta, conduta: M.conduta });
-  assert.ok(t.includes('EXAME FÍSICO PUERPERAL:\nBEG, LOTE, CORADA') && t.includes('CONDUTA E ORIENTAÇÕES:\n') && /AGENDAMENTOS:\nENCAMINHO AO GRUPO DE PLANEJAMENTO REPRODUTIVO\/LARCS\.$/.test(t) && !E.montar({ sexo: 'f', conduta: M.conduta, parte: 'conduta' }).includes('GRUPO DE PLANEJAMENTO'));
+  assert.ok(t.includes('EXAME FÍSICO PUERPERAL:\nBEG, LOTE, CORADA') && t.includes('CONDUTA E ORIENTAÇÕES:\n') && /AGENDAMENTOS:\nENCAMINHO AO GRUPO DE PLANEJAMENTO REPRODUTIVO E LARC\.$/.test(t) && !E.montar({ sexo: 'f', conduta: M.conduta, parte: 'conduta' }).includes('GRUPO DE PLANEJAMENTO'));
 });
 
 test('REMUME: lista de nomes e busca', () => {

@@ -486,24 +486,27 @@ var Evolucao = (function () {
     puerperio: {
       nome: "Puerpério", tituloExame: "EXAME FÍSICO PUERPERAL:", tituloConduta: "CONDUTA E ORIENTAÇÕES:", historia: [], retorno: [], grupos: [],
       exame: [
-        { t: "BEG, LOTE, CORADA, HIDRATADA, EUPNEICA, AFEBRIL, GLASGOW 15." },
+        { t: "BEG, LOTE, CORADA, HIDRATADA, EUPNEICA, AFEBRIL, GLASGOW 15.", op: [{ b: "Descorada", t: "BEG, LOTE, DESCORADA, HIDRATADA, EUPNEICA, AFEBRIL, GLASGOW 15." }, { b: "Febril", t: "REG, LOTE, CORADA, HIDRATADA, EUPNEICA, FEBRIL, GLASGOW 15." }, { b: "Desidratada", t: "REG, LOTE, DESCORADA, DESIDRATADA, EUPNEICA, AFEBRIL, GLASGOW 15." }] },
+        { t: "ESTADO EMOCIONAL: HUMOR EUTÍMICO, AFETO CONGRUENTE, BOM VÍNCULO COM O RECÉM-NASCIDO.", op: [{ b: "Ansioso", t: "ESTADO EMOCIONAL: HUMOR ANSIOSO, AFETO CONGRUENTE, BOM VÍNCULO COM O RECÉM-NASCIDO." }, { b: "Lábil, choro fácil", t: "ESTADO EMOCIONAL: HUMOR LÁBIL, COM CHORO FÁCIL, BOM VÍNCULO COM O RECÉM-NASCIDO." }, { b: "Deprimido", t: "ESTADO EMOCIONAL: HUMOR DEPRIMIDO, COM CHORO FÁCIL, AFETO CONGRUENTE, BOM VÍNCULO COM O RECÉM-NASCIDO." }] },
         { t: "ORL: OROFARINGE SEM ALTERAÇÕES." },
-        { t: "MAMAS: FLÁCIDAS, COM EXPRESSÃO LÁCTEA BILATERAL PRESENTE, SEM SINAIS DE INGURGITAMENTO MAMÁRIO, HIPEREMIA, FISSURAS OU OUTRAS ALTERAÇÕES INFLAMATÓRIAS." },
+        { t: "MAMAS: FLÁCIDAS, COM EXPRESSÃO LÁCTEA BILATERAL, SEM INGURGITAMENTO, HIPEREMIA, FISSURAS OU SINAIS INFLAMATÓRIOS.", op: [{ b: "Túrgidas", t: "MAMAS: TÚRGIDAS, COM EXPRESSÃO LÁCTEA BILATERAL, SEM HIPEREMIA E SEM FISSURAS." }, { b: "Ingurgitadas", t: "MAMAS: INGURGITADAS BILATERALMENTE, DOLOROSAS, SEM HIPEREMIA." }, { b: "Fissura", t: "MAMAS: COM FISSURA MAMILAR EM ___, SEM SINAIS INFLAMATÓRIOS." }] },
         { t: AR }, { t: ACV },
-        { t: "ABD: ABDOME FLÁCIDO, INDOLOR À PALPAÇÃO. ÚTERO CONTRAÍDO, PALPÁVEL ABAIXO DA CICATRIZ UMBILICAL, COMPATÍVEL COM A INVOLUÇÃO PUERPERAL." },
-        { t: "EXTREMIDADES: SEM EDEMA, SEM SINAIS CLÍNICOS DE TROMBOSE VENOSA PROFUNDA. TEMPO DE ENCHIMENTO CAPILAR < 3 SEGUNDOS." }
+        { t: "ABD: FLÁCIDO, INDOLOR À PALPAÇÃO. ÚTERO CONTRAÍDO, PALPÁVEL ABAIXO DA CICATRIZ UMBILICAL, COMPATÍVEL COM A INVOLUÇÃO PUERPERAL.", op: [{ b: "Útero na cicatriz umbilical", t: "ABD: FLÁCIDO, INDOLOR À PALPAÇÃO. ÚTERO CONTRAÍDO, PALPÁVEL NA ALTURA DA CICATRIZ UMBILICAL." }, { b: "Útero não palpável", t: "ABD: FLÁCIDO, INDOLOR À PALPAÇÃO. ÚTERO NÃO PALPÁVEL NO ABDOME, COMPATÍVEL COM A INVOLUÇÃO PUERPERAL." }] },
+        { t: "FERIDA OPERATÓRIA: CICATRIZ DE CESÁREA TIPO PFANNENSTIEL, LIMPA, SECA, BORDAS COAPTADAS, SEM SINAIS FLOGÍSTICOS.", op: [{ b: "Com pontos", t: "FERIDA OPERATÓRIA: CICATRIZ DE CESÁREA TIPO PFANNENSTIEL, COM PONTOS, LIMPA, SECA, BORDAS COAPTADAS, SEM SINAIS FLOGÍSTICOS.", cd: "AUTORIZO RETIRADA DE PONTOS DA FERIDA OPERATÓRIA E ENCAMINHO À SALA DE CURATIVO.", enc: { titulo: "Sala de curativo", texto: "PUÉRPERA EM PÓS-OPERATÓRIO DE CESÁREA.\nAUTORIZO RETIRADA DE PONTOS DA FERIDA OPERATÓRIA E REALIZAÇÃO DE CURATIVO." } }, { b: "Hiperemia e calor", t: "FERIDA OPERATÓRIA: CICATRIZ DE CESÁREA TIPO PFANNENSTIEL, COM HIPEREMIA E CALOR LOCAL, SEM SECREÇÃO." }, { b: "Secreção serosa", t: "FERIDA OPERATÓRIA: CICATRIZ DE CESÁREA TIPO PFANNENSTIEL, COM SAÍDA DE SECREÇÃO SEROSA, SEM DEISCÊNCIA." }] },
+        { t: "PERÍNEO: SEM LACERAÇÕES, SEM EDEMA, SEM SINAIS FLOGÍSTICOS.", op: [{ b: "Episiorrafia", t: "PERÍNEO: EPISIORRAFIA COM BOA CICATRIZAÇÃO, SEM DEISCÊNCIA, SEM SINAIS FLOGÍSTICOS." }, { b: "Sutura de laceração", t: "PERÍNEO: SUTURA DE LACERAÇÃO COM BOA CICATRIZAÇÃO, SEM DEISCÊNCIA, SEM SINAIS FLOGÍSTICOS." }] },
+        { t: "LÓQUIOS: SEROSSANGUINOLENTOS, EM PEQUENA QUANTIDADE, SEM ODOR FÉTIDO.", op: [{ b: "Rubros", t: "LÓQUIOS: RUBROS, EM QUANTIDADE FISIOLÓGICA, SEM ODOR FÉTIDO." }, { b: "Serosos", t: "LÓQUIOS: SEROSOS, EM PEQUENA QUANTIDADE, SEM ODOR FÉTIDO." }, { b: "Ausentes", t: "LÓQUIOS: AUSENTES." }] },
+        { t: "EXT: SEM EDEMA E SEM SINAIS CLÍNICOS DE TROMBOSE VENOSA PROFUNDA. TEMPO DE ENCHIMENTO CAPILAR MENOR QUE 3 SEGUNDOS.", op: [{ b: "Edema simétrico", t: "EXT: EDEMA SIMÉTRICO EM MEMBROS INFERIORES, DE ___ CRUZES EM 4, SEM SINAIS CLÍNICOS DE TROMBOSE VENOSA PROFUNDA." }] }
       ],
       conduta: [
-        "ENCAMINHO AO GRUPO DE PLANEJAMENTO REPRODUTIVO/LARCS.",
-        "ORIENTO QUANTO AOS SINAIS DE ALERTA PUERPERAIS: FEBRE, DOR ABDOMINAL INTENSA OU PERSISTENTE, SANGRAMENTO VAGINAL EXCESSIVO, ELIMINAÇÃO DE COÁGULOS VOLUMOSOS, CORRIMENTO FÉTIDO OU PURULENTO, CEFALEIA INTENSA, DISPNEIA, DOR TORÁCICA OU EDEMA ASSIMÉTRICO EM MEMBROS INFERIORES, DEVENDO PROCURAR ATENDIMENTO DE URGÊNCIA IMEDIATAMENTE CASO OCORRAM.",
+        "ENCAMINHO AO GRUPO DE PLANEJAMENTO REPRODUTIVO E LARC.",
         "ORIENTO O USO CORRETO DAS MEDICAÇÕES PRESCRITAS.",
-        "ORIENTO ABSTINÊNCIA SEXUAL DURANTE O PERÍODO DE RECUPERAÇÃO PUERPERAL, IDEALMENTE ATÉ AVALIAÇÃO DE REVISÃO PUERPERAL (APROXIMADAMENTE 40-45 DIAS).",
-        "REFORÇO ORIENTAÇÕES SOBRE TÉCNICA ADEQUADA DE PEGA, LIVRE DEMANDA E BENEFÍCIOS DO ALEITAMENTO MATERNO EXCLUSIVO.",
-        "ORIENTO ADEQUADA INGESTÃO HÍDRICA (MÍNIMO DE 2 LITROS DE ÁGUA AO DIA, SALVO CONTRAINDICAÇÕES).",
-        "ORIENTO ALIMENTAÇÃO SAUDÁVEL, RICA EM FRUTAS, VERDURAS, LEGUMES E FIBRAS, VISANDO ADEQUADA RECUPERAÇÃO E PREVENÇÃO DE CONSTIPAÇÃO INTESTINAL.",
-        "INCENTIVO DEAMBULAÇÃO PRECOCE E PRÁTICA GRADUAL DE ATIVIDADES FÍSICAS LEVES, COMO CAMINHADAS, CONFORME TOLERÂNCIA, PARA REDUÇÃO DO RISCO TROMBOEMBÓLICO E MELHORA DA RECUPERAÇÃO PUERPERAL.",
-        "ORIENTO QUANTO À IMPORTÂNCIA DO COMPARECIMENTO À CONSULTA DE REVISÃO PUERPERAL E ACOMPANHAMENTO DA CRIANÇA NA PUERICULTURA.",
-        "PACIENTE CIENTE DAS ORIENTAÇÕES, DEMONSTRA COMPREENSÃO E CONCORDÂNCIA COM A CONDUTA PROPOSTA."
+        "ORIENTO PROCURAR ATENDIMENTO DE URGÊNCIA IMEDIATAMENTE EM CASO DE FEBRE, DOR ABDOMINAL INTENSA OU PERSISTENTE, SANGRAMENTO VAGINAL EXCESSIVO, ELIMINAÇÃO DE COÁGULOS VOLUMOSOS, CORRIMENTO FÉTIDO OU PURULENTO, CEFALEIA INTENSA OU ALTERAÇÕES VISUAIS, DISPNEIA, DOR TORÁCICA, EDEMA ASSIMÉTRICO EM MEMBROS INFERIORES, DOR, VERMELHIDÃO OU ENDURECIMENTO NA MAMA, TRISTEZA INTENSA OU PENSAMENTOS DE FAZER MAL A SI OU AO BEBÊ.",
+        "ORIENTO ABSTINÊNCIA SEXUAL ATÉ A REVISÃO PUERPERAL, EM APROXIMADAMENTE 40 A 45 DIAS.",
+        "REFORÇO TÉCNICA ADEQUADA DE PEGA, LIVRE DEMANDA E BENEFÍCIOS DO ALEITAMENTO MATERNO EXCLUSIVO.",
+        "ORIENTO INGESTÃO DE NO MÍNIMO 2 LITROS DE ÁGUA AO DIA E ALIMENTAÇÃO RICA EM FRUTAS, VERDURAS, LEGUMES E FIBRAS.",
+        "INCENTIVO DEAMBULAÇÃO E ATIVIDADE FÍSICA LEVE, COMO CAMINHADAS, CONFORME TOLERÂNCIA.",
+        "ORIENTO COMPARECIMENTO À REVISÃO PUERPERAL E ACOMPANHAMENTO DA CRIANÇA NA PUERICULTURA.",
+        "PACIENTE CIENTE, COMPREENDE E CONCORDA COM AS ORIENTAÇÕES E A CONDUTA."
       ]
     },
     prenatal: {
@@ -1267,6 +1270,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
   function rotuloAlt(r, sexo) { return r.replace(/\{A\}/g, sexo === "m" ? "o" : "a"); }
   function botoesExame() {
     Array.prototype.forEach.call($("exame").querySelectorAll(".lin"), function (d) {
+      var lm = E.MODELOS[est.modelo].exame[Number(d.dataset.i)];
+      if (lm && lm.op) { // frases prontas de troca, uma de cada vez; o clique de novo volta à frase normal
+        var o = document.createElement("div"); o.className = "sug alt"; o.dataset.lo = d.dataset.i;
+        o.innerHTML = '<span class="fonte" style="margin:0">Trocar por:</span>' + lm.op.map(function (x, k) { return '<button type="button" class="chip" data-op="' + k + '" aria-pressed="false" tabindex="-1">' + esc(x.b) + "</button>"; }).join("");
+        d.parentNode.insertBefore(o, d.nextSibling); return;
+      }
       var sis = E.sistemaExame(linhaModelo(Number(d.dataset.i))); if (!sis) return;
       var c = document.createElement("div"); c.className = "sug alt"; c.dataset.li = d.dataset.i;
       c.innerHTML = '<span class="fonte" style="margin:0">Alterado:</span>' + sis.f.map(function (f) { return '<button type="button" class="chip" data-alt="' + esc(f.b) + '" aria-pressed="false" tabindex="-1">' + esc(rotuloAlt(f.b, est.sexo)) + "</button>"; }).join("");
@@ -1292,7 +1301,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     var m = E.MODELOS[est.modelo];
     posicionarCalc();
     montarLinhas("historia", m.historia); $("bloco_historia").hidden = !m.historia.length;
-    montarLinhas("exame", m.exame); est.alt = {}; botoesExame();
+    montarLinhas("exame", m.exame); est.alt = {}; est.op = {}; botoesExame();
     montarLinhas("conduta", m.conduta); $("bloco_conduta").hidden = !m.conduta.length;
     montarLinhas("retorno", m.retorno); $("bloco_retorno").hidden = !m.retorno.length && !m.grupos.length;
     $("grupos").innerHTML = m.grupos.map(function (g, i) { return '<button type="button" class="chip" data-v="' + i + '" tabindex="-1">' + esc(g.faixa) + "</button>"; }).join("");
@@ -1361,6 +1370,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     $("sedentario").setAttribute("aria-pressed", String(est.sedentario)); $("mac_iniciar").setAttribute("aria-pressed", String(!!est.mac_iniciar));
     var qls = $("queixa").value.split("\n").map(function (x) { return x.trim().replace(/\.$/, "").toLowerCase(); });
     document.querySelectorAll("[data-queixa]").forEach(function (b) { b.setAttribute("aria-pressed", String(qls.indexOf(b.dataset.queixa.toLowerCase()) !== -1)); });
+    $("exame").querySelectorAll("[data-op]").forEach(function (b) { b.setAttribute("aria-pressed", String((est.op || {})[b.parentNode.dataset.lo] === Number(b.dataset.op))); });
     $("exame").querySelectorAll("[data-alt]").forEach(function (b) { b.setAttribute("aria-pressed", String(((est.alt || {})[b.parentNode.dataset.li] || []).indexOf(b.dataset.alt) !== -1)); });
     document.querySelectorAll("[data-preenche]").forEach(function (c) { var cp = c.dataset.preenche, alvo = $(cp); if (!alvo) return; var vv = c.dataset.v.toLowerCase(), on = MULTI_CAMPO[cp] ? lista(cp).map(function (x) { return x.toLowerCase(); }).indexOf(vv) !== -1 : alvo.value.trim().toLowerCase() === vv; c.setAttribute("aria-pressed", String(on)); });
     $("sedentario").textContent = est.sexo === "f" ? "Sedentária" : "Sedentário";
@@ -1401,6 +1411,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     var au = pre ? E.condutaPrenatal(e) : rot ? { linhas: rr.linhas, alertas: [], vacinas: [] } : { linhas: E.suplementos(e.supl).conduta, alertas: [], vacinas: [] }, vp = pu ? E.vacinaPueri(est.pu_vac, est.pu_vac ? est.pu_vac.nasc : "") : null, autos = au.linhas.concat(au.retorno ? [au.retorno] : []);
     if (rm && pre) { au.retorno = rmL; autos = autos.filter(function (l) { return l.id !== "retorno"; }).concat([rmL]); }
     else if (rm && !rot) { au.linhas = au.linhas.concat([rmL]); autos = autos.concat([rmL]); }
+    var opEncs = [];
+    (E.MODELOS[est.modelo].exame || []).forEach(function (l, i) { // frase de troca que leva uma linha à conduta e, se houver, uma guia (ex.: pontos → retirada e sala de curativo)
+      var k = (est.op || {})[i], x = l.op && typeof k === "number" ? l.op[k] : null; if (!x || !x.cd) return;
+      var lc = { id: "op" + i, o: 50, t: x.cd }; au.linhas = au.linhas.concat([lc]); autos = autos.concat([lc]);
+      if (x.enc && !est.autoOff[lc.id]) opEncs.push({ id: "op" + i, titulo: x.enc.titulo, texto: x.enc.texto });
+    });
     if (vp) { au.linhas = au.linhas.concat([vp.linha]); autos = autos.concat([vp.linha]); }
     var cc = est.sexo === "f" && !pu ? E.ccoConduta(e.go.ccoR) : null; // conduta da colpocitologia: entra na lista automática, desmarcável
     if (cc) { au.linhas = au.linhas.concat([cc]); autos = autos.concat([cc]); }
@@ -1443,7 +1459,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     $("parte_rcv").hidden = !txRcv; if (document.activeElement !== $("texto_rcv")) $("texto_rcv").value = txRcv;
     // Encaminhamentos: as caixas só são refeitas quando o texto gerado muda (preserva a edição feita à mão).
     if (pre) { var onp = function (id) { return au.linhas.some(function (l) { return l.id === id; }) && !est.autoOff[id]; }; encs = E.encaminhamentosPn(e, { odonto: onp("odonto"), nutri: onp("nutri"), vacinas: onp("vacinas"), parceiro: onp("parceiro"), pnar: est.pn_risco === "ALTO RISCO" && !$("pn_pnar").value.trim() }); }
-    var le = rot || pre ? encs : vp && !est.autoOff.vacinas ? [vp.enc] : [], avulsas = pre ? (e.retornoPn ? [e.retornoPn] : []) : rot ? rr.linhas.filter(function (l) { return l.id === "retorno" && !est.autoOff.retorno; }).map(function (l) { return l.t; }) : [];
+    var le = (rot || pre ? encs : vp && !est.autoOff.vacinas ? [vp.enc] : []).concat(opEncs), avulsas = pre ? (e.retornoPn ? [e.retornoPn] : []) : rot ? rr.linhas.filter(function (l) { return l.id === "retorno" && !est.autoOff.retorno; }).map(function (l) { return l.t; }) : [];
     // Pré-natal: tudo junto, menos a nutricionista (agenda externa), que fica em guia separada. Rotina HAS/DM: todos juntos e também uma guia por vez.
     var lj = pre ? le.filter(function (x) { return x.id !== "nutri"; }) : rot ? le : [], ls = pre ? le.filter(function (x) { return x.id === "nutri"; }) : le;
     if (mac && mac.guia && mac.guia.trim()) ls = ls.concat([{ id: "anticoncepcao", titulo: "Anticoncepção (inserção)", texto: mac.guia.trim() }]);
@@ -1485,6 +1501,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       var ql = $("queixa").value.split("\n"), qv = b.dataset.queixa.toLowerCase(), qi = ql.map(function (x) { return x.trim().replace(/\.$/, "").toLowerCase(); }).indexOf(qv);
       if (qi !== -1) ql.splice(qi, 1); else ql.push(b.dataset.queixa.toUpperCase() + ".");
       $("queixa").value = ql.filter(function (x) { return x.trim(); }).join("\n");
+    }
+    else if (b.dataset.op !== undefined && b.parentNode.dataset.lo !== undefined) {
+      var lo = b.parentNode.dataset.lo, ln = E.MODELOS[est.modelo].exame[Number(lo)], k = Number(b.dataset.op), dv = $("exame").querySelector('.lin[data-i="' + lo + '"]');
+      est.op = est.op || {}; est.op[lo] = est.op[lo] === k ? null : k;
+      if (dv) { dv.lastChild.value = est.op[lo] === null ? E.flex(ln.t, est.sexo) : ln.op[k].t; dv.firstChild.checked = true; }
     }
     else if (b.dataset.alt) { var li = b.parentNode.dataset.li, sl = est.alt[li] = est.alt[li] || [], ix = sl.indexOf(b.dataset.alt); if (ix === -1) sl.push(b.dataset.alt); else sl.splice(ix, 1); aplicarAlt(li); }
     else if (MULTI_CAMPO[b.dataset.preenche]) { // mais de uma opção: cada clique acrescenta ou tira da lista
