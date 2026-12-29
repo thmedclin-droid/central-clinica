@@ -17,7 +17,7 @@ Seções sem preenchimento não aparecem no texto.
 
 ## Regras
 
-- **Modelos:** Adulto, Puericultura, Puerpério, Pré-natal e Saúde mental. Os textos de exame, história, conduta e grupos educativos são os fornecidos pelo médico, transcritos sem alteração de conteúdo.
+- **Modelos:** Rotina HAS/DM (a tela abre nele, com a calculadora de risco), Puericultura, Puerpério, Pré-natal e Saúde mental. O modelo Adulto saiu da tela a pedido do médico: o adulto é atendido pela Rotina HAS/DM. Os textos de exame, história, conduta e grupos educativos são os fornecidos pelo médico, transcritos sem alteração de conteúdo.
 - **Exame físico e conduta do modelo:** cada linha só entra se for marcada; pode ser editada, e editar marca a linha. No modelo de saúde mental, as frases do exame psíquico marcadas formam um parágrafo.
 - **Concordância:** o sexo informado ajusta as terminações dos textos-padrão (corada/corado, encaminhado/encaminhada). Sem sexo informado, vale a redação original do modelo.
 - **Gineco-obstétricos:** DUM, menarca, sexarca, última colpocitologia oncótica, método anticonceptivo, G P C A, menopausa, última mamografia e queixas vaginais; ocultos para sexo masculino.
@@ -245,3 +245,7 @@ Na conduta, os botões de prazo (20, 30, 60 e 90 dias, 6 meses, 1 ano) e de prof
 ## Puerpério: frases de troca no exame
 
 Cada linha do exame puerperal tem os botões "Trocar por:" com as variações mais frequentes, enviadas pelo médico. O clique troca a frase inteira e marca a linha; um novo clique volta à frase normal. Os espaços "___" (local da fissura, cruzes do edema) ficam para completar. A linha de períneo serve para o parto vaginal, e a da ferida operatória para a cesárea: marque só a que se aplica. Na ferida operatória, "Com pontos" registra os pontos no exame e já coloca na conduta "AUTORIZO RETIRADA DE PONTOS DA FERIDA OPERATÓRIA E ENCAMINHO À SALA DE CURATIVO.", com a guia da sala de curativo (as duas saem se a linha for desmarcada na conduta automática).
+
+## Rotina HAS/DM: exame físico abreviado
+
+A Rotina HAS/DM usa o exame abreviado do médico (BEG, LOTE, CHAAA, EUPNEIC{A}, G15; ORL; AR: MV + BIL, SEM RA; ACV: BRNF EM 2T, SS; ABD; EXT). Os botões "Alterado:" também funcionam sobre as abreviações: descorado, desidratado ou febril abrem o CHAAA por extenso só para trocar o achado; sibilos e roncos substituem "SEM RA"; sopro substitui "SS"; arritmia troca "BRNF"; empastamento troca "SEM SINAIS DE TVP". As outras consultas continuam com o exame por extenso.

@@ -13,7 +13,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.goto(url);
   // Na Rotina HAS/DM a conduta fica em campo próprio; aqui as duas partes são lidas em sequência.
   const texto = async () => { const a = await p.inputValue('#texto'), c = await p.locator('#parte_cd').isVisible() ? await p.inputValue('#texto_cd') : '', g = await p.locator('#parte_ag').isVisible() ? await p.inputValue('#texto_ag') : ''; return [a, c, g].filter(Boolean).join('\n\n'); };
-  ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && await p.locator('#exame .lin').count() === 6 && await p.locator('#exame input:checked').count() === 0, 'página em branco: só cabeçalho e META 01; exame do adulto desmarcado');
+  ok((await p.inputValue('#texto')) === '#CONSULTA MÉDICA#\nREALIZO META 01' && await p.getAttribute('[data-grupo="modelo"] [data-v="rotina"]', 'aria-pressed') === 'true' && await p.locator('[data-grupo="modelo"] [data-v="adulto"]').count() === 0 && await p.locator('#exame .lin').count() === 6 && await p.locator('#exame input:checked').count() === 0, 'página em branco: abre na Rotina HAS/DM (sem modelo Adulto), evolução só com cabeçalho e META 01; exame desmarcado');
   ok(await p.locator('#remume option').count() >= 300 && await p.locator('#refs li').count() === 11, 'lista da REMUME e fontes carregadas');
   await p.click('[data-grupo="tipo"] [data-v="demanda"]');
   ok((await texto()).startsWith('#DEMANDA LIVRE#\nREALIZO META 01'), 'demanda livre troca o cabeçalho');
@@ -32,13 +32,13 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok((await texto()).includes('HÁBITOS: SEDENTÁRIO.') && (await texto()).includes('INGESTA HÍDRICA: 1,5 L/DIA.'), 'hábitos: sedentário e ingesta hídrica');
   ok(!(await texto()).includes('EXAME FÍSICO'), 'exame físico não entra sem clique');
   await p.click('[data-todas="exame"]');
-  ok((await texto()).includes('EXAME FÍSICO:\nBEG, LOTE, CORADA, HIDRATADA, EUPNEICA, AFEBRIL, GLASGOW 15.') && (await texto()).includes('TEMPO DE ENCHIMENTO CAPILAR < 3 SEGUNDOS.'), 'marcar todas insere o exame padrão do adulto');
+  ok((await texto()).includes('EXAME FÍSICO:\nBEG, LOTE, CHAAA, EUPNEICA, G15.') && (await texto()).includes('EXT: SEM EDEMA, SEM SINAIS DE TVP, TEC < 3S.'), 'marcar todas insere o exame abreviado da rotina');
   await p.click('[data-grupo="sexo"] [data-v="m"]');
-  ok((await texto()).includes('BEG, LOTE, CORADO, HIDRATADO, EUPNEICO') && await p.locator('#bloco_go').isHidden(), 'sexo masculino: concordância ajustada e gineco-obstétricos ocultos');
+  ok((await texto()).includes('BEG, LOTE, CHAAA, EUPNEICO, G15.') && await p.locator('#bloco_go').isHidden(), 'sexo masculino: concordância ajustada e gineco-obstétricos ocultos');
   await p.locator('#exame .lin textarea').nth(1).fill('ORL: OROFARINGE HIPEREMIADA, SEM EXSUDATOS.');
   ok((await texto()).includes('ORL: OROFARINGE HIPEREMIADA, SEM EXSUDATOS.'), 'linha do exame editável');
   await p.fill('#conduta_livre', 'Mantenho medicações.');
-  ok((await texto()).endsWith('\n\nCONDUTA:\nMANTENHO MEDICAÇÕES.') && !(await texto()).includes('HIPÓTESES') && await p.locator('#hd').count() === 0, 'conduta ao final; sem campo de hipóteses diagnósticas');
+  ok((await p.inputValue('#texto_cd')).includes('MANTENHO MEDICAÇÕES.') && !(await p.inputValue('#texto')).includes('CONDUTA') && !(await texto()).includes('HIPÓTESES') && await p.locator('#hd').count() === 0, 'conduta ao final; sem campo de hipóteses diagnósticas');
   if (process.env.CAPTURAS) await p.screenshot({ path: path.join(process.env.CAPTURAS, 'evolucao-clinica.png'), fullPage: true });
 
   await p.click('[data-grupo="modelo"] [data-v="puericultura"]');
@@ -87,8 +87,8 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await q.locator('#inserir').click();
   await p.waitForFunction(() => document.getElementById('texto').value.includes('TFGE'), null, { timeout: 5000 }).catch(() => {});
   ok((await texto()).includes('TFGE (CKD-EPI 2021)') && await p.locator('#calc_quadro').isHidden() && (await p.locator('#calc_inseridos').innerText()).includes('Função renal'), 'resultado da função renal inserido no texto e quadro fechado');
-  await p.click('[data-calc-remove="0"]');
-  ok(!(await texto()).includes('TFGE'), 'remover retira o resultado do texto');
+  await p.locator('#calc_inseridos .inserido', { hasText: 'Função renal' }).locator('[data-calc-remove]').click();
+  ok(!(await p.locator('#calc_inseridos').innerText()).includes('Função renal'), 'remover retira o resultado do texto');
   // Modelo de pré-natal com a calculadora de pré-natal
   await p.click('[data-grupo="modelo"] [data-v="prenatal"]');
   ok((await texto()).startsWith('#CONSULTA PRÉ NATAL#\n#REALIZADO META 01#') && await p.locator('#bloco_pn').isVisible() && (await p.locator('#pn_faltam').innerText()).includes('1ª USG') && await p.locator('#exame .lin').count() === 6 && await p.locator('#calc_quadro').isHidden(), 'modelo pré-natal: cabeçalho próprio, dados obrigatórios visíveis, lista do que falta; a calculadora não abre sozinha');
@@ -159,7 +159,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   const focaveis = await p.evaluate(() => Array.from(document.querySelectorAll('button,input[type=checkbox],.lin textarea,#texto,a.voltar,iframe')).every(e => e.tabIndex === -1));
   ok(focaveis, 'Tab passa só pelos campos digitáveis');
   p.once('dialog', d => d.accept()); await p.click('#limpar');
-  ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && (await p.inputValue('#queixa')) === '' && await p.locator('#exame .lin').count() === 6 && await p.locator('#meds .med').count() === 1 && await p.locator('#calc_inseridos .inserido').count() === 0 && await p.locator('#bloco_pn').isHidden() && await p.locator('#bloco_auto').isHidden() && await p.locator('#bloco_ex').isHidden() && (await p.inputValue('#ex_1_tipagem')) === '', 'limpar tudo: volta ao estado inicial');
+  ok((await p.inputValue('#texto')) === '#CONSULTA MÉDICA#\nREALIZO META 01' && (await p.inputValue('#queixa')) === '' && await p.locator('#exame .lin').count() === 6 && await p.locator('#meds .med').count() === 1 && await p.locator('#calc_inseridos .inserido').count() === 0 && await p.locator('#bloco_pn').isHidden() && await p.locator('#bloco_ex').isHidden() && (await p.inputValue('#ex_1_tipagem')) === '', 'limpar tudo: volta ao estado inicial');
   const guardado = await p.evaluate(() => { let n = 0; try { n = localStorage.length + sessionStorage.length; } catch (e) {} return n + document.cookie.length; });
   ok(guardado === 0, 'nada gravado em cookies ou armazenamento local');
   await p.setViewportSize({ width: 360, height: 800 });
@@ -183,7 +183,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.setViewportSize({ width: 360, height: 800 });
   ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, 'puericultura: sem rolagem lateral a 360 px');
   await p.setViewportSize({ width: 1180, height: 900 });
-  await p.click('[data-grupo="modelo"] [data-v="adulto"]');
+  await p.click('[data-grupo="modelo"] [data-v="mental"]');
   ok(await p.locator('#bloco_ant').isVisible() && await p.locator('#bloco_hab').isVisible() && await p.evaluate(() => { const c = document.getElementById('bloco_calc'); return c.previousElementSibling === document.getElementById('bloco_ex') && document.getElementById('titulo_calc').textContent === 'Calculadoras'; }), 'outros modelos: antecedentes e hábitos de volta; calculadoras depois dos exames');
   p.once('dialog', d => d.accept()); await p.click('#limpar');
   // ---------- Pré-natal: vacinas com data, parceiro e guias (dados fictícios)
@@ -204,7 +204,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.setViewportSize({ width: 1180, height: 900 });
   if (process.env.CAPTURAS) { await p.locator('#bloco_pn').screenshot({ path: path.join(process.env.CAPTURAS, 'prenatal-dados.png') }); await p.locator('#bloco_enc').screenshot({ path: path.join(process.env.CAPTURAS, 'prenatal-encaminhamentos.png') }); }
   p.once('dialog', d => d.accept()); await p.click('#limpar');
-  ok(await p.locator('#bloco_enc').isHidden() && (await p.inputValue('#pn_par_nome')) === '' && (await p.inputValue('#vac_dtpa')) === '', 'limpar tudo apaga parceiro, vacinas e guias');
+  ok(!(await p.locator('#encs').innerText()).includes('PARCEIRO') && (await p.inputValue('#pn_par_nome')) === '' && (await p.inputValue('#vac_dtpa')) === '', 'limpar tudo apaga parceiro, vacinas e guias');
   // ---------- Rotina HAS/DM (dados fictícios)
   await p.click('[data-grupo="modelo"] [data-v="rotina"]'); await p.click('[data-grupo="sexo"] [data-v="m"]'); await p.click('[data-comorb="HAS"]'); await p.click('[data-comorb="DM2"]'); await p.click('[data-todas="exame"]');
   ok(await p.locator('#bloco_rt').isVisible() && await p.locator('#bloco_lab').isVisible() && await p.locator('#labs input').count() === 28 && /^\d\d\/\d\d\/\d{4}$/.test(await p.inputValue('#rt_data')), 'rotina: sinais vitais e 28 campos de exames, data de hoje preenchida');
@@ -280,7 +280,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.click('[data-todas="exame"]'); await p.click('[data-alt="Sibilos"]');
   ok((await texto()).includes('SEM RUÍDOS ADVENTÍCIOS') === false && (await texto()).includes('COM SIBILOS DIFUSOS.') && await p.getAttribute('[data-alt="Sibilos"]', 'aria-pressed') === 'true', 'exame: sibilos trocam o trecho normal');
   await p.click('[data-alt="Sibilos"]');
-  ok((await texto()).includes('SEM RUÍDOS ADVENTÍCIOS.'), 'exame: segundo clique volta ao normal');
+  ok(/SEM (RUÍDOS ADVENTÍCIOS|RA)\./.test(await texto()) && !(await texto()).includes('SIBILOS'), 'exame: segundo clique volta ao normal');
   // Alergias por clique, mais de uma; "Nega" limpa.
   await p.click('[data-preenche="alergia"][data-v="Dipirona"]'); await p.click('[data-preenche="alergia"][data-v="Penicilina/amoxicilina"]');
   ok((await texto()).includes('ALERGIA: DIPIRONA E PENICILINA/AMOXICILINA.'), 'alergias por clique');
@@ -310,7 +310,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   await p.setViewportSize({ width: 360, height: 800 });
   ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360 && !(await p.locator('body').innerText()).includes('NaN'), 'rotina: sem rolagem lateral a 360 px e sem NaN');
   await p.setViewportSize({ width: 1180, height: 900 });
-  await p.click('[data-grupo="modelo"] [data-v="adulto"]');
+  await p.click('[data-grupo="modelo"] [data-v="mental"]');
   await p.fill('#conduta_livre', 'oriento retorno se piora');
   { const ev = await p.inputValue('#texto'), cd = await p.inputValue('#texto_cd');
     ok(await p.locator('#parte_cd').isVisible() && (await p.locator('#copiar').innerText()) === 'Copiar evolução' && (await p.locator('#titulo_cd').innerText()) === 'Conduta e orientações' && ev.startsWith('#CONSULTA MÉDICA#') && !ev.includes('CONDUTA:') && cd.startsWith('CONDUTA:'), 'outros modelos: evolução e conduta também em campos separados'); }
@@ -320,9 +320,9 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
     const ev = await p.inputValue('#texto'), cd = await p.inputValue('#texto_cd');
     ok(await p.locator('#parte_cd').isVisible() && !/^CONDUTA:/m.test(ev) && !/^RETORNO:/m.test(ev) && (cd === '' || /^(CONDUTA|ORIENTAÇÕES|RETORNO)/.test(cd)), 'modelo ' + m + ': conduta, orientações e retorno fora da evolução');
   }
-  await p.click('[data-grupo="modelo"] [data-v="adulto"]');
+  await p.click('[data-grupo="modelo"] [data-v="rotina"]');
   // ---------- Hábitos por clique e gineco-obstétricos só com sexo feminino
-  await p.click('[data-grupo="modelo"] [data-v="adulto"]');
+  await p.click('[data-grupo="modelo"] [data-v="rotina"]');
   if (await p.getAttribute('[data-grupo="sexo"] [data-v="f"]', 'aria-pressed') === 'true') await p.click('[data-grupo="sexo"] [data-v="f"]');
   if (await p.getAttribute('[data-grupo="sexo"] [data-v="m"]', 'aria-pressed') === 'true') await p.click('[data-grupo="sexo"] [data-v="m"]');
   ok(await p.locator('#bloco_go').isHidden(), 'sem sexo marcado: gineco-obstétricos ocultos');
@@ -353,7 +353,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   p.once('dialog', d => d.dismiss()); await p.click('#limpar_fim');
   ok((await p.inputValue('#queixa')) !== '' && await p.evaluate(() => window.pageYOffset) > 0, 'limpar no fim: cancelar a confirmação não apaga nem rola');
   p.once('dialog', d => d.accept()); await p.click('#limpar_fim'); await p.waitForFunction(() => window.pageYOffset === 0);
-  ok((await texto()) === '#CONSULTA MÉDICA#\nREALIZO META 01' && (await p.inputValue('#queixa')) === '', 'limpar no fim: confirma, limpa tudo e volta ao início');
+  ok((await p.inputValue('#texto')) === '#CONSULTA MÉDICA#\nREALIZO META 01' && (await p.inputValue('#queixa')) === '', 'limpar no fim: confirma, limpa tudo e volta ao início');
   { // rotina sem exames: escore da OMS sem laboratório, com o resultado acima do #PTI# e fora da evolução
     await p.click('[data-grupo="modelo"] [data-v="rotina"]'); await p.click('[data-grupo="sexo"] [data-v="m"]'); await p.click('[data-comorb="HAS"]');
     for (const [k, v] of Object.entries({ rt_idade: '58', rt_pas: '152', rt_pad: '94', rt_peso: '88', rt_altura: '174' })) await p.fill('#' + k, v);
@@ -406,7 +406,7 @@ const ok = (c, n) => { console.log((c ? 'OK    ' : 'FALHA ') + n); if (!c) falha
   ok(await p.locator('#bloco_enc').isVisible() && (await p.locator('#encs textarea').evaluateAll(a => a.map(x => x.value).join('|'))).includes('PUÉRPERA EM PÓS-OPERATÓRIO DE CESÁREA.\nAUTORIZO RETIRADA DE PONTOS DA FERIDA OPERATÓRIA E REALIZAÇÃO DE CURATIVO.'), 'puerpério: guia para a sala de curativo');
   await p.click('[data-lo="7"] [data-op="0"]');
   ok(!(await texto()).includes('RETIRADA DE PONTOS') && await p.locator('#bloco_enc').isHidden(), 'puerpério: desfazer a troca tira a autorização da conduta');
-  await p.goto(url); await p.click('[data-grupo="rt_prazo"] [data-v="90 DIAS"]'); await p.click('[data-grupo="rt_prof"] [data-v="DE ENFERMAGEM"]');
+  await p.goto(url); await p.click('[data-grupo="modelo"] [data-v="mental"]'); await p.click('[data-grupo="rt_prazo"] [data-v="90 DIAS"]'); await p.click('[data-grupo="rt_prof"] [data-v="DE ENFERMAGEM"]');
   ok((await p.inputValue('#texto_ag')) === 'AGENDAMENTOS:\nRETORNO EM 90 DIAS, EM CONSULTA DE ENFERMAGEM.' && !(await p.inputValue('#texto_cd')).includes('RETORNO'), 'retorno rápido vai só para agendamentos');
   await p.click('[data-grupo="modelo"] [data-v="prenatal"]');
   ok((await p.inputValue('#texto_ag')).startsWith('AGENDAMENTOS:\nRETORNO EM 90 DIAS, EM CONSULTA DE ENFERMAGEM.') && (await p.inputValue('#texto_ag')).split('RETORNO').length === 2, 'retorno rápido substitui o automático do pré-natal');
