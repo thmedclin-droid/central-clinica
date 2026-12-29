@@ -604,3 +604,15 @@ test('retorno rápido: prazo e profissional por clique', () => {
   assert.equal(E.retornoRapido('1 ANO', null), 'RETORNO EM 1 ANO.');
   assert.equal(E.retornoRapido(null, 'MÉDICA'), '');
 });
+
+test('rotina HAS/DM: exame abreviado do médico e alterações sobre as abreviações', () => {
+  const X = Array.from(E.MODELOS.rotina.exame).map(l => E.flex(l.t, 'f'));
+  assert.deepEqual(X, ['BEG, LOTE, CHAAA, EUPNEICA, G15.', 'ORL: OROFARINGE SEM ALTERAÇÕES.', 'AR: MV + BIL, SEM RA.', 'ACV: BRNF EM 2T, SS.', 'ABD: FLÁCIDO, RHA +, INDOLOR À PALPAÇÃO SUPERFICIAL E PROFUNDA, SEM VISCEROMEGALIAS.', 'EXT: SEM EDEMA, SEM SINAIS DE TVP, TEC < 3S.']);
+  assert.equal(E.alterarExame(X[0], ['Descorad{A}'], 'f'), 'BEG, LOTE, DESCORADA +/4+, HIDRATADA, ANICTÉRICA, ACIANÓTICA, AFEBRIL, EUPNEICA, G15.');
+  assert.equal(E.alterarExame(X[0], ['Regular estado geral'], 'f'), 'REG, LOTE, CHAAA, EUPNEICA, G15.');
+  assert.equal(E.alterarExame(X[2], ['Sibilos'], 'f'), 'AR: MV + BIL, COM SIBILOS DIFUSOS.');
+  assert.equal(E.alterarExame(X[3], ['Sopro'], 'f'), 'ACV: BRNF EM 2T, SOPRO SISTÓLICO ___/6+ EM FOCO ___.');
+  assert.equal(E.alterarExame(X[5], ['Empastamento'], 'f'), 'EXT: SEM EDEMA, EMPASTAMENTO DE PANTURRILHA À ___, TEC < 3S.');
+  assert.equal(E.MODELOS.adulto.exame.length, 6);
+  assert.notEqual(E.MODELOS.adulto.exame[0].t, E.MODELOS.rotina.exame[0].t);
+});

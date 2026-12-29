@@ -136,7 +136,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
     <div class="campos">
       <div><label>Tipo</label><div class="seg" data-grupo="tipo"><button type="button" class="chip" data-v="consulta" tabindex="-1">#CONSULTA MÉDICA#</button><button type="button" class="chip" data-v="demanda" tabindex="-1">#DEMANDA LIVRE#</button><button type="button" class="chip" data-v="prenatal" tabindex="-1">#CONSULTA PRÉ NATAL#</button></div></div>
       <div><label>Sexo</label><div class="seg" data-grupo="sexo"><button type="button" class="chip" data-v="f" tabindex="-1">Feminino</button><button type="button" class="chip" data-v="m" tabindex="-1">Masculino</button></div></div>
-      <div><label>Modelo</label><div class="seg" data-grupo="modelo"><button type="button" class="chip" data-v="adulto" tabindex="-1">Adulto</button><button type="button" class="chip" data-v="rotina" tabindex="-1">Rotina HAS/DM</button><button type="button" class="chip" data-v="puericultura" tabindex="-1">Puericultura</button><button type="button" class="chip" data-v="puerperio" tabindex="-1">Puerpério</button><button type="button" class="chip" data-v="prenatal" tabindex="-1">Pré-natal</button><button type="button" class="chip" data-v="mental" tabindex="-1">Saúde mental</button></div></div>
+      <div><label>Modelo</label><div class="seg" data-grupo="modelo"><button type="button" class="chip" data-v="rotina" tabindex="-1">Rotina HAS/DM</button><button type="button" class="chip" data-v="puericultura" tabindex="-1">Puericultura</button><button type="button" class="chip" data-v="puerperio" tabindex="-1">Puerpério</button><button type="button" class="chip" data-v="prenatal" tabindex="-1">Pré-natal</button><button type="button" class="chip" data-v="mental" tabindex="-1">Saúde mental</button></div></div>
     </div>
     <p class="dica">“REALIZO META 01” entra sempre (conferência de nome completo e data de nascimento). O sexo ajusta a concordância dos textos-padrão (corada/corado) e exibe os antecedentes gineco-obstétricos.</p>
   </section>
@@ -606,13 +606,13 @@ var Evolucao = (function () {
       { b: "Hiperemia de orofaringe", g: "OROFARINGE HIPEREMIADA" }, { b: "Exsudato", g: "EXSUDATO AMIGDALIANO" }, { b: "Hipertrofia amigdaliana", g: "HIPERTROFIA AMIGDALIANA" }] },
     { id: "otoscopia", linha: /^OTOSCOPIA:/, normal: /SEM ALTERAÇÕES/, f: [
       { b: "Otoscopia alterada", g: "MEMBRANA TIMPÂNICA HIPEREMIADA E ABAULADA À ___" }] },
-    { id: "ar", linha: /^(AR|AP):/, normal: /SEM RUÍDOS ADVENTÍCIOS/, pre: "COM ", f: [
+    { id: "ar", linha: /^(AR|AP):/, normal: /SEM (RUÍDOS ADVENTÍCIOS|RA\b)/, pre: "COM ", f: [
       { b: "Sibilos", g: "SIBILOS DIFUSOS" }, { b: "Roncos", g: "RONCOS DIFUSOS" }, { b: "Crepitações", g: "CREPITAÇÕES EM BASE ___" },
-      { b: "MV diminuído", troca: [[/MURMÚRIO VESICULAR PRESENTE( E SIMÉTRICO)? BILATERALMENTE/, "MURMÚRIO VESICULAR DIMINUÍDO EM ___"]], add: "MURMÚRIO VESICULAR DIMINUÍDO EM ___" }] },
+      { b: "MV diminuído", troca: [[/MURMÚRIO VESICULAR PRESENTE( E SIMÉTRICO)? BILATERALMENTE/, "MURMÚRIO VESICULAR DIMINUÍDO EM ___"], [/\bMV \+ BIL\b/, "MV DIMINUÍDO EM ___"]], add: "MURMÚRIO VESICULAR DIMINUÍDO EM ___" }] },
     { id: "acv", linha: /^ACV:/, f: [
-      { b: "Sopro", troca: [[/SEM SOPROS/, "SOPRO SISTÓLICO ___/6+ EM FOCO ___"]], add: "SOPRO SISTÓLICO ___/6+ EM FOCO ___" },
+      { b: "Sopro", troca: [[/SEM SOPROS/, "SOPRO SISTÓLICO ___/6+ EM FOCO ___"], [/\bSS\./, "SOPRO SISTÓLICO ___/6+ EM FOCO ___."]], add: "SOPRO SISTÓLICO ___/6+ EM FOCO ___" },
       { b: "Taquicardia", add: "TAQUICÁRDIC{A}" },
-      { b: "Arritmia", troca: [[/BULHAS RÍTMICAS/, "BULHAS ARRÍTMICAS"], [/RITMO CARDÍACO REGULAR/, "RITMO CARDÍACO IRREGULAR"]], add: "RITMO IRREGULAR" }] },
+      { b: "Arritmia", troca: [[/BULHAS RÍTMICAS/, "BULHAS ARRÍTMICAS"], [/RITMO CARDÍACO REGULAR/, "RITMO CARDÍACO IRREGULAR"], [/\bBRNF\b/, "BULHAS ARRÍTMICAS NORMOFONÉTICAS"]], add: "RITMO IRREGULAR" }] },
     { id: "abd", linha: /^(ABD:|ABDOME)/, f: [
       { b: "Dor à palpação", troca: [[/INDOLOR À PALPAÇÃO( SUPERFICIAL E PROFUNDA)?/, "DOLOROSO À PALPAÇÃO EM ___"]], add: "DOLOROSO À PALPAÇÃO EM ___" },
       { b: "Globoso", troca: [[/\bPLANO\b/, "GLOBOSO"]], add: "GLOBOSO" },
@@ -621,7 +621,7 @@ var Evolucao = (function () {
     { id: "mmii", linha: /^(MMII:|EXT:|EXTREMIDADES:|MMSS E MMII:)/, f: [
       { b: "Edema", troca: [[/SEM EDEMA/, "EDEMA +/4+ BILATERAL, CACIFO POSITIVO"]], add: "EDEMA +/4+ BILATERAL, CACIFO POSITIVO" },
       { b: "Varizes", add: "VARIZES" },
-      { b: "Empastamento", troca: [[/SEM SINAIS CLÍNICOS DE (TVP|TROMBOSE VENOSA PROFUNDA)/, "EMPASTAMENTO DE PANTURRILHA À ___"]], add: "EMPASTAMENTO DE PANTURRILHA À ___" }] }
+      { b: "Empastamento", troca: [[/SEM SINAIS (CLÍNICOS )?DE (TVP|TROMBOSE VENOSA PROFUNDA)/, "EMPASTAMENTO DE PANTURRILHA À ___"]], add: "EMPASTAMENTO DE PANTURRILHA À ___" }] }
   ];
   function sistemaExame(linha) { for (var i = 0; i < ALTERACOES.length; i++) if (ALTERACOES[i].linha.test(linha)) return ALTERACOES[i]; return null; }
   function juntar(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " E " + a[a.length - 1] : a.join(""); }
@@ -629,6 +629,7 @@ var Evolucao = (function () {
   function alterarExame(base, sel, sexo) {
     var sis = sistemaExame(base); if (!sis || !sel || !sel.length) return base;
     var s = base, grp = [], adds = [], extras = [];
+    if (sis.id === "geral" && sel.some(function (x) { return /^(Descorad|Desidratad|Febril)/.test(x); })) s = s.replace(/\bCHAAA\b/, flex("CORAD{A}, HIDRATAD{A}, ANICTÉRIC{A}, ACIANÓTIC{A}, AFEBRIL", sexo)); // abreviação aberta para trocar só o achado
     sis.f.forEach(function (f) {
       if (sel.indexOf(f.b) === -1) return;
       if (f.g) { grp.push(f.g); return; }
@@ -645,7 +646,15 @@ var Evolucao = (function () {
   function num(v) { if (v === null || v === undefined) return null; var s = String(v).trim().replace(/\s/g, ""); if (s === "") return null; if (!/^\d+([.,]\d+)?$/.test(s)) return null; var n = Number(s.replace(",", ".")); return isFinite(n) ? n : null; }
   function invalido(v) { return v !== null && v !== undefined && String(v).trim() !== "" && num(v) === null; }
   function fmt(n, casas) { if (n === null || n === undefined || !isFinite(n)) return "—"; var c = casas === undefined ? 1 : casas; var r = Math.round(n * Math.pow(10, c)) / Math.pow(10, c); return r.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: c }); }
-  MODELOS.rotina.exame = MODELOS.adulto.exame;
+  // Rotina HAS/DM: exame abreviado do médico.
+  MODELOS.rotina.exame = [
+    { t: "BEG, LOTE, CHAAA, EUPNEIC{A}, G15." },
+    { t: "ORL: OROFARINGE SEM ALTERAÇÕES." },
+    { t: "AR: MV + BIL, SEM RA." },
+    { t: "ACV: BRNF EM 2T, SS." },
+    { t: "ABD: FLÁCIDO, RHA +, INDOLOR À PALPAÇÃO SUPERFICIAL E PROFUNDA, SEM VISCEROMEGALIAS." },
+    { t: "EXT: SEM EDEMA, SEM SINAIS DE TVP, TEC < 3S." }
+  ];
   function limpo(v) { return v === null || v === undefined ? "" : String(v).replace(/[ \t]+/g, " ").trim(); }
   function mai(v) { return limpo(v).toLocaleUpperCase("pt-BR"); }
   function ponto(s) { return s === "" || /[.!?:;]$/.test(s) ? s : s + "."; }
@@ -1488,7 +1497,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
       var k = g.dataset.grupo, val = k === "grupo" ? Number(b.dataset.v) : b.dataset.v;
       if (k === "sexo") trocarSexo(est.sexo === val ? null : val);
       else if (k === "modelo") { if (est.modelo !== val) { est.modelo = val; aplicarModelo(); abrirDoModelo(); } }
-      else if (k === "tipo") { est.tipo = val; if (val === "prenatal" && est.modelo !== "prenatal") { est.modelo = "prenatal"; aplicarModelo(); abrirDoModelo(); } else if (val !== "prenatal" && est.modelo === "prenatal") { est.modelo = "adulto"; aplicarModelo(); abrirDoModelo(); est.tipo = val; } }
+      else if (k === "tipo") { est.tipo = val; if (val === "prenatal" && est.modelo !== "prenatal") { est.modelo = "prenatal"; aplicarModelo(); abrirDoModelo(); } else if (val !== "prenatal" && est.modelo === "prenatal") { est.modelo = "rotina"; aplicarModelo(); abrirDoModelo(); est.tipo = val; } }
       else est[k] = String(est[k]) === String(val) ? null : val;
       if (k === "rt_prazo" || k === "rt_prof") est.autoOff.retorno = false;
       if (k === "intensidade" && est.intensidade) est.sedentario = false;
@@ -1642,7 +1651,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Evolucao;
     });
   }
   ligarCopia("copiar", "texto", "copiado"); ligarCopia("copiar_cd", "texto_cd", "copiado_cd"); ligarCopia("copiar_ag", "texto_ag", "copiado_ag"); ligarCopia("copiar_rcv", "texto_rcv", "copiado_rcv");
-  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "adulto", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, rt_oftalmo: null, rt_risco: null, rt_risco_pct: null, rt_perfil: "adulto", pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, mac_iniciar: false, cco_adeq: null, cco_res: null, cco_idade: null, cco_neg: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); $("rt_data").value = $("pn_data").value; aplicarModelo(); desenhar(); }
+  function iniciar() { est = { tipo: "consulta", sexo: null, modelo: "rotina", intensidade: null, tab: null, grupo: null, sedentario: false, comorb: {}, comorbNega: false, medsNega: false, alergiaNega: false, pn_metodo: null, pn_risco: null, pn_vacinas: null, pn_sifilis: null, pn_sif_parceiro: null, sup_adtil: null, sup_sulfato: null, sup_sulfato_cd: null, sup_soro: null, aleit: null, ia: null, ia_nenhum: false, multi: {}, meses: null, pn_obesa: false, pn_perda: false, pn_ganho: null, rt_oftalmo: null, rt_risco: null, rt_risco_pct: null, rt_perfil: "adulto", pn_ig_manual: false, pn_dpp_manual: false, pn_metodo_auto: null, pn_plano: "ORIENTADO", pn_mac: null, pn_s_fe: "uso", pn_s_fol: "uso", pn_s_ca: null, pn_s_aas: null, mac_iniciar: false, cco_adeq: null, cco_res: null, cco_idade: null, cco_neg: null, autoOff: {}, calc: [], calcAberta: null }; $("calc_quadro").removeAttribute("src"); $("usgs").innerHTML = ""; usgLinha(); $("meds").innerHTML = ""; medLinha(); var hj = new Date(), z2 = function (x) { return (x < 10 ? "0" : "") + x; }; $("pn_data").value = z2(hj.getDate()) + "/" + z2(hj.getMonth() + 1) + "/" + hj.getFullYear(); $("rt_data").value = $("pn_data").value; aplicarModelo(); abrirDoModelo(); desenhar(); } // abre já na Rotina HAS/DM, com a calculadora de risco
   function limparTudo() { if (!window.confirm("Limpar todos os campos?")) return false; $("form").reset(); iniciar(); return true; }
   $("limpar").addEventListener("click", limparTudo);
   // Atalhos para o fim da consulta: limpar já voltando ao início, e um botão fixo de voltar ao início.
