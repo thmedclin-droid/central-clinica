@@ -347,9 +347,8 @@ const ids = r => Array.from(r.linhas).map(l => l.id), lin = (r, id) => Array.fro
 test('rotina: sinais vitais, exames na ordem do laudo e avisos do que falta', () => {
   const r = E.rotina(RT());
   assert.deepEqual(Array.from(r.sv), ['SINAIS VITAIS E MEDIDAS: PA: 148X92 MMHG | PESO: 92 KG | ALTURA: 172 CM | IMC: 31,1 KG/M² (SOBREPESO) | CIRCUNFERÊNCIA ABDOMINAL: 108 CM (RISCO CARDIOMETABÓLICO MUITO AUMENTADO)', 'AVALIAÇÃO OFTALMOLÓGICA: REALIZADA EM 10/08/2026']);
-  assert.deepEqual(Array.from(r.lab), ['EXAMES LABORATORIAIS (01/12/2026):', 'HBA1C: 8,1% | CREATININA: 1,1 | GLICEMIA: 162 | LDL: 128 | COLESTEROL TOTAL: 214 | TRIGLICERÍDEOS: 210 | HDL: 38', 'DM2 DESCOMPENSADO (HBA1C 8,1% EM 01/12/2026; META < 7,0%).', 'TFGE (CKD-EPI 2021): 75,9 ML/MIN/1,73 M²']);
+  assert.deepEqual(Array.from(r.lab), ['EXAMES LABORATORIAIS (01/12/2026):', 'HBA1C: 8,1% | CREATININA: 1,1 | GLICEMIA: 162 | COLESTEROL TOTAL: 214 | TRIGLICERÍDEOS: 210 | HDL: 38 | LDL: 128', 'DM2 DESCOMPENSADO (HBA1C 8,1% EM 01/12/2026; META < 7,0%).', 'TFGE (CKD-EPI 2021): 75,9 ML/MIN/1,73 M²']);
   assert.equal(Array.from(r.faltam).length, 0);
-  assert.deepEqual(Array.from(E.LAB).map(l => l[0]).slice(0, 24), ['tgo', 'tgp', 'hba1c', 'urico', 'cr', 'fa', 'ferro', 'ggt', 'ist', 'folico', 'psa', 't4l', 'urina', 'ferritina', 'transferrina', 'glicemia', 'ureia', 'vitd', 'b12', 'ldl', 'ct', 'tg', 'hdl', 'tsh']);
   const v = E.rotina(RT({ rt: { pas: '', peso: '', altura: '', cintura: '', oftalmo: null, lab: { itens: {} } } }));
   assert.deepEqual(Array.from(v.faltam), ['PA', 'peso', 'altura', 'circunferência abdominal', 'avaliação oftalmológica']);
   assert.equal(Array.from(v.sv).length, 0); assert.equal(Array.from(v.lab).length, 0); assert.equal(v.mets, null);
@@ -615,4 +614,8 @@ test('rotina HAS/DM: exame abreviado do médico e alterações sobre as abrevia�
   assert.equal(E.alterarExame(X[5], ['Empastamento'], 'f'), 'EXT: SEM EDEMA, EMPASTAMENTO DE PANTURRILHA À ___, TEC < 3S.');
   assert.equal(E.MODELOS.adulto.exame.length, 6);
   assert.notEqual(E.MODELOS.adulto.exame[0].t, E.MODELOS.rotina.exame[0].t);
+});
+
+test('rotina: campos de exames na ordem do laudo impresso da unidade', () => {
+  assert.deepEqual(Array.from(E.LAB).map(l => l[0]), ['hba1c', 'cr', 'fa', 'ferro', 'glicemia', 'k', 'ist', 'b12', 'folico', 'ferritina', 'tsh', 'vitd', 'urocultura', 'urina', 'transferrina', 'na', 'ureia', 'tgo', 'tgp', 'ggt', 'ct', 'tg', 'hdl', 'ldl', 't4l', 'urico', 'hb', 'rac', 'psa']);
 });

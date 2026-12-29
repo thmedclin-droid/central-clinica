@@ -93,7 +93,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
 .topo-fixo{position:fixed;right:16px;bottom:16px;z-index:20;font:600 13px/1 var(--texto);color:#fff;background:var(--grafite);border:1px solid var(--grafite);border-radius:999px;padding:12px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}.topo-fixo:hover{background:var(--laranja-escuro);border-color:var(--laranja-escuro)}.topo-fixo[hidden]{display:none}
 .par{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}@media(max-width:520px){.par{grid-template-columns:1fr}}
 .vacs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px 12px}.vacs label{font-size:12px}.campos .larga{grid-column:1/-1}
-.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px;margin-top:12px}.labs label{font-size:12px}
+.labs{columns:3 190px;column-gap:14px;margin-top:12px}.labs>div{break-inside:avoid;margin-bottom:10px}.labs label{font-size:12px}
 .med{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px;margin-top:8px}
 .gpca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #calc_quadro{width:100%;height:78vh;min-height:520px;border:1px solid var(--laranja);border-radius:10px;margin-top:12px;background:#fff}
@@ -283,7 +283,7 @@ input[aria-invalid="true"]{border-color:var(--alerta)}
 
   <section class="cartao" id="bloco_lab" hidden>
     <h2>Exames laboratoriais</h2>
-    <p class="dica">Só o que for preenchido entra no texto. É apenas registro: não há interpretação automática. Colesterol, HDL, LDL e creatinina seguem para as calculadoras.</p>
+    <p class="dica">Só o que for preenchido entra no texto. É apenas registro: não há interpretação automática. Colesterol, HDL, LDL e creatinina seguem para as calculadoras. Os campos seguem a ordem do laudo impresso, de cima para baixo em cada coluna.</p>
     <div class="campos"><div><label for="lab_data">Data dos exames</label><input id="lab_data" type="text" placeholder="dd/mm/aaaa"></div></div>
     <div class="labs" id="labs"></div>
   </section>
@@ -773,7 +773,8 @@ var Evolucao = (function () {
 
   // ---------- Rotina HAS/DM
   // Exames na ordem do laudo usado pelo médico; os quatro últimos foram acrescentados (rotina de hipertenso e diabético).
-  var LAB = [["tgo", "TGO"], ["tgp", "TGP"], ["hba1c", "HbA1c", "%"], ["urico", "Ácido úrico"], ["cr", "Creatinina", "mg/dL"], ["fa", "Fosfatase alcalina"], ["ferro", "Ferro sérico"], ["ggt", "GGT"], ["ist", "Sat. transferrina", "%"], ["folico", "Ácido fólico"], ["psa", "PSA"], ["t4l", "T4 livre"], ["urina", "Urina I"], ["ferritina", "Ferritina"], ["transferrina", "Transferrina"], ["glicemia", "Glicemia", "mg/dL"], ["ureia", "Ureia"], ["vitd", "Vitamina D"], ["b12", "Vitamina B12"], ["ldl", "LDL", "mg/dL"], ["ct", "Colesterol total", "mg/dL"], ["tg", "Triglicerídeos", "mg/dL"], ["hdl", "HDL", "mg/dL"], ["tsh", "TSH"], ["hb", "Hemoglobina"], ["k", "Potássio"], ["na", "Sódio"], ["rac", "Microalbuminúria"]];
+  // Ordem do laudo impresso do laboratório da unidade (de HbA1c a T4 livre); depois, os que não vêm nele.
+  var LAB = [["hba1c", "HbA1c", "%"], ["cr", "Creatinina", "mg/dL"], ["fa", "Fosfatase alcalina"], ["ferro", "Ferro sérico"], ["glicemia", "Glicemia", "mg/dL"], ["k", "Potássio"], ["ist", "Sat. transferrina", "%"], ["b12", "Vitamina B12"], ["folico", "Ácido fólico"], ["ferritina", "Ferritina"], ["tsh", "TSH"], ["vitd", "Vitamina D"], ["urocultura", "Urocultura"], ["urina", "Urina I"], ["transferrina", "Transferrina"], ["na", "Sódio"], ["ureia", "Ureia"], ["tgo", "TGO"], ["tgp", "TGP"], ["ggt", "GGT"], ["ct", "Colesterol total", "mg/dL"], ["tg", "Triglicerídeos", "mg/dL"], ["hdl", "HDL", "mg/dL"], ["ldl", "LDL", "mg/dL"], ["t4l", "T4 livre"], ["urico", "Ácido úrico"], ["hb", "Hemoglobina"], ["rac", "Microalbuminúria"], ["psa", "PSA"]];
   // Metas de LDL por categoria: as da calculadora de risco cardiovascular (SBC 2025) [D]. Retorno por categoria: regra do médico.
   var RISCO_RT = { "BAIXO": { ldl: 115, meses: 6 }, "INTERMEDIÁRIO": { ldl: 100, meses: 3 }, "ALTO": { ldl: 70, meses: 1 }, "MUITO ALTO": { ldl: 50, meses: 1 } };
   // Metas de HbA1c por perfil: Quadro 6 do PCDT de DM2, como na calculadora de insulinização [D] (um teste compara as duas).
