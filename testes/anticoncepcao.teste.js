@@ -95,3 +95,25 @@ test('implante pela Nota Técnica nº 01/2026: 14 a 49 anos, adolescente sem exi
   const ad = A.textos({ metodo: 'implante', modo: 'encaminhar', conferido: true, criterios: ['Mulher de 18 a 49 anos'] }, A.elegibilidade([]));
   assert.ok(!/ADOLESCENTE/.test(ad.evolucao) && ad.avisos.length === 0);
 });
+
+test('pós-parto: prazos de cada método pelo texto das fontes', () => {
+  const st = (o) => Object.fromEntries(A.posParto(o).map(x => [x.id, x.st]));
+  assert.equal(A.posParto({ amam: null, dias: 10 }).length, 0);
+  let r = st({ amam: 'exclusiva', dias: 21 });
+  assert.equal(r.lam, 'pode'); assert.equal(r.mini, 'aguardar'); assert.equal(r.diu, 'aguardar'); assert.equal(r.implante, 'aguardar'); assert.equal(r.aco, 'nao');
+  r = st({ amam: 'exclusiva', dias: 42 }); assert.equal(r.mini, 'pode'); assert.equal(r.trim, 'pode'); assert.equal(r.diu, 'pode');
+  r = st({ amam: 'parcial', dias: 60 }); assert.equal(r.lam, 'nao');
+  r = st({ amam: 'exclusiva', dias: 200 }); assert.equal(r.lam, 'nao');
+  r = st({ amam: 'nao', dias: 4 }); assert.equal(r.lam, undefined); assert.equal(r.trim, 'aguardar'); assert.equal(r.aco, 'aguardar');
+  r = st({ amam: 'nao', dias: 28 }); assert.equal(r.trim, 'pode'); assert.equal(r.aco, 'pode'); assert.equal(r.mensal_alg, 'pode'); assert.equal(r.mensal_nor, 'nao');
+  r = st({ amam: 'nao', dias: 1 }); assert.equal(r.diu, 'pode'); assert.equal(r.implante, 'pode');
+  r = st({ amam: 'exclusiva', dias: 60, infeccao: true }); assert.equal(r.diu, 'nao'); assert.equal(r.siu, 'nao');
+  assert.equal(A.posParto({ amam: 'exclusiva', dias: 21 })[0].id, 'lam');
+});
+
+test('resumo por método: maior categoria em linguagem direta, com o motivo', () => {
+  const r = A.resumo(['fumo_35', 'am_6s']);
+  assert.equal(r[0].status.rot, 'Não usar');
+  assert.equal(r[5].status.rot, 'Pode usar');
+  assert.ok(r[4].notas.length === 2);
+});
